@@ -158,6 +158,7 @@ function band(current, where, { fixed = true } = {}) {
   <div class="hs-wrap hs-band-in">
     <a class="hs-brand" href="./" aria-label="The Simplifier, home">THE SIMPLIFIER</a>
     <nav class="hs-nav" aria-label="The site">
+      <span class="hs-clock" hidden title="Gold's sessions on New York hours, as in Gold's Sessions: Asia 18:00 to 03:00, London 03:00 to 08:00, New York 08:00 to 17:00."><i aria-hidden="true"></i><span class="hs-clock-s"></span><span class="hs-clock-t"></span></span>
       ${NAV.map(([k, href, label]) => `<a href="${href}"${cur(k, current)}>${label}</a>`).join("\n      ")}
     </nav>
     ${menu()}

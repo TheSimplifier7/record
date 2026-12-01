@@ -59,6 +59,13 @@ html .hs-nav a:hover,html .hd-band .topnav a:hover{color:var(--c-ink)!important}
 html .hs-nav a[aria-current="page"],html .hd-band .topnav a[aria-current="page"]{color:var(--c-ink)!important;box-shadow:inset 0 -1px 0 var(--c-ink)}
 html .hs-nav a::after,html .hd-band .topnav a::after{content:none!important;display:none!important}
 html .hs-tools,html .hd-band .band-tools{display:flex;align-items:center;gap:8px;margin-left:0!important}
+/* 1 Dec 2026: the session clock, on gold's New York hours as in Gold's Sessions, with the time in Madrid. Wide screens only. */
+html .hs-nav .hs-clock{display:none}
+@media (min-width:1200px){html .hs-nav .hs-clock:not([hidden]){display:inline-flex;align-items:center;gap:8px;align-self:center;margin-right:12px;padding-right:16px;box-shadow:inset -1px 0 0 var(--c-rule);font:400 13px/1 var(--c-ui);color:var(--c-mut);white-space:nowrap}
+html .hs-clock i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--c-mut)}
+html .hs-clock.on i{background:var(--c-gold);box-shadow:0 0 0 3px rgba(232,184,79,.16)}
+html .hs-clock .hs-clock-s{color:var(--c-sec)}
+html .hs-clock .hs-clock-t{font:400 13px/1 var(--c-fig);font-variant-numeric:tabular-nums}}
 
 /* ---------------------------------------------------------------- what is pressed */
 html .hs-btn,html .hd-btn,html a.btn,html button.btn,html .br-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px!important;
