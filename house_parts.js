@@ -277,11 +277,8 @@ function signup(where, { last = true } = {}) {
    grid built for two or three voices, next to the Desk Suite and mentorship blocks and on mentorship.html. These are the
    words that ran on the record page until 18 Nov, each answer in its own place. Add a voice only with its owner's OK. */
 const VOICES = [
-  { who: "Jim, US", what: "Mentorship client",
-    lead: "Remoras follow sharks. Knowing what to look for relative to structure and trend, and waiting for the right combination to present itself, makes all the difference in the world.",
-    before: "Very inconsistent for lack of trading protocol and discipline.",
-    now: "Still a bit gun-shy, but gaining confidence and comfort.",
-    also: "From the first post I saw, it was clear the approach and philosophy are set apart from the herd." },
+  /* 1 Dec 2026, his overhaul brief: David leads, for the years he spent managing money at a bank; Jim second, Justin third.
+     Every word in the cards stays as approved. */
   /* 27 Nov 2026, 17:27, his word: David's words approved verbatim, slot 2 beside Jim for his years as a portfolio manager at
      a large multinational bank. Word for word; at 17:29 his OK came for two fixes: used to find, showed me how to capitalize. The front page runs his first two paragraphs whole and
      points to the full text on mentorship.html, where all three run. */
@@ -298,6 +295,11 @@ const VOICES = [
     now: "Views the market with perspective: where price is coming from and where it will deliver, on both sides.",
     also: "Sign up with him if you want the best mentor and a no nonsense approach. He is worth his weight in gold.",
     summary: true },
+  { who: "Jim, US", what: "Mentorship client",
+    lead: "Remoras follow sharks. Knowing what to look for relative to structure and trend, and waiting for the right combination to present itself, makes all the difference in the world.",
+    before: "Very inconsistent for lack of trading protocol and discipline.",
+    now: "Still a bit gun-shy, but gaining confidence and comfort.",
+    also: "From the first post I saw, it was clear the approach and philosophy are set apart from the herd." },
   /* 27 Nov 2026, 17:11, his word: Justin's written OK received; his words verbatim, his own capitals kept. The front page
      runs his first two paragraphs and the first sentence of his third (until 28 Nov; now the card below). */
   { who: "Justin, Cape Town", what: "Mentorship client",
