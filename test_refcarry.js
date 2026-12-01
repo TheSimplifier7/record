@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 "use strict";
-const { tagFrom, rewrite, sourceRef, CAMPAIGNS } = require("./refcarry.js");
+const { tagFrom, rewrite, sourceRef, CAMPAIGNS, cleanUser, validUser, withUser, isSet, SET, SEP } = require("./refcarry.js");
 const page = "https://thesimplifier7.com/method.html";
 const fan = "https://buy.stripe.com/4gMbJ3gw91552dx4cm5kk00";
 const method = "https://buy.stripe.com/9B628tfs5299cSb24e5kk01";
@@ -54,8 +54,24 @@ check(rewrite("levels.html#week", page, "site") === null, "the site default is n
 check(rewrite("https://billing.stripe.com/p/login/4gMbJ3gw91552dx4cm5kk00", page, "x-pin") === null, "the billing portal is not retagged");
 check(rewrite("mailto:hello@thesimplifier7.com", page, "x-pin") === null, "mail links are left alone");
 
+/* 1 Dec 2026: the trial box carries the TradingView username after the tag, and only a clean one */
+check(SET === require("./house_parts.js").SET_CHECKOUT, "the trial box opens on the Desk Suite checkout and no other");
+check(isSet(set) && isSet(set + "?client_reference_id=site") && !isSet(fan) && !isSet(method), "only the Desk Suite link opens the trial box");
+check(cleanUser(" @GoldTrader_UK ") === "GoldTrader_UK" && cleanUser("Gold Trader") === "GoldTrader", "a leading @ and spaces are taken out");
+check(validUser("GoldTrader_UK") && validUser("gold-trader-1"), "letters, digits, - and _ pass");
+check(!validUser("") && !validUser("bad.name") && !validUser("me@mail.com") && !validUser("a".repeat(41)) && !validUser("Ñame"), "anything Stripe would drop is refused");
+const u1 = withUser(rewrite(set, page, "site"), "GoldTrader_UK");
+check(u1 && /client_reference_id=site__tv__GoldTrader_UK(&|$)/.test(u1) && u1.startsWith(set + "?"), "an untagged trial reaches Stripe as site__tv__ plus the username");
+const u2 = withUser(rewrite(set, page + "?ref=x-0800", "x-0800"), "@Gold_UK");
+check(u2 && /client_reference_id=x-0800__tv__Gold_UK(&|$)/.test(u2) && /utm_source=x-0800/.test(u2), "a campaign tag stays first, the username after it");
+const u3 = withUser(set + "?client_reference_id=Bradley", "GoldTrader_UK");
+check(u3 && /client_reference_id=site__tv__GoldTrader_UK/.test(u3) && !u3.includes("Bradley"), "a tag off the list still becomes site");
+check(withUser(set, "bad.name") === null && withUser("https://example.com/", "GoldTrader_UK") === null, "a bad name or a link that is not Stripe never travels");
+check(decodeURIComponent(new URL(withUser(set, "a".repeat(40))).searchParams.get("client_reference_id")).length <= 200, "the reference stays inside Stripe's 200 characters");
+check(SEP === "__tv__", "the username sits after __tv__");
+
 if (fails.length) {
   console.error(fails.join("\n"));
   process.exit(1);
 }
-console.log("refcarry: only allowlisted campaign tags reach Stripe.");
+console.log("refcarry: only allowlisted campaign tags reach Stripe, and only a clean TradingView username after them.");

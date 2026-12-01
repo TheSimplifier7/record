@@ -178,6 +178,12 @@ const CSS10 = `
 .hm10 .hm-say{margin-top:20px;max-width:34em}
 .hm10 .hm-acts{margin-top:24px}
 .hm-micro{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--c-mut)}
+.hm-micro .hm-fig{font:500 14px var(--c-fig);color:var(--c-ink)}
+.hm-strip a{color:inherit;text-decoration:underline;text-decoration-color:var(--c-rule-2);text-underline-offset:4px}
+.hm-pull{margin:28px 0 0;padding:2px 0 2px 18px;border-left:2px solid var(--c-gold)}
+.hm-pull p{margin:0;font-size:21px;line-height:1.45;font-weight:500;color:var(--c-ink)}
+.hm-pull footer{margin-top:8px;font-size:14px;color:var(--c-mut)}
+.hm-pull a{color:inherit;text-decoration:underline;text-decoration-color:var(--c-rule-2);text-underline-offset:4px}
 .hm-fromx{display:none;align-items:center;gap:10px;margin:16px 0 0;font-size:15px;color:var(--c-sec)}
 .hm-fromx img{width:28px;height:28px;border-radius:50%;border:1px solid var(--c-rule-2)}
 html.from-x .hm-fromx{display:flex}
@@ -315,7 +321,13 @@ const SUITE = (function () {
 const FREE = JSON.parse(fs.readFileSync(path.join(HERE, "tools.json"), "utf8")).tools.filter(x => x.live === true);
 const FREE_LATEST = FREE.length ? FREE[FREE.length - 1].name : "";
 const TESTIMONIALS = [];   /* real ones only, with their permission; the block shows once one is here */
+/* 1 Dec 2026, his overhaul brief: the one press line, checked that day against the article itself. Kunkafa News,
+   "Gold Gives Back Nearly Two-Thirds of Monday's Rally", Kareem Farid, 24 November 2026, embeds his X post with
+   these words. No other name from the article goes on the site. */
+const KUNKAFA = { outlet: "Kunkafa News", date: "24 November 2026", url: "https://kunkafa.com/news/gold-gives-back-mondays-rebound",
+  quote: "People don't panic out of what they own. They get sold out of what they rent." };
 const FAQ10 = [
+  ["Will I be surprised by a charge on day 8?", "No. Before you start, the trial box shows the date of the first charge. Cancel before that date from the billing link at the foot of every page, or with one message to me on X, and nothing is charged."],
   ["Do I need TradingView?", "Yes, your own TradingView account. The tools go on your username within the hour. TradingView's free plan shows two indicators on a chart at a time; its paid plans show more."],
   ["Why a card for a free trial?", "So your tools keep running on day 8 if you stay. Cancel before then and nothing is charged."],
   ["How fast do I get access?", "Added within the hour, or by 09:00 Madrid if you join overnight."],
@@ -342,7 +354,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <p class="hm-fromx"><img src="avatar_square.jpg" width="28" height="28" alt="" decoding="async">From @TheSimplifier7 on X</p>
       <p class="hm-say">Ten years on a London metals derivatives desk and over two decades in metals, distilled into empirical 30-minute gold research, institutional TradingView tools and 1:1 desk mentorship. No buy arrows. No macro fairy tales.</p>
       <p class="hm-acts">${BTN("hero")}<a class="hm-alt" href="#mentorship" data-x="home-hero-mentorship">Apply for 1:1 mentorship</a></p>
-      <p class="hm-micro">The Desk Suite: 7 days free, then €99 a month. ${MICRO.replace("Nothing charged for 7 days. ", "")}</p>
+      <p class="hm-micro"><b class="hm-fig">€0</b> today. <b class="hm-fig">€99</b> a month from day 8, VAT included. Cancel before day 8 and pay nothing.</p>
     </div>
     <figure class="hm-shot gl" data-plate data-seal="${SEAL}">
       <img src="${HERO.img}-1200.webp" srcset="${HERO.img}-640.webp 640w, ${HERO.img}-1200.webp 1200w" sizes="(min-width: 900px) 520px, 100vw" width="1200" height="${HERO.h}" alt="Bradley's gold chart on TradingView, ${esc(HERO.cap.replace(/^Gold, /, ""))}" decoding="async" fetchpriority="high">
@@ -353,7 +365,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
 
 <section class="hm-strip" aria-label="Who and how">
   <div class="hm-in"><ul>
-    <li>Since 2003</li><li>London metals derivatives desk</li><li>On your TradingView chart within the hour</li><li>7 days free, cancel before day 8</li>
+    <li>Since 2003</li><li>London metals derivatives desk</li><li><a href="${KUNKAFA.url}" rel="noopener" data-x="home-strip-kunkafa">Quoted in ${KUNKAFA.outlet}, ${KUNKAFA.date}</a></li><li>On your TradingView chart within the hour</li>
   </ul></div>
 </section>
 
@@ -365,6 +377,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <p>Most traders lose trying to call the top, the bottom and the next macro story.</p>
       <p>Desks don&rsquo;t trade stories. They move size on collateral, margin and liquidity, and that size leaves its mark in structure and trend.</p>
       <p>You don&rsquo;t need to be the shark. Read the structure and the trend, wait for the sharks to show their hand, and swim alongside them.</p>
+      <blockquote class="hm-pull"><p>&ldquo;${esc(KUNKAFA.quote)}&rdquo;</p><footer>Quoted in <a href="${KUNKAFA.url}" rel="noopener" data-x="home-remora-kunkafa">${KUNKAFA.outlet}</a>, ${KUNKAFA.date}</footer></blockquote>
     </div></div>
   </div></div>
 </section>
@@ -527,6 +540,7 @@ if (/—|<!--|!\s|–/.test(html.replace(/<!DOCTYPE html>/, ""))) { console.erro
    Monday's open; no other Monday on the front page (the old Monday lines graded on Friday stay retired). It read:
    if (/monday/i.test(html)) ... the front page still says Monday */
 /* 10:31: the email is now The Sunday Desk Note; only Monday's open remains. */
-if (/monday/i.test(html.replace(/Monday's open/g, ""))) { console.error("the front page still says Monday"); process.exit(1); }
+/* 1 Dec 2026: and the Kunkafa article's own address, which carries the word in its slug; it is a link, not a line. */
+if (/monday/i.test(html.replace(/Monday's open/g, "").split(KUNKAFA.url).join(""))) { console.error("the front page still says Monday"); process.exit(1); }
 fs.writeFileSync(path.join(HERE, "index.html"), html);
 console.log("index.html written: the daily series since " + DAILY.start + ", " + M.days.length + " trading day(s) on file; the weekly series " + t.held + " held, " + t.wrong + " wrong.");

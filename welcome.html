@@ -113,6 +113,10 @@ footer .meta{display:flex;flex-wrap:wrap;gap:6px 22px}
 .wl [hidden]{display:none!important}
 .wl-ask{margin:26px 0 0;font-size:1rem;line-height:1.6;color:var(--ink-2)}
 .hs-band .hs-tools{display:none}
+.wl-facts{display:grid;grid-template-columns:1fr 1fr;max-width:34rem;margin:20px 0 8px;border-top:1px solid var(--c-rule);border-bottom:1px solid var(--c-rule)}
+.wl-facts[hidden]{display:none}
+.wl-facts div{padding:14px 0}.wl-facts div+div{padding-left:20px;border-left:1px solid var(--c-rule)}
+.wl-facts dt{font-size:14px;color:var(--c-mut)}.wl-facts dd{margin:4px 0 0;font:500 20px/1.2 var(--c-fig);font-variant-numeric:tabular-nums;color:var(--c-ink)}
 </style>
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
@@ -153,6 +157,24 @@ footer .meta{display:flex;flex-wrap:wrap;gap:6px 22px}
 <main id="main" class="wl"><div class="wrap">
   <h1>Done.</h1>
   <p class="lede">Your tools land on your TradingView username within the hour. Watch your TradingView notifications.</p>
+  <dl class="wl-facts" id="wl-facts" hidden>
+    <div><dt>TradingView username</dt><dd id="wl-user"></dd></div>
+    <div><dt>Madrid time now</dt><dd id="wl-now"></dd></div>
+  </dl>
+  <script>
+  /* 1 Dec 2026: the username typed in the trial box, read back from this tab's session storage, and the time in Madrid.
+     Nothing shows if the box was not used in this tab. */
+  (function () {
+    var u = "";
+    try { u = sessionStorage.getItem("tsv_tvu") || ""; } catch (e) {}
+    if (!/^[A-Za-z0-9_-]{1,40}$/.test(u)) return;
+    document.getElementById("wl-user").textContent = u;
+    var now = document.getElementById("wl-now");
+    function tick() { now.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }); }
+    tick(); setInterval(tick, 30000);
+    document.getElementById("wl-facts").hidden = false;
+  })();
+  </script>
   <p><a href="mentorship.html">Want it taught one to one? Ask about mentorship.</a></p>
   <section class="wl-read wl-find" aria-label="Find the five tools in TradingView">
     <h2>Find the five tools in TradingView</h2>
@@ -197,6 +219,6 @@ document.querySelectorAll("[data-plan]").forEach(function(el){el.hidden=el.getAt
 </nav>
 <script src="house.js?v=5c1fa065a7" defer></script>
 <script src="svgfloor.js?v=ddba5e2fe2" defer></script>
-<script src="refcarry.js?v=c4e8ef4ee6" defer></script>
+<script src="refcarry.js?v=c59327ad4a" defer></script>
 </body>
 </html>
