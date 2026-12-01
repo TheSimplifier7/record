@@ -244,7 +244,12 @@ const SET_TOOLS = [
      what it will not do is his sentence there. Chart: his, 30 minute, at 00:03 CET on 18 November 2026. */
   { name: "The Ratchet", win: "See how much of the structure has turned, and the close that would flip it.", img: "set_ratchet_gold_30m_2026-11-18", h: 713, cap: "Gold, 30 minute, 18 November 2026", alt: "The Ratchet on Bradley's gold 30 minute chart on TradingView, 18 November 2026",
     tv: "https://www.tradingview.com/script/sVPjezsq-The-Ratchet-TheSimplifier7/",
-    q: "Which side of its trail is price on, and how much of the structure has turned?", not: "It is a trail that shows the structure, not an edge." }
+    q: "Which side of its trail is price on, and how much of the structure has turned?", not: "It is a trail that shows the structure, not an edge." },
+  /* 27 Nov 2026, his word (the unblock order): The Gate joins the set this weekend, from JOINING on the home page. Its question
+     is the one on its TradingView page; what it will not do is drafted from that page ("not what it does next") for his edit.
+     Chart: his 30 minute shot of 1 Dec 2026, 08:09 Madrid, replaces the 10 minute picture of 20 Nov (the 30 minute floor, 26 Nov). */
+  { name: "The Gate", win: "See whether the bigger clocks agree with your turn, and the line that proves it wrong.", img: "set_gate_gold_30m_2026-12-01", h: 653, cap: "Gold, 30 minute, 1 December 2026", alt: "The Gate on Bradley's gold 30 minute chart on TradingView, 1 December 2026",
+    q: "Do the bigger clocks agree with the turn on your chart, and where is the line that proves the trade wrong?", not: "It says what price did at the line and whether the clocks agree. It does not say what price does next." }
 ];
 const MAIL_ENDPOINT = "https://script.google.com/macros/s/AKfycbzBzhbQC6s4R06NSsNWj75AaSExhEO9JtZkk9KUBLyu_cusOmqfNThSORKoNNYjduOr/exec";
 /* 27 Nov 2026, 10:31, his word: the email is The Sunday Desk Note, sent Sunday evening (his script moves from Saturday).
