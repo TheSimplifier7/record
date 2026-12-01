@@ -17,7 +17,7 @@ const H = require("./house_parts.js");
 
 const S = [
   ["Education, not advice", [
-    "Everything I publish, on this site, on X and on TradingView as TheSimplifier7, is for education and information. That includes the daily levels, the weekly record, the free tools, the five paid tools and the mentorship.",
+    "Everything I publish, on this site, on X and on TradingView as TheSimplifier7, is for education and information. That includes the archived daily and weekly levels, the lab's research, the free tools, the Desk Suite and the mentorship.",
     "None of it is investment advice, a personal recommendation, or an offer to buy or sell anything. I do not know your circumstances, and nothing here is fitted to them.",
     "I am not authorised or registered by the CNMV, or by any other regulator, as an investment firm or adviser. I do not manage money or place trades for anyone."
   ]],
@@ -25,8 +25,15 @@ const S = [
     "Trading gold, silver, platinum and the products built on them can lose you money, and with leverage it can lose it quickly. Only trade money you can afford to lose. Every decision stays with you."
   ]],
   ["What the record is", [
+    "The record is an archive. The weekly and daily levels ran from June to November 2026 and every one of them stays public, graded or still open.",
     "The record grades levels, not trades. Held means the close came on the side I named. It is not a trade result, a return or a promise, and past grades do not tell you what the next one will be.",
     "Every grade is read off my own TradingView chart at the close. Market data can be late or wrong."
+  ]],
+  ["What the lab's counts are", [
+    "The lab counts how often something happened on past gold data. A count is history, not a trade result. It is worked out after the fact, it places no trades, and it carries no costs, slippage or the pressure of real money. The next period can look different."
+  ]],
+  ["What the client notes are", [
+    "The client notes on this site are in their own words, shared with their permission. Each is one trader's experience, not a typical result and not a promise of yours."
   ]],
   ["What the tools do", [
     "The tools draw on your own TradingView chart. They describe where price stands. They do not tell you when to buy or sell, they place no trades, and they handle no money."
@@ -66,7 +73,7 @@ const html = H.leanHead({
 ${H.band(null, "disclaimer")}
 <main id="main" class="dc" tabindex="-1"><div class="dc-in">
   <h1>Disclaimer</h1>
-  <p class="dc-date">Last updated 15 November 2026</p>
+  <p class="dc-date">Last updated 1 December 2026</p>
   ${S.map(([h, ps]) => `<section><h2>${h}</h2>${ps.map(p => `<p>${p}</p>`).join("")}</section>`).join("\n  ")}
 </div></main>
 ${H.tail(null)}
