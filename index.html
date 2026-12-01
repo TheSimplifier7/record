@@ -175,6 +175,12 @@ html body .hm-hero h1.hm-h1{max-width:9.6em;font:700 clamp(48px,6.4vw,92px)/.92 
 .hm10 .hm-say{margin-top:20px;max-width:34em}
 .hm10 .hm-acts{margin-top:24px}
 .hm-micro{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--c-mut)}
+.hm-micro .hm-fig{font:500 14px var(--c-fig);color:var(--c-ink)}
+.hm-strip a{color:inherit;text-decoration:underline;text-decoration-color:var(--c-rule-2);text-underline-offset:4px}
+.hm-pull{margin:28px 0 0;padding:2px 0 2px 18px;border-left:2px solid var(--c-gold)}
+.hm-pull p{margin:0;font-size:21px;line-height:1.45;font-weight:500;color:var(--c-ink)}
+.hm-pull footer{margin-top:8px;font-size:14px;color:var(--c-mut)}
+.hm-pull a{color:inherit;text-decoration:underline;text-decoration-color:var(--c-rule-2);text-underline-offset:4px}
 .hm-fromx{display:none;align-items:center;gap:10px;margin:16px 0 0;font-size:15px;color:var(--c-sec)}
 .hm-fromx img{width:28px;height:28px;border-radius:50%;border:1px solid var(--c-rule-2)}
 html.from-x .hm-fromx{display:flex}
@@ -319,7 +325,7 @@ html.from-x .hm-fromx{display:flex}
       <p class="hm-fromx"><img src="avatar_square.jpg" width="28" height="28" alt="" decoding="async">From @TheSimplifier7 on X</p>
       <p class="hm-say">Ten years on a London metals derivatives desk and over two decades in metals, distilled into empirical 30-minute gold research, institutional TradingView tools and 1:1 desk mentorship. No buy arrows. No macro fairy tales.</p>
       <p class="hm-acts"><a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="home-hero">Start 7-day free trial</a><a class="hm-alt" href="#mentorship" data-x="home-hero-mentorship">Apply for 1:1 mentorship</a></p>
-      <p class="hm-micro">The Desk Suite: 7 days free, then €99 a month. Cancel before day 8 and pay nothing.</p>
+      <p class="hm-micro"><b class="hm-fig">€0</b> today. <b class="hm-fig">€99</b> a month from day 8, VAT included. Cancel before day 8 and pay nothing.</p>
     </div>
     <figure class="hm-shot gl" data-plate data-seal="fbfa6bf7ddfaa7809d26bbfcbf64d1f54d3d165121d6603461b5de7a5d1d131f">
       <img src="set_ratchet_gold_30m_2026-11-18-1200.webp" srcset="set_ratchet_gold_30m_2026-11-18-640.webp 640w, set_ratchet_gold_30m_2026-11-18-1200.webp 1200w" sizes="(min-width: 900px) 520px, 100vw" width="1200" height="713" alt="Bradley's gold chart on TradingView, 30 minute, 18 November 2026" decoding="async" fetchpriority="high">
@@ -330,7 +336,7 @@ html.from-x .hm-fromx{display:flex}
 
 <section class="hm-strip" aria-label="Who and how">
   <div class="hm-in"><ul>
-    <li>Since 2003</li><li>London metals derivatives desk</li><li>On your TradingView chart within the hour</li><li>7 days free, cancel before day 8</li>
+    <li>Since 2003</li><li>London metals derivatives desk</li><li><a href="https://kunkafa.com/news/gold-gives-back-mondays-rebound" rel="noopener" data-x="home-strip-kunkafa">Quoted in Kunkafa News, 24 November 2026</a></li><li>On your TradingView chart within the hour</li>
   </ul></div>
 </section>
 
@@ -342,6 +348,7 @@ html.from-x .hm-fromx{display:flex}
       <p>Most traders lose trying to call the top, the bottom and the next macro story.</p>
       <p>Desks don&rsquo;t trade stories. They move size on collateral, margin and liquidity, and that size leaves its mark in structure and trend.</p>
       <p>You don&rsquo;t need to be the shark. Read the structure and the trend, wait for the sharks to show their hand, and swim alongside them.</p>
+      <blockquote class="hm-pull"><p>&ldquo;People don't panic out of what they own. They get sold out of what they rent.&rdquo;</p><footer>Quoted in <a href="https://kunkafa.com/news/gold-gives-back-mondays-rebound" rel="noopener" data-x="home-remora-kunkafa">Kunkafa News</a>, 24 November 2026</footer></blockquote>
     </div></div>
   </div></div>
 </section>
@@ -529,6 +536,7 @@ html.from-x .hm-fromx{display:flex}
     <div class="hm-side"><h2 id="faq-h">Questions</h2></div>
     <div class="hm-main">
       <div class="hm-faq">
+        <details><summary>Will I be surprised by a charge on day 8?</summary><p>No. Before you start, the trial box shows the date of the first charge. Cancel before that date from the billing link at the foot of every page, or with one message to me on X, and nothing is charged.</p></details>
         <details><summary>Do I need TradingView?</summary><p>Yes, your own TradingView account. The tools go on your username within the hour. TradingView's free plan shows two indicators on a chart at a time; its paid plans show more.</p></details>
         <details><summary>Why a card for a free trial?</summary><p>So your tools keep running on day 8 if you stay. Cancel before then and nothing is charged.</p></details>
         <details><summary>How fast do I get access?</summary><p>Added within the hour, or by 09:00 Madrid if you join overnight.</p></details>
@@ -570,6 +578,6 @@ html.from-x .hm-fromx{display:flex}
 </nav>
 <script src="house.js?v=5c1fa065a7" defer></script>
 <script src="svgfloor.js?v=ddba5e2fe2" defer></script>
-<script src="refcarry.js?v=c4e8ef4ee6" defer></script>
+<script src="refcarry.js?v=c59327ad4a" defer></script>
 </body>
 </html>
