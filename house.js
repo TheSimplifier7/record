@@ -150,3 +150,31 @@
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(null); });
 })();
+
+/* 1 Dec 2026: the session clock in the header. Gold's sessions on New York hours, the same as Gold's Sessions publishes
+   them: Asia 18:00 to 03:00, London 03:00 to 08:00, New York 08:00 to 17:00; the daily break 17:00 to 18:00; closed from
+   Friday 17:00 to Sunday 18:00. New York time carries its own summer and winter shift, so the clock moves when the tool does.
+   Exchange holidays are not known here. The time shown beside it is Madrid's. */
+function goldSession(wd, t) {
+  if (wd === "Sat" || (wd === "Sun" && t < 1080) || (wd === "Fri" && t >= 1020)) return ["Gold closed", false];
+  if (t >= 1020 && t < 1080) return ["Daily break", false];
+  if (t >= 1080 || t < 180) return ["Asia session", true];
+  if (t < 480) return ["London session", true];
+  return ["New York session", true];
+}
+(function () {
+  if (typeof document === "undefined") return;
+  var el = document.querySelector(".hs-clock");
+  if (!el || typeof Intl === "undefined") return;
+  var S = el.querySelector(".hs-clock-s"), T = el.querySelector(".hs-clock-t");
+  var ny = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  function part(p, k) { for (var i = 0; i < p.length; i++) if (p[i].type === k) return p[i].value; return ""; }
+  function tick() {
+    var now = new Date(), p = ny.formatToParts(now), r = goldSession(part(p, "weekday"), (+part(p, "hour") % 24) * 60 + +part(p, "minute"));
+    S.textContent = r[0];
+    T.textContent = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }) + " Madrid";
+    el.classList.toggle("on", r[1]);
+    el.setAttribute("aria-label", r[0] + ", " + T.textContent);
+  }
+  try { tick(); setInterval(tick, 30000); el.hidden = false; } catch (e) {}
+})();

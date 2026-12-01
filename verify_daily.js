@@ -59,7 +59,7 @@ if (data) {
     /* 5: write each page again in a copy and compare */
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "daily-"));
     try {
-      for (const f of ["daily.js", "daily.json", "record.json", "house_parts.js", "assay-core.js", "plate.js", "make_daily.js", "make_home.js", "fonts.css", "brand.css", "house.js", "svgfloor.js", "refcarry.js", "card_daily.jpg", "tools.json"]) fs.copyFileSync(path.join(HERE, f), path.join(tmp, f));
+      for (const f of ["daily.js", "daily.json", "record.json", "house_parts.js", "assay-core.js", "plate.js", "make_daily.js", "make_home.js", "fonts.css", "brand.css", "house.js", "svgfloor.js", "refcarry.js", "card_daily.jpg", "tools.json", "og-desk-v2.png", "og-lab-v2.png"]) fs.copyFileSync(path.join(HERE, f), path.join(tmp, f));
       for (const f of fs.readdirSync(HERE).filter(f => /^week-\d{4}-\d{2}-\d{2}\.html$/.test(f))) fs.writeFileSync(path.join(tmp, f), "");
       for (const [script, page] of [["make_daily.js", "levels.html"], ["make_home.js", "index.html"]]) {
         let out = null;
@@ -79,7 +79,8 @@ for (const page of ["levels.html", "index.html"]) {
   if (page !== "index.html") check(/it is not a trade result\./i.test(text), page + " says that held is not a trade result");
   /* 27 Nov 2026, 10:18, his word: only the email's name, The Monday Level, and Monday's open; no Monday line. It read: !/monday/i.test(s) */
   /* 10:31: the email is The Sunday Desk Note; only Monday's open remains. */
-  check(!/monday/i.test(s.replace(/Monday's open/g, "")), page + " does not say Monday");
+  /* 1 Dec 2026: the Kunkafa article's address carries the word in its slug; a link, not a line. */
+  check(!/monday/i.test(s.replace(/Monday's open/g, "").split("https://kunkafa.com/news/gold-gives-back-mondays-rebound").join("")), page + " does not say Monday");
   check(!new RegExp(["close", "earns", "it"].join(" "), "i").test(s), page + " does not say how The Fan's line is worked out");
   check(!/—|–|<!--/.test(s) && !/![\s"<]/.test(text), page + " carries no em dash, exclamation mark or HTML comment");
   check(/data-goatcounter="https:\/\/thesimplifier\.goatcounter\.com\/count"/.test(s), page + " carries the counter (note 37)");

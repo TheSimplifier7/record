@@ -732,7 +732,15 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     { const tiers = (main.match(/<article class="hm-tier[^"]*"/g) || []).length;
       if (tiers !== 3) probs.push(`index.html: ${tiers} tiers, not three`); }
     if (!/<section[^>]*id="mentorship"[\s\S]*?href="mentorship.html"[\s\S]*?<\/section>/.test(main)) probs.push("index.html: the mentorship section does not reach the application");
-    if (/<blockquote[\s\S]*?<\/blockquote>/.test(main) && !/One trader's experience, not a promise of your result/.test(main)) probs.push("index.html: a testimonial runs without its small print");
+    if (/<blockquote[\s\S]*?<\/blockquote>/.test(main) && !/one trader's experience, not a promise of your result/i.test(main)) probs.push("index.html: a testimonial runs without its small print");
+    /* 28 Nov 2026: every quote on a voice card is the client's own words, found whole in the full note; a summary that is
+       not his words is labelled as Bradley's. */
+    for (const v of require("./house_parts.js").VOICES) {
+      if (!v.paras) continue;
+      const full = v.paras.join(" ").replace(/\s+/g, " ");
+      for (const k of ["lead", "also"]) if (v[k] && !full.includes(v[k])) probs.push(`voices: ${v.who}'s ${k} quote is not word for word from the note`);
+      if (v.before && !v.summary) probs.push(`voices: ${v.who}'s Before and Now are not his words and carry no summary label`);
+    }
     /* 21 Nov 2026, his word of 19:57 ("i don't use the record anymore") and 20:18 (showcase the lab): the desk story's one line
        points to the lab, and the record is above the foot nowhere. It read:
        if ((main.match(/href="record.html"/g) || []).length !== 1 || /href="levels.html"/.test(main)) probs.push("index.html: the record or the levels are above the foot beyond the desk story's one line"); */
@@ -761,10 +769,10 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     const posts = (h.match(/script\.google\.com\/macros/g) || []).length;
     /* 27 Nov 2026, 10:18, his word: the box for The Monday Level sits on the front page (mid-page), on the lab above the last
        call, and on levels.html. It read: const want = f === "levels.html"; (18 Nov 2026: the front page no longer carried it) */
-    const want = f === "levels.html" || f === "index.html" || f === "lab.html";
+    const want = f === "levels.html" || f === "index.html" || f === "lab.html" || f === "tools.html";   /* 28 Nov 2026: and the free tools page */
     if (want !== (forms.length === 1) || posts !== (want ? 1 : 0)) { probs.push(f + (want ? ": does not carry the one email box" : ": carries an email box or the script's address")); continue; }
     if (!want) continue;
-    const m = forms[0], base = { "levels.html": "levels", "index.html": "home-mid", "lab.html": "lab" }[f];
+    const m = forms[0], base = { "levels.html": "levels", "index.html": "home-mid", "lab.html": "lab", "tools.html": "tools" }[f];
     if (!m.includes(`action="${HP.MAIL_ENDPOINT}"`) || !/method="POST"/.test(m)) probs.push(f + ": the box does not post to the list's own script");
     if (!m.includes('<input type="hidden" name="action" value="signup">')) probs.push(f + ": the box does not ask the script to sign up");
     if (!m.includes(`name="source_ref" value="${base}" data-ref-base="${base}"`)) probs.push(f + ": the box does not say where it sits");

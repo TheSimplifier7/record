@@ -34,9 +34,10 @@ if (dprobs.length) { console.error("daily.json cannot be drawn:\n  " + dprobs.jo
 const M = D.model(DAILY);
 
 const X = D.X;
-const CARD = "https://thesimplifier7.com/card_daily.jpg?v=" + H.vOf("card_daily.jpg");
+const CARD = H.OG_DESK();   /* 28 Nov 2026: the site's card (make_og_cards.js); it read card_daily.jpg, the levels card */
 const TITLE = "Your chart, the desk\u2019s read · Gold, silver and platinum · The Simplifier";
-const DESC = `Gold, silver and platinum from a former London metals derivatives desk: free research in the lab, ${["no","one","two","three","four","five","six","seven"][H.SET_TOOLS.length]} structural tools for your TradingView chart, 7 days free then €99 a month, and 1:1 desk mentorship by application.`;
+/* 28 Nov 2026, his copy polish of 11:18: six structural TradingView tools, the five core tools plus The Gate, as on og-desk-v2.png. */
+const DESC = `Gold, silver and platinum from a former London metals derivatives desk: free research in the lab, ${["no","one","two","three","four","five","six","seven"][H.SET_TOOLS.length + 1]} structural TradingView tools, 7 days free then €99 a month, and 1:1 desk mentorship by application.`;
 const CW = "Why a card? So the licence carries on after day 7 without you coming back. Nothing is charged for 7 days. Cancel before day 8 from your billing page, or send me one message on X, and you pay nothing.";
 /* 15 Nov 2026, HALLMARK, his brief of 15 November (R2 reopened): the gold buttons sell the trial, and Follow on TradingView
    lives in the foot. It read: Follow on TradingView, and before that, Follow on X for the morning levels. The Paid Space line
@@ -177,6 +178,12 @@ const CSS10 = `
 .hm10 .hm-say{margin-top:20px;max-width:34em}
 .hm10 .hm-acts{margin-top:24px}
 .hm-micro{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--c-mut)}
+.hm-micro .hm-fig{font:500 14px var(--c-fig);color:var(--c-ink)}
+.hm-strip a{color:inherit;text-decoration:underline;text-decoration-color:var(--c-rule-2);text-underline-offset:4px}
+.hm-pull{margin:28px 0 0;padding:2px 0 2px 18px;border-left:2px solid var(--c-gold)}
+.hm-pull p{margin:0;font-size:21px;line-height:1.45;font-weight:500;color:var(--c-ink)}
+.hm-pull footer{margin-top:8px;font-size:14px;color:var(--c-mut)}
+.hm-pull a{color:inherit;text-decoration:underline;text-decoration-color:var(--c-rule-2);text-underline-offset:4px}
 .hm-fromx{display:none;align-items:center;gap:10px;margin:16px 0 0;font-size:15px;color:var(--c-sec)}
 .hm-fromx img{width:28px;height:28px;border-radius:50%;border:1px solid var(--c-rule-2)}
 html.from-x .hm-fromx{display:flex}
@@ -246,6 +253,7 @@ html.from-x .hm-fromx{display:flex}
 .hm-jim+.hm-fine{max-width:44rem}
 .hm-mentor{margin-top:28px;max-width:40rem}
 .hm-mentor-solo{margin-top:0}
+.hm-intro{margin:0 0 24px;font-size:18px;line-height:1.55;color:var(--c-ink)}
 .hm-annual{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--c-sec)}
 .hm-annual b{color:var(--c-ink)}
 #pricing .vx{margin-top:24px}
@@ -315,14 +323,20 @@ const SUITE = (function () {
 const FREE = JSON.parse(fs.readFileSync(path.join(HERE, "tools.json"), "utf8")).tools.filter(x => x.live === true);
 const FREE_LATEST = FREE.length ? FREE[FREE.length - 1].name : "";
 const TESTIMONIALS = [];   /* real ones only, with their permission; the block shows once one is here */
+/* 1 Dec 2026, his overhaul brief: the one press line, checked that day against the article itself. Kunkafa News,
+   "Gold Gives Back Nearly Two-Thirds of Monday's Rally", Kareem Farid, 24 November 2026, embeds his X post with
+   these words. No other name from the article goes on the site. */
+const KUNKAFA = { outlet: "Kunkafa News", date: "24 November 2026", url: "https://kunkafa.com/news/gold-gives-back-mondays-rebound",
+  quote: "People don't panic out of what they own. They get sold out of what they rent." };
 const FAQ10 = [
+  ["Will I be surprised by a charge on day 8?", "No. Before you start, the trial box shows the date of the first charge. Cancel before that date from the billing link at the foot of every page, or with one message to me on X, and nothing is charged."],
   ["Do I need TradingView?", "Yes, your own TradingView account. The tools go on your username within the hour. TradingView's free plan shows two indicators on a chart at a time; its paid plans show more."],
   ["Why a card for a free trial?", "So your tools keep running on day 8 if you stay. Cancel before then and nothing is charged."],
   ["How fast do I get access?", "Added within the hour, or by 09:00 Madrid if you join overnight."],
   ["How do I cancel?", `Cancel from the billing link at the foot of every page, or with one message to me on X.`],
   ["Does it make the decisions for me?", "No. Nothing on the chart says buy or sell. You read it, you decide."],
   ["Which metals?", "Gold, silver and platinum."],
-  ["What is the difference between the Desk Suite and mentorship?", "The Desk Suite puts the tools on your own chart for €99 a month. Mentorship is me teaching you to read the market one to one: twelve weeks, two sessions a week, by application. It is €6,000 (plus VAT where applicable) for 24 private sessions, strictly by application."]
+  ["What is the difference between the Desk Suite and mentorship?", "The Desk Suite puts the tools on your own chart for €99 a month. Mentorship is me teaching you to read the market one to one: 24 private sessions over twelve weeks, €6,000 (plus VAT where applicable), strictly by application."]
 ];
 /* 21 Nov 2026, his word of 19:57 ("i don't use the record anymore") and 20:18 (showcase the lab): the line under the desk story points
    to the lab. It read: Every level I name is graded in public on the close: <a href="record.html">the record</a>. */
@@ -340,9 +354,9 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
     <div class="hm-copy">
       <h1 class="hm-h1" id="hm-h1">Your chart. <span class="hm-gold">The desk&rsquo;s read.</span></h1>
       <p class="hm-fromx"><img src="avatar_square.jpg" width="28" height="28" alt="" decoding="async">From @TheSimplifier7 on X</p>
-      <p class="hm-say">Ten years on a London metals derivatives desk and two decades of trading, distilled into empirical research, structural TradingView tools and 1:1 desk mentorship. No buy or sell arrows. No macro fairy tales.</p>
+      <p class="hm-say">Ten years on a London metals derivatives desk and over two decades in metals, distilled into empirical 30-minute gold research, institutional TradingView tools and 1:1 desk mentorship. No buy arrows. No macro fairy tales.</p>
       <p class="hm-acts">${BTN("hero")}<a class="hm-alt" href="#mentorship" data-x="home-hero-mentorship">Apply for 1:1 mentorship</a></p>
-      <p class="hm-micro">The Desk Suite: 7 days free, then €99 a month. ${MICRO.replace("Nothing charged for 7 days. ", "")}</p>
+      <p class="hm-micro"><b class="hm-fig">€0</b> today. <b class="hm-fig">€99</b> a month from day 8, VAT included. Cancel before day 8 and pay nothing.</p>
     </div>
     <figure class="hm-shot gl" data-plate data-seal="${SEAL}">
       <img src="${HERO.img}-1200.webp" srcset="${HERO.img}-640.webp 640w, ${HERO.img}-1200.webp 1200w" sizes="(min-width: 900px) 520px, 100vw" width="1200" height="${HERO.h}" alt="Bradley's gold chart on TradingView, ${esc(HERO.cap.replace(/^Gold, /, ""))}" decoding="async" fetchpriority="high">
@@ -353,7 +367,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
 
 <section class="hm-strip" aria-label="Who and how">
   <div class="hm-in"><ul>
-    <li>Since 2003</li><li>London metals derivatives desk</li><li>On your chart within the hour</li><li>Cancel before day 8</li>
+    <li>Since 2003</li><li>London metals derivatives desk</li><li><a href="${KUNKAFA.url}" rel="noopener" data-x="home-strip-kunkafa">Quoted in ${KUNKAFA.outlet}, ${KUNKAFA.date}</a></li><li>On your TradingView chart within the hour</li>
   </ul></div>
 </section>
 
@@ -365,6 +379,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <p>Most traders lose trying to call the top, the bottom and the next macro story.</p>
       <p>Desks don&rsquo;t trade stories. They move size on collateral, margin and liquidity, and that size leaves its mark in structure and trend.</p>
       <p>You don&rsquo;t need to be the shark. Read the structure and the trend, wait for the sharks to show their hand, and swim alongside them.</p>
+      <blockquote class="hm-pull"><p>&ldquo;${esc(KUNKAFA.quote)}&rdquo;</p><footer>Quoted in <a href="${KUNKAFA.url}" rel="noopener" data-x="home-remora-kunkafa">${KUNKAFA.outlet}</a>, ${KUNKAFA.date}</footer></blockquote>
     </div></div>
   </div></div>
 </section>
@@ -409,6 +424,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
   <div class="hm-in"><div>
     <div class="hm-side" data-plate-copy><h2 id="set-h">The Desk Suite</h2></div>
     <div class="hm-main">
+      <p class="hm-intro">Six invite-only TradingView tools built to read cleanly together on gold, silver and platinum. Each tool answers one structural question, and together they show where a thesis is wrong before you commit risk. Zero clutter. Confirmed on bar close. Zero buy arrows.</p>
       <div class="hm-row" data-plate data-seal="${SEAL}">
         ${SET.map(x => `<article class="hm-card gl">
           <figure><img src="${x.img}-640.webp" srcset="${x.img}-640.webp 640w, ${x.img}-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="${x.h}" alt="${esc(x.name)} on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
@@ -422,7 +438,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
           <p>${esc(x.q)}</p>
         </article>`).join("\n        ")}
       </div>
-      <p class="hm-fine">${JOINING.length ? "Gold, 15 and 18 November 2026; " + JOINING.map(x => x.name + ", " + x.when).join("; ") : "Gold, 15 November 2026 and 18 November 2026; The Gate, 10 minute, 19 and 20 November 2026"}. Past charts, not live trades. Charts by TradingView.</p>
+      <p class="hm-fine">${JOINING.length ? "Gold, 15 and 18 November 2026; " + JOINING.map(x => x.name + ", " + x.when).join("; ") : "Gold, 15 November 2026 and 18 November 2026; The Gate, 30 minute, 1 December 2026"}. Past charts, not live trades. Charts by TradingView.</p>
       <p class="hm-acts">${BTN("set")}</p>
     </div>
   </div></div>
@@ -447,9 +463,9 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
     <div class="hm-side"><h2 id="desk-h">From the desk</h2></div>
     <div class="hm-main">
       <div class="hm-story">
-        <p>May 2011, silver. We sat through five CME margin hikes in eight trading days, and the room sounded like a slaughterhouse with the doors welded shut.</p>
-        <p>The ones who lasted were not the ones with the best story. They knew the exit before they were in, and took it without praying.</p>
-        <p>That is the habit these tools put on your chart.</p>
+        <p>May 2011, silver. Five CME margin hikes hit in eight trading days. Nothing changed about the macro story that week, only the cost of holding leverage. The room sounded like a slaughterhouse with the doors welded shut.</p>
+        <p>The traders who survived were not the ones with the loudest thesis. They knew their invalidation before they entered, sized for expanded volatility, and took the exit without praying.</p>
+        <p>Today I trade my own book from Andalusia with that exact discipline. The Desk Suite puts those same habits directly onto your chart.</p>
       </div>
       <p class="hm-links"><a href="${H.LESSONS}" rel="noopener" data-x="home-desk-lesson">Today's lesson is on X</a></p>
       <p class="hm-fine">Every concept the crowd swears by, counted on gold since 2013: <a href="lab.html">the lab</a>.</p>
@@ -512,7 +528,7 @@ const IDS = Array.from(new Set(["main"].concat((MAIN.match(/\sid="([^"]+)"/g) ||
 const KEEP = "{" + IDS.map(id => JSON.stringify("#" + id) + ":1").join(",") + "}";
 
 const html = H.leanHead({ title: TITLE, description: DESC, canonical: "https://thesimplifier7.com/", image: CARD,
-  alt: "The Simplifier. Six TradingView tools for gold, silver and platinum.", css: CSS + CSS10,
+  alt: "The Simplifier: Your chart. The desk\u2019s read. Six structural TradingView tools for gold, silver and platinum, the lab and 1:1 desk mentorship.", css: CSS + CSS10,
   pre: '<script>(function(){var h=location.hash;var keep=' + KEEP + ';if(h&&!keep[h])location.replace("record.html"+location.search+h);})();</script>' }) + `
 ${H.band(null, "home")}
 ${MAIN}
@@ -526,6 +542,7 @@ if (/—|<!--|!\s|–/.test(html.replace(/<!DOCTYPE html>/, ""))) { console.erro
    Monday's open; no other Monday on the front page (the old Monday lines graded on Friday stay retired). It read:
    if (/monday/i.test(html)) ... the front page still says Monday */
 /* 10:31: the email is now The Sunday Desk Note; only Monday's open remains. */
-if (/monday/i.test(html.replace(/Monday's open/g, ""))) { console.error("the front page still says Monday"); process.exit(1); }
+/* 1 Dec 2026: and the Kunkafa article's own address, which carries the word in its slug; it is a link, not a line. */
+if (/monday/i.test(html.replace(/Monday's open/g, "").split(KUNKAFA.url).join(""))) { console.error("the front page still says Monday"); process.exit(1); }
 fs.writeFileSync(path.join(HERE, "index.html"), html);
 console.log("index.html written: the daily series since " + DAILY.start + ", " + M.days.length + " trading day(s) on file; the weekly series " + t.held + " held, " + t.wrong + " wrong.");

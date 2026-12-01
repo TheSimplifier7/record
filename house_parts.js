@@ -43,9 +43,12 @@ const SPACE = "https://www.tradingview.com/scripts/marketplace/TheSimplifier7/?a
 const SPACE_LIVE = false;
 const OUT = 'target="_blank" rel="sponsored noopener"';
 const PARTNER_LINE = "TradingView links on this site are partner links. If you sign up through one and later buy a TradingView plan, TradingView pays me a commission. It costs you nothing extra.";
-const BOTH = "Same six tools either way. Pick one route. If you already pay on this site, do not also subscribe on TradingView, and the other way round.";
+const BOTH = "Same Desk Suite either way. Pick one route. If you already pay on this site, do not also subscribe on TradingView, and the other way round.";
 const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const vOf = file => crypto.createHash("sha256").update(fs.readFileSync(path.join(__dirname, file))).digest("hex").slice(0, 10);
+/* 28 Nov 2026, his word of 09:00: the link card under every page is the site's own (make_og_cards.js), under new names. */
+const OG_DESK = () => "https://thesimplifier7.com/og-desk-v2.png?v=" + vOf("og-desk-v2.png");
+const OG_LAB = () => "https://thesimplifier7.com/og-lab-v2.png?v=" + vOf("og-lab-v2.png");
 
 const FONTS = '<link rel="preload" href="barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n' +
   '<link rel="preload" href="barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>\n' +  /* 12 Nov 2026, note 70: titles are Barlow at 500. It read: barlow-condensed-latin-700-normal.woff2 */
@@ -155,6 +158,7 @@ function band(current, where, { fixed = true } = {}) {
   <div class="hs-wrap hs-band-in">
     <a class="hs-brand" href="./" aria-label="The Simplifier, home">THE SIMPLIFIER</a>
     <nav class="hs-nav" aria-label="The site">
+      <span class="hs-clock" hidden title="Gold's sessions on New York hours, as in Gold's Sessions: Asia 18:00 to 03:00, London 03:00 to 08:00, New York 08:00 to 17:00."><i aria-hidden="true"></i><span class="hs-clock-s"></span><span class="hs-clock-t"></span></span>
       ${NAV.map(([k, href, label]) => `<a href="${href}"${cur(k, current)}>${label}</a>`).join("\n      ")}
     </nav>
     ${menu()}
@@ -211,7 +215,7 @@ function proof(R) {
 function partner(id, tag = "h2") {
   return `<aside class="as-partner" data-partner="${esc(id)}" aria-labelledby="pb-${esc(id)}">
   <${tag} class="as-partner-h" id="pb-${esc(id)}">New to TradingView?</${tag}>
-  <p>The six tools, and every free one I publish, run on TradingView. If you do not have an account yet, open one through my link. The Basic plan is free.<span data-bf-off> TradingView says that once you buy your first paid plan through a partner link, you get $15 off your next one.</span></p>
+  <p>The Desk Suite, and every free tool I publish, run on TradingView. If you do not have an account yet, open one through my link. The Basic plan is free.<span data-bf-off> TradingView says that once you buy your first paid plan through a partner link, you get $15 off your next one.</span></p>
   <a class="hs-btn hs-ghost" href="${PARTNER}" ${OUT} data-tv="partner-block" data-bf-href="${BLACK_FRIDAY}" data-bf-text="TradingView's Black Friday sale">Open a free TradingView account</a>
   <p class="as-partner-d">Partner link. If you sign up through it and later buy a TradingView plan, TradingView pays me a commission. It costs you nothing extra.</p>
 </aside>`;
@@ -243,8 +247,8 @@ const SET_TOOLS = [
     q: "Which side of its trail is price on, and how much of the structure has turned?", not: "It is a trail that shows the structure, not an edge." },
   /* 27 Nov 2026, his word (the unblock order): The Gate joins the set this weekend, from JOINING on the home page. Its question
      is the one on its TradingView page; what it will not do is drafted from that page ("not what it does next") for his edit.
-     Chart: held at the 10 minute picture of 20 Nov until his 30 minute shot replaces it (the 30 minute floor, 26 Nov). */
-  { name: "The Gate", win: "See whether the bigger clocks agree with your turn, and the line that proves it wrong.", img: "set_gate_gold_10m_2026-11-20", h: 503, cap: "Gold, 10 minute, 19 and 20 November 2026", alt: "The Gate on Bradley's gold 10 minute chart on TradingView, 19 and 20 November 2026",
+     Chart: his 30 minute shot of 1 Dec 2026, 08:09 Madrid, replaces the 10 minute picture of 20 Nov (the 30 minute floor, 26 Nov). */
+  { name: "The Gate", win: "See whether the bigger clocks agree with your turn, and the line that proves it wrong.", img: "set_gate_gold_30m_2026-12-01", h: 653, cap: "Gold, 30 minute, 1 December 2026", alt: "The Gate on Bradley's gold 30 minute chart on TradingView, 1 December 2026",
     q: "Do the bigger clocks agree with the turn on your chart, and where is the line that proves the trade wrong?", not: "It says what price did at the line and whether the clocks agree. It does not say what price does next." }
 ];
 const MAIL_ENDPOINT = "https://script.google.com/macros/s/AKfycbzBzhbQC6s4R06NSsNWj75AaSExhEO9JtZkk9KUBLyu_cusOmqfNThSORKoNNYjduOr/exec";
@@ -279,13 +283,52 @@ function signup(where, { last = true } = {}) {
    grid built for two or three voices, next to the Desk Suite and mentorship blocks and on mentorship.html. These are the
    words that ran on the record page until 18 Nov, each answer in its own place. Add a voice only with its owner's OK. */
 const VOICES = [
+  /* 1 Dec 2026, his overhaul brief: David leads, for the years he spent managing money at a bank; Jim second, Justin third.
+     Every word in the cards stays as approved. */
+  /* 27 Nov 2026, 17:27, his word: David's words approved verbatim, slot 2 beside Jim for his years as a portfolio manager at
+     a large multinational bank. Word for word; at 17:29 his OK came for two fixes: used to find, showed me how to capitalize. The front page runs his first two paragraphs whole and
+     points to the full text on mentorship.html, where all three run. */
+  { who: "David, Luxembourg", what: "Mentorship client",
+    paras: [
+      "I worked as a portfolio manager for a large multinational bank. I only saw the market going up and used to find weird and wonderful ways to convince myself that this was a buying opportunity. From so many years working and seeing the market this way it came as a complete paradigm shift when Bradley showed me how to capitalize from the market in both directions and there are sharks making money from either side of the trade. It took a while for me to kick these well trodden habits but he helped me open my eyes.",
+      "He showed me to be fluid, to take myself out of the equation and to see how price is interacting with the key levels and mean lines. He showed me to view the market with perspective, where is it coming from and to where it will deliver.",
+      "Sign up with him if you want the best mentor and a no nonsense approach. He is worth his weight in gold."
+    ],
+    /* 28 Nov 2026, 00:36, his word: the same card as Jim's. The two quotes are David's whole sentences, word for word; the
+       Before and Now lines are Bradley's summary of the note, labelled as his, since David did not write them. */
+    lead: "He showed me to be fluid, to take myself out of the equation and to see how price is interacting with the key levels and mean lines.",
+    before: "Portfolio manager at a large multinational bank. Only saw the market going up and talked himself into buying.",
+    now: "Views the market with perspective: where price is coming from and where it will deliver, on both sides.",
+    also: "Sign up with him if you want the best mentor and a no nonsense approach. He is worth his weight in gold.",
+    summary: true },
   { who: "Jim, US", what: "Mentorship client",
     lead: "Remoras follow sharks. Knowing what to look for relative to structure and trend, and waiting for the right combination to present itself, makes all the difference in the world.",
     before: "Very inconsistent for lack of trading protocol and discipline.",
     now: "Still a bit gun-shy, but gaining confidence and comfort.",
-    also: "From the first post I saw, it was clear the approach and philosophy are set apart from the herd." }
+    also: "From the first post I saw, it was clear the approach and philosophy are set apart from the herd." },
+  /* 27 Nov 2026, 17:11, his word: Justin's written OK received; his words verbatim, his own capitals kept. The front page
+     runs his first two paragraphs and the first sentence of his third (until 28 Nov; now the card below). */
+  { who: "Justin, Cape Town", what: "Mentorship client",
+    paras: [
+      "I did some great trades but then because of financial stress I would just keep going and gave back all the money to the markets. I was impatient because I never had a strategy, I would think that every candle is worth a go.",
+      "When you showed me that we need to make our decisions at the key levels and mean lines, the rest is just the price delivery from those levels, that's when I had the biggest aha moment in my trading life.",
+      "If you want a guy that is going to lay it straight and he is brutally honest, he is going to tell you exactly what you are doing wrong and he will ask you why you did it. He makes you think logically and if you want to be profitable, Do not hesitate to hit him up. He is the best of the best with so much knowledge that it's scary."
+    ],
+    /* 28 Nov 2026, 00:36: the same card as Jim's; quotes are Justin's whole sentences, Before and Now are Bradley's summary. */
+    lead: "When you showed me that we need to make our decisions at the key levels and mean lines, the rest is just the price delivery from those levels, that's when I had the biggest aha moment in my trading life.",
+    before: "Impatient, with no strategy. Treated every candle as worth a go and gave the money back to the markets.",
+    now: "Waits for the key levels and mean lines. Thinks logically before he acts.",
+    also: "If you want a guy that is going to lay it straight and he is brutally honest, he is going to tell you exactly what you are doing wrong and he will ask you why you did it.",
+    summary: true }
 ];
-const VOICE_FINE = "In their own words, shared with their permission. One trader's experience, not a promise of your result. Trading involves risk and you can lose money.";
+/* 28 Nov 2026, his copy polish of 11:18: the summary note leaves the cards for the shared small print, naming whose lines
+   are summaries (Jim's Before and Now are his own answers). */
+const SUMMARISED = VOICES.filter(v => v.summary).map(v => v.who.split(",")[0] + "'s");
+const VOICE_FINE = "In their own words, shared with their permission." + (SUMMARISED.length ? ` ${SUMMARISED.join(SUMMARISED.length > 2 ? ", " : " and ")} Before and Now lines summarize their full notes.` : "") + " Each is one trader's experience, not a promise of your result. Trading involves risk and you can lose money.";
+/* 28 Nov 2026, 00:36, his word: every card has one shape, Jim's: the pull-quote, Before and Now, a second quote, the full
+   note behind "From a longer note. Read it in full" (opened in place, no script), and the name. A quote is always the
+   client's own whole sentence(s); verify_record checks each against the full note. Where Before and Now are Bradley's
+   summary and not the client's words, the card says so. */
 function voices(where) {
   if (!VOICES.length) return "";
   return `<div class="vx" data-n="${VOICES.length}">
@@ -295,6 +338,9 @@ function voices(where) {
           ${v.before ? `<dl class="vx-ba"><div><dt>Before</dt><dd>${esc(v.before)}</dd></div><div><dt>Now</dt><dd>${esc(v.now)}</dd></div></dl>` : ""}
           ${v.also ? `<p class="vx-also">&ldquo;${esc(v.also)}&rdquo;</p>` : ""}
         </blockquote>
+        ${v.paras ? `<details class="vx-full"><summary>From a longer note. <span>Read it in full</span></summary>
+          ${v.paras.map((t, i, a) => `<p class="vx-p">${i === 0 ? "&ldquo;" : ""}${esc(t)}${i === a.length - 1 ? "&rdquo;" : ""}</p>`).join("\n          ")}
+        </details>` : ""}
         <figcaption><b>${esc(v.who)}</b>${v.what ? `<span>${esc(v.what)}</span>` : ""}</figcaption>
       </figure>`).join("\n      ")}
     </div>
@@ -311,11 +357,11 @@ const SET_TERMS = "7 days free, then €99 a month, VAT included. Card at checko
 function plans(R) {
   const site = `<div class="s4-route" data-route="site">
       ${SPACE_LIVE ? '<p class="s4-route-h">On this site</p>' : ""}
-      <p class="s4-price"><b>€99</b> a month for all six, VAT included</p>
+      <p class="s4-price"><b>€99</b> a month for the whole Desk Suite, VAT included</p>
       <ol class="s4-steps">
         <li>Start the 7-day trial. Nothing is charged for 7 days.</li>
         <li>Give your TradingView username at checkout, never your password.</li>
-        <li>The six tools are added to it within the hour, or by 09:00 Madrid if you join overnight.</li>
+        <li>The Desk Suite is added to it within the hour, or by 09:00 Madrid if you join overnight.</li>
       </ol>
       <a class="hs-btn hs-gold plan-btn s4-btn" href="${SET_CHECKOUT}" data-tv="plans-site-trial" data-plan="set">${BUY}</a>
       <p class="s4-fine">${SET_TERMS}</p>
@@ -323,17 +369,17 @@ function plans(R) {
   const tv = SPACE_LIVE ? `
     <div class="s4-route" data-route="tradingview">
       <p class="s4-route-h">On TradingView</p>
-      <p class="s4-price"><b>$99</b> a month for all six, billed by TradingView</p>
+      <p class="s4-price"><b>$99</b> a month for the whole Desk Suite, billed by TradingView</p>
       <ol class="s4-steps">
         <li>Subscribe on TradingView's website with your TradingView account.</li>
-        <li>TradingView adds the six tools to your account automatically.</li>
+        <li>TradingView adds the Desk Suite to your account automatically.</li>
       </ol>
       <a class="hs-btn hs-ghost s4-btn" href="${SPACE}" ${OUT} data-tv="plans-tv-space">Subscribe on TradingView</a>
       <p class="s4-fine">$99 a month, billed by TradingView. VAT added at checkout where it applies. No free trial. You can ask TradingView for a refund within 14 days of a payment. Cancel in your TradingView account.</p>
     </div>` : "";
   /* 25 Nov 2026, glass on every thing: the plan is a pane of the house glass over the record's rosette (plate.js) */
   return `<section id="plans" class="s4-plan gl${SPACE_LIVE ? " s4-two" : ""}" data-plate data-seal="${recordSeal(R)}" aria-labelledby="plans-h">
-    <h2 id="plans-h">The set of six</h2>
+    <h2 id="plans-h">The Desk Suite</h2>
     <div class="s4-routes">
     ${site}${tv}
     </div>
@@ -379,4 +425,4 @@ ol.house li.here{background:linear-gradient(90deg,var(--hs-here),transparent)}
 `;
 const stoneStyle = () => `<style id="hs-stone">${STONE_CSS}</style>`;
 
-module.exports = { ANNUAL, VOICES, VOICE_FINE, voices, menu, LESSONS, BUY, RISK, SET_TOOLS, aff, AFF, SET_CHECKOUT, MAIL_ENDPOINT, signup, PARTNER_LINE, PARTNER, BLACK_FRIDAY, SPACE, SPACE_LIVE, OUT, BOTH, SET_TERMS, proof, partner, plans, BILLING, recordSeal, leanHead, fanFoot, TV, esc, vOf, FONTS, THEME_JS, headTags, earlyTags, strip, band, hero, bot, tail, top, STONE_CSS, stoneStyle, NAV };
+module.exports = { OG_DESK, OG_LAB, ANNUAL, VOICES, VOICE_FINE, voices, menu, LESSONS, BUY, RISK, SET_TOOLS, aff, AFF, SET_CHECKOUT, MAIL_ENDPOINT, signup, PARTNER_LINE, PARTNER, BLACK_FRIDAY, SPACE, SPACE_LIVE, OUT, BOTH, SET_TERMS, proof, partner, plans, BILLING, recordSeal, leanHead, fanFoot, TV, esc, vOf, FONTS, THEME_JS, headTags, earlyTags, strip, band, hero, bot, tail, top, STONE_CSS, stoneStyle, NAV };
