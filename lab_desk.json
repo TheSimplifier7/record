@@ -14,6 +14,7 @@
   {"name": "The Flow", "state": "Live on TradingView", "url": "https://www.tradingview.com/script/gLSvGcL4-The-Flow-TheSimplifier7/", "src": "his message of 27 Nov 2026, 14:32 Madrid"}
  ],
  "bin": [
+  {"kind": "concept", "what": "Two more ideas", "why": "Both were written down in full before the data was opened. The plain tool traders already use, with one small correction, did as well or better, so neither gets built.", "date": "30 Nov", "figures": [], "src": "lab records (SCOUT_CARDS C-022 and C-023, run CLPR)"},
   {"kind": "concept", "what": "Two more ideas, and one old habit", "why": "Two ideas were written down in full before the data was opened and thrown out by their own first count. One habit traders swear by was tested on rules fixed before any data, and it did no better than leaving the stop alone. None of the three gets built.", "date": "29 Nov", "figures": [], "src": "lab records (SCOUT_CARDS C-020 and C-021, run BRSD; QUANT_CARDS D-127, run BKEV)"},
   {"kind": "concept", "what": "One more idea", "why": "Written down in full before the data was opened, then counted on gold and silver. It did not beat what traders already use, so it does not get built.", "date": "27 Nov", "figures": [], "src": "lab records (SCOUT_CARDS C-017, run SLVR)"},
   {"kind": "concept", "what": "Two more ideas", "why": "Each was written down in full before the data was opened, then set against what traders already have on their charts and against chance. Neither did better, so neither gets built.", "date": "27 Nov", "figures": [], "src": "lab records (SCOUT_CARDS C-015 and C-016, run KMRV)"},
@@ -31,6 +32,7 @@
   {"kind": "call", "what": "My own call on the slow half", "why": "I filed it as holding. The shuffle proved me wrong, and the verdict says so.", "date": "23 Nov", "figures": [], "src": "FINDINGS.json F-000c then F-003"}
  ],
  "log": [
+  {"date": "1 Dec", "text": "Two more ideas thrown out by their own count. One release page passed its last check ahead of Friday, and the tool behind it waits only on its day-one list.", "figures": [], "src": "lab records (SCOUT_CARDS C-022, C-023; PUBLISH_CARDS EP-112)"},
   {"date": "30 Nov", "text": "Two ideas thrown out by their own count, and one well known habit tested and found no better than doing nothing. The idea that passed its first count on Saturday beat its simpler rivals, has been built, and is being finished for release.", "figures": [], "src": "lab records (SCOUT_CARDS C-020, C-021; QUANT_CARDS D-122, D-127; RD_CARDS B-104)"},
   {"date": "28 Nov", "text": "Two ideas in overnight. One thrown out by its own count. The other passed its first count on ten years held back, and now faces a harder test against simpler rivals before anything is built.", "figures": [], "src": "lab records (SCOUT_CARDS C-017, C-018; QUANT_CARDS D-121)"},
   {"date": "27 Nov", "text": "Two more ideas thrown out. Neither beat what is already on the shelf, one of them on two years held back on purpose.", "figures": [], "src": "lab records (SCOUT_CARDS C-015 and C-016)"},
