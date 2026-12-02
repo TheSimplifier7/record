@@ -78,8 +78,11 @@ const FLOW_TAG = FLOW.url ? `Free. <a href="${H.aff(FLOW.url)}" ${H.OUT} data-tv
 for (const [part, list] of [["bench", DESKF.bench], ["bin", DESKF.bin], ["log", DESKF.log]]) {
   for (const e of list) {
     const words = [e.text, e.what, e.why].filter(Boolean).join(" ");
-    for (const tok of words.match(/\d{1,3}(?:,\d{3})+|\d+/g) || []) {
-      const n = +tok.replace(/,/g, "");
+    /* 2 Dec 2026: a clock time (12:00) is one figure and is listed as written; a decimal (18.9) is one figure, not 18
+       and 9; thousands keep their commas in the text and are listed whole (19020). It read: /\d{1,3}(?:,\d{3})+|\d+/g,
+       which split 18.9 into 18 and 9 and 12:00 into 12 and 0. */
+    for (const tok of words.match(/\d{1,2}:\d{2}|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g) || []) {
+      const n = /:/.test(tok) ? tok : +tok.replace(/,/g, "");
       if (!(e.figures || []).includes(n)) throw new Error("lab_desk.json " + part + ": " + tok + " is not in its figures: " + words);
     }
     if (!e.src) throw new Error("lab_desk.json " + part + ": an entry names no source: " + words);
