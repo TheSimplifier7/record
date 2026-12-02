@@ -417,7 +417,10 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
 .lb-binl{border-top:1px solid var(--c-rule)}
 .lb-binl li{padding:12px 0;border-bottom:1px solid var(--c-rule)}
 .lb-bw{display:flex;justify-content:space-between;gap:16px;color:var(--c-ink)!important}
-.lb-bw s{text-decoration:line-through;text-decoration-color:color-mix(in srgb,#F0604A 70%,transparent);text-decoration-thickness:1.5px}
+/* 2 Dec 2026, his word (04:13): no strikethrough across the bin's headlines; each links to its entry on /bin. */
+.lb-bw a,.lb-bw b{font-weight:500;color:var(--c-ink)!important;text-decoration:none!important;border:0!important}
+.lb-bw a:hover{text-decoration:underline!important;text-decoration-color:var(--c-rule-2)!important;text-underline-offset:4px}
+.lb-more,.lb-cal{margin-top:16px!important}
 .lb-bw span{flex:none;font:400 13px/1.6 var(--c-fig);color:var(--c-mut)}
 .lb-log{border-left:1px solid var(--c-rule-2);padding-left:20px}
 .lb-log li{position:relative;display:grid;grid-template-columns:64px 1fr;gap:12px;padding:8px 0}
@@ -448,7 +451,7 @@ const MAIN = `<main id="main" class="hm lb" tabindex="-1">
     <div class="lb-kill">
       <div class="gl"><p class="lb-kt">Concepts that held</p><p class="lb-kn lb-red">${SCORE[0]}<small> / ${CARDS.length}</small></p><p class="lb-kp">${SCORE[1]} dead, ${SCORE[2]} still a lead. Counted on gold and buried in plain view.</p></div>
       <div class="gl"><p class="lb-kt">Tool drafts binned</p><p class="lb-kn lb-red">${BIN_D}</p><p class="lb-kp">Built, tested, and thrown out. They stay in the bin, in plain view.</p></div>
-      <div class="gl"><p class="lb-kt">Shipped</p><p class="lb-kn lb-gold">${DESKF.shipped.length}</p><p class="lb-kp">${DESKF.shipped.map(x => esc(x.name + ": " + x.state)).join(". ")}.</p></div>
+      <div class="gl"><p class="lb-kt">Shipped</p><p class="lb-kn lb-gold">${DESKF.shipped.length}</p><p class="lb-kp">${esc(DESKF.shipped.map(x => x.name).reduce((a, n, i, all) => a + (i === 0 ? "" : i === all.length - 1 ? " and " : ", ") + n, ""))}, on TradingView. <a href="bin.html#shipped">See the full list</a></p></div>
     </div>
   </div>
 </section>
@@ -502,9 +505,10 @@ const MAIN = `<main id="main" class="hm lb" tabindex="-1">
     <div class="hm-main">
       <p class="lb-binn"><span><b>${DESKF.bin.filter(e => e.kind === "concept").length}</b> concepts that did not hold</span><span><b>${BIN_D}</b> tool drafts thrown out</span><span><b>${DESKF.bin.filter(e => e.kind === "call").length}</b> call of my own, wrong and corrected</span></p>
       <ul class="lb-binl">
-        ${DESKF.bin.map(e => `<li><p class="lb-bw"><s>${esc(e.what)}</s><span>${esc(e.date)}</span></p><p>${esc(e.why)}</p></li>`).join("\n        ")}
+        ${DESKF.bin.map(e => `<li><p class="lb-bw">${e.slug ? `<a href="bin.html#${esc(e.slug)}">${esc(e.what)}</a>` : `<b>${esc(e.what)}</b>`}<span>${esc(e.date)}</span></p><p>${esc(e.why)}</p></li>`).join("\n        ")}
       </ul>
       <p class="lb-s" style="margin-top:20px">Drafts are cheap, so I burn them. The Gate shipped on its 27th. The ones that never make it stay right here, in plain view.</p>
+      <p class="lb-s lb-more"><a href="bin.html">The bin</a> keeps every entry, In the bin, On the bench and Shipped, each with a link of its own.</p>
     </div>
   </div></div>
 </section>
@@ -556,6 +560,7 @@ const MAIN = `<main id="main" class="hm lb" tabindex="-1">
         <div class="lb-red"><h3>The Flow</h3><p class="lb-tag">${FLOW_TAG}</p><p>Which way gold has been running, and how hard, as a river on your chart. It describes; it does not predict.</p></div>
         <div class="lb-ivory"><h3>The Gate</h3><p class="lb-tag">Paid. Shipped on TradingView, and <a href="method.html#plans">in the Desk Suite</a>.</p><p>Every bigger clock over your chart in one strip, and the line they agree on.</p></div>
       </div>
+      <p class="lb-s lb-cal">Free on this site: <a href="caliper.html">The Caliper</a>, position size for gold, silver and platinum from your account, your risk and your stop, with the rounding shown.</p>
       <p class="hm-free" style="margin-top:28px">Not ready? Take the <a href="tools.html">free tools</a> and keep reading the <a href="${H.LESSONS}" rel="noopener" data-x="lab-free-lessons">lessons on X</a>.</p>
     </div>
   </div></div>

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 "use strict";
-const { tagFrom, rewrite, sourceRef, CAMPAIGNS, cleanUser, validUser, withUser, isSet, SET, SEP } = require("./refcarry.js");
+const { tagFrom, rewrite, sourceRef, pick, CAMPAIGNS, cleanUser, validUser, withUser, isSet, SET, SEP } = require("./refcarry.js");
 const page = "https://thesimplifier7.com/method.html";
 const fan = "https://buy.stripe.com/4gMbJ3gw91552dx4cm5kk00";
 const method = "https://buy.stripe.com/9B628tfs5299cSb24e5kk01";
@@ -69,6 +69,15 @@ check(u3 && /client_reference_id=site__tv__GoldTrader_UK/.test(u3) && !u3.includ
 check(withUser(set, "bad.name") === null && withUser("https://example.com/", "GoldTrader_UK") === null, "a bad name or a link that is not Stripe never travels");
 check(decodeURIComponent(new URL(withUser(set, "a".repeat(40))).searchParams.get("client_reference_id")).length <= 200, "the reference stays inside Stripe's 200 characters");
 check(SEP === "__tv__", "the username sits after __tv__");
+
+/* 2 Dec 2026: the Caliper page's trial button carries data-ref="caliper". */
+check(tagFrom("?ref=caliper") === "caliper", "the caliper tag is on the allowlist");
+check(pick("site", "caliper") === "caliper", "an untagged visit that starts the trial on the Caliper page reaches Stripe marked caliper");
+check(pick("x-post", "caliper") === "x-post", "a campaign the reader arrived on is never overwritten by the page's own tag");
+check(pick("site", "Bradley") === "site" && pick("site", "") === "site" && pick("site", null) === "site", "a page tag off the allowlist, or none, leaves site");
+check(pick("site", "constructor") === "site" && tagFrom("?ref=toString") === "site", "names from the object's own prototype are not campaign tags");
+check(rewrite(set, page, pick("site", "caliper")).includes("client_reference_id=caliper"), "the Caliper trial link carries client_reference_id=caliper");
+check(sourceRef("caliper", "site") === "caliper", "the Caliper's email box says it sits on the Caliper");
 
 if (fails.length) {
   console.error(fails.join("\n"));

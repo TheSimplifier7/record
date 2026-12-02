@@ -518,4 +518,7 @@ html .hs-menu{display:none}
    band, and a chart's glass frame sits over it, never a bare plot. Ivory and gold stay on navy 0 to 50. */
 :root{--navy-0:#0B1A2F;--navy-25:#1B3558;--navy-50:#4A6B94;--navy-75:#8FA7C2;--navy-100:#D6DEE8;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
-html .as-field{background:linear-gradient(180deg,var(--navy-0) 0,rgba(11,26,47,0) 16%),var(--grain) 0 0/180px 180px repeat,linear-gradient(180deg,var(--navy-0) 0%,var(--navy-0) 38%,var(--navy-25) 100%)!important}
+/* 2 Dec 2026, his word (04:13): the field fades out at its foot as at its head, per ASSAY, so no band ends on a hard
+   step into flat navy. The lightest point sits at three quarters down; the grain fades out with it. It read: flat navy
+   to 38%, navy-25 at the very foot, faded at the head only. */
+html .as-field{background:linear-gradient(0deg,var(--navy-0) 0,rgba(11,26,47,0) 22%),linear-gradient(180deg,var(--navy-0) 0,rgba(11,26,47,0) 16%),var(--grain) 0 0/180px 180px repeat,linear-gradient(180deg,var(--navy-0) 0%,var(--navy-0) 30%,var(--navy-25) 78%,var(--navy-25) 100%)!important}

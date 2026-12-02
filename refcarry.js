@@ -17,8 +17,12 @@
      test-grok marks an authorised test. site is the untagged default. */
   /* x-0800 is the link in the 08:00 post on X (15 Nov 2026); until then its
      clicks reached Stripe marked site. */
-  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "tv-sig": 1, "tv-status": 1, "site": 1 };
-  function campaign(r) { return CAMPAIGNS[r] ? r : ""; }
+  /* caliper marks a trial started from the Caliper page (2 Dec 2026, his plan): the page's own button carries
+     data-ref="caliper", and it is used only when the visit came in untagged, so a campaign the reader arrived on
+     (x-post, tv-sig) is never overwritten. */
+  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "tv-sig": 1, "tv-status": 1, "caliper": 1, "site": 1 };
+  function campaign(r) { return Object.prototype.hasOwnProperty.call(CAMPAIGNS, r) ? r : ""; }
+  function pick(landing, own) { return landing === DEFAULT_TAG && own && own !== DEFAULT_TAG && campaign(own) ? own : landing; }
   function tagFrom(search) {
     var q;
     try { q = new URLSearchParams(search.charAt(0) === "?" ? search.slice(1) : search); }
@@ -68,12 +72,12 @@
     } catch (e) { return null; }
   }
   function isSet(href) { return typeof href === "string" && href.indexOf(SET) === 0; }
-  var api = { campaign: campaign, tagFrom: tagFrom, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, withUser: withUser, isSet: isSet, SET: SET, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
+  var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, withUser: withUser, isSet: isSet, SET: SET, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
   var tag = tagFrom(window.location.search);
   function stamp(a) {
-    var next = rewrite(a.getAttribute("href") || "", window.location.href, tag);
+    var next = rewrite(a.getAttribute("href") || "", window.location.href, pick(tag, a.getAttribute("data-ref")));
     if (next) a.href = next;
   }
   function stampAll() {

@@ -55,7 +55,7 @@
 @font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(newsreader-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(newsreader-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(newsreader-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<link rel="stylesheet" href="brand.css?v=d622a92942">
+<link rel="stylesheet" href="brand.css?v=b219928ada">
 <style>
 html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.92 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;letter-spacing:.005em!important;text-transform:uppercase!important;text-wrap:balance}
 .lb .hm-hero{padding:72px 0 56px;overflow:hidden}
@@ -223,7 +223,10 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
 .lb-binl{border-top:1px solid var(--c-rule)}
 .lb-binl li{padding:12px 0;border-bottom:1px solid var(--c-rule)}
 .lb-bw{display:flex;justify-content:space-between;gap:16px;color:var(--c-ink)!important}
-.lb-bw s{text-decoration:line-through;text-decoration-color:color-mix(in srgb,#F0604A 70%,transparent);text-decoration-thickness:1.5px}
+/* 2 Dec 2026, his word (04:13): no strikethrough across the bin's headlines; each links to its entry on /bin. */
+.lb-bw a,.lb-bw b{font-weight:500;color:var(--c-ink)!important;text-decoration:none!important;border:0!important}
+.lb-bw a:hover{text-decoration:underline!important;text-decoration-color:var(--c-rule-2)!important;text-underline-offset:4px}
+.lb-more,.lb-cal{margin-top:16px!important}
 .lb-bw span{flex:none;font:400 13px/1.6 var(--c-fig);color:var(--c-mut)}
 .lb-log{border-left:1px solid var(--c-rule-2);padding-left:20px}
 .lb-log li{position:relative;display:grid;grid-template-columns:64px 1fr;gap:12px;padding:8px 0}
@@ -287,7 +290,7 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
     <div class="lb-kill">
       <div class="gl"><p class="lb-kt">Concepts that held</p><p class="lb-kn lb-red">0<small> / 5</small></p><p class="lb-kp">4 dead, 1 still a lead. Counted on gold and buried in plain view.</p></div>
       <div class="gl"><p class="lb-kt">Tool drafts binned</p><p class="lb-kn lb-red">7</p><p class="lb-kp">Built, tested, and thrown out. They stay in the bin, in plain view.</p></div>
-      <div class="gl"><p class="lb-kt">Shipped</p><p class="lb-kn lb-gold">2</p><p class="lb-kp">The Gate: Shipped. The Flow: Shipped.</p></div>
+      <div class="gl"><p class="lb-kt">Shipped</p><p class="lb-kn lb-gold">2</p><p class="lb-kp">The Gate and The Flow, on TradingView. <a href="bin.html#shipped">See the full list</a></p></div>
     </div>
   </div>
 </section>
@@ -353,24 +356,25 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
     <div class="hm-main">
       <p class="lb-binn"><span><b>12</b> concepts that did not hold</span><span><b>7</b> tool drafts thrown out</span><span><b>1</b> call of my own, wrong and corrected</span></p>
       <ul class="lb-binl">
-        <li><p class="lb-bw"><s>Two more ideas</s><span>30 Nov</span></p><p>Both were written down in full before the data was opened. The plain tool traders already use, with one small correction, did as well or better, so neither gets built.</p></li>
-        <li><p class="lb-bw"><s>Two more ideas, and one old habit</s><span>29 Nov</span></p><p>Two ideas were written down in full before the data was opened and thrown out by their own first count. One habit traders swear by was tested on rules fixed before any data, and it did no better than leaving the stop alone. None of the three gets built.</p></li>
-        <li><p class="lb-bw"><s>One more idea</s><span>27 Nov</span></p><p>Written down in full before the data was opened, then counted on gold and silver. It did not beat what traders already use, so it does not get built.</p></li>
-        <li><p class="lb-bw"><s>Two more ideas</s><span>27 Nov</span></p><p>Each was written down in full before the data was opened, then set against what traders already have on their charts and against chance. Neither did better, so neither gets built.</p></li>
-        <li><p class="lb-bw"><s>Three more ideas</s><span>27 Nov</span></p><p>Each was written down in full before the data was opened, then counted against chance on gold. None beat it.</p></li>
-        <li><p class="lb-bw"><s>Four ideas</s><span>26 Nov</span></p><p>Each was counted against chance on gold before anything was built. None beat it.</p></li>
-        <li><p class="lb-bw"><s>Project 05</s><span>25 Nov</span></p><p>It passed the test the lab set, then failed a harder one: it told a trader nothing the candles do not already show.</p></li>
-        <li><p class="lb-bw"><s>Project 02, draft 8</s><span>25 Nov</span></p><p>Clean, but nobody could read it as a level. Dropped as a tool of its own.</p></li>
-        <li><p class="lb-bw"><s>Project 04</s><span>25 Nov</span></p><p>It looked good on the day picked to show it, and did not hold up on a day nobody picked.</p></li>
-        <li><p class="lb-bw"><s>The squeeze before a bigger move</s><span>22 Nov</span></p><p>Gold moved less after a squeeze, not more.</p></li>
-        <li><p class="lb-bw"><s>Swing highs and lows pulling price</s><span>21 Nov</span></p><p>Reached as often as any level the same distance away.</p></li>
-        <li><p class="lb-bw"><s>The channel's 2 deviation wall</s><span>21 Nov</span></p><p>Promised one close in twenty beyond it. Gold gave one in three.</p></li>
-        <li><p class="lb-bw"><s>The slow half reading the day</s><span>23 Nov</span></p><p>Gold's own candles, shuffled, scored higher.</p></li>
-        <li><p class="lb-bw"><s>Project 02, draft 7</s><span>24 Nov</span></p><p>It failed the chart, and I threw it out.</p></li>
-        <li><p class="lb-bw"><s>Project 01, drafts 1 to 5</s><span>24 Nov</span></p><p>The whole engine scrapped and started again.</p></li>
-        <li><p class="lb-bw"><s>My own call on the slow half</s><span>23 Nov</span></p><p>I filed it as holding. The shuffle proved me wrong, and the verdict says so.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#ideas-2026-11-30">Two more ideas</a><span>30 Nov</span></p><p>Both were written down in full before the data was opened. The plain tool traders already use, with one small correction, did as well or better, so neither gets built.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#ideas-and-a-habit-2026-11-29">Two more ideas, and one old habit</a><span>29 Nov</span></p><p>Two ideas were written down in full before the data was opened and thrown out by their own first count. One habit traders swear by was tested on rules fixed before any data, and it did no better than leaving the stop alone. None of the three gets built.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#idea-2026-11-27">One more idea</a><span>27 Nov</span></p><p>Written down in full before the data was opened, then counted on gold and silver. It did not beat what traders already use, so it does not get built.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#two-ideas-2026-11-27">Two more ideas</a><span>27 Nov</span></p><p>Each was written down in full before the data was opened, then set against what traders already have on their charts and against chance. Neither did better, so neither gets built.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#three-ideas-2026-11-27">Three more ideas</a><span>27 Nov</span></p><p>Each was written down in full before the data was opened, then counted against chance on gold. None beat it.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#four-ideas-2026-11-26">Four ideas</a><span>26 Nov</span></p><p>Each was counted against chance on gold before anything was built. None beat it.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#project-05">Project 05</a><span>25 Nov</span></p><p>It passed the test the lab set, then failed a harder one: it told a trader nothing the candles do not already show.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#project-02-draft-8">Project 02, draft 8</a><span>25 Nov</span></p><p>Clean, but nobody could read it as a level. Dropped as a tool of its own.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#project-04-2026-11-25">Project 04</a><span>25 Nov</span></p><p>It looked good on the day picked to show it, and did not hold up on a day nobody picked.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#squeeze-before-a-bigger-move">The squeeze before a bigger move</a><span>22 Nov</span></p><p>Gold moved less after a squeeze, not more.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#swing-highs-and-lows-pulling-price">Swing highs and lows pulling price</a><span>21 Nov</span></p><p>Reached as often as any level the same distance away.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#channel-2-deviation-wall">The channel's 2 deviation wall</a><span>21 Nov</span></p><p>Promised one close in twenty beyond it. Gold gave one in three.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#slow-half-reading-the-day">The slow half reading the day</a><span>23 Nov</span></p><p>Gold's own candles, shuffled, scored higher.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#project-02-draft-7">Project 02, draft 7</a><span>24 Nov</span></p><p>It failed the chart, and I threw it out.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#project-01-drafts-1-to-5">Project 01, drafts 1 to 5</a><span>24 Nov</span></p><p>The whole engine scrapped and started again.</p></li>
+        <li><p class="lb-bw"><a href="bin.html#my-call-on-the-slow-half">My own call on the slow half</a><span>23 Nov</span></p><p>I filed it as holding. The shuffle proved me wrong, and the verdict says so.</p></li>
       </ul>
       <p class="lb-s" style="margin-top:20px">Drafts are cheap, so I burn them. The Gate shipped on its 27th. The ones that never make it stay right here, in plain view.</p>
+      <p class="lb-s lb-more"><a href="bin.html">The bin</a> keeps every entry, In the bin, On the bench and Shipped, each with a link of its own.</p>
     </div>
   </div></div>
 </section>
@@ -447,6 +451,7 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
         <div class="lb-red"><h3>The Flow</h3><p class="lb-tag">Free. <a href="https://www.tradingview.com/script/gLSvGcL4-The-Flow-TheSimplifier7/?aff_id=1174265" target="_blank" rel="sponsored noopener" data-tv="lab-flow-tv">Shipped on TradingView</a>.</p><p>Which way gold has been running, and how hard, as a river on your chart. It describes; it does not predict.</p></div>
         <div class="lb-ivory"><h3>The Gate</h3><p class="lb-tag">Paid. Shipped on TradingView, and <a href="method.html#plans">in the Desk Suite</a>.</p><p>Every bigger clock over your chart in one strip, and the line they agree on.</p></div>
       </div>
+      <p class="lb-s lb-cal">Free on this site: <a href="caliper.html">The Caliper</a>, position size for gold, silver and platinum from your account, your risk and your stop, with the rounding shown.</p>
       <p class="hm-free" style="margin-top:28px">Not ready? Take the <a href="tools.html">free tools</a> and keep reading the <a href="https://x.com/TheSimplifier7" rel="noopener" data-x="lab-free-lessons">lessons on X</a>.</p>
     </div>
   </div></div>
@@ -489,7 +494,7 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
     <p>Education and charting tools only. Not investment advice. Trading involves risk and you can lose money. Past charts do not predict future prices.</p>
     <p>TradingView links on this site are partner links. If you sign up through one and later buy a TradingView plan, TradingView pays me a commission. It costs you nothing extra.</p>
   </div>
-  <nav aria-label="The site"><p class="hs-foot-h">The site</p><a href="lab.html">The lab</a><a href="tools.html">Free tools</a><a href="https://x.com/TheSimplifier7" rel="noopener">Lessons on X</a><a href="mentorship.html">Want it taught one to one? Ask about mentorship.</a></nav>
+  <nav aria-label="The site"><p class="hs-foot-h">The site</p><a href="lab.html">The lab</a><a href="bin.html">The bin</a><a href="caliper.html">The Caliper</a><a href="tools.html">Free tools</a><a href="https://x.com/TheSimplifier7" rel="noopener">Lessons on X</a><a href="mentorship.html">Want it taught one to one? Ask about mentorship.</a></nav>
   <nav aria-label="The small print"><p class="hs-foot-h">The small print</p><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a><a href="aviso-legal.html">Aviso legal</a><a href="mailto:hello@thesimplifier7.com">hello@thesimplifier7.com</a><a href="https://billing.stripe.com/p/login/4gMbJ3gw91552dx4cm5kk00">Manage subscription</a></nav>
 </div></footer>
 <nav class="hs-bot" aria-label="The site, on a phone">
@@ -497,7 +502,7 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
 </nav>
 <script src="house.js?v=cd586fb129" defer></script>
 <script src="svgfloor.js?v=ddba5e2fe2" defer></script>
-<script src="refcarry.js?v=c59327ad4a" defer></script>
+<script src="refcarry.js?v=4f08c7671d" defer></script>
 <script src="plate.js?v=da774d1e02" defer></script>
 </body>
 </html>

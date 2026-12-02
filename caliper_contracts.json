@@ -1,0 +1,32 @@
+{
+ "about": "The CME metals futures contracts on /caliper, each with the troy ounces in one contract as CME's own pages state them, read on 2 December 2026. make_caliper.js prints no contract that is not in this file, and the page sizes only in US dollars, the currency every one of them is priced in. Micro Platinum (10 oz, NYMEX chapter 110) stays out: CME's micro metals page of October 2026 lists gold, silver and palladium only, so it was not confirmed as trading.",
+ "read": "2 December 2026",
+ "currency": "USD",
+ "metals": [
+  {
+   "key": "gold",
+   "name": "Gold",
+   "contracts": [
+    { "code": "GC", "name": "Gold", "oz": 100, "src": "https://www.cmegroup.com/rulebook/COMEX/1a/113.pdf" },
+    { "code": "MGC", "name": "Micro Gold", "oz": 10, "src": "https://www.cmegroup.com/activetrader/Micrometal" },
+    { "code": "1OZ", "name": "1-Ounce Gold", "oz": 1, "src": "https://www.cmegroup.com/markets/metals/files/1-ounce-gold-fact-card.pdf" }
+   ]
+  },
+  {
+   "key": "silver",
+   "name": "Silver",
+   "contracts": [
+    { "code": "SI", "name": "Silver", "oz": 5000, "src": "https://www.cmegroup.com/rulebook/COMEX/1a/112.pdf" },
+    { "code": "SIL", "name": "Micro Silver", "oz": 1000, "src": "https://www.cmegroup.com/rulebook/COMEX/1a/121.pdf" },
+    { "code": "SIC", "name": "100-Ounce Silver", "oz": 100, "src": "https://www.cmegroup.com/rulebook/COMEX/1a/130.pdf" }
+   ]
+  },
+  {
+   "key": "platinum",
+   "name": "Platinum",
+   "contracts": [
+    { "code": "PL", "name": "Platinum", "oz": 50, "src": "https://www.cmegroup.com/rulebook/NYMEX/1a/110.pdf" }
+   ]
+  }
+ ]
+}
