@@ -69,11 +69,12 @@ const F = id => { if (!LAB[id]) throw new Error("lab.json has no card " + id); r
    Their verdicts stay in the hero's counted list; every card's words, figures and charts stay in CARDS below and in
    lab.json, still checked on every build, so a card can come back with one line. Nothing is deleted. */
 const DESKF = JSON.parse(fs.readFileSync(path.join(HERE, "lab_desk.json"), "utf8"));
-/* 27 Nov 2026, 10:18, his word: a shipped tool's TradingView link goes in lab_desk.json ("url"); with it, the tool reads
-   Live on TradingView, linked, everywhere on the page. Without it, it reads as the desk file says. */
-for (const x of DESKF.shipped) if (x.url) x.state = "Live on TradingView";
+/* 27 Nov 2026, 10:18, his word: a shipped tool's TradingView link goes in lab_desk.json ("url"); with it, the tool is
+   linked everywhere on the page. 2 Dec 2026, his call: one set of words on this page and on /bin, All, In the bin,
+   On the bench, Shipped, so a shipped tool reads Shipped. */
+for (const x of DESKF.shipped) x.state = "Shipped";
 const FLOW = DESKF.shipped.find(x => x.name === "The Flow") || {};
-const FLOW_TAG = FLOW.url ? `Free. <a href="${H.aff(FLOW.url)}" ${H.OUT} data-tv="lab-flow-tv">Live on TradingView</a>.` : "Free. " + esc(FLOW.state || "Coming to TradingView") + ".";
+const FLOW_TAG = FLOW.url ? `Free. <a href="${H.aff(FLOW.url)}" ${H.OUT} data-tv="lab-flow-tv">Shipped on TradingView</a>.` : "Free. " + esc(FLOW.state || "Coming to TradingView") + ".";
 for (const [part, list] of [["bench", DESKF.bench], ["bin", DESKF.bin], ["log", DESKF.log]]) {
   for (const e of list) {
     const words = [e.text, e.what, e.why].filter(Boolean).join(" ");
@@ -447,7 +448,7 @@ const MAIN = `<main id="main" class="hm lb" tabindex="-1">
     <div class="lb-kill">
       <div class="gl"><p class="lb-kt">Concepts that held</p><p class="lb-kn lb-red">${SCORE[0]}<small> / ${CARDS.length}</small></p><p class="lb-kp">${SCORE[1]} dead, ${SCORE[2]} still a lead. Counted on gold and buried in plain view.</p></div>
       <div class="gl"><p class="lb-kt">Tool drafts binned</p><p class="lb-kn lb-red">${BIN_D}</p><p class="lb-kp">Built, tested, and thrown out. They stay in the bin, in plain view.</p></div>
-      <div class="gl"><p class="lb-kt">Made it through</p><p class="lb-kn lb-gold">${DESKF.shipped.length}</p><p class="lb-kp">${DESKF.shipped.map(x => esc(x.name + ": " + x.state)).join(". ")}.</p></div>
+      <div class="gl"><p class="lb-kt">Shipped</p><p class="lb-kn lb-gold">${DESKF.shipped.length}</p><p class="lb-kp">${DESKF.shipped.map(x => esc(x.name + ": " + x.state)).join(". ")}.</p></div>
     </div>
   </div>
 </section>
@@ -484,7 +485,7 @@ const MAIN = `<main id="main" class="hm lb" tabindex="-1">
 
 <section class="hm-sec gl-stage" id="now" aria-labelledby="now-h">
   <div class="hm-in"><div>
-    <div class="hm-side"><h2 id="now-h">In the lab right now</h2><p>What is on the bench and how far each one has got. No dates promised. A lit mark is a check passed. As of ${esc(DESKF.as_of)}.</p></div>
+    <div class="hm-side"><h2 id="now-h">On the bench</h2><p>What is on the bench and how far each one has got. No dates promised. A lit mark is a check passed. As of ${esc(DESKF.as_of)}.</p></div>
     <div class="hm-main">
       <div class="lb-now">
         ${DESKF.bench.map(b => { const n = b.passed.filter(Boolean).length; return `<div class="lb-nw gl"><div class="lb-nwh"><h3>${esc(b.name)}</h3><p class="lb-st">${esc(b.state)}</p></div>
@@ -497,7 +498,7 @@ const MAIN = `<main id="main" class="hm lb" tabindex="-1">
 
 <section class="hm-sec" id="bin" aria-labelledby="bin-h">
   <div class="hm-in"><div>
-    <div class="hm-side"><h2 id="bin-h">The bin</h2><p>Most labs hide this part. Nothing that fails here gets quietly deleted.</p></div>
+    <div class="hm-side"><h2 id="bin-h">In the bin</h2><p>Most labs hide this part. Nothing that fails here gets quietly deleted.</p></div>
     <div class="hm-main">
       <p class="lb-binn"><span><b>${DESKF.bin.filter(e => e.kind === "concept").length}</b> concepts that did not hold</span><span><b>${BIN_D}</b> tool drafts thrown out</span><span><b>${DESKF.bin.filter(e => e.kind === "call").length}</b> call of my own, wrong and corrected</span></p>
       <ul class="lb-binl">
@@ -549,11 +550,11 @@ const MAIN = `<main id="main" class="hm lb" tabindex="-1">
 
 <section class="hm-sec" id="shipped" aria-labelledby="shipped-h">
   <div class="hm-in"><div>
-    <div class="hm-side"><h2 id="shipped-h">Shipped from the lab</h2><p>What made it through.</p></div>
+    <div class="hm-side"><h2 id="shipped-h">Shipped</h2><p>Out of the lab and on TradingView.</p></div>
     <div class="hm-main">
       <div class="lb-tools">
         <div class="lb-red"><h3>The Flow</h3><p class="lb-tag">${FLOW_TAG}</p><p>Which way gold has been running, and how hard, as a river on your chart. It describes; it does not predict.</p></div>
-        <div class="lb-ivory"><h3>The Gate</h3><p class="lb-tag">Paid. Live on TradingView, and <a href="method.html#plans">in the Desk Suite</a>.</p><p>Every bigger clock over your chart in one strip, and the line they agree on.</p></div>
+        <div class="lb-ivory"><h3>The Gate</h3><p class="lb-tag">Paid. Shipped on TradingView, and <a href="method.html#plans">in the Desk Suite</a>.</p><p>Every bigger clock over your chart in one strip, and the line they agree on.</p></div>
       </div>
       <p class="hm-free" style="margin-top:28px">Not ready? Take the <a href="tools.html">free tools</a> and keep reading the <a href="${H.LESSONS}" rel="noopener" data-x="lab-free-lessons">lessons on X</a>.</p>
     </div>

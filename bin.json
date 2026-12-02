@@ -1,0 +1,211 @@
+{
+ "about": "The public data for /bin, written by make_bin.js from lab_desk.json. Every slug is permanent: never renamed, never removed. Optional figures appear only where the lab's records verify them. Nothing under a 30 minute chart; an entry counted before that floor says so and carries no verdict.",
+ "as_of": "2 Dec 2026",
+ "filters": [
+  {
+   "key": "all",
+   "label": "All"
+  },
+  {
+   "key": "bin",
+   "label": "In the bin"
+  },
+  {
+   "key": "bench",
+   "label": "On the bench"
+  },
+  {
+   "key": "shipped",
+   "label": "Shipped"
+  }
+ ],
+ "entries": [
+  {
+   "slug": "the-gate",
+   "filter": "shipped",
+   "name": "The Gate",
+   "state": "Shipped"
+  },
+  {
+   "slug": "the-flow",
+   "filter": "shipped",
+   "name": "The Flow",
+   "state": "Shipped",
+   "url": "https://www.tradingview.com/script/gLSvGcL4-The-Flow-TheSimplifier7/"
+  },
+  {
+   "slug": "project-01",
+   "filter": "bench",
+   "name": "Project 01",
+   "state": "Through all six",
+   "text": "Through every check. Being finished for release."
+  },
+  {
+   "slug": "project-02",
+   "filter": "bin",
+   "name": "Project 02",
+   "state": "In the bin",
+   "text": "Thrown out once, rebuilt clean, still not good enough to look at. Dropped as a tool of its own. The one useful part goes to Project 01 to be counted."
+  },
+  {
+   "slug": "project-03",
+   "filter": "bench",
+   "name": "Project 03",
+   "state": "Built, parked",
+   "text": "Built twice, clean both times. It adds too little beside the bar, so it waits on the shelf."
+  },
+  {
+   "slug": "project-04",
+   "filter": "bin",
+   "name": "Project 04",
+   "state": "In the bin",
+   "text": "Brought in, then thrown out by its own checks before a build."
+  },
+  {
+   "slug": "project-06",
+   "filter": "bench",
+   "name": "Project 06",
+   "state": "Through all six",
+   "text": "Counted before it was built, built clean, no repaint, nothing squashed. Kept off TradingView Scripts on my own call."
+  },
+  {
+   "slug": "ideas-2026-11-30",
+   "filter": "bin",
+   "name": "Two more ideas",
+   "kind": "concept",
+   "text": "Both were written down in full before the data was opened. The plain tool traders already use, with one small correction, did as well or better, so neither gets built.",
+   "date": "30 Nov",
+   "date_span": "2025",
+   "timeframe": "30m"
+  },
+  {
+   "slug": "ideas-and-a-habit-2026-11-29",
+   "filter": "bin",
+   "name": "Two more ideas, and one old habit",
+   "kind": "concept",
+   "text": "Two ideas were written down in full before the data was opened and thrown out by their own first count. One habit traders swear by was tested on rules fixed before any data, and it did no better than leaving the stop alone. None of the three gets built.",
+   "date": "29 Nov",
+   "timeframe": "30m"
+  },
+  {
+   "slug": "idea-2026-11-27",
+   "filter": "bin",
+   "name": "One more idea",
+   "kind": "concept",
+   "text": "Written down in full before the data was opened, then counted on gold and silver. It did not beat what traders already use, so it does not get built.",
+   "date": "27 Nov"
+  },
+  {
+   "slug": "two-ideas-2026-11-27",
+   "filter": "bin",
+   "name": "Two more ideas",
+   "kind": "concept",
+   "text": "Each was written down in full before the data was opened, then set against what traders already have on their charts and against chance. Neither did better, so neither gets built.",
+   "date": "27 Nov",
+   "timeframe": "30m"
+  },
+  {
+   "slug": "three-ideas-2026-11-27",
+   "filter": "bin",
+   "name": "Three more ideas",
+   "kind": "concept",
+   "text": "Each was written down in full before the data was opened, then counted against chance on gold. None beat it.",
+   "date": "27 Nov",
+   "timeframe": "30m"
+  },
+  {
+   "slug": "four-ideas-2026-11-26",
+   "filter": "bin",
+   "name": "Four ideas",
+   "kind": "concept",
+   "text": "Each was counted against chance on gold before anything was built. None beat it.",
+   "date": "26 Nov"
+  },
+  {
+   "slug": "project-05",
+   "filter": "bin",
+   "name": "Project 05",
+   "kind": "concept",
+   "text": "It passed the test the lab set, then failed a harder one: it told a trader nothing the candles do not already show.",
+   "date": "25 Nov",
+   "floor_note": "Counted before the 30 minute floor (no current verdict)"
+  },
+  {
+   "slug": "project-02-draft-8",
+   "filter": "bin",
+   "name": "Project 02, draft 8",
+   "kind": "draft",
+   "text": "Clean, but nobody could read it as a level. Dropped as a tool of its own.",
+   "date": "25 Nov"
+  },
+  {
+   "slug": "project-04-2026-11-25",
+   "filter": "bin",
+   "name": "Project 04",
+   "kind": "concept",
+   "text": "It looked good on the day picked to show it, and did not hold up on a day nobody picked.",
+   "date": "25 Nov"
+  },
+  {
+   "slug": "squeeze-before-a-bigger-move",
+   "filter": "bin",
+   "name": "The squeeze before a bigger move",
+   "kind": "concept",
+   "text": "Gold moved less after a squeeze, not more.",
+   "date": "22 Nov",
+   "floor_note": "Counted before the 30 minute floor (no current verdict)"
+  },
+  {
+   "slug": "swing-highs-and-lows-pulling-price",
+   "filter": "bin",
+   "name": "Swing highs and lows pulling price",
+   "kind": "concept",
+   "text": "Reached as often as any level the same distance away.",
+   "date": "21 Nov",
+   "floor_note": "Counted before the 30 minute floor (no current verdict)"
+  },
+  {
+   "slug": "channel-2-deviation-wall",
+   "filter": "bin",
+   "name": "The channel's 2 deviation wall",
+   "kind": "concept",
+   "text": "Promised one close in twenty beyond it. Gold gave one in three.",
+   "date": "21 Nov",
+   "floor_note": "Counted before the 30 minute floor (no current verdict)"
+  },
+  {
+   "slug": "slow-half-reading-the-day",
+   "filter": "bin",
+   "name": "The slow half reading the day",
+   "kind": "concept",
+   "text": "Gold's own candles, shuffled, scored higher.",
+   "date": "23 Nov",
+   "floor_note": "Counted before the 30 minute floor (no current verdict)"
+  },
+  {
+   "slug": "project-02-draft-7",
+   "filter": "bin",
+   "name": "Project 02, draft 7",
+   "kind": "draft",
+   "text": "It failed the chart, and I threw it out.",
+   "date": "24 Nov"
+  },
+  {
+   "slug": "project-01-drafts-1-to-5",
+   "filter": "bin",
+   "name": "Project 01, drafts 1 to 5",
+   "kind": "draft",
+   "text": "The whole engine scrapped and started again.",
+   "date": "24 Nov"
+  },
+  {
+   "slug": "my-call-on-the-slow-half",
+   "filter": "bin",
+   "name": "My own call on the slow half",
+   "kind": "call",
+   "text": "I filed it as holding. The shuffle proved me wrong, and the verdict says so.",
+   "date": "23 Nov",
+   "floor_note": "Counted before the 30 minute floor (no current verdict)"
+  }
+ ]
+}

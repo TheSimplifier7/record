@@ -129,10 +129,10 @@ const NAV = [
   ["lessons", LESSONS, "Lessons"]
 ];
 /* The phone's menu: the same links, opened from the band. No script needed to open it; house.js closes it after a tap. */
-const menu = () => `<details class="hs-menu">
+const menu = current => `<details class="hs-menu">
       <summary>Menu</summary>
       <nav class="hs-menu-p" aria-label="The site, menu">
-        ${NAV.map(([k, href, label]) => `<a href="${href}"${href.startsWith("http") ? ' rel="noopener"' : ""}>${label}</a>`).join("\n        ")}
+        ${NAV.map(([k, href, label]) => `<a href="${href}"${cur(k, current)}${href.startsWith("http") ? ' rel="noopener"' : ""}>${label}</a>`).join("\n        ")}
       </nav>
     </details>`;
 const cur = (k, current) => k === current ? ' aria-current="page"' : "";
@@ -161,7 +161,7 @@ function band(current, where, { fixed = true } = {}) {
       <span class="hs-clock" hidden title="Gold's sessions on New York hours, as in Gold's Sessions: Asia 18:00 to 03:00, London 03:00 to 08:00, New York 08:00 to 17:00."><i aria-hidden="true"></i><span class="hs-clock-s"></span><span class="hs-clock-t"></span></span>
       ${NAV.map(([k, href, label]) => `<a href="${href}"${cur(k, current)}>${label}</a>`).join("\n      ")}
     </nav>
-    ${menu()}
+    ${menu(current)}
     <div class="hs-tools">
       <a class="hs-btn hs-ghost" href="${SET_CHECKOUT}" data-tv="band-${esc(where)}">${BUY}</a>
     </div>
