@@ -142,7 +142,7 @@ th, td:first-child, h1, h2, footer { text-transform: none !important; }
 .door .btn:not(.quiet), #door-tools .btn { color: #0b1a2e !important; background: linear-gradient(170deg, #fffbf2 0%, #f1e9db 48%, #d6cab6 100%) !important; border: 0 !important; border-radius: 999px !important; box-shadow: none !important; }
 
 /* 10. 1 November 2026: the trial's terms beside every button, the record's numbers beside the price, the questions */
-.hd-band .brand::before, .hs-brand::before { background-image: url("avatar_96.webp") !important; }
+.hd-band .brand::before, .hs-brand::before { background-image: url("mark_96.webp") !important; }
 .r3f-fine, .fan-fine, .door .fine + .trust { font-size: 13px !important; line-height: 1.55 !important; }
 .r3f-fine { margin: 10px 0 0 !important; opacity: .78; }
 .fan-fine { margin: 10px 0 0; opacity: .78; max-width: 40rem; }

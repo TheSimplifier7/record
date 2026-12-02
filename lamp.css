@@ -42,7 +42,7 @@
 .hd-band { background: linear-gradient(180deg, rgba(7, 14, 30, .9), rgba(9, 18, 38, .78)); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
   box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .07), 0 14px 30px -22px rgba(0, 0, 0, .9); }
 .hd-band .brand { gap: 12px; font: 700 17px/1 var(--f-cond); letter-spacing: .26em; color: #f3ede2; }
-.hd-band .brand::before { content: ""; flex: none; width: 34px; height: 34px; border-radius: 50%; background: #0b1a2e url("avatar_square.jpg") center / cover no-repeat;
+.hd-band .brand::before { content: ""; flex: none; width: 34px; height: 34px; border-radius: 50%; background: #0b1a2e url("mark.jpg") center / cover no-repeat;
   box-shadow: 0 0 0 1.5px #e8b84f, 0 0 0 4px #0b1a2e, 0 0 0 5px #2a4468, 3px 8px 14px rgba(0, 0, 0, .55); }
 .hd-band .topnav a { position: relative; font: 500 15px/1 var(--f-ui); letter-spacing: .01em; color: #B8C3D4; border-bottom: 0; transition: color .2s ease; }
 .hd-band .topnav a:hover, .hd-band .topnav a[aria-current="page"] { color: #f3ede2; }

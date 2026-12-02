@@ -48,7 +48,7 @@ html,body{width:${W}px;height:${Hh}px;background:#0B1A2E}
 </style></head>
 <body><div class="card">
   <div class="atmos" style="-webkit-mask-image:linear-gradient(180deg,transparent 4%,#000 16%,#000 74%,transparent 90%);mask-image:linear-gradient(180deg,transparent 4%,#000 16%,#000 74%,transparent 90%)"><div class="ros" style="width:${D}px;height:${D}px;left:${cx - D / 2}px;top:${cy - D / 2}px">${A.rosette(rows, D)}</div></div>
-  <div class="mast"><div class="mark"><img src="avatar_square.jpg" alt=""><span class="word">The Simplifier</span></div><div class="url"><u>thesimplifier7.com</u></div></div>
+  <div class="mast"><div class="mark"><img src="mark.jpg" alt=""><span class="word">The Simplifier</span></div><div class="url"><u>thesimplifier7.com</u></div></div>
   <div class="say">
     <h1 class="h1">Gold, silver and platinum levels</h1>
     <p class="dek"><b>Every trading day before the London open.</b> Each one graded at the close. The wrong ones stay up.</p>

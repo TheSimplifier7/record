@@ -65,7 +65,7 @@ p{margin:26px 0 0;max-width:640px;font:400 27px/1.38 "Barlow";color:#C9D1DC}
 .strip i{font-style:normal;color:#E8B84F;margin:0 14px}
 </style></head><body><div class="c">
 <img class="ros" src="file://${path.join(HERE, "rosette.svg")}" alt="">
-<div class="top"><div class="id"><img src="file://${path.join(HERE, "avatar_square.jpg")}" alt=""><b>The Simplifier</b></div><span class="url">thesimplifier7.com</span></div>
+<div class="top"><div class="id"><img src="file://${path.join(HERE, "mark.jpg")}" alt=""><b>The Simplifier</b></div><span class="url">thesimplifier7.com</span></div>
 <div class="pane"><h1>${c.head}</h1><p>${c.sub}</p><div class="strip">${STRIP}</div></div>
 </div></body></html>`;
 

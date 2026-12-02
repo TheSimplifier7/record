@@ -177,6 +177,10 @@ const CSS10 = `
 .hm10 .hm-hero h1.hm-h1{max-width:11em}
 .hm10 .hm-say{margin-top:20px;max-width:34em}
 .hm10 .hm-acts{margin-top:24px}
+.hm-remora-wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:start}
+.hm-portrait{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 2px 3px rgba(0,0,0,.35),4px 26px 46px -14px rgba(0,0,0,.6)}
+.hm-portrait img{display:block;width:100%;height:auto}
+@media (max-width:860px){.hm-remora-wrap{grid-template-columns:1fr}.hm-portrait{max-width:420px}}
 .hm-micro{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--c-mut)}
 .hm-micro .hm-fig{font:500 14px var(--c-fig);color:var(--c-ink)}
 .hm-strip a{color:inherit;text-decoration:underline;text-decoration-color:var(--c-rule-2);text-underline-offset:4px}
@@ -349,11 +353,11 @@ const FAQ10 = [
    The page it replaced opened: Read gold, silver and platinum the way a desk does. */
 const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
 
-<section class="hm-hero gl-stage" aria-labelledby="hm-h1">
+<section class="hm-hero gl-stage as-field" aria-labelledby="hm-h1">
   <div class="hm-in">
     <div class="hm-copy">
       <h1 class="hm-h1" id="hm-h1">Your chart. <span class="hm-gold">The desk&rsquo;s read.</span></h1>
-      <p class="hm-fromx"><img src="avatar_square.jpg" width="28" height="28" alt="" decoding="async">From @TheSimplifier7 on X</p>
+      <p class="hm-fromx"><img src="mark.jpg" width="28" height="28" alt="" decoding="async">From @TheSimplifier7 on X</p>
       <p class="hm-say">Ten years on a London metals derivatives desk and over two decades in metals, distilled into empirical 30-minute gold research, institutional TradingView tools and 1:1 desk mentorship. No buy arrows. No macro fairy tales.</p>
       <p class="hm-acts">${BTN("hero")}<a class="hm-alt" href="#mentorship" data-x="home-hero-mentorship">Apply for 1:1 mentorship</a></p>
       <p class="hm-micro"><b class="hm-fig">€0</b> today. <b class="hm-fig">€99</b> a month from day 8, VAT included. Cancel before day 8 and pay nothing.</p>
@@ -371,16 +375,18 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
   </ul></div>
 </section>
 
-<section class="hm-sec gl-stage" id="remora" aria-labelledby="remora-h">
+<section class="hm-sec gl-stage as-field" id="remora" aria-labelledby="remora-h">
   <div class="hm-in"><div>
     <div class="hm-side" data-plate-copy><h2 id="remora-h">The Remora philosophy</h2></div>
-    <div class="hm-main"><div class="hm-pane hm-remora gl" data-plate data-seal="${SEAL}">
+    <div class="hm-main hm-remora-wrap"><div class="hm-pane hm-remora gl" data-plate data-seal="${SEAL}">
       <p class="hm-shark">Sharks move the market. <span class="hm-gold">Remoras get paid.</span></p>
       <p>Most traders lose trying to call the top, the bottom and the next macro story.</p>
       <p>Desks don&rsquo;t trade stories. They move size on collateral, margin and liquidity, and that size leaves its mark in structure and trend.</p>
       <p>You don&rsquo;t need to be the shark. Read the structure and the trend, wait for the sharks to show their hand, and swim alongside them.</p>
       <blockquote class="hm-pull"><p>&ldquo;${esc(KUNKAFA.quote)}&rdquo;</p><footer>Quoted in <a href="${KUNKAFA.url}" rel="noopener" data-x="home-remora-kunkafa">${KUNKAFA.outlet}</a>, ${KUNKAFA.date}</footer></blockquote>
-    </div></div>
+    </div>
+    <figure class="hm-portrait"><img src="terrace_2026-12-01-620.webp" srcset="terrace_2026-12-01-400.webp 400w, terrace_2026-12-01-620.webp 620w" sizes="(min-width: 900px) 300px, 100vw" width="620" height="775" loading="lazy" decoding="async" alt="Bradley van Eden at a table on his terrace in Andalusia, laptop and coffee in front of him, the sea behind."></figure>
+    </div>
   </div></div>
 </section>
 
@@ -507,7 +513,7 @@ ${TESTIMONIALS.length ? `
   </div></div>
 </section>
 
-<section class="hm-sec hm-final gl-stage" id="start" aria-labelledby="final-h">
+<section class="hm-sec hm-final gl-stage as-field" id="start" aria-labelledby="final-h">
   <div class="hm-in"><div>
     <div class="hm-side" data-plate-copy><h2 id="final-h">Your chart, the desk's read.</h2></div>
     <div class="hm-main"><div class="hm-pane gl" data-plate data-seal="${SEAL}">
