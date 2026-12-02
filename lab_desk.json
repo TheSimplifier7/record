@@ -32,7 +32,7 @@
   {"slug": "my-call-on-the-slow-half", "kind": "call", "what": "My own call on the slow half", "why": "I filed it as holding. The shuffle proved me wrong, and the verdict says so.", "date": "23 Nov", "figures": [], "pre_floor": true, "src": "lab records, 23 Nov"}
  ],
  "log": [
-  {"date": "2 Dec", "text": "The caliper's first layer: how often a plain ATR stop is touched, by time of day, counted on gold.", "figures": [], "src": "lab records, 2 Dec"},
+  {"date": "2 Dec", "text": "The Caliper's first layer: how often a plain ATR stop is touched, by time of day, on 30 minute gold, January to 20 November 2026: 18.9% of 19,020 stops across all hours, 8.9% at 12:00 New York, 39.1% at 07:00.", "figures": [30, 20, 2026, 18.9, 19020, 8.9, "12:00", 39.1, "07:00"], "src": "lab records, 2 Dec; the figures as published in caliper.json"},
   {"date": "1 Dec", "text": "Two more ideas thrown out by their own count. One release page passed its last check ahead of Friday, and the tool behind it waits only on its day-one list.", "figures": [], "src": "lab records, 1 Dec"},
   {"date": "30 Nov", "text": "Two ideas thrown out by their own count, and one well known habit tested and found no better than doing nothing. The idea that passed its first count on Saturday beat its simpler rivals, has been built, and is being finished for release.", "figures": [], "src": "lab records, 30 Nov"},
   {"date": "28 Nov", "text": "Two ideas in overnight. One thrown out by its own count. The other passed its first count on ten years held back, and now faces a harder test against simpler rivals before anything is built.", "figures": [], "src": "lab records, 28 Nov"},
