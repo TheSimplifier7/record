@@ -385,7 +385,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <p>You don&rsquo;t need to be the shark. Read the structure and the trend, wait for the sharks to show their hand, and swim alongside them.</p>
       <blockquote class="hm-pull"><p>&ldquo;${esc(KUNKAFA.quote)}&rdquo;</p><footer>Quoted in <a href="${KUNKAFA.url}" rel="noopener" data-x="home-remora-kunkafa">${KUNKAFA.outlet}</a>, ${KUNKAFA.date}</footer></blockquote>
     </div>
-    <figure class="hm-portrait"><img src="terrace_2026-12-01-620.webp" srcset="terrace_2026-12-01-400.webp 400w, terrace_2026-12-01-620.webp 620w" sizes="(min-width: 900px) 300px, 100vw" width="620" height="775" loading="lazy" decoding="async" alt="Bradley van Eden at a table on his terrace in Andalusia, laptop and coffee in front of him, the sea behind."></figure>
+    <figure class="hm-portrait"><img src="terrace_2026-12-02-620.webp" srcset="terrace_2026-12-02-400.webp 400w, terrace_2026-12-02-620.webp 620w" sizes="(min-width: 900px) 300px, 100vw" width="620" height="775" loading="lazy" decoding="async" alt="Bradley van Eden at a table on his terrace in Andalusia in the evening sun, laptop and coffee in front of him, the sea behind."></figure>
     </div>
   </div></div>
 </section>
