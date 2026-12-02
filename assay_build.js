@@ -29,8 +29,9 @@ const fontFace = (fam, file, w, st = "normal") => { const f = path.join(FONTS, f
 const FACES = [["Barlow", "barlow-latin-500-normal.woff2", 500], ["Barlow", "barlow-latin-600-normal.woff2", 600], ["Barlow", "barlow-latin-700-normal.woff2", 700],
   ["Barlow Condensed", "barlow-condensed-latin-700-normal.woff2", 700], ["Barlow Condensed", "barlow-condensed-latin-800-normal.woff2", 800],
   ["IBM Plex Mono", "ibm-plex-mono-latin-500-normal.woff2", 500], ["IBM Plex Mono", "ibm-plex-mono-latin-600-normal.woff2", 600]].map(a => fontFace(...a)).join("");
-const AVF = [path.join(HERE, "data/avatar_square.jpg"), path.join(HERE, "avatar_square.jpg")].find(f => fs.existsSync(f));
-if (!AVF) { console.log("avatar_square.jpg not found beside the builder; the mark is his face"); process.exit(1); }
+/* 2 Dec 2026: the mark is his terrace photograph (mark.jpg); the illustrated avatar is retired (ASSAY, 2 Dec). */
+const AVF = [path.join(HERE, "data/mark.jpg"), path.join(HERE, "mark.jpg")].find(f => fs.existsSync(f));
+if (!AVF) { console.log("mark.jpg not found beside the builder; the mark is his face"); process.exit(1); }
 const AVATAR = "data:image/jpeg;base64," + fs.readFileSync(AVF).toString("base64");
 const CSS = fs.readFileSync(path.join(HERE, "assay.css"), "utf8");
 const COUNSEL = ["This is structural analysis. It is not a recommendation to buy or sell.", "I develop and sell The Fan, the indicator these levels are read from."];

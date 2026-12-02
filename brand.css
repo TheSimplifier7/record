@@ -349,7 +349,7 @@ html body :is(main,footer,section,aside) a:not(.hs-btn):not(.hd-btn):not(.btn):h
    and the record's rosette under a pane of glass (plate.js). Glass is used only where the rosette shows through it. */
 html:root{--c-deep:#07111F;--c-hair:#1A3050;--c-line:#2A4468;--c-gold-hi:#F7D88E;--c-gold-lo:#B98A2C}
 /* the mark is his face, in the fine gold ring of the cards, beside the name set as the cards set it */
-html .hs-band .hs-brand::before{content:""!important;display:block!important;flex:none;width:28px!important;height:28px!important;margin-right:12px;border-radius:50%;background:var(--c-bg) url("avatar_square.jpg") center/cover no-repeat;box-shadow:0 0 0 1.5px var(--c-gold),0 0 0 4px var(--c-bg),0 0 0 5px var(--c-line)!important}
+html .hs-band .hs-brand::before{content:""!important;display:block!important;flex:none;width:28px!important;height:28px!important;margin-right:12px;border-radius:50%;background:var(--c-bg) url("mark.jpg") center/cover no-repeat;box-shadow:0 0 0 1.5px var(--c-gold),0 0 0 4px var(--c-bg),0 0 0 5px var(--c-line)!important}
 html .hs-band .hs-brand{font:700 15px/1 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;letter-spacing:.26em!important}
 /* one key light, upper left, and the navy deepening away from it: a tone shift inside the navy, no second hue */
 .as-lit,html .band-hero.r3{background:radial-gradient(80% 60% at 16% 6%,rgba(255,236,200,.07),transparent 62%),radial-gradient(120% 100% at 88% 108%,rgba(7,17,31,.85),transparent 58%),var(--c-bg)!important}
@@ -512,3 +512,10 @@ html .hs-menu{display:none}
 .vx-ba>div:last-child dt{color:var(--c-gold)}
 .vx-ba>div:last-child dd{color:var(--c-ink);font-weight:500}
 @media (max-width:760px){.vx-ba>div:last-child{padding-left:12px}}
+
+/* 2 Dec 2026, the design system lock (ASSAY): the navy ramp, and film grain at about 5% lightness on website fields and
+   heroes. The grain sits in the field's own background, so it is never over text; it fades out at the top edge under the
+   band, and a chart's glass frame sits over it, never a bare plot. Ivory and gold stay on navy 0 to 50. */
+:root{--navy-0:#0B1A2F;--navy-25:#1B3558;--navy-50:#4A6B94;--navy-75:#8FA7C2;--navy-100:#D6DEE8;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+html .as-field{background:linear-gradient(180deg,var(--navy-0) 0,rgba(11,26,47,0) 16%),var(--grain) 0 0/180px 180px repeat,linear-gradient(180deg,var(--navy-0) 0%,var(--navy-0) 38%,var(--navy-25) 100%)!important}
