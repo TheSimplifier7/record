@@ -34,6 +34,8 @@ const CSS = `
 /* 15 Nov 2026, HALLMARK: at 360 px the buttons' long names pushed the cards past the screen. */
 .tool{min-width:0}
 .tool .go{white-space:normal;max-width:100%;text-align:left;height:auto;padding-block:10px;min-height:44px}
+/* 2 Dec 2026: the Caliper's card leads, a shade raised over the rest. */
+.tool-cal{border-color:var(--rule-2,rgba(243,237,226,.18));background:rgba(243,237,226,.05)}
 
 .cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:22px 0 0}
 .cta .fine{margin:0}
@@ -70,6 +72,14 @@ const cards = live.map(t => `<article class="tool" id="${esc(t.key)}">
     <a class="btn quiet go" href="${require("./house_parts.js").aff(esc(t.url))}" data-tv="tools-${esc(t.key)}">Read about ${esc(t.name)} on TradingView</a>
   </article>`).join("\n  ");
 
+/* 2 Dec 2026, his plan for /caliper: the Caliper is the top card on the free tools page. It runs on this site, not on
+   TradingView, so its card says so and its button stays on the site. */
+const CALIPER = `<article class="tool tool-cal" id="caliper">
+    <h2><span class="n">On this site</span>The Caliper</h2>
+    <p>Position size for gold, silver and platinum from your account, your risk and your stop. Exact ounces for spot and CFD, and whole CME futures contracts with the rounding shown. Calculated in your browser.</p>
+    <a class="btn go" href="caliper.html">Open The Caliper</a>
+  </article>`;
+
 /* 15 Nov 2026, HALLMARK, his brief of 15 November: a route from the free tools to the paid set, and the partner block under the intro. */
 const html = P.head({ title, description, canonical: SITE + "tools.html", image: img.url, imageW: img.w, imageH: img.h, extraCss: CSS }) + `
 ${P.band("tools-page", "tools")}
@@ -78,6 +88,7 @@ ${P.hero({ eyebrow: "<span>Free and open source</span>", title: "Free tools for 
   <p class="tools-set">These are free. The Desk Suite (six tools) goes further, on the same chart. <a href="method.html#plans" data-tv="tools-set">See the Desk Suite</a></p>
   ${require("./house_parts.js").partner("tools", "h2")}
   <section class="tools" aria-label="The tools">
+  ${CALIPER}
   ${cards}
   </section>
   ${P.doors("tools-foot", { sell: true })}

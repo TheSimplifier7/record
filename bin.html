@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The bin: everything tested in the lab · The Simplifier</title>
+<meta name="description" content="Every concept, tool draft and call tested in THE SIMPLIFIER's lab, with its date and verdict. Nothing is deleted, and every entry keeps its own link.">
+<link rel="canonical" href="https://thesimplifier7.com/bin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Simplifier">
+<meta property="og:url" content="https://thesimplifier7.com/bin.html">
+<meta property="og:title" content="The bin: everything tested in the lab · The Simplifier">
+<meta property="og:description" content="Every concept, tool draft and call tested in THE SIMPLIFIER's lab, with its date and verdict. Nothing is deleted, and every entry keeps its own link.">
+<meta property="og:image" content="https://thesimplifier7.com/og-lab-v2.png?v=9f9a381e84">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Simplifier. The bin: everything tested in the lab.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TheSimplifier7">
+<meta name="twitter:title" content="The bin: everything tested in the lab · The Simplifier">
+<meta name="twitter:description" content="Every concept, tool draft and call tested in THE SIMPLIFIER's lab, with its date and verdict. Nothing is deleted, and every entry keeps its own link.">
+<meta name="twitter:image" content="https://thesimplifier7.com/og-lab-v2.png?v=9f9a381e84">
+<meta name="theme-color" content="#0B1A2E">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preload" href="barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style id="fonts">@font-face{font-family:"Barlow Fallback";font-weight:100 500;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Helvetica"),local("Roboto");size-adjust:96%;ascent-override:103%;descent-override:20.6%;line-gap-override:0%}
+@font-face{font-family:"Barlow Fallback";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold"),local("Roboto Bold");size-adjust:92%;ascent-override:108.8%;descent-override:21.8%;line-gap-override:0%}
+@font-face{font-family:"Barlow Condensed Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold"),local("Roboto Bold");size-adjust:75.3%;ascent-override:132.8%;descent-override:26.6%;line-gap-override:0%}
+@font-face{font-family:"IBM Plex Mono Fallback";src:local("Courier New"),local("CourierNewPSMT"),local("Liberation Mono"),local("Menlo");size-adjust:100%;ascent-override:102.5%;descent-override:27.5%;line-gap-override:0%}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(barlow-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(barlow-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(barlow-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(barlow-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(barlow-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(barlow-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(barlow-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(barlow-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(barlow-condensed-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(barlow-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(barlow-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(ibm-plex-mono-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(ibm-plex-mono-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(ibm-plex-mono-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:400;font-display:swap;src:url(newsreader-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:400;font-display:swap;src:url(newsreader-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(newsreader-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(newsreader-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(newsreader-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(newsreader-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<link rel="stylesheet" href="brand.css?v=b219928ada">
+<style>
+.bn-wrap{max-width:var(--c-frame);margin:0 auto;padding-inline:var(--c-gutter)}
+.bn-hero{padding:56px 0 48px!important}
+.bn-copy{max-width:46rem}
+.bn .hm-h1{max-width:none}
+.bn .hm-say{margin-top:20px;max-width:34em}
+.bn-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.bn-chips[hidden]{display:none}
+.bn-chip{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid var(--c-rule-2);border-radius:6px;background:transparent;color:var(--c-sec);font:500 15px/1 var(--c-ui);cursor:pointer}
+.bn-chip span{font:400 13px/1 var(--c-fig);color:var(--c-mut)}
+.bn-chip[aria-pressed="true"]{background:rgba(243,237,226,.1);color:var(--c-ink);border-color:rgba(243,237,226,.32)}
+.bn-chip[aria-pressed="true"] span{color:var(--c-sec)}
+.bn-chip:focus-visible{outline:2px solid var(--c-ink);outline-offset:2px}
+.bn-sec[hidden]{display:none}
+.bn-sec .hm-in>div{padding-bottom:48px!important}
+.bn-sec .hm-side{position:sticky;top:96px}
+.bn-l{margin:0;padding:0;list-style:none}
+.bn-r{display:grid;grid-template-columns:7.5rem minmax(0,1fr);column-gap:24px;padding:18px 0;border-bottom:1px solid var(--c-rule);scroll-margin-top:88px}
+.bn-r:first-child{padding-top:0}
+.bn-r:target{background:rgba(243,237,226,.04);box-shadow:-12px 0 0 rgba(243,237,226,.04),12px 0 0 rgba(243,237,226,.04)}
+.bn-d{margin:3px 0 0;font:400 13px/1.5 var(--c-fig);color:var(--c-sec);white-space:nowrap}
+.bn-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 6px}
+.bn-tag{display:inline-block;padding:3px 7px;border:1px solid var(--c-rule-2);border-radius:4px;font:400 12px/1.2 var(--c-fig);color:var(--c-sec)}
+.bn-kind{font-size:13px;line-height:1.4;color:var(--c-mut)}
+.bn-r h3{margin:0;font:500 18px/1.35 var(--c-ui);letter-spacing:0;text-transform:none;color:var(--c-ink)}
+.bn-r h3 a{color:inherit!important;text-decoration:none!important;border:0!important}
+.bn-r h3 a:hover{text-decoration:underline!important;text-decoration-color:var(--c-rule-2)!important;text-underline-offset:4px}
+.bn-r p{margin:6px 0 0;font-size:16px;line-height:1.55;color:var(--c-sec);max-width:40rem}
+.bn-r .bn-meta{margin:0 0 6px}
+.bn-figs{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px!important;color:var(--c-mut)!important}
+.bn-figs b{font:400 13px/1.5 var(--c-fig);color:var(--c-sec)}
+.bn-pre{color:var(--c-sec)}
+.bn-go{margin-top:16px}
+@media (max-width:860px){
+  .bn-hero{padding:24px 0 24px!important}
+  .bn .hm-say{margin-top:14px;font-size:17px;line-height:1.5}
+  .bn-chips{display:grid;grid-template-columns:1fr 1fr;margin-top:20px}
+  .bn-chip{justify-content:space-between;padding:0 14px}
+  .bn-sec .hm-side{position:static}
+  .bn-r{grid-template-columns:1fr;row-gap:4px;padding:16px 0}
+  .bn-d:empty{display:none}
+}</style>
+<script data-goatcounter="https://thesimplifier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="cp hs-has-bot">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="hs-band">
+  <div class="hs-wrap hs-band-in">
+    <a class="hs-brand" href="./" aria-label="The Simplifier, home">THE SIMPLIFIER</a>
+    <nav class="hs-nav" aria-label="The site">
+      <span class="hs-clock" hidden title="Gold's sessions on New York hours, as in Gold's Sessions: Asia 18:00 to 03:00, London 03:00 to 08:00, New York 08:00 to 17:00."><i aria-hidden="true"></i><span class="hs-clock-s"></span><span class="hs-clock-t"></span></span>
+      <a href="lab.html">The lab</a>
+      <a href="./#set">Desk Suite</a>
+      <a href="tools.html">Free tools</a>
+      <a href="mentorship.html">Mentorship</a>
+      <a href="https://x.com/TheSimplifier7">Lessons</a>
+    </nav>
+    <details class="hs-menu">
+      <summary>Menu</summary>
+      <nav class="hs-menu-p" aria-label="The site, menu">
+        <a href="lab.html">The lab</a>
+        <a href="./#set">Desk Suite</a>
+        <a href="tools.html">Free tools</a>
+        <a href="mentorship.html">Mentorship</a>
+        <a href="https://x.com/TheSimplifier7" rel="noopener">Lessons</a>
+      </nav>
+    </details>
+    <div class="hs-tools">
+      <a class="hs-btn hs-ghost" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="band-bin">Start 7-day free trial</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="hm bn" tabindex="-1">
+<section class="hm-hero as-field bn-hero" aria-labelledby="bn-h1">
+  <div class="bn-wrap">
+    <div class="bn-copy">
+      <h1 class="hm-h1" id="bn-h1">The bin</h1>
+      <p class="hm-say">Every concept, tool draft and call tested in the lab, with its date and verdict. Nothing is deleted, and every entry keeps its own link.</p>
+    </div>
+    <div class="bn-chips" role="group" aria-label="Show" hidden>
+      <button type="button" class="bn-chip" data-f="all" aria-pressed="true">All<span>23</span></button><button type="button" class="bn-chip" data-f="bin" aria-pressed="false">In the bin<span>18</span></button><button type="button" class="bn-chip" data-f="bench" aria-pressed="false">On the bench<span>3</span></button><button type="button" class="bn-chip" data-f="shipped" aria-pressed="false">Shipped<span>2</span></button>
+    </div>
+  </div>
+</section>
+<section class="hm-sec bn-sec" id="in-the-bin" data-f="bin" aria-labelledby="bn-bin-h">
+  <div class="hm-in"><div>
+    <div class="hm-side"><h2 id="bn-bin-h">In the bin</h2><p>Newest first, in the lab's own words.</p></div>
+    <div class="hm-main">
+      <ul class="bn-l">
+        <li class="bn-r" id="ideas-2026-11-30">
+          <p class="bn-d"><time datetime="2026-11-30">30 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Concept</span></p>
+            <h3><a href="#ideas-2026-11-30">Two more ideas</a></h3>
+            <p>Both were written down in full before the data was opened. The plain tool traders already use, with one small correction, did as well or better, so neither gets built.</p>
+            <p class="bn-figs"><span>On the <b>30 minute</b> chart</span><span>Counted on <b>2025</b></span></p>
+          </div>
+        </li>
+        <li class="bn-r" id="ideas-and-a-habit-2026-11-29">
+          <p class="bn-d"><time datetime="2026-11-29">29 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Concept</span></p>
+            <h3><a href="#ideas-and-a-habit-2026-11-29">Two more ideas, and one old habit</a></h3>
+            <p>Two ideas were written down in full before the data was opened and thrown out by their own first count. One habit traders swear by was tested on rules fixed before any data, and it did no better than leaving the stop alone. None of the three gets built.</p>
+            <p class="bn-figs"><span>On the <b>30 minute</b> chart</span></p>
+          </div>
+        </li>
+        <li class="bn-r" id="idea-2026-11-27">
+          <p class="bn-d"><time datetime="2026-11-27">27 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Concept</span></p>
+            <h3><a href="#idea-2026-11-27">One more idea</a></h3>
+            <p>Written down in full before the data was opened, then counted on gold and silver. It did not beat what traders already use, so it does not get built.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="two-ideas-2026-11-27">
+          <p class="bn-d"><time datetime="2026-11-27">27 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Concept</span></p>
+            <h3><a href="#two-ideas-2026-11-27">Two more ideas</a></h3>
+            <p>Each was written down in full before the data was opened, then set against what traders already have on their charts and against chance. Neither did better, so neither gets built.</p>
+            <p class="bn-figs"><span>On the <b>30 minute</b> chart</span></p>
+          </div>
+        </li>
+        <li class="bn-r" id="three-ideas-2026-11-27">
+          <p class="bn-d"><time datetime="2026-11-27">27 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Concept</span></p>
+            <h3><a href="#three-ideas-2026-11-27">Three more ideas</a></h3>
+            <p>Each was written down in full before the data was opened, then counted against chance on gold. None beat it.</p>
+            <p class="bn-figs"><span>On the <b>30 minute</b> chart</span></p>
+          </div>
+        </li>
+        <li class="bn-r" id="four-ideas-2026-11-26">
+          <p class="bn-d"><time datetime="2026-11-26">26 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Concept</span></p>
+            <h3><a href="#four-ideas-2026-11-26">Four ideas</a></h3>
+            <p>Each was counted against chance on gold before anything was built. None beat it.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="project-05">
+          <p class="bn-d"><time datetime="2026-11-25">25 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Concept</span></p>
+            <h3><a href="#project-05">Project 05</a></h3>
+            <p>It passed the test the lab set, then failed a harder one: it told a trader nothing the candles do not already show.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="project-02-draft-8">
+          <p class="bn-d"><time datetime="2026-11-25">25 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Tool draft</span></p>
+            <h3><a href="#project-02-draft-8">Project 02, draft 8</a></h3>
+            <p>Clean, but nobody could read it as a level. Dropped as a tool of its own.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="project-04-2026-11-25">
+          <p class="bn-d"><time datetime="2026-11-25">25 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Concept</span></p>
+            <h3><a href="#project-04-2026-11-25">Project 04</a></h3>
+            <p>It looked good on the day picked to show it, and did not hold up on a day nobody picked.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="project-02-draft-7">
+          <p class="bn-d"><time datetime="2026-11-24">24 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Tool draft</span></p>
+            <h3><a href="#project-02-draft-7">Project 02, draft 7</a></h3>
+            <p>It failed the chart, and I threw it out.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="project-01-drafts-1-to-5">
+          <p class="bn-d"><time datetime="2026-11-24">24 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Tool draft</span></p>
+            <h3><a href="#project-01-drafts-1-to-5">Project 01, drafts 1 to 5</a></h3>
+            <p>The whole engine scrapped and started again.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="slow-half-reading-the-day">
+          <p class="bn-d"><time datetime="2026-11-23">23 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Concept</span></p>
+            <h3><a href="#slow-half-reading-the-day">The slow half reading the day</a></h3>
+            <p>Gold's own candles, shuffled, scored higher.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="my-call-on-the-slow-half">
+          <p class="bn-d"><time datetime="2026-11-23">23 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">My own call</span></p>
+            <h3><a href="#my-call-on-the-slow-half">My own call on the slow half</a></h3>
+            <p>I filed it as holding. The shuffle proved me wrong, and the verdict says so.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="squeeze-before-a-bigger-move">
+          <p class="bn-d"><time datetime="2026-11-22">22 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Concept</span></p>
+            <h3><a href="#squeeze-before-a-bigger-move">The squeeze before a bigger move</a></h3>
+            <p>Gold moved less after a squeeze, not more.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="swing-highs-and-lows-pulling-price">
+          <p class="bn-d"><time datetime="2026-11-21">21 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Concept</span></p>
+            <h3><a href="#swing-highs-and-lows-pulling-price">Swing highs and lows pulling price</a></h3>
+            <p>Reached as often as any level the same distance away.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="channel-2-deviation-wall">
+          <p class="bn-d"><time datetime="2026-11-21">21 Nov 2026</time></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Concept</span></p>
+            <h3><a href="#channel-2-deviation-wall">The channel's 2 deviation wall</a></h3>
+            <p>Promised one close in twenty beyond it. Gold gave one in three.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="project-02">
+          <p class="bn-d"></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Tool</span></p>
+            <h3><a href="#project-02">Project 02</a></h3>
+            <p>Thrown out once, rebuilt clean, still not good enough to look at. Dropped as a tool of its own. The one useful part goes to Project 01 to be counted.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="project-04">
+          <p class="bn-d"></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">In the bin</span><span class="bn-kind">Tool</span></p>
+            <h3><a href="#project-04">Project 04</a></h3>
+            <p>Brought in, then thrown out by its own checks before a build.</p>
+            
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+<section class="hm-sec bn-sec" id="on-the-bench" data-f="bench" aria-labelledby="bn-bench-h">
+  <div class="hm-in"><div>
+    <div class="hm-side"><h2 id="bn-bench-h">On the bench</h2><p>Still in the lab, under codenames until they ship.</p></div>
+    <div class="hm-main">
+      <ul class="bn-l">
+        <li class="bn-r" id="project-01">
+          <p class="bn-d"></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">On the bench</span><span class="bn-kind">Through all six</span></p>
+            <h3><a href="#project-01">Project 01</a></h3>
+            <p>Through every check. Being finished for release.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="project-03">
+          <p class="bn-d"></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">On the bench</span><span class="bn-kind">Built, parked</span></p>
+            <h3><a href="#project-03">Project 03</a></h3>
+            <p>Built twice, clean both times. It adds too little beside the bar, so it waits on the shelf.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="project-06">
+          <p class="bn-d"></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">On the bench</span><span class="bn-kind">Through all six</span></p>
+            <h3><a href="#project-06">Project 06</a></h3>
+            <p>Counted before it was built, built clean, no repaint, nothing squashed. With me now, to compile and look at on my own chart.</p>
+            
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+<section class="hm-sec bn-sec" id="shipped" data-f="shipped" aria-labelledby="bn-shipped-h">
+  <div class="hm-in"><div>
+    <div class="hm-side"><h2 id="bn-shipped-h">Shipped</h2><p>Through the lab, and on TradingView.</p></div>
+    <div class="hm-main">
+      <ul class="bn-l">
+        <li class="bn-r" id="the-gate">
+          <p class="bn-d"></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">Shipped</span></p>
+            <h3><a href="#the-gate">The Gate</a></h3>
+            <p>Part of the <a href="./#set" data-tv="bin-the-gate">Desk Suite</a>.</p>
+            
+          </div>
+        </li>
+        <li class="bn-r" id="the-flow">
+          <p class="bn-d"></p>
+          <div>
+            <p class="bn-meta"><span class="bn-tag">Shipped</span></p>
+            <h3><a href="#the-flow">The Flow</a></h3>
+            <p><a href="https://www.tradingview.com/script/gLSvGcL4-The-Flow-TheSimplifier7/?aff_id=1174265" target="_blank" rel="sponsored noopener" data-tv="bin-the-flow">Open The Flow on TradingView</a></p>
+            
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+<section class="hm-sec" id="from" aria-labelledby="from-h">
+  <div class="hm-in"><div>
+    <div class="hm-side"><h2 id="from-h">Where this comes from</h2></div>
+    <div class="hm-main">
+      <p>This page is built from the lab's own records, the same ones behind the lab page. The lab shows how a tool gets made and the six checks it has to pass.</p>
+      <p class="bn-go"><a href="lab.html">Go to the lab</a></p>
+    </div>
+  </div></div>
+</section>
+<section class="hm-sec hm-last hm-mail" id="email" aria-labelledby="mail-h">
+  <div class="hm-in"><div>
+    <div class="hm-side"><h2 id="mail-h">The Sunday Desk Note</h2></div>
+    <div class="hm-main">
+      <p>One email on Sunday evening, ahead of Monday's open: open-source TradingView scripts, receipts from the Empirical Lab and a note from the desk. No macro fairy tales. No spam. Free.</p>
+      <form class="as-mail" method="POST" action="https://script.google.com/macros/s/AKfycbzBzhbQC6s4R06NSsNWj75AaSExhEO9JtZkk9KUBLyu_cusOmqfNThSORKoNNYjduOr/exec" accept-charset="UTF-8">
+        <input type="hidden" name="action" value="signup">
+        <input type="hidden" name="source_ref" value="bin" data-ref-base="bin">
+        <label class="as-mail-l" for="mail-email">Your email address</label>
+        <input id="mail-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <div class="as-mail-trap" aria-hidden="true"><label for="mail-co">Leave this empty</label><input id="mail-co" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+        <label class="as-mail-ok"><input type="checkbox" name="consent" value="yes" required><span>I agree to receive one email a week from The Simplifier and have read the <a href="privacy.html">Privacy policy</a>. I can unsubscribe from any email.</span></label>
+        <button class="hs-btn hs-ghost" type="submit">Send me the Sunday Desk Note</button>
+        <p class="as-mail-fine">A confirmation email comes first, and nothing else is sent until you confirm.</p>
+      </form>
+    </div>
+  </div></div>
+</section>
+</main>
+<script>
+(function () {
+  var chips = document.querySelectorAll(".bn-chip"), secs = document.querySelectorAll(".bn-sec[data-f]");
+  if (!chips.length) return;
+  chips[0].parentNode.hidden = false;
+  function show(f) {
+    for (var i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-f") === f ? "true" : "false");
+    for (var j = 0; j < secs.length; j++) secs[j].hidden = f !== "all" && secs[j].getAttribute("data-f") !== f;
+  }
+  for (var i = 0; i < chips.length; i++) chips[i].addEventListener("click", function () { show(this.getAttribute("data-f")); });
+  window.addEventListener("hashchange", function () { var t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.closest(".bn-sec[hidden]")) show("all"); });
+})();
+</script>
+<footer class="hs-foot"><div class="hs-wrap hs-foot-in">
+  <div class="hs-foot-id">
+    <a class="hs-brand" href="./" aria-label="The Simplifier, home">THE SIMPLIFIER</a>
+    <p>Education and charting tools only. Not investment advice. Trading involves risk and you can lose money. Past charts do not predict future prices.</p>
+    <p>TradingView links on this site are partner links. If you sign up through one and later buy a TradingView plan, TradingView pays me a commission. It costs you nothing extra.</p>
+  </div>
+  <nav aria-label="The site"><p class="hs-foot-h">The site</p><a href="lab.html">The lab</a><a href="bin.html">The bin</a><a href="caliper.html">The Caliper</a><a href="tools.html">Free tools</a><a href="https://x.com/TheSimplifier7" rel="noopener">Lessons on X</a><a href="mentorship.html">Want it taught one to one? Ask about mentorship.</a></nav>
+  <nav aria-label="The small print"><p class="hs-foot-h">The small print</p><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a><a href="aviso-legal.html">Aviso legal</a><a href="mailto:hello@thesimplifier7.com">hello@thesimplifier7.com</a><a href="https://billing.stripe.com/p/login/4gMbJ3gw91552dx4cm5kk00">Manage subscription</a></nav>
+</div></footer>
+<nav class="hs-bot" aria-label="The site, on a phone">
+  <p class="hs-buy-t">€99 a month, 7 days free</p><a class="hs-btn hs-gold hs-buy-b" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="bar-bin">Start 7-day free trial</a>
+</nav>
+<script src="house.js?v=cd586fb129" defer></script>
+<script src="svgfloor.js?v=ddba5e2fe2" defer></script>
+<script src="refcarry.js?v=4f08c7671d" defer></script>
+</body>
+</html>
