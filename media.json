@@ -1,0 +1,24 @@
+{
+ "about": "Media slots for the home page and the welcome page, 2 December 2026. A slot with an empty src stays off the page; nothing is shown in its place. Fill it, then run node make_media.js && node make_home.js && node verify_record.js. Video files are his own, his face and his voice; charts are his TradingView exports on the 30 minute floor, with TradingView's attribution visible.",
+ "hero_walkthrough": {
+  "src": "",
+  "poster": "",
+  "captions": "",
+  "length": "",
+  "label": "A walk through the Desk Suite on a live 30-minute gold chart"
+ },
+ "welcome_quickstart": {
+  "src": "",
+  "poster": "",
+  "captions": "",
+  "length": "",
+  "label": "Quick start: the Desk Suite on your chart"
+ },
+ "before_after": {
+  "before": "",
+  "after": "",
+  "date": "",
+  "timeframe": "30m",
+  "note": "Both exports from one 30-minute gold window with the price scale locked, so the candles sit in the same place: tools off, then tools on. The tools on the after image are Desk Suite tools only."
+ }
+}

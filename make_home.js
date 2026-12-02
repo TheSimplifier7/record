@@ -37,7 +37,7 @@ const X = D.X;
 const CARD = H.OG_DESK();   /* 28 Nov 2026: the site's card (make_og_cards.js); it read card_daily.jpg, the levels card */
 const TITLE = "Your chart, the desk\u2019s read · Gold, silver and platinum · The Simplifier";
 /* 28 Nov 2026, his copy polish of 11:18: six structural TradingView tools, the five core tools plus The Gate, as on og-desk-v2.png. */
-const DESC = `Gold, silver and platinum from a former London metals derivatives desk: free research in the lab, ${["no","one","two","three","four","five","six","seven"][H.SET_TOOLS.length + 1]} structural TradingView tools, 7 days free then €99 a month, and 1:1 desk mentorship by application.`;
+const DESC = `Gold, silver and platinum from a former London metals derivatives desk: free research in the lab, ${["no","one","two","three","four","five","six","seven"][H.SET_TOOLS.length]} structural TradingView tools, 7 days free then €99 a month, and 1:1 desk mentorship by application.`;
 const CW = "Why a card? So the licence carries on after day 7 without you coming back. Nothing is charged for 7 days. Cancel before day 8 from your billing page, or send me one message on X, and you pay nothing.";
 /* 15 Nov 2026, HALLMARK, his brief of 15 November (R2 reopened): the gold buttons sell the trial, and Follow on TradingView
    lives in the foot. It read: Follow on TradingView, and before that, Follow on X for the morning levels. The Paid Space line
@@ -184,6 +184,35 @@ const CSS10 = `
 .hm-micro{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--c-mut)}
 .hm-micro .hm-fig{font:500 14px var(--c-fig);color:var(--c-ink)}
 .hm-strip a{color:inherit;text-decoration:underline;text-decoration-color:var(--c-rule-2);text-underline-offset:4px}
+html .hm-strip ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px;align-items:start}
+.hm-strip li{line-height:1.45}
+.hm-asof-t{font-family:var(--c-ui)!important;font-size:14px!important}
+.hm-asof{display:block;margin-top:4px;font:400 13px/1.4 var(--c-fig);color:var(--c-mut)}
+.hm-cal{position:relative;z-index:1;padding:24px 0 8px}
+.hm-cal-row{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;padding:18px 22px!important}
+.hm-cal-row p{margin:0;font-size:16px;line-height:1.5;color:var(--c-sec);max-width:44rem}
+.hm-cal-row b{font-weight:500;color:var(--c-ink)}
+.hm-cal-row .hs-btn{flex:none;min-height:44px}
+.hm-cmp{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--c-rule);background:#0B1A2F;--x:50%}
+.hm-cmp img{display:block;width:100%;height:auto}
+.hm-cmp-off{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.hm-cmp-off img{width:100%;height:100%;object-fit:cover}
+.hm-cmp-bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--c-ink);box-shadow:0 0 0 1px rgba(11,26,47,.5)}
+.hm-cmp-l{position:absolute;bottom:12px;padding:5px 10px;border-radius:6px;background:rgba(11,26,47,.78);font:500 13px/1 var(--c-ui);color:var(--c-ink)}
+.hm-cmp-ll{left:12px}.hm-cmp-lr{right:12px}
+.hm-cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.hm-cmp input:focus-visible+*{outline:none}
+.hm-cmp:focus-within{outline:2px solid var(--c-ink);outline-offset:3px}
+.hm-cmp-cap{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--c-mut)}
+.hm-binc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hm-binc a{display:grid;gap:6px;padding:18px 20px!important;color:var(--c-sec)!important;text-decoration:none!important}
+.hm-binc a:hover span:last-child{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--c-rule-2)}
+.hm-binn{font:500 36px/1 var(--c-fig);color:var(--c-ink)}
+.hm-lab-more{margin:16px 0 0;font-size:15px;color:var(--c-sec)}
+.hm-lab-more a{color:var(--c-ink);text-decoration:underline;text-decoration-color:var(--c-rule-2);text-underline-offset:4px}
+.hm-walk video{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--c-rule);background:#0B1A2F}
+${process.env.PLATE === "1" ? ".hm-standin{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border:2px dashed #F0604A;border-radius:8px;padding:24px;text-align:center;font-size:15px;color:#F3A397}" : ""}
+@media (max-width:860px){.hm-cal-row{flex-direction:column;align-items:flex-start}.hm-cal-row .hs-btn{width:100%;justify-content:center}.hm-binc{grid-template-columns:1fr;gap:10px}.hm-binc a{grid-template-columns:auto 1fr;align-items:baseline;gap:14px}.hm-binn{font-size:28px}}
 .hm-pull{margin:28px 0 0;padding:2px 0 2px 18px;border-left:2px solid var(--c-gold)}
 .hm-pull p{margin:0;font-size:21px;line-height:1.45;font-weight:500;color:var(--c-ink)}
 .hm-pull footer{margin-top:8px;font-size:14px;color:var(--c-mut)}
@@ -282,7 +311,7 @@ html.from-x .hm-fromx{display:flex}
   .hm-shot{margin:32px calc(-1 * var(--c-gutter)) 0}
   .hm-shot img{aspect-ratio:4/5;object-fit:cover;object-position:75% 50%;border-radius:0;border-left:0;border-right:0}
   .hm-shot figcaption{padding:0 var(--c-gutter)}
-  .hm-strip ul{display:grid;grid-template-columns:1fr 1fr;font-size:14px}
+  html .hm-strip ul{grid-template-columns:1fr 1fr;font-size:14px;gap:16px 20px}
   .hm-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--c-gutter));padding:0 var(--c-gutter) 8px;scroll-padding:0 var(--c-gutter)}
   .hm-card{scroll-snap-align:start}
   .hm-card img{aspect-ratio:4/5}
@@ -332,6 +361,22 @@ const TESTIMONIALS = [];   /* real ones only, with their permission; the block s
    these words. No other name from the article goes on the site. */
 const KUNKAFA = { outlet: "Kunkafa News", date: "24 November 2026", url: "https://kunkafa.com/news/gold-gives-back-mondays-rebound",
   quote: "People don't panic out of what they own. They get sold out of what they rent." };
+/* 2 Dec 2026, his Stage 2 brief (08:33): the trust strip. Each item checked that morning.
+   The desk: ten years from 2003, his own public line ("Ten years on a London metals derivatives desk"; lab.html, since 2003).
+   Kunkafa: the 24 Nov piece by Kareem Farid embeds posts from Ole S. Hansen, Don Durrett, Oliver Gross and him; his word of
+   2 Dec puts the two names on the strip (his 1 Dec ruling kept them off). The Assay: 586 on its TradingView page, read
+   2 Dec 2026; the count carries its date and changes only here. */
+const ASSAY = { n: 586, date: "2 December 2026", url: "https://www.tradingview.com/script/2MWmSDgx-The-Assay-TheSimplifier7/" };
+/* Media slots (media.json): a slot with no src stays off the page. PLATE=1 fills stand-ins for his review only; a plate
+   build is never committed (verify_record refuses the stand-in class). */
+const MEDIA = JSON.parse(fs.readFileSync(path.join(__dirname, "media.json"), "utf8"));
+const PLATE = process.env.PLATE === "1";
+const WALK = MEDIA.hero_walkthrough, BA = MEDIA.before_after;
+const BAON = !!(BA.before && BA.after && BA.date) || PLATE;
+/* The lab band reads bin.json, the lab's own file, with its own labels: In the bin, On the bench, Shipped. */
+const BINJ = JSON.parse(fs.readFileSync(path.join(__dirname, "bin.json"), "utf8"));
+const BINL = Object.fromEntries(BINJ.filters.map(f => [f.key, f.label]));
+const BINC = k => BINJ.entries.filter(e => e.filter === k).length;
 const FAQ10 = [
   ["Will I be surprised by a charge on day 8?", "No. Before you start, the trial box shows the date of the first charge. Cancel before that date from the billing link at the foot of every page, or with one message to me on X, and nothing is charged."],
   ["Do I need TradingView?", "Yes, your own TradingView account. The tools go on your username within the hour. TradingView's free plan shows two indicators on a chart at a time; its paid plans show more."],
@@ -362,17 +407,57 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <p class="hm-acts">${BTN("hero")}<a class="hm-alt" href="#mentorship" data-x="home-hero-mentorship">Apply for 1:1 mentorship</a></p>
       <p class="hm-micro"><b class="hm-fig">€0</b> today. <b class="hm-fig">€99</b> a month from day 8, VAT included. Cancel before day 8 and pay nothing.</p>
     </div>
-    <figure class="hm-shot gl" data-plate data-seal="${SEAL}">
+    ${WALK.src ? `<figure class="hm-shot hm-walk gl">
+      <video controls preload="none" playsinline poster="${esc(WALK.poster)}" width="1280" height="720"><source src="${esc(WALK.src)}" type="video/mp4">${WALK.captions ? `<track kind="captions" src="${esc(WALK.captions)}" srclang="en" label="English" default>` : ""}</video>
+      <figcaption>${esc(WALK.label)}${WALK.length ? ", " + esc(WALK.length) : ""}. His own chart and voice.</figcaption>
+    </figure>` : PLATE ? `<figure class="hm-shot hm-walk gl plate-stand"><div class="hm-standin"><span>Stand-in: your 60 to 90 second walkthrough, his face and voice, a live 30-minute gold chart</span></div><figcaption>${esc(WALK.label)}. His own chart and voice.</figcaption></figure>` : `<figure class="hm-shot gl" data-plate data-seal="${SEAL}">
       <img src="${HERO.img}-1200.webp" srcset="${HERO.img}-640.webp 640w, ${HERO.img}-1200.webp 1200w" sizes="(min-width: 900px) 520px, 100vw" width="1200" height="${HERO.h}" alt="Bradley's gold chart on TradingView, ${esc(HERO.cap.replace(/^Gold, /, ""))}" decoding="async" fetchpriority="high">
       <figcaption>${esc(HERO.cap.replace(/^Gold, [^,]*, /, ""))}. Past chart, not a live trade. Chart by TradingView.</figcaption>
-    </figure>
+    </figure>`}
   </div>
 </section>
 
 <section class="hm-strip" aria-label="Who and how">
   <div class="hm-in"><ul>
-    <li>Since 2003</li><li>London metals derivatives desk</li><li><a href="${KUNKAFA.url}" rel="noopener" data-x="home-strip-kunkafa">Quoted in ${KUNKAFA.outlet}, ${KUNKAFA.date}</a></li><li>On your TradingView chart within the hour</li>
+    <li>London metals derivatives desk<span class="hm-asof">2003 to 2013</span></li><li><a href="${KUNKAFA.url}" rel="noopener" data-x="home-strip-kunkafa">Quoted in ${KUNKAFA.outlet} alongside Ole S. Hansen and Don Durrett</a><span class="hm-asof">${KUNKAFA.date}</span></li><li><a href="${H.aff(ASSAY.url)}" ${H.OUT} data-tv="home-strip-assay">${ASSAY.n} TradingView boosts on The Assay</a><span class="hm-asof">${ASSAY.date}</span></li><li>On your TradingView chart within the hour<span class="hm-asof hm-asof-t">or by 09:00 Madrid overnight</span></li>
   </ul></div>
+</section>
+
+<section class="hm-cal" aria-label="The Caliper">
+  <div class="hm-in"><div class="hm-cal-row gl">
+    <p><b>Free on this site: The Caliper.</b> Position size for gold, silver and platinum from your account, your risk and your stop, with the rounding shown.</p>
+    <a class="hs-btn hs-ghost" href="caliper.html" data-x="home-caliper">Open The Caliper</a>
+  </div></div>
+</section>
+${BAON ? `
+<section class="hm-sec" id="moment" aria-labelledby="moment-h">
+  <div class="hm-in"><div>
+    <div class="hm-side"><h2 id="moment-h">Same chart. Same thirty minutes.</h2><p>Drag the line. On the left, gold as anyone sees it. On the right, the same window with the Desk Suite on it.</p></div>
+    <div class="hm-main">
+      <div class="hm-cmp${PLATE && !BA.before ? " plate-stand" : ""}" data-cmp>
+        <img class="hm-cmp-on" src="${PLATE && !BA.after ? "PLATE_AFTER" : esc(BA.after)}" alt="Gold, 30 minute, with the Desk Suite on the chart${BA.date ? ", " + esc(BA.date) : ""}" width="1280" height="700" loading="lazy" decoding="async">
+        <div class="hm-cmp-off"><img src="${PLATE && !BA.before ? "PLATE_BEFORE" : esc(BA.before)}" alt="The same gold 30 minute window with no tools on it" width="1280" height="700" loading="lazy" decoding="async"></div>
+        <span class="hm-cmp-bar" aria-hidden="true"></span>
+        <span class="hm-cmp-l hm-cmp-ll">Your chart</span><span class="hm-cmp-l hm-cmp-lr">The desk&rsquo;s read</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the chart without and with the Desk Suite">
+      </div>
+      <p class="hm-cmp-cap">Gold, 30 minute${BA.date ? ", " + esc(BA.date) : ""}. Past chart, not a live trade. Charts by TradingView.</p>
+    </div>
+  </div></div>
+</section>` : ""}
+
+<section class="hm-sec" id="lab" aria-labelledby="lab-h">
+  <div class="hm-in"><div>
+    <div class="hm-side"><h2 id="lab-h">Tested on gold. The misses stay public.</h2><p>Every idea goes through the lab before it reaches a chart. Most die there, and the bin is on the page for anyone to read.</p></div>
+    <div class="hm-main">
+      <div class="hm-binc">
+        <a class="gl" href="bin.html#in-the-bin" data-x="home-lab-bin"><span class="hm-binn">${BINC("bin")}</span><span>${esc(BINL.bin)}</span></a>
+        <a class="gl" href="bin.html#on-the-bench" data-x="home-lab-bench"><span class="hm-binn">${BINC("bench")}</span><span>${esc(BINL.bench)}</span></a>
+        <a class="gl" href="bin.html#shipped" data-x="home-lab-shipped"><span class="hm-binn">${BINC("shipped")}</span><span>${esc(BINL.shipped)}</span></a>
+      </div>
+      <p class="hm-lab-more">The lab&rsquo;s bin, ${esc(BINJ.as_of)}. <a href="bin.html" data-x="home-lab-all">Read every entry</a> or <a href="lab.html" data-x="home-lab-lab">see how a tool gets made</a>.</p>
+    </div>
+  </div></div>
 </section>
 
 <section class="hm-sec gl-stage as-field" id="remora" aria-labelledby="remora-h">
@@ -524,7 +609,8 @@ ${TESTIMONIALS.length ? `
   </div></div>
 </section>
 
-<script src="plate.js?v=${H.vOf("plate.js")}" defer></script>
+<script src="plate.js?v=${H.vOf("plate.js")}" defer></script>${BAON ? `
+<script>(function(){var c=document.querySelector("[data-cmp]");if(!c)return;var r=c.querySelector("input");function set(){c.style.setProperty("--x",r.value+"%")}r.addEventListener("input",set);set();})();</script>` : ""}
 <script>(function(){try{var m=/[?&]ref=(x-bio|x-pin|x-post|x-reply|x-0800)(?:&|$)/.exec(location.search);if(m)document.documentElement.classList.add("from-x")}catch(e){}})();</script>
 </main>`;
 
