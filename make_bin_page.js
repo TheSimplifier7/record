@@ -12,8 +12,9 @@
    its anchor (bin_slugs.lock: never renamed, never removed), so a link to
    bin.html#<slug> works for good. Optional figures print only where the entry
    carries them. The 30 minute floor holds: a timeframe under 30 minutes stops
-   the build, unless the lab marks the entry as counted before the floor
-   (pre_floor: true), and then no timeframe is printed, only that label.
+   the build. An entry the lab counted before the floor carries its floor_note
+   ("Counted before the 30 minute floor (no current verdict)"), printed as the
+   lab wrote it, and never a timeframe.
 
    BRAND LAW. No em dashes, hashtags, exclamation marks, emoji, forecasting.
    ========================================================================= */
@@ -28,7 +29,6 @@ const esc = H.esc;
 const B = JSON.parse(fs.readFileSync(path.join(HERE, "bin.json"), "utf8"));
 const FL = Object.fromEntries(B.filters.map(f => [f.key, f.label]));
 for (const k of ["all", "bin", "bench", "shipped"]) if (!FL[k]) throw new Error("bin.json: no label for the filter " + k + ". No page written.");
-const PRE_FLOOR = "Counted before the 30 minute floor (no current verdict)";
 const KIND = { concept: "Concept", draft: "Tool draft", call: "My own call" };
 const MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
 const YEAR = (String(B.as_of || "").match(/\b(20\d\d)\b/) || [])[1];
@@ -48,7 +48,7 @@ for (const e of B.entries) {
   if (seen.has(e.slug)) throw new Error("bin.json: the slug " + e.slug + " is used twice. No page written.");
   seen.add(e.slug);
   if (!FL[e.filter] || e.filter === "all") throw new Error("bin.json: " + e.slug + " has no filter of its own. No page written.");
-  if (e.timeframe !== undefined && !e.pre_floor) {
+  if (e.timeframe !== undefined && !e.floor_note) {
     const min = V.minutes(e.timeframe);
     if (!(min >= 30)) throw new Error("bin.json: " + e.slug + " has a timeframe under 30 minutes, or one that does not read (" + e.timeframe + "). The floor holds. No page written.");
   }
@@ -56,7 +56,7 @@ for (const e of B.entries) {
 
 const figs = e => {
   const out = [];
-  if (e.pre_floor) out.push(`<span class="bn-pre">${PRE_FLOOR}</span>`);
+  if (e.floor_note) out.push(`<span class="bn-pre">${esc(e.floor_note)}</span>`);
   else if (e.timeframe !== undefined) out.push(`<span>On the <b>${esc(tfWords(e.timeframe))}</b> chart</span>`);
   if (e.date_span) out.push(`<span>Counted on <b>${esc(e.date_span)}</b></span>`);
   if (e.sample_size !== undefined) out.push(`<span>Sample <b>${esc(Number(e.sample_size).toLocaleString("en-US"))}${e.sample_unit ? " " + esc(e.sample_unit) : ""}</b></span>`);
@@ -89,7 +89,7 @@ const of = k => B.entries.map((e, i) => ({ e, i, w: when(e.date) })).filter(x =>
 const GROUPS = [
   { k: "bin", side: "Newest first, in the lab's own words." },
   { k: "bench", side: "Still in the lab, under codenames until they ship." },
-  { k: "shipped", side: "Through the lab, and on TradingView." }
+  { k: "shipped", side: "Out of the lab and on TradingView." }
 ];
 const counts = { all: B.entries.length };
 for (const g of GROUPS) counts[g.k] = of(g.k).length;
@@ -202,4 +202,4 @@ const text = html.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, 
 if (/—|–|<!--|!\s|NaN|undefined|#[A-Za-z]{2,}\b(?![^<]*>)/.test(text)) { console.error("bin.html has an em dash, an en dash, an exclamation, a hashtag, an HTML comment or a broken value"); process.exit(1); }
 if (/<s>|line-through/.test(html)) { console.error("bin.html strikes a headline through; his ruling of 2 Dec 2026 says no"); process.exit(1); }
 fs.writeFileSync(path.join(HERE, "bin.html"), html);
-console.log("bin.html written: " + counts.all + " entries, " + GROUPS.map(g => FL[g.k] + " " + counts[g.k]).join(", ") + (B.entries.some(e => e.pre_floor) ? ", " + B.entries.filter(e => e.pre_floor).length + " counted before the floor" : "") + ".");
+console.log("bin.html written: " + counts.all + " entries, " + GROUPS.map(g => FL[g.k] + " " + counts[g.k]).join(", ") + (B.entries.some(e => e.floor_note) ? ", " + B.entries.filter(e => e.floor_note).length + " counted before the floor" : "") + ".");

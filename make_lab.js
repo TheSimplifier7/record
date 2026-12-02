@@ -69,13 +69,12 @@ const F = id => { if (!LAB[id]) throw new Error("lab.json has no card " + id); r
    Their verdicts stay in the hero's counted list; every card's words, figures and charts stay in CARDS below and in
    lab.json, still checked on every build, so a card can come back with one line. Nothing is deleted. */
 const DESKF = JSON.parse(fs.readFileSync(path.join(HERE, "lab_desk.json"), "utf8"));
-/* 27 Nov 2026, 10:18, his word: a shipped tool's TradingView link goes in lab_desk.json ("url"); with it, the tool reads
-   Live on TradingView, linked, everywhere on the page. Without it, it reads as the desk file says. */
-for (const x of DESKF.shipped) if (x.url) x.state = "Live on TradingView";
+/* 27 Nov 2026, 10:18, his word: a shipped tool's TradingView link goes in lab_desk.json ("url"); with it, the tool is
+   linked everywhere on the page. 2 Dec 2026, his call: one set of words on this page and on /bin, All, In the bin,
+   On the bench, Shipped, so a shipped tool reads Shipped. */
+for (const x of DESKF.shipped) x.state = "Shipped";
 const FLOW = DESKF.shipped.find(x => x.name === "The Flow") || {};
-/* 2 Dec 2026, his word (04:13): one set of labels on /bin and the lab, All, In the bin, On the bench, Shipped; "Made it
-   through" and "Live on TradingView" as labels are gone. The Flow's link reads Open on TradingView. */
-const FLOW_TAG = FLOW.url ? `Free. <a href="${H.aff(FLOW.url)}" ${H.OUT} data-tv="lab-flow-tv">Open on TradingView</a>.` : "Free. " + esc(FLOW.state || "Coming to TradingView") + ".";
+const FLOW_TAG = FLOW.url ? `Free. <a href="${H.aff(FLOW.url)}" ${H.OUT} data-tv="lab-flow-tv">Shipped on TradingView</a>.` : "Free. " + esc(FLOW.state || "Coming to TradingView") + ".";
 for (const [part, list] of [["bench", DESKF.bench], ["bin", DESKF.bin], ["log", DESKF.log]]) {
   for (const e of list) {
     const words = [e.text, e.what, e.why].filter(Boolean).join(" ");
@@ -418,6 +417,7 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
 .lb-binl{border-top:1px solid var(--c-rule)}
 .lb-binl li{padding:12px 0;border-bottom:1px solid var(--c-rule)}
 .lb-bw{display:flex;justify-content:space-between;gap:16px;color:var(--c-ink)!important}
+/* 2 Dec 2026, his word (04:13): no strikethrough across the bin's headlines; each links to its entry on /bin. */
 .lb-bw a,.lb-bw b{font-weight:500;color:var(--c-ink)!important;text-decoration:none!important;border:0!important}
 .lb-bw a:hover{text-decoration:underline!important;text-decoration-color:var(--c-rule-2)!important;text-underline-offset:4px}
 .lb-more,.lb-cal{margin-top:16px!important}
@@ -488,7 +488,7 @@ const MAIN = `<main id="main" class="hm lb" tabindex="-1">
 
 <section class="hm-sec gl-stage" id="now" aria-labelledby="now-h">
   <div class="hm-in"><div>
-    <div class="hm-side"><h2 id="now-h">In the lab right now</h2><p>What is on the bench and how far each one has got. No dates promised. A lit mark is a check passed. As of ${esc(DESKF.as_of)}.</p></div>
+    <div class="hm-side"><h2 id="now-h">On the bench</h2><p>What is on the bench and how far each one has got. No dates promised. A lit mark is a check passed. As of ${esc(DESKF.as_of)}.</p></div>
     <div class="hm-main">
       <div class="lb-now">
         ${DESKF.bench.map(b => { const n = b.passed.filter(Boolean).length; return `<div class="lb-nw gl"><div class="lb-nwh"><h3>${esc(b.name)}</h3><p class="lb-st">${esc(b.state)}</p></div>
@@ -554,11 +554,11 @@ const MAIN = `<main id="main" class="hm lb" tabindex="-1">
 
 <section class="hm-sec" id="shipped" aria-labelledby="shipped-h">
   <div class="hm-in"><div>
-    <div class="hm-side"><h2 id="shipped-h">Shipped</h2><p>Through the lab, and on TradingView.</p></div>
+    <div class="hm-side"><h2 id="shipped-h">Shipped</h2><p>Out of the lab and on TradingView.</p></div>
     <div class="hm-main">
       <div class="lb-tools">
         <div class="lb-red"><h3>The Flow</h3><p class="lb-tag">${FLOW_TAG}</p><p>Which way gold has been running, and how hard, as a river on your chart. It describes; it does not predict.</p></div>
-        <div class="lb-ivory"><h3>The Gate</h3><p class="lb-tag">Paid. On TradingView, and <a href="method.html#plans">in the Desk Suite</a>.</p><p>Every bigger clock over your chart in one strip, and the line they agree on.</p></div>
+        <div class="lb-ivory"><h3>The Gate</h3><p class="lb-tag">Paid. Shipped on TradingView, and <a href="method.html#plans">in the Desk Suite</a>.</p><p>Every bigger clock over your chart in one strip, and the line they agree on.</p></div>
       </div>
       <p class="lb-s lb-cal">Free on this site: <a href="caliper.html">The Caliper</a>, position size for gold, silver and platinum from your account, your risk and your stop, with the rounding shown.</p>
       <p class="hm-free" style="margin-top:28px">Not ready? Take the <a href="tools.html">free tools</a> and keep reading the <a href="${H.LESSONS}" rel="noopener" data-x="lab-free-lessons">lessons on X</a>.</p>

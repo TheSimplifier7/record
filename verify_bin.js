@@ -22,6 +22,11 @@
      7. A caliper layer shows only once it is published: a published layer carries the date it went on lab.html,
         no later than today in Madrid, and that slot and date go into the lock and stay there.
      8. Brand law on every public word in bin.json and caliper.json: no em dash, exclamation mark, hashtag or emoji.
+     9. No internal reference in lab_desk.json, bin.json or caliper.json: nothing shaped like the lab's own card
+        numbers. The lab runs its fuller leak check outside this repo before every upload.
+    10. Entries counted before the 30 minute floor carry the one label for it and no timeframe. From 3 Dec 2026 a new
+        bin entry is one idea, its headline naming the habit tested (his call of 2 Dec).
+    11. A caliper layer's rows, when it has any, each carry the time, the share, the count behind it and its interval.
 
    BRAND LAW. No em dashes, hashtags, exclamation marks, emoji, forecasting. */
 "use strict";
@@ -38,6 +43,9 @@ const FILTERS = [
   { key: "shipped", label: "Shipped" },
 ];
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const PRE_FLOOR = "Counted before the 30 minute floor (no current verdict)";
+const GROUPED_UNTIL = "2026-12-02";
+const CARD_ID = /\b[A-Z]{1,4}-\d{2,4}[a-z]?\b|\bP-WEB-\d+\b/;
 const UNIT = { m: 1, h: 60, D: 1440, W: 10080, M: 43200 };
 const FLOOR_MIN = 30;
 const BAD = [
@@ -59,11 +67,12 @@ function draw(desk) {
     for (const k of ["sample_size", "sample_unit", "date_span", "timeframe"]) if (c[k] !== undefined && c[k] !== null && c[k] !== "") x[k] = c[k];
     return x;
   };
-  for (const e of desk.shipped || []) out.push(counted(e, { slug: e.slug, filter: "shipped", name: e.name, state: e.url ? "Live on TradingView" : e.state, ...(e.url ? { url: e.url } : {}) }));
+  const floor = (e, x) => (e.pre_floor ? { ...x, floor_note: PRE_FLOOR } : x);
+  for (const e of desk.shipped || []) out.push(counted(e, { slug: e.slug, filter: "shipped", name: e.name, state: e.state, ...(e.url ? { url: e.url } : {}) }));
   for (const e of desk.bench || []) out.push(counted(e, { slug: e.slug, filter: e.state === "In the bin" ? "bin" : "bench", name: e.name, state: e.state, text: e.text }));
-  for (const e of desk.bin || []) out.push(counted(e, { slug: e.slug, filter: "bin", name: e.what, kind: e.kind, text: e.why, date: e.date }));
+  for (const e of desk.bin || []) out.push(counted(e, floor(e, { slug: e.slug, filter: "bin", name: e.what, kind: e.kind, text: e.why, date: e.date })));
   return {
-    about: "The public data for /bin, written by make_bin.js from lab_desk.json. Every slug is permanent: never renamed, never removed. Optional figures appear only where the lab's records verify them. Nothing under a 30 minute chart.",
+    about: "The public data for /bin, written by make_bin.js from lab_desk.json. Every slug is permanent: never renamed, never removed. Optional figures appear only where the lab's records verify them. Nothing under a 30 minute chart; an entry counted before that floor says so and carries no verdict.",
     as_of: desk.as_of,
     filters: FILTERS,
     entries: out,
@@ -151,9 +160,36 @@ function run() {
   walk(bin, "bin.json"); walk(cal, "caliper.json");
   check(words.length === 0, "brand law: no em dash, exclamation mark, hashtag or emoji" + (words.length ? ": " + words.join("; ") : ""));
 
+  /* 9 */
+  const ids = [];
+  const scan = (o, where) => {
+    if (typeof o === "string") { if (CARD_ID.test(o)) ids.push(where + " (" + o.match(CARD_ID)[0] + ")"); }
+    else if (Array.isArray(o)) o.forEach((x, i) => scan(x, where + "[" + i + "]"));
+    else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) scan(v, where + "." + k);
+  };
+  scan(desk, "lab_desk.json"); scan(bin, "bin.json"); scan(cal, "caliper.json");
+  check(ids.length === 0, "no internal card numbers in the public files" + (ids.length ? ": " + ids.join("; ") : ""));
+
+  /* 10 */
+  const fl = [];
+  for (const e of bin.entries) {
+    if (e.floor_note !== undefined && e.floor_note !== PRE_FLOOR) fl.push(e.slug + " floor_note must read: " + PRE_FLOOR);
+    if (e.floor_note !== undefined && e.timeframe !== undefined) fl.push(e.slug + " is counted before the floor and carries a timeframe");
+    const since = ((lock.bin || {})[e.slug] || {}).since || "";
+    if (e.filter === "bin" && e.kind !== "draft" && since > GROUPED_UNTIL && (/\bideas\b/i.test(e.name) || /^(two|three|four|five|six|more)\b/i.test(e.name))) fl.push(e.slug + " groups ideas: one idea per entry, its headline naming the habit tested");
+  }
+  check(fl.length === 0, "pre-floor labels hold and new entries stand alone (" + bin.entries.filter(e => e.floor_note).length + " counted before the floor)" + (fl.length ? ": " + fl.join("; ") : ""));
+
+  /* 11 */
+  const rw = [];
+  for (const l of layers) for (const r of l.rows || []) {
+    if (!(typeof r.time_ny === "string" && /^\d{2}:\d{2}$/.test(r.time_ny) && typeof r.pct === "number" && Number.isInteger(r.n) && r.n > 0 && typeof r.ci_low === "number" && typeof r.ci_high === "number" && r.ci_low <= r.pct && r.pct <= r.ci_high)) rw.push(l.slot + " " + JSON.stringify(r));
+  }
+  check(rw.length === 0, "every caliper row carries its time, share, count and interval" + (rw.length ? ": " + rw.join("; ") : ""));
+
   console.log(fails.length ? "\n" + fails.length + " check" + (fails.length === 1 ? "" : "s") + " failed. Nothing uploads until it holds." : "\nThe bin and the caliper verify.");
   return fails.length === 0;
 }
 
-module.exports = { draw, run, todayMadrid, minutes, sha, FILTERS };
+module.exports = { draw, run, todayMadrid, minutes, sha, FILTERS, PRE_FLOOR };
 if (require.main === module) process.exit(run() ? 0 : 1);

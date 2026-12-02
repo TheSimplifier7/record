@@ -2,20 +2,20 @@
  "about": "The public data for /caliper. One layer a question, each named for what it holds. A layer shows on /caliper only once it is published on lab.html, with that date in published; until then the page leaves it out. Every figure comes from the lab's counts on the desk's broker feed, named in src. Nothing under a 30 minute chart. verify_bin.js checks this file.",
  "layers": [
   {
-   "slot": "session-touch-rates",
+   "slot": "time-of-day-touch-rates",
    "name": "How often a plain ATR stop is touched, by time of day",
-   "published": null,
+   "published": "2026-12-02",
    "market": "Gold",
    "timeframe": "30m",
    "date_span": "Jan 2026 to 20 Nov 2026",
    "sample_size": 19020,
    "sample_unit": "stops",
-   "measure": "A stop at one fixed multiple of the 14-candle ATR from each closed 30 minute candle, under the close for a long and over it for a short, set on 2025 so that one stop in five was touched within four hours. Counted on 2026: the share touched within four hours, by the New York time of the candle.",
+   "measure": "A stop one fixed multiple of the 14-candle ATR away from each closed 30 minute candle, under the close for a long and over it for a short. The multiple was fixed on 2025 and left alone for 2026. Counted on 2026: the share of stops touched within four hours, by the New York time of the candle.",
    "all_hours_pct": 18.9,
    "lowest": { "time_ny": "12:00", "pct": 8.9 },
    "highest": { "time_ny": "07:00", "pct": 39.1 },
    "rows": [],
-   "src": "lab records (QUANT_CARDS D-114 and D-118, runs ZNHB and QRWM, 26 Nov 2026)"
+   "src": "lab records, 26 Nov 2026"
   }
  ]
 }
