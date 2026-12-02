@@ -22,7 +22,7 @@ const path = require("path");
 const HERE = __dirname;
 const H = require("./house_parts.js");
 
-const SUITE_N = H.SET_TOOLS.length + 1;   /* the core tools plus The Gate, joining the suite (make_home.js JOINING) */
+const SUITE_N = H.SET_TOOLS.length;   /* 2 Dec 2026: The Gate is in SET_TOOLS since 1 Dec, so the count is SET_TOOLS alone (it read length + 1, which made seven) */
 const NUMW = ["", "", "", "", "", "", "Six", "Seven", "Eight"];
 const STRIP = `Open-source lab <i>&middot;</i> The Desk Suite, ${NUMW[SUITE_N] ? NUMW[SUITE_N].toLowerCase() : SUITE_N} tools <i>&middot;</i> 1:1 mentorship`;
 

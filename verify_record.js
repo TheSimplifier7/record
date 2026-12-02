@@ -816,6 +816,11 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
   if (!/The small print[^<]*<a href="terms.html">Terms<\/a>[\s\S]{0,120}href="aviso-legal.html"/.test(fs.readFileSync(path.join(__dirname, "record.html"), "utf8"))) probs.push("record.html: the small print does not link the Aviso legal");
   check(probs.length === 0, "the Aviso legal carries the owner, tax number, address and email, is kept out of search, and is one tap from every page; the tax number and the street are on no other page but the Terms' withdrawal form (16 Nov 2026)" + (probs.length ? "\n          " + probs.join("\n          ") : ""));
 }
+{
+  /* 2 Dec 2026: a plate build (PLATE=1) draws stand-ins for his review; none may ever reach a committed page. */
+  const stand = fs.readdirSync(HERE).filter(f => f.endsWith(".html")).filter(f => /plate-stand|PLATE_(?:BEFORE|AFTER)|Stand-in:/.test(rd(f)));
+  check(stand.length === 0, "no plate stand-in is on any page (a PLATE=1 build is for review only)" + (stand.length ? ": " + stand.join(", ") : ""));
+}
 
 console.log(fails.length ? `\n${fails.length} CHECK(S) FAILED. Do not upload.` : "\nThe record verifies. Safe to upload.");
 process.exit(fails.length ? 1 : 0);

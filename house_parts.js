@@ -33,12 +33,11 @@ const aff = u => {
 const TV = aff("https://www.tradingview.com/u/TheSimplifier7/#published-scripts");
 
 /* 15 Nov 2026, HALLMARK, his brief of 15 November. The doors to TradingView, used exactly as given.
-   PARTNER is the free account through his partner link; BLACK_FRIDAY replaces it from 23 Nov 09:00 to 2 Dec 08:59 Madrid
-   (house.js makes the swap in the reader's browser; without scripts the account link stays). SPACE is his Paid Space,
+   PARTNER is the free account through his partner link. (TradingView's Black Friday sale link ran in its place from
+   23 Nov 09:00 to 2 Dec 08:59 Madrid; the window has closed and the swap is gone, 2 Dec 2026.) SPACE is his Paid Space,
    in review: SPACE_LIVE stays false until he says TradingView has approved it. While false, no page carries the link.
    To turn it on: set SPACE_LIVE to true, then run make_home.js, make_daily.js and make_chrome.js, and the verifiers. */
 const PARTNER = "https://www.tradingview.com/?aff_id=1174265";
-const BLACK_FRIDAY = "https://www.tradingview.com/black-friday/?aff_id=1174265";
 const SPACE = "https://www.tradingview.com/scripts/marketplace/TheSimplifier7/?aff_id=1174265";
 const SPACE_LIVE = false;
 const OUT = 'target="_blank" rel="sponsored noopener"';
@@ -216,8 +215,8 @@ function proof(R) {
 function partner(id, tag = "h2") {
   return `<aside class="as-partner" data-partner="${esc(id)}" aria-labelledby="pb-${esc(id)}">
   <${tag} class="as-partner-h" id="pb-${esc(id)}">New to TradingView?</${tag}>
-  <p>The Desk Suite, and every free tool I publish, run on TradingView. If you do not have an account yet, open one through my link. The Basic plan is free.<span data-bf-off> TradingView says that once you buy your first paid plan through a partner link, you get $15 off your next one.</span></p>
-  <a class="hs-btn hs-ghost" href="${PARTNER}" ${OUT} data-tv="partner-block" data-bf-href="${BLACK_FRIDAY}" data-bf-text="TradingView's Black Friday sale">Open a free TradingView account</a>
+  <p>The Desk Suite, and every free tool I publish, run on TradingView. If you do not have an account yet, open one through my link. The Basic plan is free.<span> TradingView says that once you buy your first paid plan through a partner link, you get $15 off your next one.</span></p>
+  <a class="hs-btn hs-ghost" href="${PARTNER}" ${OUT} data-tv="partner-block">Open a free TradingView account</a>
   <p class="as-partner-d">Partner link. If you sign up through it and later buy a TradingView plan, TradingView pays me a commission. It costs you nothing extra.</p>
 </aside>`;
 }
@@ -289,7 +288,9 @@ const VOICES = [
   /* 27 Nov 2026, 17:27, his word: David's words approved verbatim, slot 2 beside Jim for his years as a portfolio manager at
      a large multinational bank. Word for word; at 17:29 his OK came for two fixes: used to find, showed me how to capitalize. The front page runs his first two paragraphs whole and
      points to the full text on mentorship.html, where all three run. */
-  { who: "David, Luxembourg", what: "Mentorship client",
+  /* 2 Dec 2026, 08:57, his word: David's label cleared, from his own approved first line ("I worked as a portfolio
+     manager for a large multinational bank"). */
+  { who: "David, Luxembourg", what: "Former bank portfolio manager, mentorship client",
     paras: [
       "I worked as a portfolio manager for a large multinational bank. I only saw the market going up and used to find weird and wonderful ways to convince myself that this was a buying opportunity. From so many years working and seeing the market this way it came as a complete paradigm shift when Bradley showed me how to capitalize from the market in both directions and there are sharks making money from either side of the trade. It took a while for me to kick these well trodden habits but he helped me open my eyes.",
       "He showed me to be fluid, to take myself out of the equation and to see how price is interacting with the key levels and mean lines. He showed me to view the market with perspective, where is it coming from and to where it will deliver.",
@@ -426,4 +427,4 @@ ol.house li.here{background:linear-gradient(90deg,var(--hs-here),transparent)}
 `;
 const stoneStyle = () => `<style id="hs-stone">${STONE_CSS}</style>`;
 
-module.exports = { OG_DESK, OG_LAB, ANNUAL, VOICES, VOICE_FINE, voices, menu, LESSONS, BUY, RISK, SET_TOOLS, aff, AFF, SET_CHECKOUT, MAIL_ENDPOINT, signup, PARTNER_LINE, PARTNER, BLACK_FRIDAY, SPACE, SPACE_LIVE, OUT, BOTH, SET_TERMS, proof, partner, plans, BILLING, recordSeal, leanHead, fanFoot, TV, esc, vOf, FONTS, THEME_JS, headTags, earlyTags, strip, band, hero, bot, tail, top, STONE_CSS, stoneStyle, NAV };
+module.exports = { OG_DESK, OG_LAB, ANNUAL, VOICES, VOICE_FINE, voices, menu, LESSONS, BUY, RISK, SET_TOOLS, aff, AFF, SET_CHECKOUT, MAIL_ENDPOINT, signup, PARTNER_LINE, PARTNER, SPACE, SPACE_LIVE, OUT, BOTH, SET_TERMS, proof, partner, plans, BILLING, recordSeal, leanHead, fanFoot, TV, esc, vOf, FONTS, THEME_JS, headTags, earlyTags, strip, band, hero, bot, tail, top, STONE_CSS, stoneStyle, NAV };
