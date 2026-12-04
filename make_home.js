@@ -410,13 +410,8 @@ const BINC = k => BINJ.entries.filter(e => e.filter === k).length;
 /* 4 Dec 2026, 22:06: The Fan's Reads line is his rule, not a prediction, in his words.
    4 Dec 2026, 21:59: the One Job lines on the Desk Suite cards. The Fan, The Hinge, The Gate and The Ratchet are his
    words from his one-page Mechanical Playbook. 22:20: The Keel and The Method left the suite. */
-const ONE_JOB = {
-  "The Fan": ["Maps the market's skeleton and primary trend bias.", "Above The Fan, my primary bias is long. Below it, short. Counter-trend moves back to The Fan only open once intermediate structure breaks.", "Price reclaims and closes on the opposite side of The Fan."],
-  "The Hinge": ["Confirms structural swings and marks Market Structure Shifts (MSS).", "The confirmation box counts bars to verify whether a swing low or swing high is real. A break in the direction of the shift confirms the swing. A break through the opposite side voids it.", "Price closes back through the confirmed structural swing."],
-  "The Gate": ["Maps intermediate structural levels and prints bar-close test outcomes (THROUGH, HELD, FAILED, REJECTED).", "Shows step by step whether price is holding, rejecting, or failing at intermediate structure. Gives you objective context and hard structural invalidation before entering.", "For shorts, a confirmed close above the prior lower high. For longs, a confirmed close below the prior higher low."],
-  "The Ratchet": ["Keeps you inside winning moves and signals the mechanical exit without arbitrary targets or premature break-even stops.", "Stay with the trend while price holds on your side of the two Ratchet trail lines.", "A candle breaks and closes back across the Ratchet trail. Take the exit cleanly without debating it."],
-};
-const JOBDL = x => ONE_JOB[x.name] ? `<dl class="hm-job"><dt>One job</dt><dd>${esc(ONE_JOB[x.name][0])}</dd><dt>Reads</dt><dd>${esc(ONE_JOB[x.name][1])}</dd><dt>Wrong when</dt><dd>${esc(ONE_JOB[x.name][2])}</dd></dl>` : `<p>${esc(x.q)}</p>`;
+/* 4 Dec 2026, 22:35: the lines moved into H.SET_TOOLS (job) so method.html reads the same words. */
+const JOBDL = x => x.job ? `<dl class="hm-job"><dt>One job</dt><dd>${esc(x.job[0])}</dd><dt>Reads</dt><dd>${esc(x.job[1])}</dd><dt>Wrong when</dt><dd>${esc(x.job[2])}</dd></dl>` : `<p>${esc(x.q)}</p>`;
 const FAQ10 = [
   ["Will I be surprised by a charge on day 8?", "No. Before you start, the trial box shows the date of the first charge. Cancel before that date from the billing link at the foot of every page, or with one message to me on X, and nothing is charged."],
   ["Do I need TradingView?", "Yes, your own TradingView account. The tools go on your username within the hour. On TradingView's free plan, which shows two indicators on a chart, start with The Gate and The Ratchet. Essential shows five, so all four core tools run together on one chart with a slot to spare."],
