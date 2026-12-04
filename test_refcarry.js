@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 "use strict";
-const { tagFrom, rewrite, sourceRef, pick, CAMPAIGNS, cleanUser, validUser, withUser, isSet, SET, SEP } = require("./refcarry.js");
+const { tagFrom, rewrite, sourceRef, pick, CAMPAIGNS, cleanUser, validUser, withUser, isSet, SET, SEP, normUser, checkUser, MSG } = require("./refcarry.js");
 const page = "https://thesimplifier7.com/method.html";
 const fan = "https://buy.stripe.com/4gMbJ3gw91552dx4cm5kk00";
 const method = "https://buy.stripe.com/9B628tfs5299cSb24e5kk01";
@@ -59,7 +59,7 @@ check(SET === require("./house_parts.js").SET_CHECKOUT, "the trial box opens on 
 check(isSet(set) && isSet(set + "?client_reference_id=site") && !isSet(fan) && !isSet(method), "only the Desk Suite link opens the trial box");
 check(cleanUser(" @GoldTrader_UK ") === "GoldTrader_UK" && cleanUser("Gold Trader") === "GoldTrader", "a leading @ and spaces are taken out");
 check(validUser("GoldTrader_UK") && validUser("gold-trader-1"), "letters, digits, - and _ pass");
-check(!validUser("") && !validUser("bad.name") && !validUser("me@mail.com") && !validUser("a".repeat(41)) && !validUser("Ñame"), "anything Stripe would drop is refused");
+check(!validUser("") && !validUser("bad.name") && !validUser("me@mail.com") && !validUser("a".repeat(61)) && !validUser("Ñame"), "anything Stripe would drop is refused");
 const u1 = withUser(rewrite(set, page, "site"), "GoldTrader_UK");
 check(u1 && /client_reference_id=site__tv__GoldTrader_UK(&|$)/.test(u1) && u1.startsWith(set + "?"), "an untagged trial reaches Stripe as site__tv__ plus the username");
 const u2 = withUser(rewrite(set, page + "?ref=x-0800", "x-0800"), "@Gold_UK");
@@ -78,6 +78,40 @@ check(pick("site", "Bradley") === "site" && pick("site", "") === "site" && pick(
 check(pick("site", "constructor") === "site" && tagFrom("?ref=toString") === "site", "names from the object's own prototype are not campaign tags");
 check(rewrite(set, page, pick("site", "caliper")).includes("client_reference_id=caliper"), "the Caliper trial link carries client_reference_id=caliper");
 check(sourceRef("caliper", "site") === "caliper", "the Caliper's email box says it sits on the Caliper");
+
+/* 4 Dec 2026, P0-1 of the storefront brief: the username check, rules 1 to 8, in the brief's test matrix. A block stops
+   it with its own message; a soft gate passes only once the reader ticks that they opened their profile. */
+const ok = (raw, name) => { const c = checkUser(raw); return !c.block && !c.soft && c.name === name; };
+const block = (raw, msg) => checkUser(raw).block === msg;
+const soft = raw => { const c = checkUser(raw); return !c.block && typeof c.soft === "string" && c.soft.length > 0; };
+check(soft("213123"), "1. a number-only name (a pasted user id) needs the tick");
+check(ok("@TheSimplifier7", "TheSimplifier7"), "2. a leading @ is taken off");
+check(ok("thesimplifier7", "thesimplifier7"), "3. a plain name passes as typed, case kept");
+check(ok("https://www.tradingview.com/u/TheSimplifier7/", "TheSimplifier7"), "4. a pasted profile address gives the name");
+check(ok(" es.tradingview.com/u/Gold_Bug-7/?utm=x ", "Gold_Bug-7") && ok("tradingview.com/u/Gold_UK", "Gold_UK"), "4b. a regional or bare profile address, with or without a query or slash");
+check(block("john smith", MSG.space), "5. a display name with a space is stopped");
+check(block("john@gmail.com", MSG.email), "6. an email address is stopped");
+check(block("gold.trader", MSG.dot), "7. a dot is stopped");
+check(block("", MSG.empty) && block("   ", MSG.empty) && block("@", MSG.empty), "8. empty is stopped");
+check(block("Ñame", MSG.chars) && block("gold#1", MSG.chars) && block("<b>x</b>", MSG.chars), "9. other characters are stopped");
+check(soft("tradingview_fan") && soft("Admin7") && soft("the_moderator"), "10. tradingview, admin and moderator need the tick");
+check(soft("a".repeat(33)) && ok("a".repeat(32), "a".repeat(32)) && block("a".repeat(61), MSG.long), "11. over 32 needs the tick, over 60 is stopped");
+check(soft("777") && checkUser("777").soft.includes("tradingview.com/u/777/"), "12. the tick message names the profile to open");
+check(normUser("@@Gold_UK/") === "Gold_UK", "13. repeated @ and a trailing slash are taken off");
+for (const raw of ["@TheSimplifier7", "https://www.tradingview.com/u/TheSimplifier7/", "213123", "tradingview_fan", "a".repeat(40)]) {
+  const c = checkUser(raw);
+  check(!c.block && withUser(set, c.name) && validUser(c.name), "14. every name that passes the check can travel to Stripe: " + raw.slice(0, 20));
+}
+for (const m of Object.values(MSG)) check(!/[\u2014!#]/.test(m), "15. the messages keep brand law: " + m.slice(0, 30));
+
+/* 4 Dec 2026: start.html, the shareable address that opens the trial box, marks an untagged visit start. */
+check(tagFrom("?ref=start") === "start" && pick("site", "start") === "start" && pick("x-bio", "start") === "x-bio", "the start tag is on the allowlist and never overwrites a campaign");
+{
+  const fs = require("fs"), st = fs.readFileSync(require("path").join(__dirname, "start.html"), "utf8");
+  const m = /<a [^>]*data-tb-auto[^>]*>/.exec(st);
+  check(m && m[0].includes('href="' + SET + '"') && m[0].includes('data-ref="start"'), "start.html carries one Desk Suite button that the box opens on arrival, tagged start");
+  check(/<script src="refcarry\.js[^"]*" defer><\/script>/.test(st), "start.html loads the trial box");
+}
 
 if (fails.length) {
   console.error(fails.join("\n"));

@@ -415,7 +415,7 @@ html .as-mail-fine{margin:0;font:400 14px/1.5 var(--c-ui);color:var(--c-mut)}
   html nav.hs-bot .hs-buy-t{margin:0;font:400 14px/1.3 var(--c-ui);color:var(--c-sec)}
   html nav.hs-bot a.hs-btn.hs-buy-b{display:inline-flex!important;justify-content:center;min-height:40px;padding:0 18px!important;border-radius:6px;background:var(--c-ink)!important;color:var(--c-bg)!important;font:500 14px/1 var(--c-ui)!important}
 }
-@media (max-width:760px){html body.hs-has-bot .hs-tools{display:none!important}}
+@media (max-width:760px){html body.hs-has-bot .hs-tools,html body.hs-own-cta .hs-tools{display:none!important}}
 
 /* ================================================================ 25 Nov 2026, HALLMARK, his word of 00:55: glass on every thing.
    One glass, the levels card's, everywhere. A pane is only glass where something lies behind it to bend: the record's rosette

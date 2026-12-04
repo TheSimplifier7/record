@@ -145,7 +145,7 @@ const MAIN = `<main id="main" class="hm cl" tabindex="-1" data-caliper>
   <div class="hm-in"><div>
     <div class="hm-side"><h2 id="suite-h">The Desk Suite</h2></div>
     <div class="hm-main">
-      <p>The Caliper sizes the trade. The Desk Suite reads the chart: six invite-only TradingView tools on your own 30-minute gold chart.</p>
+      <p>The Caliper sizes the trade. The Desk Suite reads the chart: invite-only TradingView tools on your own 30-minute gold chart.</p>
       <p class="cl-buy"><a class="hs-btn hs-gold" href="${H.SET_CHECKOUT}" data-tv="caliper-suite" data-ref="caliper">${H.BUY}</a></p>
       <p class="hm-micro">€0 today. €99 a month from day 8, VAT included. Cancel before day 8 and pay nothing.</p>
     </div>

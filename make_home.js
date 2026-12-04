@@ -37,7 +37,7 @@ const X = D.X;
 const CARD = H.OG_DESK();   /* 28 Nov 2026: the site's card (make_og_cards.js); it read card_daily.jpg, the levels card */
 const TITLE = "Your chart, the desk\u2019s read · Gold, silver and platinum · The Simplifier";
 /* 28 Nov 2026, his copy polish of 11:18: six structural TradingView tools, the five core tools plus The Gate, as on og-desk-v2.png. */
-const DESC = `Gold, silver and platinum from a former London metals derivatives desk: free research in the lab, ${["no","one","two","three","four","five","six","seven"][H.SET_TOOLS.length]} structural TradingView tools, 7 days free then €99 a month, and 1:1 desk mentorship by application.`;
+const DESC = `Gold, silver and platinum from a former London metals derivatives desk: free research in the lab, the full Desk Suite of structural TradingView tools, 7 days free then €99 a month, and 1:1 desk mentorship by application.`;
 const CW = "Why a card? So the licence carries on after day 7 without you coming back. Nothing is charged for 7 days. Cancel before day 8 from your billing page, or send me one message on X, and you pay nothing.";
 /* 15 Nov 2026, HALLMARK, his brief of 15 November (R2 reopened): the gold buttons sell the trial, and Follow on TradingView
    lives in the foot. It read: Follow on TradingView, and before that, Follow on X for the morning levels. The Paid Space line
@@ -351,7 +351,8 @@ const MICRO = "Nothing charged for 7 days. Cancel before day 8 and pay nothing."
 const SUITE = (function () {
   const n = SET.map(x => x.name);
   const list = n.slice(0, -1).join(", ") + " and " + n[n.length - 1];
-  return JOINING.length ? `${SETL} core tools, ${list}, plus ${JOINING.map(x => x.name).join(" and ")} as it joins the suite` : `${SETL} core tools, ${list}`;
+  /* 4 Dec 2026, his word (01:10): no number in body copy; "the full Desk Suite" with the six names listed. The Terms keep six. */
+  return JOINING.length ? `the full Desk Suite, ${list}, plus ${JOINING.map(x => x.name).join(" and ")} as it joins` : `the full Desk Suite, ${list}`;
 })();
 const FREE = JSON.parse(fs.readFileSync(path.join(HERE, "tools.json"), "utf8")).tools.filter(x => x.live === true);
 const FREE_LATEST = FREE.length ? FREE[FREE.length - 1].name : "";
@@ -503,7 +504,7 @@ ${BAON ? `
           <p class="hm-tw">Private, one to one, with me: protocol, discipline, structure and the Remora framework. Strictly by application. Seats are capped.</p>
           <p class="hm-tf">For serious traders tired of inconsistency who want a real desk protocol.</p>
           <p class="hm-tc"><a class="hs-btn hs-ghost" href="mentorship.html" data-tv="home-tier-mentorship">Apply</a></p>
-          <p class="hm-micro">Or send DESK to me <a href="${H.LESSONS}" rel="noopener" data-x="home-tier-dm">on X</a>.</p>
+          <p class="hm-micro">Questions first? <a href="mailto:hello@thesimplifier7.com" data-x="home-tier-mail">hello@thesimplifier7.com</a></p>
         </article>
       </div>
       ${H.voices("home")}
@@ -515,7 +516,7 @@ ${BAON ? `
   <div class="hm-in"><div>
     <div class="hm-side" data-plate-copy><h2 id="set-h">The Desk Suite</h2></div>
     <div class="hm-main">
-      <p class="hm-intro">Six invite-only TradingView tools built to read cleanly together on gold, silver and platinum. Each tool answers one structural question, and together they show where a thesis is wrong before you commit risk. Zero clutter. Confirmed on bar close. Zero buy arrows.</p>
+      <p class="hm-intro">The full Desk Suite: invite-only TradingView tools built to read cleanly together on gold, silver and platinum. Each tool answers one structural question, and together they show where a thesis is wrong before you commit risk. Zero clutter. Confirmed on bar close. Zero buy arrows.</p>
       <div class="hm-row" data-plate data-seal="${SEAL}">
         ${SET.map(x => `<article class="hm-card gl">
           <figure><img src="${x.img}-640.webp" srcset="${x.img}-640.webp 640w, ${x.img}-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="${x.h}" alt="${esc(x.name)} on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
@@ -573,7 +574,7 @@ ${H.signup("home-mid", { last: false })}
       <div class="hm-mentor hm-mentor-solo">
         <p>Twelve weeks, two sessions a week, on your own TradingView chart. I take you back through past scenarios until you can spot them yourself. I don&rsquo;t tell you when to trade, and no one handles your money.</p>
         <p>€6,000 (plus VAT where applicable) for 24 private sessions, strictly by application, put in writing before you pay.</p>
-        <p class="hm-acts"><a class="hs-btn hs-ghost" href="mentorship.html" data-tv="home-mentorship-apply">Apply for 1:1 mentorship</a><span class="hm-or2">or send DESK to me <a href="${H.LESSONS}" rel="noopener" data-x="home-mentorship-dm">on X</a></span></p>
+        <p class="hm-acts"><a class="hs-btn hs-ghost" href="mentorship.html" data-tv="home-mentorship-apply">Apply for 1:1 mentorship</a><span class="hm-or2">Questions first? <a href="mailto:hello@thesimplifier7.com" data-x="home-mentorship-mail">hello@thesimplifier7.com</a></span></p>
       </div>
     </div>
   </div></div>
@@ -620,7 +621,7 @@ const IDS = Array.from(new Set(["main"].concat((MAIN.match(/\sid="([^"]+)"/g) ||
 const KEEP = "{" + IDS.map(id => JSON.stringify("#" + id) + ":1").join(",") + "}";
 
 const html = H.leanHead({ title: TITLE, description: DESC, canonical: "https://thesimplifier7.com/", image: CARD,
-  alt: "The Simplifier: Your chart. The desk\u2019s read. Six structural TradingView tools for gold, silver and platinum, the lab and 1:1 desk mentorship.", css: CSS + CSS10,
+  alt: "The Simplifier: Your chart. The desk\u2019s read. The Desk Suite of structural TradingView tools for gold, silver and platinum, the lab and 1:1 desk mentorship.", css: CSS + CSS10,
   pre: '<script>(function(){var h=location.hash;var keep=' + KEEP + ';if(h&&!keep[h])location.replace("record.html"+location.search+h);})();</script>' }) + `
 ${H.band(null, "home")}
 ${MAIN}
