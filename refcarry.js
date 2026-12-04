@@ -17,12 +17,14 @@
      test-grok marks an authorised test. site is the untagged default. */
   /* x-0800 is the link in the 08:00 post on X (15 Nov 2026); until then its
      clicks reached Stripe marked site. */
+  /* tv-profile marks a visit from the Website field of his TradingView profile, which points at thesimplifier7.com/tv;
+     tv.html is counted, then forwards here with ?ref=tv-profile (4 Dec 2026). */
   /* start marks a trial begun on thesimplifier7.com/start, the shareable address that opens the trial box (4 Dec 2026,
      P0-1); like caliper, only for a visit that came in untagged. */
   /* caliper marks a trial started from the Caliper page (2 Dec 2026, his plan): the page's own button carries
      data-ref="caliper", and it is used only when the visit came in untagged, so a campaign the reader arrived on
      (x-post, tv-sig) is never overwritten. */
-  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "tv-sig": 1, "tv-status": 1, "caliper": 1, "start": 1, "site": 1 };
+  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "tv-sig": 1, "tv-status": 1, "tv-profile": 1, "caliper": 1, "start": 1, "site": 1 };
   function campaign(r) { return Object.prototype.hasOwnProperty.call(CAMPAIGNS, r) ? r : ""; }
   function pick(landing, own) { return landing === DEFAULT_TAG && own && own !== DEFAULT_TAG && campaign(own) ? own : landing; }
   function tagFrom(search) {
