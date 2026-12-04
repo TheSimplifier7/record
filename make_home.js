@@ -280,6 +280,8 @@ html.from-x .hm-fromx{display:flex}
 .hm-tier .hm-tc{margin:auto 0 0}
 .hm-tier .hm-tc .hs-btn{width:100%;justify-content:center}
 .hm-tier .hm-micro{margin-top:10px;font-size:13px;min-height:2.9em}
+.hm-tier .hm-solo{margin:-4px 0 14px;font-size:15px;font-weight:500;color:var(--c-ink)}
+.hm-proof{margin:8px 0 0}
 .hm-tier .hm-math{margin:-4px 0 14px;font-size:14px;line-height:1.5;color:var(--c-sec)}
 .hm-tier-main::after{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;background:var(--c-gold);border-radius:0 0 2px 2px}
 .hm-jim{margin:0;padding:32px 32px 26px;max-width:44rem}
@@ -386,6 +388,15 @@ const PLATE = process.env.PLATE === "1";
 const WALK = MEDIA.hero_walkthrough, BA = MEDIA.before_after;
 const BAON = !!(BA.before && BA.after && BA.date) || PLATE;
 /* The lab band reads bin.json, the lab's own file, with its own labels: In the bin, On the bench, Shipped. */
+/* 4 Dec 2026, his ruling of 21:41: the proof strip under Three ways in, from the public graded record (record.json, its
+   own tally, never typed) and The Assay's boosts with their date. */
+const REC = JSON.parse(fs.readFileSync(path.join(__dirname, "record.json"), "utf8"));
+const RT = REC.tally, RN = REC.rows.length;
+const RD = REC.rows.map(r => r.named).filter(Boolean).sort(), RG = REC.rows.map(r => r.graded_on_close).filter(Boolean).sort();
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const monthOf = d => MONTHS[+d.slice(5, 7) - 1];
+const RSPAN = `${monthOf(RD[0])} to ${monthOf(RG[RG.length - 1])} ${RG[RG.length - 1].slice(0, 4)}`;
+if (RT.held + RT.wrong !== RT.resolved || RT.resolved + RT.never_reached + RT.open !== RN) throw new Error("make_home: record.json's tally does not add up to its rows. Nothing written.");
 const BINJ = JSON.parse(fs.readFileSync(path.join(__dirname, "bin.json"), "utf8"));
 const BINL = Object.fromEntries(BINJ.filters.map(f => [f.key, f.label]));
 const BINC = k => BINJ.entries.filter(e => e.filter === k).length;
@@ -396,7 +407,7 @@ const FAQ10 = [
   ["How fast do I get access?", "Added within the hour, or by 09:00 Madrid if you join overnight."],
   ["How do I cancel?", `Cancel from the billing link at the foot of every page, or with one message to me on X.`],
   ["Does it make the decisions for me?", "No. Nothing on the chart says buy or sell. You read it, you decide."],
-  ["Which metals?", "Gold, silver and platinum."],
+  ["Which markets?", "Built and tested on gold. Runs on any TradingView chart."],
   ["What is the difference between the Desk Suite and mentorship?", "The Desk Suite puts the tools on your own chart for €99 a month. Mentorship is me teaching you to read the market one to one: 24 private sessions over twelve weeks, €6,000 (plus VAT where applicable), strictly by application."]
 ];
 /* 21 Nov 2026, his word of 19:57 ("i don't use the record anymore") and 20:18 (showcase the lab): the line under the desk story points
@@ -416,7 +427,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <h1 class="hm-h1" id="hm-h1">Your chart. <span class="hm-gold">The desk&rsquo;s read.</span></h1>
       <p class="hm-fromx"><img src="mark.jpg" width="28" height="28" alt="" decoding="async">From @TheSimplifier7 on X</p>
       <p class="hm-say">Ten years on a London metals derivatives desk and over two decades in metals, distilled into empirical 30-minute gold research, institutional TradingView tools and 1:1 desk mentorship. No buy arrows. No macro fairy tales.</p>
-      <p class="hm-acts">${BTN("hero")}<a class="hm-alt" href="mentorship.html" data-x="home-hero-mentorship">Apply for 1:1 mentorship</a></p>
+      <p class="hm-acts">${BTN("hero")}</p>
       <p class="hm-micro"><b class="hm-fig">€0</b> today. <b class="hm-fig">€99</b> a month from day 8, VAT included. Cancel before day 8 and pay nothing.</p>
     </div>
     ${WALK.src ? `<figure class="hm-shot hm-walk gl">
@@ -451,6 +462,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
           <p class="hm-tp"><b>€99</b> a month, VAT included</p>
           <p class="hm-tw">On your own TradingView chart: ${SUITE}.</p>
           <p class="hm-tf">For active traders who want institutional structure on their charts.</p>
+          <p class="hm-solo">Standalone. No mentorship required.</p>
           <p class="hm-tc">${BTN("tier")}</p>
           <p class="hm-micro">7 days free. Cancel before day 8 and pay nothing. 14-day withdrawal right.</p>${H.ANNUAL.live && H.ANNUAL.url ? `
           <p class="hm-annual"><b>${esc(H.ANNUAL.price)}</b> ${esc(H.ANNUAL.per)}. ${esc(H.ANNUAL.note)} <a href="${H.ANNUAL.url}" data-tv="home-tier-annual">Pay yearly</a></p>` : ""}
@@ -465,11 +477,15 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
           <p class="hm-micro">Questions first? <a href="mailto:hello@thesimplifier7.com" data-x="home-tier-mail">hello@thesimplifier7.com</a></p>
         </article>
       </div>
-      ${H.voices("home")}
     </div>
   </div></div>
 </section>
 
+<section class="hm-strip hm-proof" aria-label="The record">
+  <div class="hm-in"><ul>
+    <li><a href="record.html" data-x="home-proof-record">${RN} levels named before the move</a><span class="hm-asof">${RSPAN}</span></li><li>${RT.held} held, ${RT.wrong} wrong on the weekly close<span class="hm-asof hm-asof-t">${RT.never_reached} never reached, counted for neither side</span></li><li><a href="misses.html" data-x="home-proof-misses">Every miss kept public</a><span class="hm-asof hm-asof-t">${RT.wrong} on the misses page, as written</span></li><li><a href="${H.aff(ASSAY.url)}" ${H.OUT} data-tv="home-proof-assay">${ASSAY.n} TradingView boosts on The Assay</a><span class="hm-asof">${ASSAY.date}</span></li>
+  </ul></div>
+</section>
 <section class="hm-cal" aria-label="The Caliper">
   <div class="hm-in"><div class="hm-cal-row gl">
     <p><b>Free on this site: The Caliper.</b> Position size for gold, silver and platinum from your account, your risk and your stop, with the rounding shown.</p>
@@ -512,7 +528,6 @@ ${BAON ? `
     <div class="hm-side" data-plate-copy><h2 id="remora-h">The Remora philosophy</h2></div>
     <div class="hm-main hm-remora-wrap"><div class="hm-pane hm-remora gl" data-plate data-seal="${SEAL}">
       <p class="hm-shark">Sharks move the market. <span class="hm-gold">Remoras get paid.</span></p>
-      <p>Most traders lose trying to call the top, the bottom and the next macro story.</p>
       <p>Desks don&rsquo;t trade stories. They move size on collateral, margin and liquidity, and that size leaves its mark in structure and trend.</p>
       <p>You don&rsquo;t need to be the shark. Read the structure and the trend, wait for the sharks to show their hand, and swim alongside them.</p>
       <blockquote class="hm-pull"><p>&ldquo;${esc(KUNKAFA.quote)}&rdquo;</p><footer>Quoted in <a href="${KUNKAFA.url}" rel="noopener" data-x="home-remora-kunkafa">${KUNKAFA.outlet}</a>, ${KUNKAFA.date}</footer></blockquote>
@@ -527,7 +542,7 @@ ${BAON ? `
   <div class="hm-in"><div>
     <div class="hm-side" data-plate-copy><h2 id="set-h">The Desk Suite</h2></div>
     <div class="hm-main">
-      <p class="hm-intro">The full Desk Suite: invite-only TradingView tools built to read cleanly together on gold, silver and platinum. Each tool answers one structural question, and together they show where a thesis is wrong before you commit risk. Zero clutter. Confirmed on bar close. Zero buy arrows.</p>
+      <p class="hm-intro">The full Desk Suite: invite-only TradingView tools built to read cleanly together. Built and tested on gold. Runs on any TradingView chart. Each tool answers one structural question, and together they show where a thesis is wrong before you commit risk. Zero clutter. Confirmed on bar close. Zero buy arrows.</p>
       <div class="hm-row" data-plate data-seal="${SEAL}">
         ${SET.map(x => `<article class="hm-card gl">
           <figure><img src="${x.img}-640.webp" srcset="${x.img}-640.webp 640w, ${x.img}-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="${x.h}" alt="${esc(x.name)} on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
@@ -578,18 +593,6 @@ ${BAON ? `
 
 ${H.signup("home-mid", { last: false })}
 
-<section class="hm-sec gl-stage" id="mentorship" aria-labelledby="mentorship-h">
-  <div class="hm-in"><div>
-    <div class="hm-side" data-plate-copy><h2 id="mentorship-h">1:1 Desk Mentorship</h2></div>
-    <div class="hm-main">
-      <div class="hm-mentor hm-mentor-solo">
-        <p>Twelve weeks, two sessions a week, on your own TradingView chart. I take you back through past scenarios until you can spot them yourself. I don&rsquo;t tell you when to trade, and no one handles your money.</p>
-        <p>€6,000 (plus VAT where applicable) for 24 private sessions, strictly by application, put in writing before you pay.</p>
-        <p class="hm-acts"><a class="hs-btn hs-ghost" href="mentorship.html" data-tv="home-mentorship-apply">Apply for 1:1 mentorship</a><span class="hm-or2">Questions first? <a href="mailto:hello@thesimplifier7.com" data-x="home-mentorship-mail">hello@thesimplifier7.com</a></span></p>
-      </div>
-    </div>
-  </div></div>
-</section>
 ${TESTIMONIALS.length ? `
 <section class="hm-sec" id="voices" aria-labelledby="voices-h">
   <div class="hm-in"><div>
@@ -614,8 +617,8 @@ ${TESTIMONIALS.length ? `
   <div class="hm-in"><div>
     <div class="hm-side" data-plate-copy><h2 id="final-h">Your chart, the desk's read.</h2></div>
     <div class="hm-main"><div class="hm-pane gl" data-plate data-seal="${SEAL}">
-      <p class="hm-big">Gold, silver and platinum only. The Desk Suite, 7 days free, then €99 a month.</p>
-      <p class="hm-acts">${BTN("final")}<a class="hm-alt" href="#mentorship" data-x="home-final-mentorship">Or apply for 1:1 mentorship</a></p>
+      <p class="hm-big">Built and tested on gold. Runs on any TradingView chart. The Desk Suite, 7 days free, then €99 a month.</p>
+      <p class="hm-acts">${BTN("final")}</p>
       <p class="hm-micro">${MICRO}</p>
     </div></div>
   </div></div>
@@ -632,8 +635,8 @@ const IDS = Array.from(new Set(["main"].concat((MAIN.match(/\sid="([^"]+)"/g) ||
 const KEEP = "{" + IDS.map(id => JSON.stringify("#" + id) + ":1").join(",") + "}";
 
 const html = H.leanHead({ title: TITLE, description: DESC, canonical: "https://thesimplifier7.com/", image: CARD,
-  alt: "The Simplifier: Your chart. The desk\u2019s read. The Desk Suite of structural TradingView tools for gold, silver and platinum, the lab and 1:1 desk mentorship.", css: CSS + CSS10,
-  pre: '<script>(function(){var h=location.hash;var keep=' + KEEP + ';if(h&&!keep[h])location.replace("record.html"+location.search+h);})();</script>' }) + `
+  alt: "The Simplifier: Your chart. The desk\u2019s read. The Desk Suite of structural TradingView tools, built and tested on gold, the lab and 1:1 desk mentorship.", css: CSS + CSS10,
+  pre: '<script>(function(){var h=location.hash;var keep=' + KEEP + ';if(h==="#mentorship"){location.replace("mentorship.html"+location.search);return}if(h&&!keep[h])location.replace("record.html"+location.search+h);})();</script>' }) + `
 ${H.band(null, "home")}
 ${MAIN}
 ${H.tail("home")}

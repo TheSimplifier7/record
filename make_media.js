@@ -40,14 +40,26 @@ const block = W.src ? `<section class="wl-read wl-video" aria-labelledby="wl-vid
     <p class="wl-video-cap">${W.length ? esc(W.length) + ". " : ""}Recorded on my own chart.</p>
   </section>`
   : PLATE ? `<section class="wl-read wl-video plate-stand" aria-label="Stand-in"><h2>${esc(W.label)}</h2><div class="wl-standin">Stand-in: your 3-minute quick-start video</div></section>` : "";
+/* 4 Dec 2026, his ruling of 21:41: the full walkthrough lives on YouTube, unlisted, for the welcome page. Nothing loads
+   from YouTube until the reader presses play; then it plays from youtube-nocookie.com (privacy.html says so). */
+const Y = M.welcome_walkthrough || {};
+if (Y.youtube && !/^[A-Za-z0-9_-]{11}$/.test(Y.youtube)) throw new Error("media.json: welcome_walkthrough.youtube is not a YouTube video id. Nothing written.");
+const yblock = Y.youtube ? `<section class="wl-read wl-video" aria-labelledby="wl-yt-h">
+    <h2 id="wl-yt-h">${esc(Y.label)}</h2>
+    <button type="button" class="wl-yt" data-yt="${esc(Y.youtube)}" aria-label="Play ${esc(Y.label)}${Y.length ? ", " + esc(Y.length) : ""}"><span class="wl-yt-play" aria-hidden="true"></span><span class="wl-yt-t">Play${Y.length ? ", " + esc(Y.length) : ""}</span></button>
+    <p class="wl-video-cap">On YouTube. Nothing loads from YouTube until you press play.</p>
+    <script>(function(){var b=document.querySelector(".wl-yt");if(!b)return;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.getAttribute("data-yt")+"?autoplay=1&rel=0";f.title=${JSON.stringify(esc(Y.label))};f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.className="wl-yt-f";b.replaceWith(f)});})();</script>
+  </section>` : "";
+const YSTYLE = `.wl-yt,.wl-yt-f{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;aspect-ratio:16/9;margin-top:12px;border:1px solid var(--c-rule,rgba(255,255,255,.08));border-radius:10px;background:#0F2039;color:#F3EDE2;font:500 17px/1 Barlow,system-ui,sans-serif;cursor:pointer}.wl-yt-play{width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #F3EDE2}.wl-yt-f{display:block;border:0}`;
 const STYLE = `<style id="wl-video-css">.wl-video{border-top:0!important;padding-top:4px}.wl-video video{display:block;width:100%;height:auto;margin-top:12px;border-radius:10px;border:1px solid var(--c-rule);background:#0B1A2F}.wl-video-cap{margin:8px 0 0;font-size:14px;color:var(--c-mut)}.wl-standin{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;margin-top:12px;border:2px dashed #F0604A;border-radius:10px;color:#F3A397;font-size:15px}</style>`;
 
 const file = path.join(HERE, "welcome.html");
 let html = fs.readFileSync(file, "utf8");
 const re = /<div data-slot="welcome-quickstart">[\s\S]*?<\/div>(?=\s*<h2>Set up your trial<\/h2>)/;
 if (!re.test(html)) throw new Error("welcome.html: the quick-start slot is missing. Nothing written.");
-const next = html.replace(re, `<div data-slot="welcome-quickstart">${block}</div>`)
+const both = yblock + block;
+const next = html.replace(re, `<div data-slot="welcome-quickstart">${both}</div>`)
   .replace(/<style id="wl-video-css">[\s\S]*?<\/style>/, "")
-  .replace("</head>", (block ? STYLE : "") + "</head>");
+  .replace("</head>", (both ? STYLE.replace("</style>", (yblock ? YSTYLE : "") + "</style>") : "") + "</head>");
 if (next !== html) fs.writeFileSync(file, next);
-console.log("media: walkthrough " + (M.hero_walkthrough.src ? "on" : "empty") + ", quick-start " + (W.src ? "on" : "empty") + ", before/after " + (BA.before ? "on, " + BA.date : "empty") + (PLATE ? " (plate stand-ins)" : "") + ".");
+console.log("media: walkthrough " + (M.hero_walkthrough.src ? "on" : "empty") + ", quick-start " + (W.src ? "on" : "empty") + ", YouTube walkthrough " + (Y.youtube ? "on" : "empty") + ", before/after " + (BA.before ? "on, " + BA.date : "empty") + (PLATE ? " (plate stand-ins)" : "") + ".");
