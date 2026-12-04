@@ -170,3 +170,61 @@ function goldSession(wd, t) {
   }
   try { tick(); setInterval(tick, 30000); el.hidden = false; } catch (e) {}
 })();
+
+/* THE ZOOM, 5 December 2026. Every Desk Suite chart that carries data-zoom opens full size: the reader clicks the chart,
+   it opens over the page from a 2400 px file, fitted to the screen; Zoom in enlarges it and it scrolls. Esc, Close or a
+   click outside shuts it, and focus goes back to the chart. The big file loads only when it is opened. */
+(function () {
+  if (typeof document === "undefined") return;
+  var imgs = document.querySelectorAll("img[data-zoom]");
+  if (!imgs.length || typeof HTMLDialogElement === "undefined") return;
+  var st = document.createElement("style");
+  st.textContent = [
+    "html body button.zm{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;border-radius:inherit;font:inherit;color:inherit}",
+    "html body button.zm img{display:block}",
+    "html body button.zm:focus-visible{outline:2px solid #F3EDE2;outline-offset:3px}",
+    "html body dialog.zm-d{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#07101E;color:#F3EDE2}",
+    "html body dialog.zm-d::backdrop{background:rgba(7,16,30,.7)}",
+    "html body dialog.zm-d[open]{display:flex;flex-direction:column}",
+    ".zm-d .zm-bar{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:12px 18px;font:400 15px/1.4 Barlow,system-ui,sans-serif}",
+    ".zm-d .zm-cap{margin:0;color:#B8C3D4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".zm-d .zm-act{display:flex;gap:18px;flex:none}",
+    ".zm-d .zm-act button{min-height:44px;padding:0 4px;border:0;background:none;font:inherit;color:#F3EDE2;text-decoration:underline;text-decoration-color:rgba(243,237,226,.35);text-underline-offset:4px;cursor:pointer}",
+    ".zm-d .zm-box{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:0 18px 18px}",
+    ".zm-d .zm-box img{max-width:100%;max-height:100%;width:auto;height:auto;cursor:zoom-in;border-radius:6px}",
+    ".zm-d.zm-full .zm-box{display:block}",
+    ".zm-d.zm-full .zm-box img{max-width:none;max-height:none;cursor:zoom-out}"
+  ].join("\n");
+  document.head.appendChild(st);
+  var d = document.createElement("dialog"); d.className = "zm-d"; d.setAttribute("aria-label", "Chart, full size");
+  d.innerHTML = '<div class="zm-bar"><p class="zm-cap"></p><div class="zm-act"><button type="button" class="zm-size">Zoom in</button><button type="button" class="zm-x">Close</button></div></div><div class="zm-box"><img alt=""></div>';
+  document.body.appendChild(d);
+  var big = d.querySelector(".zm-box img"), cap = d.querySelector(".zm-cap"), size = d.querySelector(".zm-size"), back = null;
+  var box = d.querySelector(".zm-box");
+  /* Zoomed, the chart is 2400 px on a desk and three screens wide on a phone, and the view opens on the latest bars,
+     which TradingView draws about 85 percent across and in the upper part of the snapshot. */
+  function full(on) {
+    d.classList.toggle("zm-full", on); size.textContent = on ? "Zoom out" : "Zoom in";
+    if (!on) { big.style.width = ""; return; }
+    var w = Math.min(2400, Math.max(1200, box.clientWidth * 3));
+    big.style.width = w + "px";
+    box.scrollTop = 0; box.scrollLeft = Math.max(0, w * 0.85 - box.clientWidth / 2);
+  }
+  function open(img, btn) {
+    back = btn; full(false);
+    big.src = img.getAttribute("data-zoom"); big.alt = img.alt;
+    cap.textContent = img.alt;
+    d.showModal();
+  }
+  d.querySelector(".zm-x").addEventListener("click", function () { d.close(); });
+  size.addEventListener("click", function () { full(!d.classList.contains("zm-full")); });
+  big.addEventListener("click", function () { full(!d.classList.contains("zm-full")); });
+  d.addEventListener("click", function (e) { if (e.target === d || e.target === d.querySelector(".zm-box")) d.close(); });
+  d.addEventListener("close", function () { big.removeAttribute("src"); if (back) back.focus(); });
+  Array.prototype.forEach.call(imgs, function (img) {
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "zm"; btn.setAttribute("aria-label", "Enlarge: " + img.alt);
+    img.parentNode.insertBefore(btn, img); btn.appendChild(img);
+    btn.addEventListener("click", function () { open(img, btn); });
+  });
+})();

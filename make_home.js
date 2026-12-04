@@ -423,7 +423,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <video controls preload="none" playsinline poster="${esc(WALK.poster)}" width="1280" height="720"><source src="${esc(WALK.src)}" type="video/mp4">${WALK.captions ? `<track kind="captions" src="${esc(WALK.captions)}" srclang="en" label="English" default>` : ""}</video>
       <figcaption>${esc(WALK.label)}${WALK.length ? ", " + esc(WALK.length) : ""}. His own chart and voice.</figcaption>
     </figure>` : PLATE ? `<figure class="hm-shot hm-walk gl plate-stand"><div class="hm-standin"><span>Stand-in: your 60 to 90 second walkthrough, his face and voice, a live 30-minute gold chart</span></div><figcaption>${esc(WALK.label)}. His own chart and voice.</figcaption></figure>` : `<figure class="hm-shot gl" data-plate data-seal="${SEAL}">
-      <img src="${HERO.img}-1200.webp" srcset="${HERO.img}-640.webp 640w, ${HERO.img}-1200.webp 1200w" sizes="(min-width: 900px) 520px, 100vw" width="1200" height="${HERO.h}" alt="Bradley's gold chart on TradingView, ${esc(HERO.cap.replace(/^Gold, /, ""))}" decoding="async" fetchpriority="high">
+      <img src="${HERO.img}-1200.webp" data-zoom="${HERO.img}-2400.webp" srcset="${HERO.img}-640.webp 640w, ${HERO.img}-1200.webp 1200w" sizes="(min-width: 900px) 520px, 100vw" width="1200" height="${HERO.h}" alt="Bradley's gold chart on TradingView, ${esc(HERO.cap.replace(/^Gold, /, ""))}" decoding="async" fetchpriority="high">
       <figcaption>${esc(HERO.cap.replace(/^Gold, [^,]*, /, ""))}. Past chart, not a live trade. Chart by TradingView.</figcaption>
     </figure>`}
     <div class="hm-strip" role="region" aria-label="Who and how"><ul>
@@ -530,12 +530,12 @@ ${BAON ? `
       <p class="hm-intro">The full Desk Suite: invite-only TradingView tools built to read cleanly together on gold, silver and platinum. Each tool answers one structural question, and together they show where a thesis is wrong before you commit risk. Zero clutter. Confirmed on bar close. Zero buy arrows.</p>
       <div class="hm-row" data-plate data-seal="${SEAL}">
         ${SET.map(x => `<article class="hm-card gl">
-          <figure><img src="${x.img}-640.webp" srcset="${x.img}-640.webp 640w, ${x.img}-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="${x.h}" alt="${esc(x.name)} on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
+          <figure><img src="${x.img}-640.webp" data-zoom="${x.img}-2400.webp" srcset="${x.img}-640.webp 640w, ${x.img}-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="${x.h}" alt="${esc(x.name)} on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
           <h3>${esc(x.name)}</h3>
           <p>${esc(x.q)}</p>
         </article>`).join("\n        ")}
         ${JOINING.map(x => `<article class="hm-card gl hm-joining" id="${x.id}">
-          <figure><img src="${x.img}-640.webp" srcset="${x.img}-640.webp 640w, ${x.img}-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="${x.h}" alt="${esc(x.alt)}" loading="lazy" decoding="async"></figure>
+          <figure><img src="${x.img}-640.webp" data-zoom="${x.img}-2400.webp" srcset="${x.img}-640.webp 640w, ${x.img}-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="${x.h}" alt="${esc(x.alt)}" loading="lazy" decoding="async"></figure>
           <p class="hm-join">Joining the suite</p>
           <h3>${esc(x.name)}</h3>
           <p>${esc(x.q)}</p>
