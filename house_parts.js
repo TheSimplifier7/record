@@ -233,26 +233,30 @@ function partner(id, tag = "h2") {
 /* 4 Dec 2026, his word (02:30): the Desk Suite was updated, so every card shows his new 30 minute capture of 4 December 2026,
    made between 02:26 and 02:29 Madrid, each tool alone, whole snapshot with TradingView's attribution. The November charts
    (1 hour of 15 Nov, The Ratchet of 18 Nov, The Gate of 1 Dec) stay in the repo, unused. */
+/* 4 Dec 2026, 22:20, his product ruling: The Keel and The Method leave the Desk Suite ("neither earns screen time on my
+   own live chart, and I will not ship filler"). The suite is four core tools, in his Playbook's order: The Fan, The Hinge,
+   The Gate, The Ratchet. The two entries read:
+     { name: "The Keel", win: "See the flow, and the exact close that would end it.", img: "set_keel_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Keel alone on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
+     q: "Which way is the flow running, and what close would end it?", not: "It describes the flow. It does not predict the next move." },
+     { name: "The Method", win: "Know how far this leg has run against the legs before it.", img: "set_method_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Method alone on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
+     q: "How far has this leg run against the legs that came before it?", not: "A leg that has run far is no more due to come back than one that has not." },
+*/
 const SET_TOOLS = [
   { name: "The Fan", win: "Know which side of the mean you are trading from.", img: "set_fan_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Fan alone on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
     q: "Which side of the line is price on, and did the last test of it hold?", not: "It says where price stands against the mean. It does not say where price goes next." },
-  { name: "The Keel", win: "See the flow, and the exact close that would end it.", img: "set_keel_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Keel alone on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
-    q: "Which way is the flow running, and what close would end it?", not: "It describes the flow. It does not predict the next move." },
-  { name: "The Method", win: "Know how far this leg has run against the legs before it.", img: "set_method_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Method alone on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
-    q: "How far has this leg run against the legs that came before it?", not: "A leg that has run far is no more due to come back than one that has not." },
   { name: "The Hinge", win: "Know when a swing is confirmed, and where the structure sits.", img: "set_hinge_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Hinge alone on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
     q: "Is the swing confirmed, and did the last one hold?", not: "It confirms swings earlier. It is not right more often." },
+  /* 27 Nov 2026, his word (the unblock order): The Gate joins the set this weekend, from JOINING on the home page. Its question
+     is the one on its TradingView page; what it will not do is drafted from that page ("not what it does next") for his edit.
+     Chart: his 30 minute shot of 1 Dec 2026, 08:09 Madrid, replaces the 10 minute picture of 20 Nov (the 30 minute floor, 26 Nov). */
+  { name: "The Gate", win: "See whether the bigger clocks agree with your turn, and the line that proves it wrong.", img: "set_gate_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Gate on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
+    q: "Do the bigger clocks agree with the turn on your chart, and where is the line that proves the trade wrong?", not: "It says what price did at the line and whether the clocks agree. It does not say what price does next." },
   /* 18 Nov 2026, his word: The Ratchet joins the set at the same price. Its question is drawn from his own TradingView
      description (the trail that steps only on a full stride, the glow that shows how much of the structure has turned);
      what it will not do is his sentence there. Chart: his, 30 minute, at 00:03 CET on 18 November 2026. */
   { name: "The Ratchet", win: "See how much of the structure has turned, and the close that would flip it.", img: "set_ratchet_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Ratchet on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
     tv: "https://www.tradingview.com/script/sVPjezsq-The-Ratchet-TheSimplifier7/",
-    q: "Which side of its trail is price on, and how much of the structure has turned?", not: "It is a trail that shows the structure, not an edge." },
-  /* 27 Nov 2026, his word (the unblock order): The Gate joins the set this weekend, from JOINING on the home page. Its question
-     is the one on its TradingView page; what it will not do is drafted from that page ("not what it does next") for his edit.
-     Chart: his 30 minute shot of 1 Dec 2026, 08:09 Madrid, replaces the 10 minute picture of 20 Nov (the 30 minute floor, 26 Nov). */
-  { name: "The Gate", win: "See whether the bigger clocks agree with your turn, and the line that proves it wrong.", img: "set_gate_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Gate on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
-    q: "Do the bigger clocks agree with the turn on your chart, and where is the line that proves the trade wrong?", not: "It says what price did at the line and whether the clocks agree. It does not say what price does next." }
+    q: "Which side of its trail is price on, and how much of the structure has turned?", not: "It is a trail that shows the structure, not an edge." }
 ];
 const MAIL_ENDPOINT = "https://script.google.com/macros/s/AKfycbzBzhbQC6s4R06NSsNWj75AaSExhEO9JtZkk9KUBLyu_cusOmqfNThSORKoNNYjduOr/exec";
 /* 27 Nov 2026, 10:31, his word: the email is The Sunday Desk Note, sent Sunday evening (his script moves from Saturday).
