@@ -168,7 +168,7 @@ footer .meta{display:flex;flex-wrap:wrap;gap:6px 22px}
   (function () {
     var u = "";
     try { u = sessionStorage.getItem("tsv_tvu") || ""; } catch (e) {}
-    if (!/^[A-Za-z0-9_-]{1,40}$/.test(u)) return;
+    if (!/^[A-Za-z0-9_-]{1,60}$/.test(u)) return;
     document.getElementById("wl-user").textContent = u;
     var now = document.getElementById("wl-now");
     function tick() { now.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }); }
