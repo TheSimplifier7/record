@@ -54,6 +54,9 @@ const linkNotes = s => esc(s).replace(/\bnote\s+(\d{2})\b/gi, (m, n) => noteIds.
 const misses = CALLS.map((c, i) => ({ ...c, idx: i })).filter(c => c.grade === "miss" || c.grade === "partial")
   .sort((a, b) => a.date.localeCompare(b.date));
 const pass = CALLS.filter(c => c.grade === "pass").length;
+/* 4 Dec 2026, his ruling of 02:03: a quiet note that the weekly series is closed and stays as written. The date is
+   the last close the record graded, read from record.json, never typed. */
+const CLOSED = (() => { const g = JSON.parse(fs.readFileSync("record.json", "utf8")).rows.map(r => r.graded_on_close).filter(Boolean).sort(); return g.length ? g[g.length - 1] : ""; })();
 const notest = CALLS.filter(c => c.grade === "notest").length;
 const open = CALLS.filter(c => c.grade === "pending").length;
 const resolved = pass + misses.length;
@@ -155,6 +158,7 @@ ${HS.earlyTags()}
   .stand{font-size:19px;max-width:58ch;color:var(--ink-3);margin-bottom:10px}
   .tally{font-family:var(--mono);font-size:11.5px;color:var(--ink-5);margin:22px 0 0;padding-top:14px;border-top:1px solid var(--rule)}
   .tally b{color:var(--ink);font-weight:600}
+  .archived{margin:22px 0 0;font-size:15px;line-height:1.55;color:var(--ink-2)}
   .miss{margin-top:54px;padding-top:26px;border-top:3px solid var(--miss)}
   .head{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:start;margin-bottom:18px}
   .num{font-family:var(--mono);font-size:44px;font-weight:600;line-height:1;color:var(--miss);letter-spacing:-.03em}
@@ -202,7 +206,8 @@ ${HS.headTags({ fonts: false })}
 ${HS.top(null, "misses")}
 ${HS.hero({ eyebrow: '<a href="record.html">The record</a><span>The wrong ones</span>', title: "The calls I got wrong.", col: "820px", pad: "28px", lede: "These are the ones that roasted me. They stay up. Anyone hiding their misses is selling you something. These are weekly price calls, not a list of trades or losses." })}
 <div class="wrap">
-  <p class="tally"><b>${misses.length}</b> wrong · <b>${pass}</b> held · <b>${notest}</b> never reached${open ? ` · <b>${open}</b> open` : ""} · ${CALLS.length} levels on the record. The wrong ones are ${resolved ? Math.round(misses.length / resolved * 100) : 0} percent of the ${resolved} graded. That is a small sample, so read the percentage with care.</p>
+${CLOSED ? `  <p class="archived">The weekly series closed on ${fmt(CLOSED)}. Every row here stays published as written.</p>
+` : ""}  <p class="tally"><b>${misses.length}</b> wrong · <b>${pass}</b> held · <b>${notest}</b> never reached${open ? ` · <b>${open}</b> open` : ""} · ${CALLS.length} levels on the record. The wrong ones are ${resolved ? Math.round(misses.length / resolved * 100) : 0} percent of the ${resolved} graded. That is a small sample, so read the percentage with care.</p>
 ${misses.map(section).join("\n")}
   <p class="after">${afterText}</p>
   <p class="law"><a href="record.html">Every row, including these</a> · Named before · Graded after · Nothing deleted</p>
