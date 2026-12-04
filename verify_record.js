@@ -731,8 +731,13 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     if (!/id="remora"/.test(main)) probs.push("index.html: no Remora section");
     { const tiers = (main.match(/<article class="hm-tier[^"]*"/g) || []).length;
       if (tiers !== 3) probs.push(`index.html: ${tiers} tiers, not three`); }
-    if (!/<section[^>]*id="mentorship"[\s\S]*?href="mentorship.html"[\s\S]*?<\/section>/.test(main)) probs.push("index.html: the mentorship section does not reach the application");
-    if (/<blockquote[\s\S]*?<\/blockquote>/.test(main) && !/one trader's experience, not a promise of your result/i.test(main)) probs.push("index.html: a testimonial runs without its small print");
+    /* 4 Dec 2026, his ruling of 21:41: mentorship lives only in its card in Three ways in, the price anchor; the hero link,
+       the mentorship section and the clients' words left the home page (they stay on mentorship.html). It read:
+       if (!/<section[^>]*id="mentorship"[\s\S]*?href="mentorship.html"[\s\S]*?<\/section>/.test(main)) probs.push("index.html: the mentorship section does not reach the application"); */
+    if (!/<article class="hm-tier[^"]*"[^>]*>\s*<h3>1:1 Desk Mentorship<\/h3>[\s\S]*?href="mentorship.html"[\s\S]*?<\/article>/.test(main)) probs.push("index.html: the mentorship card does not reach the application");
+    if (/id="mentorship"|data-x="home-hero-mentorship"/.test(main)) probs.push("index.html: mentorship is back outside its card");
+    /* 4 Dec 2026: the Remora section's press quote (blockquote class hm-pull) is not a testimonial. */
+    if (/<blockquote(?! class="hm-pull")[\s\S]*?<\/blockquote>/.test(main) && !/one trader's experience, not a promise of your result/i.test(main)) probs.push("index.html: a testimonial runs without its small print");
     /* 28 Nov 2026: every quote on a voice card is the client's own words, found whole in the full note; a summary that is
        not his words is labelled as Bradley's. */
     for (const v of require("./house_parts.js").VOICES) {
@@ -744,7 +749,10 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     /* 21 Nov 2026, his word of 19:57 ("i don't use the record anymore") and 20:18 (showcase the lab): the desk story's one line
        points to the lab, and the record is above the foot nowhere. It read:
        if ((main.match(/href="record.html"/g) || []).length !== 1 || /href="levels.html"/.test(main)) probs.push("index.html: the record or the levels are above the foot beyond the desk story's one line"); */
-    if (/href="record.html"/.test(main) || /href="levels.html"/.test(main)) probs.push("index.html: the record or the levels are above the foot");
+    /* 4 Dec 2026, his ruling of 21:41: the proof strip under Three ways in is built from the public graded record and links
+       to it. The record is above the foot there and nowhere else; the levels are above the foot nowhere. */
+    { const rest = main.replace(/<section class="hm-strip hm-proof"[\s\S]*?<\/section>/, "");
+      if (/href="record.html"/.test(rest) || /href="levels.html"/.test(main)) probs.push("index.html: the record or the levels are above the foot outside the proof strip"); }
     /* 27 Nov 2026: the lab is also a tier, so the page reaches it more than once. It read: exactly one link, the desk story's. */
     if (!/Every concept the crowd swears by[^<]*<a href="lab.html">/.test(main)) probs.push("index.html: the desk story's one line does not point to the lab");
     const keep = (idx.match(/var keep=(\{[^}]*\})/) || [])[1]; const ids = [...main.matchAll(/\sid="([^"]+)"/g)].map(m => "#" + m[1]);
