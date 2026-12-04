@@ -280,6 +280,11 @@ html.from-x .hm-fromx{display:flex}
 .hm-tier .hm-tc{margin:auto 0 0}
 .hm-tier .hm-tc .hs-btn{width:100%;justify-content:center}
 .hm-tier .hm-micro{margin-top:10px;font-size:13px;min-height:2.9em}
+.hm-tier .hm-day1{margin:-8px 0 14px;font-size:15px;color:var(--c-sec)}
+.hm-job{margin:6px 0 0;display:grid;grid-template-columns:auto;gap:2px 0;font-size:14px;line-height:1.5}
+.hm-job dt{margin:8px 0 0;font-weight:500;color:var(--c-ink)}
+.hm-job dt:first-child{margin-top:0}
+.hm-job dd{margin:0;color:var(--c-sec)}
 .hm-tier .hm-solo{margin:-4px 0 14px;font-size:15px;font-weight:500;color:var(--c-ink)}
 .hm-proof{margin:8px 0 0}
 .hm-tier .hm-math{margin:-4px 0 14px;font-size:14px;line-height:1.5;color:var(--c-sec)}
@@ -400,6 +405,18 @@ if (RT.held + RT.wrong !== RT.resolved || RT.resolved + RT.never_reached + RT.op
 const BINJ = JSON.parse(fs.readFileSync(path.join(__dirname, "bin.json"), "utf8"));
 const BINL = Object.fromEntries(BINJ.filters.map(f => [f.key, f.label]));
 const BINC = k => BINJ.entries.filter(e => e.filter === k).length;
+/* 4 Dec 2026, 21:59: the One Job lines on the Desk Suite cards. The Fan, The Hinge, The Gate and The Ratchet are his
+   words from his one-page Mechanical Playbook; The Keel and The Method follow the same format from the drafts sent him
+   at 22:30 and wait for his word. */
+const ONE_JOB = {
+  "The Fan": ["Maps the market's skeleton and primary trend bias.", "Above The Fan favors longs. Below The Fan favors shorts. Counter-trend mean-reversion moves back toward The Fan are only valid once price clears intermediate structure.", "Price reclaims and closes on the opposite side of The Fan."],
+  "The Hinge": ["Confirms structural swings and marks Market Structure Shifts (MSS).", "The confirmation box counts bars to verify whether a swing low or swing high is real. A break in the direction of the shift confirms the swing. A break through the opposite side voids it.", "Price closes back through the confirmed structural swing."],
+  "The Gate": ["Maps intermediate structural levels and prints bar-close test outcomes (THROUGH, HELD, FAILED, REJECTED).", "Shows step by step whether price is holding, rejecting, or failing at intermediate structure. Gives you objective context and hard structural invalidation before entering.", "For shorts, a confirmed close above the prior lower high. For longs, a confirmed close below the prior higher low."],
+  "The Ratchet": ["Keeps you inside winning moves and signals the mechanical exit without arbitrary targets or premature break-even stops.", "Stay with the trend while price holds on your side of the two Ratchet trail lines.", "A candle breaks and closes back across the Ratchet trail. Take the exit cleanly without debating it."],
+  "The Keel": ["Reads active flow direction and the close that ends it.", "Which way the flow is running, and the end line it prints.", "Price closes past the end line."],
+  "The Method": ["Measures how far the current leg has extended relative to prior legs.", "How far the leg has run, as a percentile of past legs, and its pace.", "Not a timing call: a long leg is no more due to turn. The reading resets when a new leg starts."]
+};
+const JOBDL = x => ONE_JOB[x.name] ? `<dl class="hm-job"><dt>One job</dt><dd>${esc(ONE_JOB[x.name][0])}</dd><dt>Reads</dt><dd>${esc(ONE_JOB[x.name][1])}</dd><dt>Wrong when</dt><dd>${esc(ONE_JOB[x.name][2])}</dd></dl>` : `<p>${esc(x.q)}</p>`;
 const FAQ10 = [
   ["Will I be surprised by a charge on day 8?", "No. Before you start, the trial box shows the date of the first charge. Cancel before that date from the billing link at the foot of every page, or with one message to me on X, and nothing is charged."],
   ["Do I need TradingView?", "Yes, your own TradingView account. The tools go on your username within the hour. TradingView's free plan shows two indicators on a chart at a time; its paid plans show more."],
@@ -463,6 +480,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
           <p class="hm-tw">On your own TradingView chart: ${SUITE}.</p>
           <p class="hm-tf">For active traders who want institutional structure on their charts.</p>
           <p class="hm-solo">Standalone. No mentorship required.</p>
+          <p class="hm-day1">Day 1: the one-page Mechanical Playbook.</p>
           <p class="hm-tc">${BTN("tier")}</p>
           <p class="hm-micro">7 days free. Cancel before day 8 and pay nothing. 14-day withdrawal right.</p>${H.ANNUAL.live && H.ANNUAL.url ? `
           <p class="hm-annual"><b>${esc(H.ANNUAL.price)}</b> ${esc(H.ANNUAL.per)}. ${esc(H.ANNUAL.note)} <a href="${H.ANNUAL.url}" data-tv="home-tier-annual">Pay yearly</a></p>` : ""}
@@ -547,7 +565,7 @@ ${BAON ? `
         ${SET.map(x => `<article class="hm-card gl">
           <figure><img src="${x.img}-640.webp" data-zoom="${x.img}-2400.webp" srcset="${x.img}-640.webp 640w, ${x.img}-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="${x.h}" alt="${esc(x.name)} on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
           <h3>${esc(x.name)}</h3>
-          <p>${esc(x.q)}</p>
+          ${JOBDL(x)}
         </article>`).join("\n        ")}
         ${JOINING.map(x => `<article class="hm-card gl hm-joining" id="${x.id}">
           <figure><img src="${x.img}-640.webp" data-zoom="${x.img}-2400.webp" srcset="${x.img}-640.webp 640w, ${x.img}-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="${x.h}" alt="${esc(x.alt)}" loading="lazy" decoding="async"></figure>

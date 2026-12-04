@@ -117,6 +117,8 @@ footer .meta{display:flex;flex-wrap:wrap;gap:6px 22px}
 .wl-facts[hidden]{display:none}
 .wl-facts div{padding:14px 0}.wl-facts div+div{padding-left:20px;border-left:1px solid var(--c-rule)}
 .wl-facts dt{font-size:14px;color:var(--c-mut)}.wl-facts dd{margin:4px 0 0;font:500 20px/1.2 var(--c-fig);font-variant-numeric:tabular-nums;color:var(--c-ink)}
+.wl-book h3{margin:22px 0 8px;font-size:1.05rem;font-weight:600}.wl-book h4{margin:0 0 6px;font-size:1rem;font-weight:600}.wl-book h4 span{margin-left:8px;font-weight:400;color:var(--c-sec)}.wl-book .pb-lede{color:var(--c-ink);font-weight:500}.wl-book ol,.wl-book ul{margin:0;padding-left:1.2em}.wl-book .pb-tools>li{margin:0 0 16px}.wl-book dl{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:4px 12px;font-size:.95rem}.wl-book dt{font-weight:500;color:var(--c-ink)}.wl-book dd{margin:0;color:var(--c-sec)}.wl-book .pb-loop li,.wl-book .pb-notes li{margin:0 0 8px}.wl-book .pb-also,.wl-book .pb-fine{font-size:.95rem;color:var(--c-sec)}.pb-btn{min-height:44px;padding:0 18px;border:1px solid rgba(243,237,226,.35);border-radius:8px;background:none;color:#F3EDE2;font:500 16px/1 Barlow,system-ui,sans-serif;cursor:pointer}@media (max-width:560px){.wl-book dl{grid-template-columns:1fr;gap:2px}.wl-book dd{margin-bottom:6px}}
+@media print{@page{margin:12mm}html,body{background:#fff!important}body>*:not(main),main>*>*:not(#playbook){display:none!important}main,main>*{margin:0!important;padding:0!important;max-width:none!important}#playbook,#playbook *{color:#111!important;background:none!important;border-color:#ccc!important;box-shadow:none!important}#playbook{margin:0;padding:0;border:0;font-size:9.5pt;line-height:1.35;max-width:none!important}#playbook p,#playbook li,#playbook dd,#playbook dl,#playbook ol,#playbook ul{max-width:none!important;font-size:9.5pt!important}#playbook h2{font-size:14pt;margin:0 0 4pt}#playbook h3{margin:8pt 0 3pt;font-size:11pt}#playbook p,#playbook li{margin:0 0 3pt}#playbook .pb-tools>li{margin:0 0 5pt}#playbook dl{gap:1pt 8pt;font-size:9.5pt}#playbook .pb-print{display:none!important}}
 </style>
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
@@ -185,6 +187,34 @@ footer .meta{display:flex;flex-wrap:wrap;gap:6px 22px}
     <p><a href="mailto:hello@thesimplifier7.com">Ask for setup help</a> or write to <a href="https://x.com/TheSimplifier7">@TheSimplifier7</a>. Do not send a password.</p>
     <div data-slot="welcome-space"></div>
     <p><a href="https://www.tradingview.com/?aff_id=1174265">Open TradingView</a></p>
+  </section>
+  <section class="wl-read wl-book" id="playbook" aria-labelledby="pb-h">
+    <h2 id="pb-h">Day 1: the one-page Mechanical Playbook</h2>
+    <p class="pb-lede">Built and tested on gold. Runs on default settings across any liquid TradingView chart.</p>
+    <p>No macro fairy tales. No buy or sell arrows. Sharks move the market on collateral, margin, and liquidity. Remoras wait for structure and trend to align, define invalidation before clicking, and ride the flow. Every tool in the stack does one mechanical job with zero overlap.</p>
+    <h3>The 4-tool live execution stack</h3>
+    <ol class="pb-tools">
+      <li><h4>The Fan <span>Directional backbone</span></h4><dl><dt>One job</dt><dd>Maps the market's skeleton and primary trend bias.</dd><dt>Reads</dt><dd>Above The Fan favors longs. Below The Fan favors shorts. Counter-trend mean-reversion moves back toward The Fan are only valid once price clears intermediate structure.</dd><dt>Wrong when</dt><dd>Price reclaims and closes on the opposite side of The Fan.</dd></dl></li>
+      <li><h4>The Hinge <span>Macro structure and swing confirmation</span></h4><dl><dt>One job</dt><dd>Confirms structural swings and marks Market Structure Shifts (MSS).</dd><dt>Reads</dt><dd>The confirmation box counts bars to verify whether a swing low or swing high is real. A break in the direction of the shift confirms the swing. A break through the opposite side voids it.</dd><dt>Wrong when</dt><dd>Price closes back through the confirmed structural swing.</dd></dl></li>
+      <li><h4>The Gate <span>Intermediate structure and hard invalidation</span></h4><dl><dt>One job</dt><dd>Maps intermediate structural levels and prints bar-close test outcomes (THROUGH, HELD, FAILED, REJECTED).</dd><dt>Reads</dt><dd>Shows step by step whether price is holding, rejecting, or failing at intermediate structure. Gives you objective context and hard structural invalidation before entering.</dd><dt>Wrong when</dt><dd>For shorts, a confirmed close above the prior lower high. For longs, a confirmed close below the prior higher low.</dd></dl></li>
+      <li><h4>The Ratchet <span>Trade management and mechanical exit</span></h4><dl><dt>One job</dt><dd>Keeps you inside winning moves and signals the mechanical exit without arbitrary targets or premature break-even stops.</dd><dt>Why it exists</dt><dd>Moving stops to literal break-even routinely clips traders out of valid winners.</dd><dt>Reads</dt><dd>Stay with the trend while price holds on your side of the two Ratchet trail lines.</dd><dt>Wrong when</dt><dd>A candle breaks and closes back across the Ratchet trail. Take the exit cleanly without debating it.</dd></dl></li>
+    </ol>
+    <p class="pb-also">Companion Suite tools included in your access: The Keel reads active flow direction and the close that ends it. The Method measures how far the current leg has extended relative to prior legs. Start with the 4-tool core stack above and layer these in as needed.</p>
+    <h3>The 4-step mechanical loop</h3>
+    <ol class="pb-loop">
+      <li><b>Orient</b> (The Fan and The Hinge). Check which side of The Fan price is trading on and confirm the active swing direction on The Hinge. Never guess tops or bottoms.</li>
+      <li><b>Validate</b> (The Gate). Wait for price to clear or reject intermediate structure (HELD, REJECTED, or THROUGH). Mark your exact invalidation level before committing risk.</li>
+      <li><b>Ride</b> (The Ratchet). Once price moves in your favor, do not rush to literal break-even or cap winners with arbitrary targets. Let the two Ratchet trail lines hold you inside the wave.</li>
+      <li><b>Exit and re-enter</b> (the Remora loop). If a candle breaks and closes back across the Ratchet trail, exit immediately. Wait without bias. When price realigns on your side of intermediate structure and the trail resets, step back in and ride the next leg.</li>
+    </ol>
+    <h3>Quick setup notes</h3>
+    <ul class="pb-notes">
+      <li><b>Default settings.</b> Every tool runs out of the box on default settings across gold, silver, platinum, FX (EURUSD, GBPJPY), indices (SPX), equities (TSLA), and crypto (BTC), on any timeframe.</li>
+      <li><b>TradingView free plan, 2 indicators a chart.</b> Load The Gate and The Ratchet first to cover structural invalidation and trailing exits. TradingView Essential (5 a chart) runs the 4-tool core on one chart; all six on one chart need Plus (10) or higher.</li>
+      <li><b>Bar-close discipline.</b> All labels and structural reads confirm on candle close.</li>
+    </ul>
+    <p class="pb-fine">Education and charting tools only. Not investment advice. Nothing on the chart tells you when to buy or sell. You read the structure and manage your own risk.</p>
+    <p class="pb-print"><button type="button" class="pb-btn" onclick="window.print()">Print or save as PDF</button></p>
   </section>
   <div data-slot="welcome-quickstart"></div>
   <h2>Set up your trial</h2>
