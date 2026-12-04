@@ -42,6 +42,10 @@ for (const f of pages) {
   t = t.replace(/<nav class="hs-nav" aria-label="The site">[\s\S]*?<\/nav>(\s*<details class="hs-menu">[\s\S]*?<\/details>)?/, m => { const c = currentOf(m) || KEY[f] || ""; return navFor(c).replace(/^\s+/, "") + "\n    " + menuFor(c); });
   /* 18 Nov 2026: one button wording on every page; the band's button goes straight to the set's checkout. */
   t = t.replace(/<div class="hs-tools">\s*<a class="hs-btn hs-ghost" href="[^"]*" data-tv="(?:plans-)?([^"]*?)(?:-band)?">[^<]*<\/a>/, (m, w) => `<div class="hs-tools">\n      <a class="hs-btn hs-ghost" href="${H.SET_CHECKOUT}" data-tv="band-${w.replace(/^band-/, "")}">${H.BUY}</a>`);
+  /* 5 Dec 2026: pages still marked botnav (the old icon bar) had the trial bar's contents drawn in the icon bar's grid,
+     squeezed on a phone, and kept the band's button, which pushed a 360 px phone sideways. They take the house bar
+     (hs-bot) like every other page. The record keeps its own. */
+  if (f !== "record.html") t = t.replace('<nav class="botnav" aria-label="The site, on a phone">', '<nav class="hs-bot" aria-label="The site, on a phone">');
   t = t.replace(/(<nav class="(?:hs-bot|botnav)" aria-label="The site, on a phone">)[\s\S]*?(<\/nav>)/, (m, a, b) => a + botLinks(currentOf(m) || KEY[f] || "") + b);
   if (f !== "record.html") t = t.replace(/<footer class="hs-foot">[\s\S]*?<\/footer>/, H.fanFoot());
   if (f === "method.html") t = t.replace(/<section id="plans"[\s\S]*?<\/section>/, H.plans(R));

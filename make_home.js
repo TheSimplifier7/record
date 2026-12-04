@@ -280,6 +280,7 @@ html.from-x .hm-fromx{display:flex}
 .hm-tier .hm-tc{margin:auto 0 0}
 .hm-tier .hm-tc .hs-btn{width:100%;justify-content:center}
 .hm-tier .hm-micro{margin-top:10px;font-size:13px;min-height:2.9em}
+.hm-pb{margin:6px 0 18px;font-size:16px}.hm-pb a{color:var(--c-ink);text-decoration:underline;text-decoration-color:rgba(243,237,226,.35);text-underline-offset:4px}
 .hm-tier .hm-day1{margin:-8px 0 14px;font-size:15px;color:var(--c-sec)}
 .hm-job{margin:6px 0 0;display:grid;grid-template-columns:auto;gap:2px 0;font-size:14px;line-height:1.5}
 .hm-job dt{margin:8px 0 0;font-weight:500;color:var(--c-ink)}
@@ -405,11 +406,12 @@ if (RT.held + RT.wrong !== RT.resolved || RT.resolved + RT.never_reached + RT.op
 const BINJ = JSON.parse(fs.readFileSync(path.join(__dirname, "bin.json"), "utf8"));
 const BINL = Object.fromEntries(BINJ.filters.map(f => [f.key, f.label]));
 const BINC = k => BINJ.entries.filter(e => e.filter === k).length;
-/* 4 Dec 2026, 21:59: the One Job lines on the Desk Suite cards. The Fan, The Hinge, The Gate and The Ratchet are his
+/* 4 Dec 2026, 22:06: The Fan's Reads line is his rule, not a prediction, in his words.
+   4 Dec 2026, 21:59: the One Job lines on the Desk Suite cards. The Fan, The Hinge, The Gate and The Ratchet are his
    words from his one-page Mechanical Playbook; The Keel and The Method follow the same format from the drafts sent him
    at 22:30 and wait for his word. */
 const ONE_JOB = {
-  "The Fan": ["Maps the market's skeleton and primary trend bias.", "Above The Fan favors longs. Below The Fan favors shorts. Counter-trend mean-reversion moves back toward The Fan are only valid once price clears intermediate structure.", "Price reclaims and closes on the opposite side of The Fan."],
+  "The Fan": ["Maps the market's skeleton and primary trend bias.", "Above The Fan, my primary bias is long. Below it, short. Counter-trend moves back to The Fan only open once intermediate structure breaks.", "Price reclaims and closes on the opposite side of The Fan."],
   "The Hinge": ["Confirms structural swings and marks Market Structure Shifts (MSS).", "The confirmation box counts bars to verify whether a swing low or swing high is real. A break in the direction of the shift confirms the swing. A break through the opposite side voids it.", "Price closes back through the confirmed structural swing."],
   "The Gate": ["Maps intermediate structural levels and prints bar-close test outcomes (THROUGH, HELD, FAILED, REJECTED).", "Shows step by step whether price is holding, rejecting, or failing at intermediate structure. Gives you objective context and hard structural invalidation before entering.", "For shorts, a confirmed close above the prior lower high. For longs, a confirmed close below the prior higher low."],
   "The Ratchet": ["Keeps you inside winning moves and signals the mechanical exit without arbitrary targets or premature break-even stops.", "Stay with the trend while price holds on your side of the two Ratchet trail lines.", "A candle breaks and closes back across the Ratchet trail. Take the exit cleanly without debating it."],
@@ -575,6 +577,7 @@ ${BAON ? `
         </article>`).join("\n        ")}
       </div>
       <p class="hm-fine">${JOINING.length ? "Gold, 15 and 18 November 2026; " + JOINING.map(x => x.name + ", " + x.when).join("; ") : [...new Set(SET.map(x => x.cap))].join("; ")}. Past charts, not live trades. Charts by TradingView.</p>
+      <p class="hm-pb"><a href="playbook.html" data-x="home-playbook">Read the 1-page Mechanical Playbook</a></p>
       <p class="hm-acts">${BTN("set")}</p>
     </div>
   </div></div>
