@@ -75,7 +75,9 @@ if (quiet.length) parts.push(["Days with no level", ...quiet]);
 parts.push([`The daily series since ${dm(M.start)}: ${sHeld} held, ${sWrong} wrong, nothing deleted.`]);
 parts.push([`How a level is graded: ${EXIT} Only the close at 17:00 New York counts.`]);
 parts.push([`Every day, graded, with each morning post: ${SITE}levels.html`]);
-parts.push([`The levels are read from The Fan, one of the four TradingView tools in the set. 7 days free, then €99 a month: ${SITE}method.html`]);
+/* 5 Dec 2026: the suite is named as the site names it, the Desk Suite's four core tools (his ruling of 4 Dec, 22:20). It read:
+   The levels are read from The Fan, one of the four TradingView tools in the set. */
+parts.push([`The levels are read from The Fan, one of the four core tools in the Desk Suite. 7 days free, then €99 a month: ${SITE}method.html`]);
 parts.push(["This is structural analysis. It is not a recommendation to buy or sell. I develop and sell The Fan, the indicator these levels are read from."]);
 parts.push(["Bradley"]);
 const foot = ["You get this because you asked for it at thesimplifier7.com.", "Unsubscribe: {{UNSUBSCRIBE_URL}}", "Or write to hello@thesimplifier7.com.", `The Simplifier, Bradley Van Eden. Legal notice: ${SITE}aviso-legal.html`];
