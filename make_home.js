@@ -174,6 +174,9 @@ html body .hm-hero h1.hm-h1{max-width:9.6em;font:700 clamp(48px,6.4vw,92px)/.92 
 ` + D.CSS;
 const CSS10 = `
 .hm10 .hm-hero{padding:72px 0 56px}
+/* 4 Dec 2026, P1, his ruling of 02:03: the proof strip sits in the hero, a full-width row under the copy and the chart
+   on a desk, and between the copy and the chart on a phone, so all four lines show before the chart. */
+.hm-hero .hm-strip{grid-column:1/-1;margin-top:48px}
 .hm10 .hm-hero h1.hm-h1{max-width:11em}
 .hm10 .hm-say{margin-top:20px;max-width:34em}
 .hm10 .hm-acts{margin-top:24px}
@@ -277,6 +280,7 @@ html.from-x .hm-fromx{display:flex}
 .hm-tier .hm-tc{margin:auto 0 0}
 .hm-tier .hm-tc .hs-btn{width:100%;justify-content:center}
 .hm-tier .hm-micro{margin-top:10px;font-size:13px;min-height:2.9em}
+.hm-tier .hm-math{margin:-4px 0 14px;font-size:14px;line-height:1.5;color:var(--c-sec)}
 .hm-tier-main::after{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;background:var(--c-gold);border-radius:0 0 2px 2px}
 .hm-jim{margin:0;padding:32px 32px 26px;max-width:44rem}
 .hm-jim blockquote{margin:0}
@@ -296,6 +300,11 @@ html.from-x .hm-fromx{display:flex}
 .hm-final .hm-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 0}
 @media (max-width:900px){
   .hm10 .hm-hero{padding:24px 0 32px}
+  .hm-hero .hm-in{display:flex;flex-direction:column}
+  .hm-hero .hm-copy{order:1}
+  .hm-hero .hm-strip{order:2;margin-top:28px}
+  .hm-hero .hm-shot{order:3}
+  .hm-hero .hm-strip ul{padding:16px 0}
   .hm-alt{display:block;margin:14px 0 0;text-align:center}
   .hm-tiers{grid-template-columns:none;gap:16px}
   .hm-tier{padding:22px 20px 20px}
@@ -405,7 +414,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <h1 class="hm-h1" id="hm-h1">Your chart. <span class="hm-gold">The desk&rsquo;s read.</span></h1>
       <p class="hm-fromx"><img src="mark.jpg" width="28" height="28" alt="" decoding="async">From @TheSimplifier7 on X</p>
       <p class="hm-say">Ten years on a London metals derivatives desk and over two decades in metals, distilled into empirical 30-minute gold research, institutional TradingView tools and 1:1 desk mentorship. No buy arrows. No macro fairy tales.</p>
-      <p class="hm-acts">${BTN("hero")}<a class="hm-alt" href="#mentorship" data-x="home-hero-mentorship">Apply for 1:1 mentorship</a></p>
+      <p class="hm-acts">${BTN("hero")}<a class="hm-alt" href="mentorship.html" data-x="home-hero-mentorship">Apply for 1:1 mentorship</a></p>
       <p class="hm-micro"><b class="hm-fig">€0</b> today. <b class="hm-fig">€99</b> a month from day 8, VAT included. Cancel before day 8 and pay nothing.</p>
     </div>
     ${WALK.src ? `<figure class="hm-shot hm-walk gl">
@@ -415,13 +424,48 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <img src="${HERO.img}-1200.webp" srcset="${HERO.img}-640.webp 640w, ${HERO.img}-1200.webp 1200w" sizes="(min-width: 900px) 520px, 100vw" width="1200" height="${HERO.h}" alt="Bradley's gold chart on TradingView, ${esc(HERO.cap.replace(/^Gold, /, ""))}" decoding="async" fetchpriority="high">
       <figcaption>${esc(HERO.cap.replace(/^Gold, [^,]*, /, ""))}. Past chart, not a live trade. Chart by TradingView.</figcaption>
     </figure>`}
+    <div class="hm-strip" role="region" aria-label="Who and how"><ul>
+    <li>London metals derivatives desk<span class="hm-asof">2003 to 2013</span></li><li><a href="${KUNKAFA.url}" rel="noopener" data-x="home-strip-kunkafa">Quoted in ${KUNKAFA.outlet} alongside Ole S. Hansen and Don Durrett</a><span class="hm-asof">${KUNKAFA.date}</span></li><li><a href="${H.aff(ASSAY.url)}" ${H.OUT} data-tv="home-strip-assay">${ASSAY.n} TradingView boosts on The Assay</a><span class="hm-asof">${ASSAY.date}</span></li><li>On your TradingView chart within the hour<span class="hm-asof hm-asof-t">or by 09:00 Madrid overnight</span></li>
+    </ul></div>
   </div>
 </section>
 
-<section class="hm-strip" aria-label="Who and how">
-  <div class="hm-in"><ul>
-    <li>London metals derivatives desk<span class="hm-asof">2003 to 2013</span></li><li><a href="${KUNKAFA.url}" rel="noopener" data-x="home-strip-kunkafa">Quoted in ${KUNKAFA.outlet} alongside Ole S. Hansen and Don Durrett</a><span class="hm-asof">${KUNKAFA.date}</span></li><li><a href="${H.aff(ASSAY.url)}" ${H.OUT} data-tv="home-strip-assay">${ASSAY.n} TradingView boosts on The Assay</a><span class="hm-asof">${ASSAY.date}</span></li><li>On your TradingView chart within the hour<span class="hm-asof hm-asof-t">or by 09:00 Madrid overnight</span></li>
-  </ul></div>
+
+<section class="hm-sec hm-wide gl-stage" id="pricing" aria-labelledby="pricing-h">
+  <div class="hm-in"><div>
+    <div class="hm-side" data-plate-copy><h2 id="pricing-h">Three ways in</h2></div>
+    <div class="hm-main">
+      <div class="hm-tiers" data-plate data-seal="${SEAL}">
+        <article class="hm-tier gl">
+          <h3>The Empirical Lab</h3>
+          <p class="hm-tp"><b>Free</b></p>
+          <p class="hm-tw">${NUMW[FREE.length] ? NUMW[FREE.length].replace(/^./, c => c.toUpperCase()) : FREE.length} open-source TradingView scripts${FREE_LATEST ? `, ${esc(FREE_LATEST)} the latest` : ""}, the lab&rsquo;s counts of what the crowd believes about gold, and the Sunday Desk Note by email.</p>
+          <p class="hm-tf">For traders who want to check the read on their own 30-minute gold chart before they spend a euro.</p>
+          <p class="hm-tc"><a class="hs-btn hs-ghost" href="lab.html" data-tv="home-tier-lab">Explore the lab</a></p>
+          <p class="hm-micro">No card, no sign-up. <a href="tools.html" data-x="home-tier-tools">The free tools</a></p>
+        </article>
+        <article class="hm-tier hm-tier-main gl">
+          <h3>The Desk Suite</h3>
+          <p class="hm-tp"><b>€99</b> a month, VAT included</p>
+          <p class="hm-tw">On your own TradingView chart: ${SUITE}.</p>
+          <p class="hm-tf">For active traders who want institutional structure on their charts.</p>
+          <p class="hm-tc">${BTN("tier")}</p>
+          <p class="hm-micro">7 days free. Cancel before day 8 and pay nothing. 14-day withdrawal right.</p>${H.ANNUAL.live && H.ANNUAL.url ? `
+          <p class="hm-annual"><b>${esc(H.ANNUAL.price)}</b> ${esc(H.ANNUAL.per)}. ${esc(H.ANNUAL.note)} <a href="${H.ANNUAL.url}" data-tv="home-tier-annual">Pay yearly</a></p>` : ""}
+        </article>
+        <article class="hm-tier gl">
+          <h3>1:1 Desk Mentorship</h3>
+          <p class="hm-tp"><b>€6,000</b> plus VAT where applicable</p>
+          <p class="hm-math">24 private sessions over twelve weeks, €250 a session, plus VAT</p>
+          <p class="hm-tw">Private, one to one, with me: protocol, discipline, structure and the Remora framework. Strictly by application. Seats are capped.</p>
+          <p class="hm-tf">For serious traders tired of inconsistency who want a real desk protocol.</p>
+          <p class="hm-tc"><a class="hs-btn hs-ghost" href="mentorship.html" data-tv="home-tier-mentorship">Apply</a></p>
+          <p class="hm-micro">Questions first? <a href="mailto:hello@thesimplifier7.com" data-x="home-tier-mail">hello@thesimplifier7.com</a></p>
+        </article>
+      </div>
+      ${H.voices("home")}
+    </div>
+  </div></div>
 </section>
 
 <section class="hm-cal" aria-label="The Caliper">
@@ -476,41 +520,6 @@ ${BAON ? `
   </div></div>
 </section>
 
-<section class="hm-sec hm-wide gl-stage" id="pricing" aria-labelledby="pricing-h">
-  <div class="hm-in"><div>
-    <div class="hm-side" data-plate-copy><h2 id="pricing-h">Three ways in</h2></div>
-    <div class="hm-main">
-      <div class="hm-tiers" data-plate data-seal="${SEAL}">
-        <article class="hm-tier gl">
-          <h3>The Empirical Lab</h3>
-          <p class="hm-tp"><b>Free</b></p>
-          <p class="hm-tw">${NUMW[FREE.length] ? NUMW[FREE.length].replace(/^./, c => c.toUpperCase()) : FREE.length} open-source TradingView scripts${FREE_LATEST ? `, ${esc(FREE_LATEST)} the latest` : ""}, the lab&rsquo;s counts of what the crowd believes about gold, and the Sunday Desk Note by email.</p>
-          <p class="hm-tf">For traders who want to check the read on their own 30-minute gold chart before they spend a euro.</p>
-          <p class="hm-tc"><a class="hs-btn hs-ghost" href="lab.html" data-tv="home-tier-lab">Explore the lab</a></p>
-          <p class="hm-micro">No card, no sign-up. <a href="tools.html" data-x="home-tier-tools">The free tools</a></p>
-        </article>
-        <article class="hm-tier hm-tier-main gl">
-          <h3>The Desk Suite</h3>
-          <p class="hm-tp"><b>€99</b> a month, VAT included</p>
-          <p class="hm-tw">On your own TradingView chart: ${SUITE}.</p>
-          <p class="hm-tf">For active traders who want institutional structure on their charts.</p>
-          <p class="hm-tc">${BTN("tier")}</p>
-          <p class="hm-micro">7 days free. Cancel before day 8 and pay nothing. 14-day withdrawal right.</p>${H.ANNUAL.live && H.ANNUAL.url ? `
-          <p class="hm-annual"><b>${esc(H.ANNUAL.price)}</b> ${esc(H.ANNUAL.per)}. ${esc(H.ANNUAL.note)} <a href="${H.ANNUAL.url}" data-tv="home-tier-annual">Pay yearly</a></p>` : ""}
-        </article>
-        <article class="hm-tier gl">
-          <h3>1:1 Desk Mentorship</h3>
-          <p class="hm-tp"><b>€6,000</b> plus VAT where applicable, for 24 private sessions</p>
-          <p class="hm-tw">Private, one to one, with me: protocol, discipline, structure and the Remora framework. Strictly by application. Seats are capped.</p>
-          <p class="hm-tf">For serious traders tired of inconsistency who want a real desk protocol.</p>
-          <p class="hm-tc"><a class="hs-btn hs-ghost" href="mentorship.html" data-tv="home-tier-mentorship">Apply</a></p>
-          <p class="hm-micro">Questions first? <a href="mailto:hello@thesimplifier7.com" data-x="home-tier-mail">hello@thesimplifier7.com</a></p>
-        </article>
-      </div>
-      ${H.voices("home")}
-    </div>
-  </div></div>
-</section>
 
 <section class="hm-sec gl-stage" id="set" aria-labelledby="set-h">
   <div class="hm-in"><div>
