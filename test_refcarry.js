@@ -113,6 +113,14 @@ check(tagFrom("?ref=start") === "start" && pick("site", "start") === "start" && 
   check(/<script src="refcarry\.js[^"]*" defer><\/script>/.test(st), "start.html loads the trial box");
 }
 
+/* 4 Dec 2026: thesimplifier7.com/tv, the address in his TradingView profile's Website field. */
+check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") === "tv-profile", "the tv-profile tag is on the allowlist");
+{
+  const tv = require("fs").readFileSync(require("path").join(__dirname, "tv.html"), "utf8");
+  check(/ref=tv-profile/.test(tv) && /location\.replace\(to\)/.test(tv) && /url=\.\/\?ref=tv-profile/.test(tv), "tv.html forwards to the home page tagged tv-profile, with and without script");
+  check(/<meta name="robots" content="noindex">/.test(tv) && /data-goatcounter=/.test(tv), "tv.html is counted and kept out of search");
+}
+
 if (fails.length) {
   console.error(fails.join("\n"));
   process.exit(1);
