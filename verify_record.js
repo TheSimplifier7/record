@@ -715,6 +715,17 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     if (/<footer class="hs-foot">|id="not-advice"/.test(h) && !h.includes(HP.PARTNER_LINE)) probs.push(f + ": the foot does not carry the partner line");
     if (/<nav class="hs-bot"/.test(h) && !new RegExp('<nav class="hs-bot"[\\s\\S]*?href="' + HP.SET_CHECKOUT.replace(/[.\/]/g, "\\$&") + '"[^>]*>' + HP.BUY + '</a>').test(h)) probs.push(f + ": the phone's bar does not carry the trial button");
   }
+  /* 5 Dec 2026: every merged stylesheet (site-<hash>.css, written by make_css.js) is the merge of the sources its link
+     names, as they stand now; a stale one means a source changed and make_css.js was not run. */
+  { let mk; try { const src = fs.readFileSync(path.join(__dirname, "make_css.js"), "utf8"); mk = (new Function("return " + src.match(/const mini = ([\s\S]*?\.trim\(\));/)[1]))(); } catch (e) { mk = null; }
+    if (!mk) probs.push("make_css.js: its minifier could not be read");
+    else for (const f of fs.readdirSync(__dirname).filter(x => x.endsWith(".html"))) {
+      const h = fs.readFileSync(path.join(__dirname, f), "utf8");
+      for (const m of h.matchAll(/<link rel="stylesheet" href="(site-[0-9a-f]{10}\.css)" data-css="([^"]+)">/g)) {
+        const want = m[2].split(" ").map(s => "/* " + s + " */\n" + mk(fs.readFileSync(path.join(__dirname, s), "utf8"))).join("\n") + "\n";
+        if (!fs.existsSync(path.join(__dirname, m[1])) || fs.readFileSync(path.join(__dirname, m[1]), "utf8") !== want) probs.push(f + ": " + m[1] + " is not the merge of " + m[2] + " as they stand (run node make_css.js)");
+      }
+    } }
   const idx = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
   /* 18 Nov 2026, the team's report by his word: the front page starts trials. At least five buttons in the page itself,
      every one the set's Stripe link reading Start 7 days free with its own click name; the hero's button straight under
