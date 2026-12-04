@@ -77,17 +77,24 @@
     space: "Usernames have no spaces. Your display name can, your username cannot.",
     chars: "Use only letters, numbers, underscores and hyphens, as TradingView does.",
     dot: "Usernames have no dots. Yours is the name in your profile address, tradingview.com/u/yourname/.",
-    long: "That is longer than a TradingView username."
+    long: "That is longer than a TradingView username.",
+    link: "That is a link, not a username. Paste your profile address, tradingview.com/u/yourname/, or type the name after /u/."
   };
+  /* 5 Dec 2026, his trader research audit (check the username input on the trial flow). Three gaps closed: invisible
+     characters a paste can carry (zero-width spaces, word joiners, byte-order marks) are taken off; a profile address
+     with more after the name (tradingview.com/u/NAME/ideas/) gives the name, the first part after /u/; and any other
+     link (a chart, a script, any address) is stopped with its own message instead of "no dots". */
   function normUser(raw) {
-    var t = String(raw == null ? "" : raw).trim().replace(/^@+/, "");
+    var t = String(raw == null ? "" : raw).replace(/[\u200B-\u200D\u2060\uFEFF]/g, "").trim().replace(/^@+/, "");
     var m = /^(?:https?:\/\/)?(?:[a-z]{2,3}\.|www\.)?tradingview\.com\/u\/([^?#]*)/i.exec(t);
-    if (m) t = m[1];
+    if (m) t = m[1].replace(/^\/+/, "").split("/")[0];
     return t.replace(/\/+$/, "");
   }
+  function isLink(n) { return /^(?:https?:)?\/\//i.test(n) || /^www\./i.test(n) || /(?:^|\.)tradingview\.com(?:\/|$)/i.test(n) || /\.[a-z]{2,}\//i.test(n); }
   function checkUser(raw) {
     var n = normUser(raw);
     if (!n) return { name: n, block: MSG.empty };
+    if (isLink(n)) return { name: n, block: MSG.link };
     if (/@/.test(n)) return { name: n, block: MSG.email };
     if (/\./.test(n)) return { name: n, block: MSG.dot };
     if (/\s/.test(n)) return { name: n, block: MSG.space };
