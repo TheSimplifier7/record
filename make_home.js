@@ -326,7 +326,9 @@ html.from-x .hm-fromx{display:flex}
   .hm-card img{aspect-ratio:4/5}
   .hm-story p{font-size:17px}
   .hm-shot.gl{margin:28px 0 0;padding:8px 8px 12px}
-  .hm-shot.gl img{aspect-ratio:4/5;object-fit:cover;object-position:75% 50%;border-radius:8px}
+  /* 4 Dec 2026: on a phone the hero chart shows whole, as TradingView drew it, so its attribution stays in view
+     (it was cropped to 4:5 at 75% across, which cut off the TradingView mark). */
+  .hm-shot.gl img{aspect-ratio:auto;object-fit:contain;border-radius:8px}
   .hm-shot.gl figcaption{padding:0 4px}
   .hm-row{padding:4px var(--c-gutter) 24px}
   .hm-card-price.gl,.hm-pane.gl{padding:24px}
@@ -539,7 +541,7 @@ ${BAON ? `
           <p>${esc(x.q)}</p>
         </article>`).join("\n        ")}
       </div>
-      <p class="hm-fine">${JOINING.length ? "Gold, 15 and 18 November 2026; " + JOINING.map(x => x.name + ", " + x.when).join("; ") : "Gold, 15 November 2026 and 18 November 2026; The Gate, 30 minute, 1 December 2026"}. Past charts, not live trades. Charts by TradingView.</p>
+      <p class="hm-fine">${JOINING.length ? "Gold, 15 and 18 November 2026; " + JOINING.map(x => x.name + ", " + x.when).join("; ") : [...new Set(SET.map(x => x.cap))].join("; ")}. Past charts, not live trades. Charts by TradingView.</p>
       <p class="hm-acts">${BTN("set")}</p>
     </div>
   </div></div>
