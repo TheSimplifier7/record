@@ -24,7 +24,8 @@ const H = require("./house_parts.js");
 
 const SUITE_N = H.SET_TOOLS.length;   /* 2 Dec 2026: The Gate is in SET_TOOLS since 1 Dec, so the count is SET_TOOLS alone (it read length + 1, which made seven) */
 const NUMW = ["", "", "", "", "", "", "Six", "Seven", "Eight"];
-const STRIP = `Open-source lab <i>&middot;</i> The Desk Suite, ${NUMW[SUITE_N] ? NUMW[SUITE_N].toLowerCase() : SUITE_N} tools <i>&middot;</i> 1:1 mentorship`;
+/* 4 Dec 2026, his word: no tool count in public copy; the card says the full Desk Suite. */
+const STRIP = `Open-source lab <i>&middot;</i> The full Desk Suite <i>&middot;</i> 1:1 mentorship`;
 
 const CARDS = [
   { file: "og-desk-v2.png",

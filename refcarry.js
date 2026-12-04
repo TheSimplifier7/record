@@ -17,10 +17,12 @@
      test-grok marks an authorised test. site is the untagged default. */
   /* x-0800 is the link in the 08:00 post on X (15 Nov 2026); until then its
      clicks reached Stripe marked site. */
+  /* start marks a trial begun on thesimplifier7.com/start, the shareable address that opens the trial box (4 Dec 2026,
+     P0-1); like caliper, only for a visit that came in untagged. */
   /* caliper marks a trial started from the Caliper page (2 Dec 2026, his plan): the page's own button carries
      data-ref="caliper", and it is used only when the visit came in untagged, so a campaign the reader arrived on
      (x-post, tv-sig) is never overwritten. */
-  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "tv-sig": 1, "tv-status": 1, "caliper": 1, "site": 1 };
+  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "tv-sig": 1, "tv-status": 1, "caliper": 1, "start": 1, "site": 1 };
   function campaign(r) { return Object.prototype.hasOwnProperty.call(CAMPAIGNS, r) ? r : ""; }
   function pick(landing, own) { return landing === DEFAULT_TAG && own && own !== DEFAULT_TAG && campaign(own) ? own : landing; }
   function tagFrom(search) {
@@ -58,7 +60,42 @@
   var SET = "https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04";   /* the Desk Suite checkout, as house_parts SET_CHECKOUT */
   var SEP = "__tv__";
   function cleanUser(s) { return String(s == null ? "" : s).replace(/\s+/g, "").replace(/^@+/, ""); }
-  function validUser(u) { return /^[A-Za-z0-9_-]{1,40}$/.test(u); }
+  function validUser(u) { return /^[A-Za-z0-9_-]{1,60}$/.test(u); }
+  /* 4 Dec 2026, P0-1 of his storefront brief: the username is checked in this order before it travels.
+     1 trimmed, a leading @ and a pasted profile address (tradingview.com/u/NAME/) taken off; 2 empty, 3 an @ or a dot,
+     4 a space, 5 anything but letters, numbers, _ and -: each stops it with its own message; 6 over 32 characters,
+     7 digits only and 8 a name holding tradingview, admin or moderator pass only once the reader ticks that they checked
+     their profile. Rule 6 is a soft gate, not a stop: TradingView publishes no length cap that could be checked, so a
+     real long name is never turned away. Over 60 characters stops it, well past any name seen. TradingView's own rules: English letters, numbers, underscores and hyphens, and no new name with
+     admin, moderator or tradingview in it (its help page on changing a username, read 4 Dec 2026). No network check here:
+     nothing can stop a real buyer, and a stopped name can still go on to Stripe and be typed there. */
+  var MSG = {
+    empty: "Enter your TradingView username.",
+    email: "That looks like an email address. We need your TradingView username, the name in your profile address.",
+    space: "Usernames have no spaces. Your display name can, your username cannot.",
+    chars: "Use only letters, numbers, underscores and hyphens, as TradingView does.",
+    dot: "Usernames have no dots. Yours is the name in your profile address, tradingview.com/u/yourname/.",
+    long: "That is longer than a TradingView username."
+  };
+  function normUser(raw) {
+    var t = String(raw == null ? "" : raw).trim().replace(/^@+/, "");
+    var m = /^(?:https?:\/\/)?(?:[a-z]{2,3}\.|www\.)?tradingview\.com\/u\/([^?#]*)/i.exec(t);
+    if (m) t = m[1];
+    return t.replace(/\/+$/, "");
+  }
+  function checkUser(raw) {
+    var n = normUser(raw);
+    if (!n) return { name: n, block: MSG.empty };
+    if (/@/.test(n)) return { name: n, block: MSG.email };
+    if (/\./.test(n)) return { name: n, block: MSG.dot };
+    if (/\s/.test(n)) return { name: n, block: MSG.space };
+    if (!/^[A-Za-z0-9_-]+$/.test(n)) return { name: n, block: MSG.chars };
+    if (n.length > 60) return { name: n, block: MSG.long };
+    if (n.length > 32) return { name: n, soft: "That is a long username. Open tradingview.com/u/" + n + "/ and check it is your profile." };
+    if (/^\d+$/.test(n)) return { name: n, soft: "Usernames made only of numbers are rare. Open tradingview.com/u/" + n + "/ and check it is your profile." };
+    if (/tradingview|admin|moderator/i.test(n)) return { name: n, soft: "TradingView does not allow new usernames with that word in them. Open tradingview.com/u/" + n + "/ and check it is your profile." };
+    return { name: n };
+  }
   function withUser(href, user) {
     var u = cleanUser(user);
     if (!validUser(u)) return null;
@@ -72,7 +109,7 @@
     } catch (e) { return null; }
   }
   function isSet(href) { return typeof href === "string" && href.indexOf(SET) === 0; }
-  var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, withUser: withUser, isSet: isSet, SET: SET, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
+  var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, normUser: normUser, checkUser: checkUser, MSG: MSG, withUser: withUser, isSet: isSet, SET: SET, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
   var tag = tagFrom(window.location.search);
@@ -136,7 +173,16 @@
       ".tb .tb-go:focus-visible{outline:2px solid #F3EDE2;outline-offset:3px}",
       ".tb .tb-trust{margin:12px 0 0;font-size:13px;line-height:1.5;color:#94A3B8}",
       ".tb .tb-x{position:absolute;right:18px;top:18px;width:44px;height:44px;border:0;border-radius:50%;background:none;box-shadow:inset 0 0 0 1px rgba(243,237,226,.18);color:#B8C3D4;font:400 22px/1 Barlow,sans-serif;cursor:pointer}",
-      "@media (max-width:760px){.tb{top:auto;max-height:92vh;width:100%;border-radius:20px 20px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px))}html body .tb h2{font-size:30px!important}}",
+      "@media (max-width:760px){.tb{top:auto;max-height:92vh;width:100%;border-radius:20px 20px 0 0;background:#0F2039!important;padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px))}html body .tb h2{font-size:30px!important}}",
+      ".tb .tb-cf{margin:4px 0 18px}",
+      ".tb .tb-cf-h{margin:0 0 6px;color:#B8C3D4}",
+      ".tb .tb-cf-u{margin:0;font:500 17px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:#F3EDE2;word-break:break-all}",
+      ".tb .tb-cf-row{display:flex;gap:18px;margin:10px 0 14px}",
+      ".tb .tb-cf-open,.tb .tb-cf-change{min-height:44px;display:inline-flex;align-items:center;padding:0;border:0;background:none;font:inherit;font-size:15px;color:#F3EDE2;text-decoration:underline;text-decoration-color:rgba(243,237,226,.35);text-underline-offset:4px;cursor:pointer}",
+      ".tb .tb-soft{margin:0 0 10px;font-size:14px;line-height:1.5;color:#F7D88E}",
+      ".tb .tb-tick{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;font-size:15px;color:#F3EDE2;cursor:pointer}",
+      "html body .tb .tb-tick input{flex:none;width:20px!important;height:20px!important;min-width:0!important;min-height:0!important;margin:2px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-appearance:checkbox!important;appearance:auto!important;accent-color:#E8B84F}",
+      ".tb .tb-go[disabled]{opacity:.4;cursor:not-allowed}",
       "html body .tb p,html body .tb li{max-width:none!important}"
     ].join("");
     document.head.appendChild(st);
@@ -165,23 +211,58 @@
     ol.appendChild(step("", "Within the hour", "", "The Desk Suite lands on your username, or by 09:00 Madrid if you join overnight."));
     ol.appendChild(step("", "Until", dayOut(6), "Cancel any time from the billing link at the foot of every page, or with one message to me on X, and pay nothing."));
     ol.appendChild(step("", "Day 8", dayOut(7), "<b>\u20AC99</b> a month, VAT included, until you cancel. The full terms are in the <a href=\"terms.html\">Terms of sale</a>."));
-    var go = el("button", "tb-go", "Continue to checkout, \u20AC0 today"); go.type = "submit";
+    var go = el("button", "tb-go", "Continue, \u20AC0 today"); go.type = "submit";
     var trust = el("p", "tb-trust", "Card details go to Stripe, never to this site. Your username goes to Stripe with the order.");
-    f.appendChild(lab); f.appendChild(inp); f.appendChild(help); f.appendChild(err); f.appendChild(ol); f.appendChild(go); f.appendChild(trust);
-    d.appendChild(x); d.appendChild(h); d.appendChild(sub); d.appendChild(f);
+    f.appendChild(lab); f.appendChild(inp); f.appendChild(help); f.appendChild(err); f.appendChild(go);
+    /* The confirm card (P0-1): the reader sees the profile address the tools will go to, can open it, and confirms or
+       changes it. A rare name (rule 7 or 8) needs the tick before the confirm button works. */
+    var cf = el("div", "tb-cf"); cf.hidden = true; cf.setAttribute("aria-live", "polite");
+    var cfh = el("p", "tb-cf-h", "We will add the tools to:");
+    var cfu = el("p", "tb-cf-u"); cfu.id = "tb-cf-u";
+    var soft = el("p", "tb-soft"); soft.hidden = true;
+    var tick = el("label", "tb-tick"); tick.hidden = true;
+    var tickIn = el("input"); tickIn.type = "checkbox"; tickIn.id = "tb-tick";
+    tick.appendChild(tickIn); tick.appendChild(document.createTextNode(" I opened it. This is my TradingView profile."));
+    var cfRow = el("div", "tb-cf-row");
+    var openA = el("a", "tb-cf-open", "Open to check"); openA.target = "_blank"; openA.rel = "noopener";
+    var change = el("button", "tb-cf-change", "Change"); change.type = "button";
+    cfRow.appendChild(openA); cfRow.appendChild(change);
+    var yes = el("button", "tb-go", "This is my username"); yes.type = "button";
+    cf.appendChild(cfh); cf.appendChild(cfu); cf.appendChild(cfRow); cf.appendChild(soft); cf.appendChild(tick); cf.appendChild(yes);
+    d.appendChild(x); d.appendChild(h); d.appendChild(sub); d.appendChild(f); d.appendChild(cf); d.appendChild(ol); d.appendChild(trust);
     document.body.appendChild(scrim); document.body.appendChild(d);
     function fail(msg) {
       err.textContent = msg + " ";
       var a = el("a", null, "Continue and type it on the next page"); a.href = target; err.appendChild(a);
       err.hidden = false; inp.setAttribute("aria-invalid", "true"); inp.focus();
     }
+    var chosen = null;
+    function showEntry() {
+      chosen = null; cf.hidden = true; f.hidden = false;
+      inp.focus();
+    }
+    function sync() { yes.disabled = !tick.hidden && !tickIn.checked; }
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      var u = cleanUser(inp.value);
-      if (!u) return fail("Type your TradingView username.");
-      var next = withUser(target, u);
-      if (!next) return fail("TradingView usernames use letters, numbers, hyphens and underscores.");
-      try { sessionStorage.setItem(KEY, u); } catch (e2) {}
+      var c = checkUser(inp.value);
+      inp.value = c.name;
+      if (c.block) return fail(c.block);
+      err.hidden = true; inp.removeAttribute("aria-invalid");
+      chosen = c.name;
+      cfu.textContent = "tradingview.com/u/" + c.name + "/";
+      openA.href = "https://www.tradingview.com/u/" + encodeURIComponent(c.name) + "/";
+      soft.textContent = c.soft || ""; soft.hidden = !c.soft;
+      tick.hidden = !c.soft; tickIn.checked = false; sync();
+      f.hidden = true; cf.hidden = false;
+      yes.focus();
+    });
+    tickIn.addEventListener("change", sync);
+    change.addEventListener("click", showEntry);
+    yes.addEventListener("click", function () {
+      if (!chosen || yes.disabled) return;
+      var next = withUser(target, chosen);
+      if (!next) { showEntry(); return fail(MSG.chars); }
+      try { sessionStorage.setItem(KEY, chosen); } catch (e2) {}
       window.location.href = next;
     });
     x.addEventListener("click", close); scrim.addEventListener("click", close);
@@ -192,12 +273,12 @@
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); end.focus(); }
       else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); first.focus(); }
     });
-    box = { scrim: scrim, d: d, inp: inp, err: err };
+    box = { scrim: scrim, d: d, inp: inp, err: err, f: f, cf: cf, entry: showEntry };
   }
   function open(href, from) {
     if (!box) build();
     target = href; last = from;
-    box.err.hidden = true; box.inp.removeAttribute("aria-invalid");
+    box.err.hidden = true; box.inp.removeAttribute("aria-invalid"); box.cf.hidden = true; box.f.hidden = false;
     try { var kept = sessionStorage.getItem(KEY); if (kept && !box.inp.value) box.inp.value = kept; } catch (e) {}
     box.scrim.hidden = false; box.d.hidden = false;
     document.documentElement.classList.add("tb-open");
@@ -216,4 +297,12 @@
     e.preventDefault();
     open(a.href, a);
   });
+  /* 4 Dec 2026, P0-1: start.html opens the box on arrival, so /start is a link that can be shared. Its own button
+     (data-tb-auto) is the target, stamped with the tag above first. */
+  function auto() {
+    var a = document.querySelector("a[data-tb-auto]");
+    if (a && isSet(a.href)) { stamp(a); open(a.href, a); }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", auto);
+  else auto();
 })(typeof window !== "undefined" ? window : globalThis);

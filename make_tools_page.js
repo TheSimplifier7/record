@@ -85,7 +85,7 @@ const html = P.head({ title, description, canonical: SITE + "tools.html", image:
 ${P.band("tools-page", "tools")}
 ${P.hero({ eyebrow: "<span>Free and open source</span>", title: "Free tools for your TradingView chart", lede: `${["No","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve"][live.length]} free, open-source TradingView scripts built from our Empirical Lab. Put them on your own 30-minute gold chart, verify the math yourself, and decide. Confirmed on bar close. Zero buy arrows.`, under: `<a class="hs-btn hs-ghost" href="${TV}" data-tv="tools-page">Join me on TradingView</a><span>Free. Not investment advice.</span>` })}
 <main><div class="wrap">
-  <p class="tools-set">These are free. The Desk Suite (six tools) goes further, on the same chart. <a href="method.html#plans" data-tv="tools-set">See the Desk Suite</a></p>
+  <p class="tools-set">These are free. The full Desk Suite goes further, on the same chart. <a href="method.html#plans" data-tv="tools-set">See the Desk Suite</a></p>
   ${require("./house_parts.js").partner("tools", "h2")}
   <section class="tools" aria-label="The tools">
   ${CALIPER}
