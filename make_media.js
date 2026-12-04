@@ -44,13 +44,16 @@ const block = W.src ? `<section class="wl-read wl-video" aria-labelledby="wl-vid
    from YouTube until the reader presses play; then it plays from youtube-nocookie.com (privacy.html says so). */
 const Y = M.welcome_walkthrough || {};
 if (Y.youtube && !/^[A-Za-z0-9_-]{11}$/.test(Y.youtube)) throw new Error("media.json: welcome_walkthrough.youtube is not a YouTube video id. Nothing written.");
+/* 4 Dec 2026, 23:13: an optional poster, a still from his own video kept in the repo, so the box shows him and the
+   chart before play and still loads nothing from YouTube. Empty: the plain navy box. */
+okRef(Y.poster, "welcome_walkthrough.poster");
 const yblock = Y.youtube ? `<section class="wl-read wl-video" aria-labelledby="wl-yt-h">
     <h2 id="wl-yt-h">${esc(Y.label)}</h2>
-    <button type="button" class="wl-yt" data-yt="${esc(Y.youtube)}" aria-label="Play ${esc(Y.label)}${Y.length ? ", " + esc(Y.length) : ""}"><span class="wl-yt-play" aria-hidden="true"></span><span class="wl-yt-t">Play${Y.length ? ", " + esc(Y.length) : ""}</span></button>
+    <button type="button" class="wl-yt${Y.poster ? " wl-yt-poster" : ""}" data-yt="${esc(Y.youtube)}"${Y.poster ? ` style="background-image:url('${esc(Y.poster)}')"` : ""} aria-label="Play ${esc(Y.label)}${Y.length ? ", " + esc(Y.length) : ""}"><span class="wl-yt-play" aria-hidden="true"></span><span class="wl-yt-t">Play${Y.length ? ", " + esc(Y.length) : ""}</span></button>
     <p class="wl-video-cap">On YouTube. Nothing loads from YouTube until you press play.</p>
     <script>(function(){var b=document.querySelector(".wl-yt");if(!b)return;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.getAttribute("data-yt")+"?autoplay=1&rel=0";f.title=${JSON.stringify(esc(Y.label))};f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.className="wl-yt-f";b.replaceWith(f)});})();</script>
   </section>` : "";
-const YSTYLE = `.wl-yt,.wl-yt-f{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;aspect-ratio:16/9;margin-top:12px;border:1px solid var(--c-rule,rgba(255,255,255,.08));border-radius:10px;background:#0F2039;color:#F3EDE2;font:500 17px/1 Barlow,system-ui,sans-serif;cursor:pointer}.wl-yt-play{width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #F3EDE2}.wl-yt-f{display:block;border:0}`;
+const YSTYLE = `.wl-yt,.wl-yt-f{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;aspect-ratio:16/9;margin-top:12px;border:1px solid var(--c-rule,rgba(255,255,255,.08));border-radius:10px;background:#0F2039;color:#F3EDE2;font:500 17px/1 Barlow,system-ui,sans-serif;cursor:pointer}.wl-yt-play{width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #F3EDE2}.wl-yt-f{display:block;border:0}.wl-yt-poster{background-size:cover;background-position:center}.wl-yt-poster .wl-yt-t,.wl-yt-poster .wl-yt-play{filter:drop-shadow(0 1px 6px rgba(0,0,0,.7))}`;
 const STYLE = `<style id="wl-video-css">.wl-video{border-top:0!important;padding-top:4px}.wl-video video{display:block;width:100%;height:auto;margin-top:12px;border-radius:10px;border:1px solid var(--c-rule);background:#0B1A2F}.wl-video-cap{margin:8px 0 0;font-size:14px;color:var(--c-mut)}.wl-standin{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;margin-top:12px;border:2px dashed #F0604A;border-radius:10px;color:#F3A397;font-size:15px}</style>`;
 
 const file = path.join(HERE, "welcome.html");
