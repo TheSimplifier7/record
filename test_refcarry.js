@@ -98,6 +98,11 @@ check(soft("tradingview_fan") && soft("Admin7") && soft("the_moderator"), "10. t
 check(soft("a".repeat(33)) && ok("a".repeat(32), "a".repeat(32)) && block("a".repeat(61), MSG.long), "11. over 32 needs the tick, over 60 is stopped");
 check(soft("777") && checkUser("777").soft.includes("tradingview.com/u/777/"), "12. the tick message names the profile to open");
 check(normUser("@@Gold_UK/") === "Gold_UK", "13. repeated @ and a trailing slash are taken off");
+/* 5 Dec 2026: the trial flow audit. */
+check(ok("Gold_UK\u200B", "Gold_UK") && ok("\uFEFF@Gold_UK", "Gold_UK") && ok("Gold\u2060_UK", "Gold_UK"), "13b. invisible characters from a paste are taken off");
+check(ok("https://www.tradingview.com/u/Gold_UK/ideas/", "Gold_UK") && ok("tradingview.com/u/Gold_UK/#published-scripts", "Gold_UK"), "13c. a profile address with more after the name gives the name");
+check(block("https://www.tradingview.com/chart/AbCd1234/", MSG.link) && block("tradingview.com/script/sVPjezsq-The-Ratchet/", MSG.link) && block("www.example.com/x", MSG.link) && block("https://x.com/TheSimplifier7", MSG.link), "13d. any other link is stopped with the link message");
+check(block("gold.trader", MSG.dot) && block("john@gmail.com", MSG.email), "13e. a dot and an email keep their own messages");
 for (const raw of ["@TheSimplifier7", "https://www.tradingview.com/u/TheSimplifier7/", "213123", "tradingview_fan", "a".repeat(40)]) {
   const c = checkUser(raw);
   check(!c.block && withUser(set, c.name) && validUser(c.name), "14. every name that passes the check can travel to Stripe: " + raw.slice(0, 20));

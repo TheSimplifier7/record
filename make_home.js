@@ -233,6 +233,9 @@ html.from-x .hm-fromx{display:flex}
 .hm-card h3{margin:0 0 6px;font:500 18px/1.3 var(--c-ui);color:var(--c-ink)}
 .hm-card p{margin:0;font-size:15px;line-height:1.5;color:var(--c-sec)}
 .hm-row+.hm-fine{margin-top:20px}
+/* 5 Dec 2026, 00:07, his trader research audit: "Zero repainting. Confirmed on bar close." leads the Desk Suite section.
+   The intro read "... Zero clutter. Confirmed on bar close. Zero buy arrows." */
+.hm-claim{margin:0 0 14px;font:500 22px/1.3 var(--c-ui);color:var(--c-ink);text-wrap:balance}
 .hm-mk{margin-top:40px}
 .hm-mk-h{margin:0;font:500 20px/1.3 var(--c-ui);color:var(--c-ink)}
 .hm-mk-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;max-width:560px;margin:16px 0 0}
@@ -579,7 +582,8 @@ ${BAON ? `
   <div class="hm-in"><div>
     <div class="hm-side" data-plate-copy><h2 id="set-h">The Desk Suite</h2></div>
     <div class="hm-main">
-      <p class="hm-intro">The Desk Suite: four core invite-only TradingView tools built to read cleanly together. Built and tested on gold. Runs on any TradingView chart. Each tool answers one structural question, and together they show where a thesis is wrong before you commit risk. Zero clutter. Confirmed on bar close. Zero buy arrows.</p>
+      <p class="hm-claim">Zero repainting. Confirmed on bar close.</p>
+      <p class="hm-intro">The Desk Suite: four core invite-only TradingView tools built to read cleanly together. Built and tested on gold. Runs on any TradingView chart. Each tool answers one structural question, and together they show where a thesis is wrong before you commit risk. Zero clutter. Zero buy arrows.</p>
       <div class="hm-row" data-plate data-seal="${SEAL}">
         ${SET.map(x => `<article class="hm-card gl">
           <figure><img src="${x.img}-640.webp" data-zoom="${x.img}-2400.webp" srcset="${x.img}-640.webp 640w, ${x.img}-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="${x.h}" alt="${esc(x.name)} on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
