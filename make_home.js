@@ -236,13 +236,13 @@ html.from-x .hm-fromx{display:flex}
 .hm-mk{margin-top:40px}
 .hm-mk-h{margin:0;font:500 20px/1.3 var(--c-ui);color:var(--c-ink)}
 .hm-mk-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;max-width:560px;margin:16px 0 0}
-.hm-mk-tabs button{min-height:44px;padding:0 4px;white-space:nowrap;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:transparent;color:var(--c-sec);font:500 15px/1 var(--c-ui);letter-spacing:.02em;cursor:pointer}
-.hm-mk-tabs button[aria-selected="true"]{color:var(--c-ink);background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.32)}
+.hm-mk-tabs button{min-height:44px;padding:0 4px;white-space:nowrap;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(11,26,47,.82);color:var(--c-sec);font:500 15px/1 var(--c-ui);letter-spacing:.02em;cursor:pointer}
+.hm-mk-tabs button[aria-selected="true"]{color:var(--c-ink);background:#1B3558;border-color:rgba(255,255,255,.32)}
 .hm-mk-tabs button:focus-visible{outline:2px solid var(--c-ink);outline-offset:2px}
 .hm-mk-p{margin:16px 0 0}
 .hm-mk-p img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--c-rule)}
 .hm-mk-p figcaption{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--c-mut)}
-.hm-mk+.hm-fine{margin-top:20px}
+.hm-mk+.hm-pb{margin-top:24px}
 @media (max-width:420px){.hm-mk-tabs button{font-size:13px;letter-spacing:0}}
 .hm-card .hm-join{margin:0 0 6px;font-size:13px;line-height:1.4;color:var(--c-mut)}
 .hm-steps{margin:0;padding-left:1.2em;font-size:18px;line-height:1.6;color:var(--c-ink)}
@@ -415,7 +415,7 @@ const MKID = x => x.sym.toLowerCase().replace(/[^a-z0-9]/g, "");
 const MKHTML = !MKON ? "" : `<div class="hm-mk" data-mk>
         <h3 class="hm-mk-h" id="mk-h">Runs on any TradingView chart.</h3>
         <div class="hm-mk-tabs" role="tablist" aria-labelledby="mk-h">${MK.map((x, i) => `<button type="button" role="tab" id="mk-t-${MKID(x)}" aria-controls="mk-p-${MKID(x)}" aria-selected="${i ? "false" : "true"}" tabindex="${i ? "-1" : "0"}">${esc(x.sym)}</button>`).join("")}</div>
-        ${MK.map((x, i) => `<figure class="hm-mk-p" role="tabpanel" id="mk-p-${MKID(x)}" aria-labelledby="mk-t-${MKID(x)}"${i ? " hidden" : ""}><img src="${x.img}-1200.webp" data-zoom="${x.img}-2400.webp" srcset="${x.img}-640.webp 640w, ${x.img}-1200.webp 1200w" sizes="(min-width: 900px) 660px, 92vw" width="1200" height="${x.h}" alt="The four Desk Suite tools on Bradley's ${esc(x.sym)} ${esc(x.tf)} chart on TradingView, ${esc(x.at)}" loading="lazy" decoding="async"><figcaption>${esc(x.sym)}, ${esc(x.tf)}, ${esc(x.at)}. All four tools on default settings. Past chart, not a live trade. Chart by TradingView.</figcaption></figure>`).join("\n        ")}
+        ${MK.map((x, i) => `<figure class="hm-mk-p" role="tabpanel" id="mk-p-${MKID(x)}" aria-labelledby="mk-t-${MKID(x)}"${i ? " hidden" : ""}><img src="${x.img}-1200.webp" data-zoom="${x.img}-2400.webp" srcset="${x.img}-640.webp 640w, ${x.img}-1200.webp 1200w" sizes="(min-width: 900px) 660px, 92vw" width="1200" height="${x.h}" alt="The four Desk Suite tools on Bradley's ${esc(x.name || x.sym)} ${esc(x.tf)} chart on TradingView, ${esc(x.at)}" loading="lazy" decoding="async"><figcaption>${esc(x.name || x.sym)}, ${esc(x.tf)}, ${esc(x.at)}. All four tools on default settings. Past chart, not a live trade. Chart by TradingView.</figcaption></figure>`).join("\n        ")}
       </div>
       <script>(function(){var r=document.querySelector("[data-mk]");if(!r)return;var t=[].slice.call(r.querySelectorAll("[role=tab]"));function go(b,f){t.forEach(function(x){var on=x===b;x.setAttribute("aria-selected",on?"true":"false");x.tabIndex=on?0:-1;var p=document.getElementById(x.getAttribute("aria-controls"));if(p)p.hidden=!on});if(f)b.focus()}t.forEach(function(b,i){b.addEventListener("click",function(){go(b)});b.addEventListener("keydown",function(e){var k=e.key,n=k==="ArrowRight"?i+1:k==="ArrowLeft"?i-1:k==="Home"?0:k==="End"?t.length-1:-9;if(n===-9)return;e.preventDefault();go(t[(n+t.length)%t.length],1)})})})();</script>`;
 /* The lab band reads bin.json, the lab's own file, with its own labels: In the bin, On the bench, Shipped. */
@@ -593,8 +593,8 @@ ${BAON ? `
           <p>${esc(x.q)}</p>
         </article>`).join("\n        ")}
       </div>
-      ${MKHTML}
       <p class="hm-fine">${JOINING.length ? "Gold, 15 and 18 November 2026; " + JOINING.map(x => x.name + ", " + x.when).join("; ") : [...new Set(SET.map(x => x.cap))].join("; ")}. Past charts, not live trades. Charts by TradingView.</p>
+      ${MKHTML}
       <p class="hm-pb"><a href="playbook.html" data-x="home-playbook">Read the 1-page Mechanical Playbook</a></p>
       <p class="hm-acts">${BTN("set")}</p>
     </div>
