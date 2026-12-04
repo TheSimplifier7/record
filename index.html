@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://thesimplifier7.com/og-desk-v2.png?v=7cf0495251">
 <meta name="theme-color" content="#0B1A2E">
 <meta name="color-scheme" content="dark">
-<script>(function(){var h=location.hash;var keep={"#main":1,"#hm-h1":1,"#lab":1,"#lab-h":1,"#remora":1,"#remora-h":1,"#pricing":1,"#pricing-h":1,"#set":1,"#set-h":1,"#how":1,"#how-h":1,"#desk":1,"#desk-h":1,"#email":1,"#mail-h":1,"#mail-email":1,"#mail-co":1,"#mentorship":1,"#mentorship-h":1,"#faq":1,"#faq-h":1,"#start":1,"#final-h":1};if(h&&!keep[h])location.replace("record.html"+location.search+h);})();</script>
+<script>(function(){var h=location.hash;var keep={"#main":1,"#hm-h1":1,"#pricing":1,"#pricing-h":1,"#lab":1,"#lab-h":1,"#remora":1,"#remora-h":1,"#set":1,"#set-h":1,"#how":1,"#how-h":1,"#desk":1,"#desk-h":1,"#email":1,"#mail-h":1,"#mail-email":1,"#mail-co":1,"#mentorship":1,"#mentorship-h":1,"#faq":1,"#faq-h":1,"#start":1,"#final-h":1};if(h&&!keep[h])location.replace("record.html"+location.search+h);})();</script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -171,6 +171,9 @@ html body .hm-hero h1.hm-h1{max-width:9.6em;font:700 clamp(48px,6.4vw,92px)/.92 
 .dy-tally b{font:500 .9375em var(--c-fig);color:var(--c-ink)}
 @media (max-width:560px){.dy-today{padding:20px 20px 20px;border-radius:12px}.dy-lv{font-size:24px}.dy-metal{font-size:17px}.dy-last th,.dy-last td,.dy-all th,.dy-all td{padding:12px 12px 12px 0}.dy-last table{font-size:14px}.dy-cell{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.dy-cell .dy-fig,.dy-all td.dy-fig{font-size:13px}.dy-cell .dy-g{font-size:13px}.dy-all table{font-size:14px}.dy-all .dy-wide{display:none}.dy-src{float:none;display:block;margin-top:2px}}
 .hm10 .hm-hero{padding:72px 0 56px}
+/* 4 Dec 2026, P1, his ruling of 02:03: the proof strip sits in the hero, a full-width row under the copy and the chart
+   on a desk, and between the copy and the chart on a phone, so all four lines show before the chart. */
+.hm-hero .hm-strip{grid-column:1/-1;margin-top:48px}
 .hm10 .hm-hero h1.hm-h1{max-width:11em}
 .hm10 .hm-say{margin-top:20px;max-width:34em}
 .hm10 .hm-acts{margin-top:24px}
@@ -274,6 +277,7 @@ html.from-x .hm-fromx{display:flex}
 .hm-tier .hm-tc{margin:auto 0 0}
 .hm-tier .hm-tc .hs-btn{width:100%;justify-content:center}
 .hm-tier .hm-micro{margin-top:10px;font-size:13px;min-height:2.9em}
+.hm-tier .hm-math{margin:-4px 0 14px;font-size:14px;line-height:1.5;color:var(--c-sec)}
 .hm-tier-main::after{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;background:var(--c-gold);border-radius:0 0 2px 2px}
 .hm-jim{margin:0;padding:32px 32px 26px;max-width:44rem}
 .hm-jim blockquote{margin:0}
@@ -293,6 +297,11 @@ html.from-x .hm-fromx{display:flex}
 .hm-final .hm-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 0}
 @media (max-width:900px){
   .hm10 .hm-hero{padding:24px 0 32px}
+  .hm-hero .hm-in{display:flex;flex-direction:column}
+  .hm-hero .hm-copy{order:1}
+  .hm-hero .hm-strip{order:2;margin-top:28px}
+  .hm-hero .hm-shot{order:3}
+  .hm-hero .hm-strip ul{padding:16px 0}
   .hm-alt{display:block;margin:14px 0 0;text-align:center}
   .hm-tiers{grid-template-columns:none;gap:16px}
   .hm-tier{padding:22px 20px 20px}
@@ -314,7 +323,9 @@ html.from-x .hm-fromx{display:flex}
   .hm-card img{aspect-ratio:4/5}
   .hm-story p{font-size:17px}
   .hm-shot.gl{margin:28px 0 0;padding:8px 8px 12px}
-  .hm-shot.gl img{aspect-ratio:4/5;object-fit:cover;object-position:75% 50%;border-radius:8px}
+  /* 4 Dec 2026: on a phone the hero chart shows whole, as TradingView drew it, so its attribution stays in view
+     (it was cropped to 4:5 at 75% across, which cut off the TradingView mark). */
+  .hm-shot.gl img{aspect-ratio:auto;object-fit:contain;border-radius:8px}
   .hm-shot.gl figcaption{padding:0 4px}
   .hm-row{padding:4px var(--c-gutter) 24px}
   .hm-card-price.gl,.hm-pane.gl{padding:24px}
@@ -358,58 +369,19 @@ html.from-x .hm-fromx{display:flex}
       <h1 class="hm-h1" id="hm-h1">Your chart. <span class="hm-gold">The desk&rsquo;s read.</span></h1>
       <p class="hm-fromx"><img src="mark.jpg" width="28" height="28" alt="" decoding="async">From @TheSimplifier7 on X</p>
       <p class="hm-say">Ten years on a London metals derivatives desk and over two decades in metals, distilled into empirical 30-minute gold research, institutional TradingView tools and 1:1 desk mentorship. No buy arrows. No macro fairy tales.</p>
-      <p class="hm-acts"><a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="home-hero">Start 7-day free trial</a><a class="hm-alt" href="#mentorship" data-x="home-hero-mentorship">Apply for 1:1 mentorship</a></p>
+      <p class="hm-acts"><a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="home-hero">Start 7-day free trial</a><a class="hm-alt" href="mentorship.html" data-x="home-hero-mentorship">Apply for 1:1 mentorship</a></p>
       <p class="hm-micro"><b class="hm-fig">€0</b> today. <b class="hm-fig">€99</b> a month from day 8, VAT included. Cancel before day 8 and pay nothing.</p>
     </div>
     <figure class="hm-shot gl" data-plate data-seal="fbfa6bf7ddfaa7809d26bbfcbf64d1f54d3d165121d6603461b5de7a5d1d131f">
-      <img src="set_ratchet_gold_30m_2026-11-18-1200.webp" srcset="set_ratchet_gold_30m_2026-11-18-640.webp 640w, set_ratchet_gold_30m_2026-11-18-1200.webp 1200w" sizes="(min-width: 900px) 520px, 100vw" width="1200" height="713" alt="Bradley's gold chart on TradingView, 30 minute, 18 November 2026" decoding="async" fetchpriority="high">
-      <figcaption>18 November 2026. Past chart, not a live trade. Chart by TradingView.</figcaption>
+      <img src="set_ratchet_gold_30m_2026-12-04-1200.webp" srcset="set_ratchet_gold_30m_2026-12-04-640.webp 640w, set_ratchet_gold_30m_2026-12-04-1200.webp 1200w" sizes="(min-width: 900px) 520px, 100vw" width="1200" height="710" alt="Bradley's gold chart on TradingView, 30 minute, 4 December 2026" decoding="async" fetchpriority="high">
+      <figcaption>4 December 2026. Past chart, not a live trade. Chart by TradingView.</figcaption>
     </figure>
+    <div class="hm-strip" role="region" aria-label="Who and how"><ul>
+    <li>London metals derivatives desk<span class="hm-asof">2003 to 2013</span></li><li><a href="https://kunkafa.com/news/gold-gives-back-mondays-rebound" rel="noopener" data-x="home-strip-kunkafa">Quoted in Kunkafa News alongside Ole S. Hansen and Don Durrett</a><span class="hm-asof">24 November 2026</span></li><li><a href="https://www.tradingview.com/script/2MWmSDgx-The-Assay-TheSimplifier7/?aff_id=1174265" target="_blank" rel="sponsored noopener" data-tv="home-strip-assay">586 TradingView boosts on The Assay</a><span class="hm-asof">2 December 2026</span></li><li>On your TradingView chart within the hour<span class="hm-asof hm-asof-t">or by 09:00 Madrid overnight</span></li>
+    </ul></div>
   </div>
 </section>
 
-<section class="hm-strip" aria-label="Who and how">
-  <div class="hm-in"><ul>
-    <li>London metals derivatives desk<span class="hm-asof">2003 to 2013</span></li><li><a href="https://kunkafa.com/news/gold-gives-back-mondays-rebound" rel="noopener" data-x="home-strip-kunkafa">Quoted in Kunkafa News alongside Ole S. Hansen and Don Durrett</a><span class="hm-asof">24 November 2026</span></li><li><a href="https://www.tradingview.com/script/2MWmSDgx-The-Assay-TheSimplifier7/?aff_id=1174265" target="_blank" rel="sponsored noopener" data-tv="home-strip-assay">586 TradingView boosts on The Assay</a><span class="hm-asof">2 December 2026</span></li><li>On your TradingView chart within the hour<span class="hm-asof hm-asof-t">or by 09:00 Madrid overnight</span></li>
-  </ul></div>
-</section>
-
-<section class="hm-cal" aria-label="The Caliper">
-  <div class="hm-in"><div class="hm-cal-row gl">
-    <p><b>Free on this site: The Caliper.</b> Position size for gold, silver and platinum from your account, your risk and your stop, with the rounding shown.</p>
-    <a class="hs-btn hs-ghost" href="caliper.html" data-x="home-caliper">Open The Caliper</a>
-  </div></div>
-</section>
-
-
-<section class="hm-sec" id="lab" aria-labelledby="lab-h">
-  <div class="hm-in"><div>
-    <div class="hm-side"><h2 id="lab-h">Tested on gold. The misses stay public.</h2><p>Every idea goes through the lab before it reaches a chart. Most die there, and the bin is on the page for anyone to read.</p></div>
-    <div class="hm-main">
-      <div class="hm-binc">
-        <a class="gl" href="bin.html#in-the-bin" data-x="home-lab-bin"><span class="hm-binn">19</span><span>In the bin</span></a>
-        <a class="gl" href="bin.html#on-the-bench" data-x="home-lab-bench"><span class="hm-binn">3</span><span>On the bench</span></a>
-        <a class="gl" href="bin.html#shipped" data-x="home-lab-shipped"><span class="hm-binn">2</span><span>Shipped</span></a>
-      </div>
-      <p class="hm-lab-more">The lab&rsquo;s bin, 2 Dec 2026. <a href="bin.html" data-x="home-lab-all">Read every entry</a> or <a href="lab.html" data-x="home-lab-lab">see how a tool gets made</a>.</p>
-    </div>
-  </div></div>
-</section>
-
-<section class="hm-sec gl-stage as-field" id="remora" aria-labelledby="remora-h">
-  <div class="hm-in"><div>
-    <div class="hm-side" data-plate-copy><h2 id="remora-h">The Remora philosophy</h2></div>
-    <div class="hm-main hm-remora-wrap"><div class="hm-pane hm-remora gl" data-plate data-seal="fbfa6bf7ddfaa7809d26bbfcbf64d1f54d3d165121d6603461b5de7a5d1d131f">
-      <p class="hm-shark">Sharks move the market. <span class="hm-gold">Remoras get paid.</span></p>
-      <p>Most traders lose trying to call the top, the bottom and the next macro story.</p>
-      <p>Desks don&rsquo;t trade stories. They move size on collateral, margin and liquidity, and that size leaves its mark in structure and trend.</p>
-      <p>You don&rsquo;t need to be the shark. Read the structure and the trend, wait for the sharks to show their hand, and swim alongside them.</p>
-      <blockquote class="hm-pull"><p>&ldquo;People don't panic out of what they own. They get sold out of what they rent.&rdquo;</p><footer>Quoted in <a href="https://kunkafa.com/news/gold-gives-back-mondays-rebound" rel="noopener" data-x="home-remora-kunkafa">Kunkafa News</a>, 24 November 2026</footer></blockquote>
-    </div>
-    <figure class="hm-portrait"><img src="terrace_2026-12-02-620.webp" srcset="terrace_2026-12-02-400.webp 400w, terrace_2026-12-02-620.webp 620w" sizes="(min-width: 900px) 300px, 100vw" width="620" height="775" loading="lazy" decoding="async" alt="Bradley van Eden at a table on his terrace in Andalusia in the evening sun, laptop and coffee in front of him, the sea behind."></figure>
-    </div>
-  </div></div>
-</section>
 
 <section class="hm-sec hm-wide gl-stage" id="pricing" aria-labelledby="pricing-h">
   <div class="hm-in"><div>
@@ -434,7 +406,8 @@ html.from-x .hm-fromx{display:flex}
         </article>
         <article class="hm-tier gl">
           <h3>1:1 Desk Mentorship</h3>
-          <p class="hm-tp"><b>€6,000</b> plus VAT where applicable, for 24 private sessions</p>
+          <p class="hm-tp"><b>€6,000</b> plus VAT where applicable</p>
+          <p class="hm-math">24 private sessions over twelve weeks, €250 a session, plus VAT</p>
           <p class="hm-tw">Private, one to one, with me: protocol, discipline, structure and the Remora framework. Strictly by application. Seats are capped.</p>
           <p class="hm-tf">For serious traders tired of inconsistency who want a real desk protocol.</p>
           <p class="hm-tc"><a class="hs-btn hs-ghost" href="mentorship.html" data-tv="home-tier-mentorship">Apply</a></p>
@@ -483,6 +456,44 @@ html.from-x .hm-fromx{display:flex}
   </div></div>
 </section>
 
+<section class="hm-cal" aria-label="The Caliper">
+  <div class="hm-in"><div class="hm-cal-row gl">
+    <p><b>Free on this site: The Caliper.</b> Position size for gold, silver and platinum from your account, your risk and your stop, with the rounding shown.</p>
+    <a class="hs-btn hs-ghost" href="caliper.html" data-x="home-caliper">Open The Caliper</a>
+  </div></div>
+</section>
+
+
+<section class="hm-sec" id="lab" aria-labelledby="lab-h">
+  <div class="hm-in"><div>
+    <div class="hm-side"><h2 id="lab-h">Tested on gold. The misses stay public.</h2><p>Every idea goes through the lab before it reaches a chart. Most die there, and the bin is on the page for anyone to read.</p></div>
+    <div class="hm-main">
+      <div class="hm-binc">
+        <a class="gl" href="bin.html#in-the-bin" data-x="home-lab-bin"><span class="hm-binn">19</span><span>In the bin</span></a>
+        <a class="gl" href="bin.html#on-the-bench" data-x="home-lab-bench"><span class="hm-binn">3</span><span>On the bench</span></a>
+        <a class="gl" href="bin.html#shipped" data-x="home-lab-shipped"><span class="hm-binn">2</span><span>Shipped</span></a>
+      </div>
+      <p class="hm-lab-more">The lab&rsquo;s bin, 2 Dec 2026. <a href="bin.html" data-x="home-lab-all">Read every entry</a> or <a href="lab.html" data-x="home-lab-lab">see how a tool gets made</a>.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="hm-sec gl-stage as-field" id="remora" aria-labelledby="remora-h">
+  <div class="hm-in"><div>
+    <div class="hm-side" data-plate-copy><h2 id="remora-h">The Remora philosophy</h2></div>
+    <div class="hm-main hm-remora-wrap"><div class="hm-pane hm-remora gl" data-plate data-seal="fbfa6bf7ddfaa7809d26bbfcbf64d1f54d3d165121d6603461b5de7a5d1d131f">
+      <p class="hm-shark">Sharks move the market. <span class="hm-gold">Remoras get paid.</span></p>
+      <p>Most traders lose trying to call the top, the bottom and the next macro story.</p>
+      <p>Desks don&rsquo;t trade stories. They move size on collateral, margin and liquidity, and that size leaves its mark in structure and trend.</p>
+      <p>You don&rsquo;t need to be the shark. Read the structure and the trend, wait for the sharks to show their hand, and swim alongside them.</p>
+      <blockquote class="hm-pull"><p>&ldquo;People don't panic out of what they own. They get sold out of what they rent.&rdquo;</p><footer>Quoted in <a href="https://kunkafa.com/news/gold-gives-back-mondays-rebound" rel="noopener" data-x="home-remora-kunkafa">Kunkafa News</a>, 24 November 2026</footer></blockquote>
+    </div>
+    <figure class="hm-portrait"><img src="terrace_2026-12-02-620.webp" srcset="terrace_2026-12-02-400.webp 400w, terrace_2026-12-02-620.webp 620w" sizes="(min-width: 900px) 300px, 100vw" width="620" height="775" loading="lazy" decoding="async" alt="Bradley van Eden at a table on his terrace in Andalusia in the evening sun, laptop and coffee in front of him, the sea behind."></figure>
+    </div>
+  </div></div>
+</section>
+
+
 <section class="hm-sec gl-stage" id="set" aria-labelledby="set-h">
   <div class="hm-in"><div>
     <div class="hm-side" data-plate-copy><h2 id="set-h">The Desk Suite</h2></div>
@@ -490,38 +501,38 @@ html.from-x .hm-fromx{display:flex}
       <p class="hm-intro">The full Desk Suite: invite-only TradingView tools built to read cleanly together on gold, silver and platinum. Each tool answers one structural question, and together they show where a thesis is wrong before you commit risk. Zero clutter. Confirmed on bar close. Zero buy arrows.</p>
       <div class="hm-row" data-plate data-seal="fbfa6bf7ddfaa7809d26bbfcbf64d1f54d3d165121d6603461b5de7a5d1d131f">
         <article class="hm-card gl">
-          <figure><img src="set_fan_gold_1h_2026-11-15-640.webp" srcset="set_fan_gold_1h_2026-11-15-640.webp 640w, set_fan_gold_1h_2026-11-15-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="480" alt="The Fan on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
+          <figure><img src="set_fan_gold_30m_2026-12-04-640.webp" srcset="set_fan_gold_30m_2026-12-04-640.webp 640w, set_fan_gold_30m_2026-12-04-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="710" alt="The Fan on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
           <h3>The Fan</h3>
           <p>Which side of the line is price on, and did the last test of it hold?</p>
         </article>
         <article class="hm-card gl">
-          <figure><img src="set_keel_gold_1h_2026-11-15-640.webp" srcset="set_keel_gold_1h_2026-11-15-640.webp 640w, set_keel_gold_1h_2026-11-15-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="480" alt="The Keel on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
+          <figure><img src="set_keel_gold_30m_2026-12-04-640.webp" srcset="set_keel_gold_30m_2026-12-04-640.webp 640w, set_keel_gold_30m_2026-12-04-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="710" alt="The Keel on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
           <h3>The Keel</h3>
           <p>Which way is the flow running, and what close would end it?</p>
         </article>
         <article class="hm-card gl">
-          <figure><img src="set_method_gold_1h_2026-11-15-640.webp" srcset="set_method_gold_1h_2026-11-15-640.webp 640w, set_method_gold_1h_2026-11-15-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="480" alt="The Method on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
+          <figure><img src="set_method_gold_30m_2026-12-04-640.webp" srcset="set_method_gold_30m_2026-12-04-640.webp 640w, set_method_gold_30m_2026-12-04-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="710" alt="The Method on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
           <h3>The Method</h3>
           <p>How far has this leg run against the legs that came before it?</p>
         </article>
         <article class="hm-card gl">
-          <figure><img src="set_hinge_gold_1h_2026-11-15-640.webp" srcset="set_hinge_gold_1h_2026-11-15-640.webp 640w, set_hinge_gold_1h_2026-11-15-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="480" alt="The Hinge on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
+          <figure><img src="set_hinge_gold_30m_2026-12-04-640.webp" srcset="set_hinge_gold_30m_2026-12-04-640.webp 640w, set_hinge_gold_30m_2026-12-04-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="710" alt="The Hinge on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
           <h3>The Hinge</h3>
           <p>Is the swing confirmed, and did the last one hold?</p>
         </article>
         <article class="hm-card gl">
-          <figure><img src="set_ratchet_gold_30m_2026-11-18-640.webp" srcset="set_ratchet_gold_30m_2026-11-18-640.webp 640w, set_ratchet_gold_30m_2026-11-18-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="713" alt="The Ratchet on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
+          <figure><img src="set_ratchet_gold_30m_2026-12-04-640.webp" srcset="set_ratchet_gold_30m_2026-12-04-640.webp 640w, set_ratchet_gold_30m_2026-12-04-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="710" alt="The Ratchet on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
           <h3>The Ratchet</h3>
           <p>Which side of its trail is price on, and how much of the structure has turned?</p>
         </article>
         <article class="hm-card gl">
-          <figure><img src="set_gate_gold_30m_2026-12-01-640.webp" srcset="set_gate_gold_30m_2026-12-01-640.webp 640w, set_gate_gold_30m_2026-12-01-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="653" alt="The Gate on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
+          <figure><img src="set_gate_gold_30m_2026-12-04-640.webp" srcset="set_gate_gold_30m_2026-12-04-640.webp 640w, set_gate_gold_30m_2026-12-04-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="710" alt="The Gate on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
           <h3>The Gate</h3>
           <p>Do the bigger clocks agree with the turn on your chart, and where is the line that proves the trade wrong?</p>
         </article>
         
       </div>
-      <p class="hm-fine">Gold, 15 November 2026 and 18 November 2026; The Gate, 30 minute, 1 December 2026. Past charts, not live trades. Charts by TradingView.</p>
+      <p class="hm-fine">Gold, 30 minute, 4 December 2026. Past charts, not live trades. Charts by TradingView.</p>
       <p class="hm-acts"><a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="home-set">Start 7-day free trial</a></p>
     </div>
   </div></div>
