@@ -390,8 +390,13 @@
   .s4-tool.gl figure{border:0;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
   .s4-tool.gl > :not(figure){padding-inline:8px}
   html body .s4-tool h3{margin:20px 0 0;font:700 24px/1 var(--f-cond)!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--c-ink,#F3EDE2)}
-  .s4-q{margin:12px 0 0;font:500 18px/1.45 var(--f-ui);color:var(--c-ink,#F3EDE2)}
-  .s4-not{margin:8px 0 0;font:400 15px/1.5 var(--f-ui);color:var(--c-mut,#94A3B8)}
+  /* 4 Dec 2026, 22:35: the cards carry the home page's One job, Reads and Wrong when lines (H.SET_TOOLS job). The two
+     rules they replaced read: .s4-q{margin:12px 0 0;font:500 18px/1.45 var(--f-ui);color:var(--c-ink,#F3EDE2)}
+     .s4-not{margin:8px 0 0;font:400 15px/1.5 var(--f-ui);color:var(--c-mut,#94A3B8)} */
+  .s4-job{margin:12px 0 0}
+  .s4-job dt{margin:16px 0 0;font:500 15px/1.35 var(--f-ui);color:var(--c-ink,#F3EDE2)}
+  .s4-job dt:first-child{margin-top:0}
+  .s4-job dd{margin:4px 0 0;font:400 17px/1.5 var(--f-ui);color:var(--c-sec,#B8C3D4);text-wrap:pretty}
   .s4-cap{margin:24px 0 0;max-width:44rem;font:400 14px/1.5 var(--f-ui);color:var(--c-mut,#94A3B8)}
   .s4-table{margin-top:32px;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .s4-table table{border-collapse:collapse;min-width:640px;width:100%;max-width:60rem}
@@ -515,32 +520,28 @@
 
 <section id="tools" class="s4-band gl-stage" aria-labelledby="tools-h">
   <div class="s4-in">
-    <h2 id="tools-h" class="s4-h2" data-plate-copy>One question each</h2>
-    <p class="s4-sub">They are built to read together on one chart, and each one says what it will not do.</p>
+    <h2 id="tools-h" class="s4-h2" data-plate-copy>One job each</h2>
+    <p class="s4-sub">They are built to read together on one chart, and each one says when it is wrong.</p>
     <div class="s4-grid" data-plate data-seal="fbfa6bf7ddfaa7809d26bbfcbf64d1f54d3d165121d6603461b5de7a5d1d131f">
     <article class="s4-tool gl">
       <figure><img src="set_fan_gold_30m_2026-12-04-1200.webp" data-zoom="set_fan_gold_30m_2026-12-04-2400.webp" srcset="set_fan_gold_30m_2026-12-04-640.webp 640w, set_fan_gold_30m_2026-12-04-1200.webp 1200w" sizes="(min-width: 900px) 560px, calc(100vw - 40px)" width="1200" height="710" loading="lazy" alt="The Fan alone on Bradley&#39;s gold 30 minute chart on TradingView, 4 December 2026"></figure>
       <h3>The Fan</h3>
-      <p class="s4-q">Which side of the line is price on, and did the last test of it hold?</p>
-      <p class="s4-not">It says where price stands against the mean. It does not say where price goes next.</p>
+      <dl class="s4-job"><dt>One job</dt><dd>Maps the market's skeleton and primary trend bias.</dd><dt>Reads</dt><dd>Above The Fan, my primary bias is long. Below it, short. Counter-trend moves back to The Fan only open once intermediate structure breaks.</dd><dt>Wrong when</dt><dd>Price reclaims and closes on the opposite side of The Fan.</dd></dl>
     </article>
     <article class="s4-tool gl">
       <figure><img src="set_hinge_gold_30m_2026-12-04-1200.webp" data-zoom="set_hinge_gold_30m_2026-12-04-2400.webp" srcset="set_hinge_gold_30m_2026-12-04-640.webp 640w, set_hinge_gold_30m_2026-12-04-1200.webp 1200w" sizes="(min-width: 900px) 560px, calc(100vw - 40px)" width="1200" height="710" loading="lazy" alt="The Hinge alone on Bradley&#39;s gold 30 minute chart on TradingView, 4 December 2026"></figure>
       <h3>The Hinge</h3>
-      <p class="s4-q">Is the swing confirmed, and did the last one hold?</p>
-      <p class="s4-not">It confirms swings earlier. It is not right more often.</p>
+      <dl class="s4-job"><dt>One job</dt><dd>Confirms structural swings and marks Market Structure Shifts (MSS).</dd><dt>Reads</dt><dd>The confirmation box counts bars to verify whether a swing low or swing high is real. A break in the direction of the shift confirms the swing. A break through the opposite side voids it.</dd><dt>Wrong when</dt><dd>Price closes back through the confirmed structural swing.</dd></dl>
     </article>
     <article class="s4-tool gl">
       <figure><img src="set_gate_gold_30m_2026-12-04-1200.webp" data-zoom="set_gate_gold_30m_2026-12-04-2400.webp" srcset="set_gate_gold_30m_2026-12-04-640.webp 640w, set_gate_gold_30m_2026-12-04-1200.webp 1200w" sizes="(min-width: 900px) 560px, calc(100vw - 40px)" width="1200" height="710" loading="lazy" alt="The Gate on Bradley&#39;s gold 30 minute chart on TradingView, 4 December 2026"></figure>
       <h3>The Gate</h3>
-      <p class="s4-q">Do the bigger clocks agree with the turn on your chart, and where is the line that proves the trade wrong?</p>
-      <p class="s4-not">It says what price did at the line and whether the clocks agree. It does not say what price does next.</p>
+      <dl class="s4-job"><dt>One job</dt><dd>Maps intermediate structural levels and prints bar-close test outcomes (THROUGH, HELD, FAILED, REJECTED).</dd><dt>Reads</dt><dd>Shows step by step whether price is holding, rejecting, or failing at intermediate structure. Gives you objective context and hard structural invalidation before entering.</dd><dt>Wrong when</dt><dd>For shorts, a confirmed close above the prior lower high. For longs, a confirmed close below the prior higher low.</dd></dl>
     </article>
     <article class="s4-tool gl">
       <figure><img src="set_ratchet_gold_30m_2026-12-04-1200.webp" data-zoom="set_ratchet_gold_30m_2026-12-04-2400.webp" srcset="set_ratchet_gold_30m_2026-12-04-640.webp 640w, set_ratchet_gold_30m_2026-12-04-1200.webp 1200w" sizes="(min-width: 900px) 560px, calc(100vw - 40px)" width="1200" height="710" loading="lazy" alt="The Ratchet on Bradley&#39;s gold 30 minute chart on TradingView, 4 December 2026"></figure>
       <h3>The Ratchet</h3>
-      <p class="s4-q">Which side of its trail is price on, and how much of the structure has turned?</p>
-      <p class="s4-not">It is a trail that shows the structure, not an edge.</p>
+      <dl class="s4-job"><dt>One job</dt><dd>Keeps you inside winning moves and signals the mechanical exit without arbitrary targets or premature break-even stops.</dd><dt>Reads</dt><dd>Stay with the trend while price holds on your side of the two Ratchet trail lines.</dd><dt>Wrong when</dt><dd>A candle breaks and closes back across the Ratchet trail. Take the exit cleanly without debating it.</dd></dl>
     </article>
     </div>
     <p class="s4-cap">Gold, each as TradingView drew it on the 30 minute chart between 02:26 and 02:29 CET on 4 December 2026. Past charts, not live trades.</p>

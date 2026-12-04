@@ -770,7 +770,9 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     const lost = !keep ? ids : ids.filter(id => !keep.includes(JSON.stringify(id)));
     if (lost.length) probs.push("index.html: these anchors would bounce to the record: " + lost.join(" ")); }
   { const meth = fs.readFileSync(path.join(__dirname, "method.html"), "utf8");
-    const drift = HP.SET_TOOLS.filter(x => !meth.includes(HP.esc(x.q)) || !meth.includes(HP.esc(x.not)));
+    /* 4 Dec 2026, 22:35: one voice. method.html carries each tool's One job, Reads and Wrong when lines from H.SET_TOOLS,
+       the same words as the home cards. It read: !meth.includes(HP.esc(x.q)) || !meth.includes(HP.esc(x.not)) */
+    const drift = HP.SET_TOOLS.filter(x => !x.job || x.job.some(l => !meth.includes(HP.esc(l))));
     if (drift.length) probs.push("method.html no longer carries the words the front page gives " + drift.map(x => x.name).join(", ")); }
   check(probs.length === 0, "the buy blocks carry the record from record.json, the Paid Space waits for TradingView, every partner button shows its disclosure, every TradingView link carries aff_id=1174265 with the partner line in every foot, and mentorship is one tap from every page (his brief, 15 Nov 2026)" + (probs.length ? "\n          " + probs.slice(0, 12).join("\n          ") : ""));
 }
