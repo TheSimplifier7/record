@@ -1,6 +1,6 @@
 {
  "about": "The public data for /bin, written by make_bin.js from lab_desk.json. Every slug is permanent: never renamed, never removed. Optional figures appear only where the lab's records verify them. Nothing under a 30 minute chart; an entry counted before that floor says so and carries no verdict.",
- "as_of": "2 Dec 2026",
+ "as_of": "5 Dec 2026",
  "filters": [
   {
    "key": "all",
@@ -67,6 +67,16 @@
    "name": "Project 06",
    "state": "Through all six",
    "text": "Counted before it was built, built clean, no repaint, nothing squashed. Kept off TradingView Scripts on my own call."
+  },
+  {
+   "slug": "weekend-gaps",
+   "filter": "bin",
+   "name": "Weekend gaps always fill",
+   "kind": "concept",
+   "text": "Written down in full before the data was opened, then counted once on gold and silver from 2013 and platinum from 2016. Most weekend gaps do close in the end, which is where the belief comes from. Not all of them: on every metal some gaps were still open five days later. And a weekend gap got back to Friday's close first no more often than a mid-week reopen the same distance away. Always is false, so it goes in the bin.",
+   "date": "5 Dec",
+   "date_span": "2013 to 2026",
+   "timeframe": "30m"
   },
   {
    "slug": "london-break-of-the-asian-range",
