@@ -1,6 +1,6 @@
 {
  "about": "The lab's desk as shown on the site: the bench under codenames, the bin and the dated log. Public words only. Nothing here says what an unshipped tool is or how it is made; the full entries, with their sources, stay in the lab's own records. A codename keeps its number for life and takes its public name when the tool ships. make_lab.js refuses to print a figure an entry's own figures list does not hold.",
- "as_of": "2 Dec 2026",
+ "as_of": "5 Dec 2026",
  "checks": ["Sourced", "Clean", "No repaint", "Chart-friendly", "Proven on gold", "The bar"],
  "bench": [
   {"slug": "project-01", "name": "Project 01", "passed": [1, 1, 1, 1, 1, 1], "state": "Through all six", "text": "Through every check. Being finished for release.", "figures": [], "src": "lab records, 25 Nov"},
@@ -14,6 +14,7 @@
   {"slug": "the-flow", "name": "The Flow", "state": "Shipped", "url": "https://www.tradingview.com/script/gLSvGcL4-The-Flow-TheSimplifier7/", "src": "his message of 27 Nov 2026, 14:32 Madrid"}
  ],
  "bin": [
+  {"slug": "weekend-gaps", "kind": "concept", "what": "Weekend gaps always fill", "why": "Written down in full before the data was opened, then counted once on gold and silver from 2013 and platinum from 2016. Most weekend gaps do close in the end, which is where the belief comes from. Not all of them: on every metal some gaps were still open five days later. And a weekend gap got back to Friday's close first no more often than a mid-week reopen the same distance away. Always is false, so it goes in the bin.", "date": "5 Dec", "figures": [2013, 2016], "counted": {"timeframe": "30m", "date_span": "2013 to 2026"}, "src": "lab records, 2 Dec and 5 Dec"},
   {"slug": "london-break-of-the-asian-range", "kind": "concept", "what": "The London open breaking the Asian range, then turning back", "why": "Written down in full before the data was opened, then counted on gold, silver and platinum against chance. Across the three metals the London break did no differently from chance. Gold alone leaned the belief's way, by too little to be worth a full test, so it goes in the bin unbuilt.", "date": "2 Dec", "figures": [], "counted": {"timeframe": "30m", "date_span": "2025"}, "src": "lab records, 1 Dec and 2 Dec"},
   {"slug": "ideas-2026-11-30", "kind": "concept", "what": "Two more ideas", "why": "Both were written down in full before the data was opened. The plain tool traders already use, with one small correction, did as well or better, so neither gets built.", "date": "30 Nov", "figures": [], "counted": {"timeframe": "30m", "date_span": "2025"}, "src": "lab records, 30 Nov"},
   {"slug": "ideas-and-a-habit-2026-11-29", "kind": "concept", "what": "Two more ideas, and one old habit", "why": "Two ideas were written down in full before the data was opened and thrown out by their own first count. One habit traders swear by was tested on rules fixed before any data, and it did no better than leaving the stop alone. None of the three gets built.", "date": "29 Nov", "figures": [], "counted": {"timeframe": "30m"}, "src": "lab records, 29 Nov"},
@@ -33,6 +34,7 @@
   {"slug": "my-call-on-the-slow-half", "kind": "call", "what": "My own call on the slow half", "why": "I filed it as holding. The shuffle proved me wrong, and the verdict says so.", "date": "23 Nov", "figures": [], "pre_floor": true, "src": "lab records, 23 Nov"}
  ],
  "log": [
+  {"date": "5 Dec", "text": "One more habit in the bin. Weekend gaps do not always fill: on gold, silver and platinum some were still open five days later.", "figures": [], "src": "lab records, 5 Dec"},
   {"date": "2 Dec", "text": "One more idea in the bin. A habit many traders read at the London open did no differently from chance across gold, silver and platinum.", "figures": [], "src": "lab records, 2 Dec"},
   {"date": "2 Dec", "text": "The Caliper's first layer: how often a plain ATR stop is touched, by time of day, on 30 minute gold, January to 20 November 2026: 18.9% of 19,020 stops across all hours, 8.9% at 12:00 New York, 39.1% at 07:00.", "figures": [30, 20, 2026, 18.9, 19020, 8.9, "12:00", 39.1, "07:00"], "src": "lab records, 2 Dec; the figures as published in caliper.json"},
   {"date": "1 Dec", "text": "Two more ideas thrown out by their own count. One release page passed its last check ahead of Friday, and the tool behind it waits only on its day-one list.", "figures": [], "src": "lab records, 1 Dec"},
