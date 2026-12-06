@@ -474,7 +474,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
     </div>
     ${WALK.src ? `<figure class="hm-shot hm-walk gl">
       <video controls preload="none" playsinline poster="${esc(WALK.poster)}" width="1280" height="720"><source src="${esc(WALK.src)}" type="video/mp4">${WALK.captions ? `<track kind="captions" src="${esc(WALK.captions)}" srclang="en" label="English" default>` : ""}</video>
-      <figcaption>${esc(WALK.label)}${WALK.length ? ", " + esc(WALK.length) : ""}. His own chart and voice.</figcaption>
+      <figcaption>${esc(WALK.label)}${WALK.length ? ", " + esc(WALK.length) : ""}. My own chart and voice.</figcaption>
     </figure>` : PLATE ? `<figure class="hm-shot hm-walk gl plate-stand"><div class="hm-standin"><span>Stand-in: your 60 to 90 second walkthrough, his face and voice, a live 30-minute gold chart</span></div><figcaption>${esc(WALK.label)}. His own chart and voice.</figcaption></figure>` : `<figure class="hm-shot gl" data-plate data-seal="${SEAL}">
       <img src="${HERO.img}-1200.webp" data-zoom="${HERO.img}-2400.webp" srcset="${HERO.img}-640.webp 640w, ${HERO.img}-1200.webp 1200w" sizes="(min-width: 900px) 520px, 100vw" width="1200" height="${HERO.h}" alt="Bradley's gold chart on TradingView, ${esc(HERO.cap.replace(/^Gold, /, ""))}" decoding="async" fetchpriority="high">
       <figcaption>${esc(HERO.cap.replace(/^Gold, [^,]*, /, ""))}. Past chart, not a live trade. Chart by TradingView.</figcaption>
