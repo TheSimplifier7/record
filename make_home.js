@@ -233,8 +233,6 @@ html.from-x .hm-fromx{display:flex}
 .hm-card h3{margin:0 0 6px;font:500 18px/1.3 var(--c-ui);color:var(--c-ink)}
 .hm-card p{margin:0;font-size:15px;line-height:1.5;color:var(--c-sec)}
 .hm-row+.hm-fine{margin-top:20px}
-/* 5 Dec 2026, 00:07, his trader research audit: "Zero repainting. Confirmed on bar close." leads the Desk Suite section.
-   The intro read "... Zero clutter. Confirmed on bar close. Zero buy arrows." */
 .hm-claim{margin:0 0 14px;font:500 22px/1.3 var(--c-ui);color:var(--c-ink);text-wrap:balance}
 .hm-mk{margin-top:40px}
 .hm-mk-h{margin:0;font:500 20px/1.3 var(--c-ui);color:var(--c-ink)}
@@ -303,6 +301,7 @@ html.from-x .hm-fromx{display:flex}
 .hm-tier .hm-solo{margin:-4px 0 14px;font-size:15px;font-weight:500;color:var(--c-ink)}
 .hm-proof{margin:8px 0 0}
 .hm-tier .hm-math{margin:-4px 0 14px;font-size:14px;line-height:1.5;color:var(--c-sec)}
+.hm-found{margin:12px 0 16px;padding:2px 0 2px 12px;border-left:2px solid var(--c-rule-2);font-size:15px;line-height:1.5;color:var(--c-sec)}.hm-found b{font-weight:500;color:var(--c-ink)}
 .hm-tier-main::after{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;background:var(--c-gold);border-radius:0 0 2px 2px}
 .hm-jim{margin:0;padding:32px 32px 26px;max-width:44rem}
 .hm-jim blockquote{margin:0}
@@ -458,6 +457,10 @@ const FAQ10 = [
    2003 to 2013 (his X bio of 24 Nov) and he has traded for over two decades (mentorship.html), so the brief's "23 years of
    London metals derivatives plumbing" reads as ten years on the desk and two decades of trading. No em dashes (brand law).
    The page it replaced opened: Read gold, silver and platinum the way a desk does. */
+/* The Desk Suite section's lead line. 5 Dec 2026, 00:07, his trader research audit put "Zero repainting. Confirmed on bar
+   close." above the intro (the intro read "... Zero clutter. Confirmed on bar close. Zero buy arrows."). 6 Dec 2026, 13:34,
+   his ruling: "Zero repainting." comes off, so the site makes no claim that needs a replay check of every higher-timeframe
+   line; the line is "Confirmed on bar close." on its own. */
 const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
 
 <section class="hm-hero gl-stage as-field" aria-labelledby="hm-h1">
@@ -498,7 +501,8 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
         </article>
         <article class="hm-tier hm-tier-main gl">
           <h3>The Desk Suite</h3>
-          <p class="hm-tp"><b>€99</b> a month, VAT included</p>
+          <p class="hm-tp"><b>€99</b> a month, VAT included</p>${H.FOUNDING.open ? `
+          <p class="hm-found">${H.foundingHtml()}</p>` : ""}
           <p class="hm-tw">On your own TradingView chart: ${SUITE}.</p>
           <p class="hm-tf">For active traders who want institutional structure on their charts.</p>
           <p class="hm-solo">Standalone. No mentorship required.</p>
@@ -582,7 +586,7 @@ ${BAON ? `
   <div class="hm-in"><div>
     <div class="hm-side" data-plate-copy><h2 id="set-h">The Desk Suite</h2></div>
     <div class="hm-main">
-      <p class="hm-claim">Zero repainting. Confirmed on bar close.</p>
+      <p class="hm-claim">Confirmed on bar close.</p>
       <p class="hm-intro">The Desk Suite: four core invite-only TradingView tools built to read cleanly together. Built and tested on gold. Runs on any TradingView chart. Each tool answers one structural question, and together they show where a thesis is wrong before you commit risk. Zero clutter. Zero buy arrows.</p>
       <div class="hm-row" data-plate data-seal="${SEAL}">
         ${SET.map(x => `<article class="hm-card gl">

@@ -713,7 +713,10 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     const mark = h.replace(/<script[\s\S]*?<\/script>/g, "");
     for (const u of mark.match(/href="https:\/\/www\.tradingview\.com[^"]*"/g) || []) if (!u.includes("aff_id=1174265")) { probs.push(f + ": a TradingView link without his partner tag"); break; }
     if (/<footer class="hs-foot">|id="not-advice"/.test(h) && !h.includes(HP.PARTNER_LINE)) probs.push(f + ": the foot does not carry the partner line");
-    if (/<nav class="hs-bot"/.test(h) && !new RegExp('<nav class="hs-bot"[\\s\\S]*?href="' + HP.SET_CHECKOUT.replace(/[.\/]/g, "\\$&") + '"[^>]*>' + HP.BUY + '</a>').test(h)) probs.push(f + ": the phone's bar does not carry the trial button");
+    /* 6 Dec 2026, the churn pass: /welcome, where a new trial lands, carries "Open TradingView" in its phone bar instead
+       of the trial button; every other page's bar carries the trial button as before. */
+    if (f === "welcome.html" && /<nav class="hs-bot"/.test(h) && !/<nav class="hs-bot"[\s\S]*?href="https:\/\/www\.tradingview\.com\/chart\/\?aff_id=1174265"[^>]*>Open TradingView<\/a>/.test(h)) probs.push(f + ": the phone's bar does not point a new trial at TradingView");
+    if (f !== "welcome.html" && /<nav class="hs-bot"/.test(h) && !new RegExp('<nav class="hs-bot"[\\s\\S]*?href="' + HP.SET_CHECKOUT.replace(/[.\/]/g, "\\$&") + '"[^>]*>' + HP.BUY + '</a>').test(h)) probs.push(f + ": the phone's bar does not carry the trial button");
   }
   /* 5 Dec 2026: every merged stylesheet (site-<hash>.css, written by make_css.js) is the merge of the sources its link
      names, as they stand now; a stale one means a source changed and make_css.js was not run. */
@@ -775,6 +778,29 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     const drift = HP.SET_TOOLS.filter(x => !x.job || x.job.some(l => !meth.includes(HP.esc(l))));
     if (drift.length) probs.push("method.html no longer carries the words the front page gives " + drift.map(x => x.name).join(", ")); }
   check(probs.length === 0, "the buy blocks carry the record from record.json, the Paid Space waits for TradingView, every partner button shows its disclosure, every TradingView link carries aff_id=1174265 with the partner line in every foot, and mentorship is one tap from every page (his brief, 15 Nov 2026)" + (probs.length ? "\n          " + probs.slice(0, 12).join("\n          ") : ""));
+}
+
+/* 6 Dec 2026, his rulings of 13:54: the Founding 50 rate. While house_parts.js FOUNDING.open is true, the home page's
+   Desk Suite card and method.html's plans carry FOUNDING_LINE word for word, the trial box (refcarry.js) agrees, and the
+   Terms carry the clause. When it closes, the line leaves the site and the trial box, and the Terms keep the clause for
+   the founding members it binds. From FOUNDING.until (Madrid) this fails while the rate is still open, so the date
+   cannot pass unnoticed: close it, and swap SET_CHECKOUT to the €149 payment link. */
+{
+  const HP = require("./house_parts.js");
+  const F = HP.FOUNDING, probs = [];
+  const rd = f => fs.readFileSync(path.join(__dirname, f), "utf8");
+  const home = rd("index.html"), meth = rd("method.html"), rc = rd("refcarry.js"), terms = rd("terms.html");
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  if (F.open && today >= F.until) probs.push(`${F.until} has come and the Founding 50 rate is still open in house_parts.js: close it and swap SET_CHECKOUT to the €${F.next} payment link`);
+  for (const [f, h] of [["index.html", home], ["method.html", meth]]) {
+    const has = h.includes(HP.foundingHtml());
+    if (F.open && !has) probs.push(f + " does not carry the Founding 50 line word for word");
+    if (!F.open && /Founding 50 rate:/.test(h)) probs.push(f + " still offers the Founding 50 rate after it closed");
+  }
+  if (!new RegExp("var FOUNDING_OPEN = " + F.open + ";").test(rc)) probs.push("refcarry.js's FOUNDING_OPEN does not match house_parts.js FOUNDING.open");
+  if (!/<section id="founding"[\s\S]*?€99 a month[\s\S]*?€149 a month[\s\S]*?<\/section>/.test(terms)) probs.push("terms.html does not carry the Founding 50 clause");
+  if (probs.length) console.log("          " + probs.join("\n          "));
+  check(probs.length === 0, "the Founding 50 rate reads the same on the home page, /method, the trial box and the Terms, and it cannot outlive its date");
 }
 
 /* 16 Nov 2026, his word (note 75): the weekly email's box is on the front page and levels.html and nowhere else; it

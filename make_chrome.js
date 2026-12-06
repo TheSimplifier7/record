@@ -26,6 +26,9 @@ const NAV = H.band("", "x").match(/<nav class="hs-nav"[\s\S]*?<\/nav>/)[0];
 const navFor = cur => NAV.replace(/<a href="([^"]+)">/g, (m, href) => KEY[href] === cur ? `<a href="${href}" aria-current="page">` : m);
 const menuFor = cur => H.menu().replace(/<a href="([^"]+)"( rel="noopener")?>/g, (m, href, r) => KEY[href] === cur ? `<a href="${href}"${r || ""} aria-current="page">` : m);
 const botLinks = cur => H.bot(cur).replace(/^<nav[^>]*>/, "").replace(/<\/nav>$/, "");
+const WELCOME_BOT = `
+  <p class="hs-buy-t">Your Desk Suite trial</p><a class="hs-btn hs-gold hs-buy-b" href="${H.aff("https://www.tradingview.com/chart/")}" target="_blank" rel="noopener" data-x="bar-welcome">Open TradingView</a>
+`;
 const SHARED = ["brand.css", "house.js", "refcarry.js", "plate.js", "assay-site.css", "sharp.css", "assay.css", "lamp.css", "plans.css", "og-desk-v2.png", "og-lab-v2.png"];
 const SLOTS = {
   "welcome-space": () => H.SPACE_LIVE ? `<p class="as-both">If you already pay for the set on TradingView, do not also subscribe here. Email <a href="mailto:hello@thesimplifier7.com">hello@thesimplifier7.com</a> and I will sort it.</p>` : "",
@@ -46,7 +49,9 @@ for (const f of pages) {
      squeezed on a phone, and kept the band's button, which pushed a 360 px phone sideways. They take the house bar
      (hs-bot) like every other page. The record keeps its own. */
   if (f !== "record.html") t = t.replace('<nav class="botnav" aria-label="The site, on a phone">', '<nav class="hs-bot" aria-label="The site, on a phone">');
-  t = t.replace(/(<nav class="(?:hs-bot|botnav)" aria-label="The site, on a phone">)[\s\S]*?(<\/nav>)/, (m, a, b) => a + botLinks(currentOf(m) || KEY[f] || "") + b);
+  /* 6 Dec 2026, the churn pass: /welcome is the page a new trial lands on, so its phone bar stops selling the trial it
+     has just started and points at the next step instead, the tools on their own TradingView chart. */
+  t = t.replace(/(<nav class="(?:hs-bot|botnav)" aria-label="The site, on a phone">)[\s\S]*?(<\/nav>)/, (m, a, b) => a + (f === "welcome.html" ? WELCOME_BOT : botLinks(currentOf(m) || KEY[f] || "")) + b);
   if (f !== "record.html") t = t.replace(/<footer class="hs-foot">[\s\S]*?<\/footer>/, H.fanFoot());
   if (f === "method.html") t = t.replace(/<section id="plans"[\s\S]*?<\/section>/, H.plans(R));
   t = t.replace(/<p class="as-proof" data-proof>[\s\S]*?<\/p>/g, H.proof(R));
