@@ -1,0 +1,21 @@
+{
+ "about": "The Match my chart look card on /welcome, under the walkthrough video, his brief of 6 December 2026 (the cancel note \"i can't read it well\"). Each setting is his own, as his TradingView chart has it: hex as #RRGGBB, an optional opacity as he reads it in TradingView, or a value for a setting that is not a colour. layout_url is his shared chart layout, https://www.tradingview.com/chart/<id>/, made from a clean layout with no drawings. An empty setting is left off; the card stays off the page until it has a layout link or at least one setting.",
+ "layout_url": "",
+ "groups": [
+  {"tab": "Canvas", "items": [
+   {"label": "Background", "hex": ""},
+   {"label": "Vertical grid lines", "hex": ""},
+   {"label": "Horizontal grid lines", "hex": ""},
+   {"label": "Scales text", "hex": ""},
+   {"label": "Scales text size", "value": ""}
+  ]},
+  {"tab": "Symbol", "items": [
+   {"label": "Body up", "hex": ""},
+   {"label": "Body down", "hex": ""},
+   {"label": "Borders up", "hex": ""},
+   {"label": "Borders down", "hex": ""},
+   {"label": "Wick up", "hex": ""},
+   {"label": "Wick down", "hex": ""}
+  ]}
+ ]
+}

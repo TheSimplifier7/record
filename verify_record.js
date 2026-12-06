@@ -713,7 +713,10 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     const mark = h.replace(/<script[\s\S]*?<\/script>/g, "");
     for (const u of mark.match(/href="https:\/\/www\.tradingview\.com[^"]*"/g) || []) if (!u.includes("aff_id=1174265")) { probs.push(f + ": a TradingView link without his partner tag"); break; }
     if (/<footer class="hs-foot">|id="not-advice"/.test(h) && !h.includes(HP.PARTNER_LINE)) probs.push(f + ": the foot does not carry the partner line");
-    if (/<nav class="hs-bot"/.test(h) && !new RegExp('<nav class="hs-bot"[\\s\\S]*?href="' + HP.SET_CHECKOUT.replace(/[.\/]/g, "\\$&") + '"[^>]*>' + HP.BUY + '</a>').test(h)) probs.push(f + ": the phone's bar does not carry the trial button");
+    /* 6 Dec 2026, the churn pass: /welcome, where a new trial lands, carries "Open TradingView" in its phone bar instead
+       of the trial button; every other page's bar carries the trial button as before. */
+    if (f === "welcome.html" && /<nav class="hs-bot"/.test(h) && !/<nav class="hs-bot"[\s\S]*?href="https:\/\/www\.tradingview\.com\/chart\/\?aff_id=1174265"[^>]*>Open TradingView<\/a>/.test(h)) probs.push(f + ": the phone's bar does not point a new trial at TradingView");
+    if (f !== "welcome.html" && /<nav class="hs-bot"/.test(h) && !new RegExp('<nav class="hs-bot"[\\s\\S]*?href="' + HP.SET_CHECKOUT.replace(/[.\/]/g, "\\$&") + '"[^>]*>' + HP.BUY + '</a>').test(h)) probs.push(f + ": the phone's bar does not carry the trial button");
   }
   /* 5 Dec 2026: every merged stylesheet (site-<hash>.css, written by make_css.js) is the merge of the sources its link
      names, as they stand now; a stale one means a source changed and make_css.js was not run. */
