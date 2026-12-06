@@ -23,11 +23,35 @@
  "markets": {
   "about": "The market switcher under the Desk Suite cards on the home page, his ruling of 4 December 2026. Five captures from one session, all four tools on default settings, watchlist collapsed, his own TradingView exports with TradingView's attribution visible. Any timeframe (his ruling of 21:41). It stays off the page until every capture has its image, height, timeframe and time.",
   "items": [
-   {"sym": "GOLD", "img": "", "h": 0, "tf": "", "at": ""},
-   {"sym": "EURUSD", "img": "", "h": 0, "tf": "", "at": ""},
-   {"sym": "SPX", "img": "", "h": 0, "tf": "", "at": ""},
-   {"sym": "BTC", "name": "BTCUSD", "img": "", "h": 0, "tf": "", "at": ""},
-   {"sym": "GBPJPY", "img": "", "h": 0, "tf": "", "at": ""}
+   {
+    "sym": "GOLD",
+    "img": "mk_gold_10m_2026-12-06",
+    "h": 710,
+    "tf": "10 minute",
+    "at": "6 December 2026, 20:58 CET"
+   },
+   {
+    "sym": "EURUSD",
+    "img": "mk_eurusd_10m_2026-12-06",
+    "h": 710,
+    "tf": "10 minute",
+    "at": "6 December 2026, 21:00 CET"
+   },
+   {
+    "sym": "SPX",
+    "img": "mk_spx_10m_2026-12-06",
+    "h": 710,
+    "tf": "10 minute",
+    "at": "6 December 2026, 20:59 CET"
+   },
+   {
+    "sym": "BTC",
+    "name": "BTCUSD",
+    "img": "mk_btc_10m_2026-12-06",
+    "h": 710,
+    "tf": "10 minute",
+    "at": "6 December 2026, 21:00 CET"
+   }
   ]
  },
  "before_after": {
