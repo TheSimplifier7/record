@@ -145,12 +145,18 @@
      plain Stripe link it always was. A click with a modifier key opens Stripe as before. */
   var KEY = "tsv_tvu";
   var box = null, last = null, target = "";
-  function ymd(d) { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(d); }
+  /* 6 Dec 2026, his ruling: the trial's dates are read on the visitor's own clock, so a reader in New York at 20:00 sees
+     today's date, not Madrid's tomorrow. Midday stops a daylight-saving change from moving a date. They read Madrid's:
+     var d = new Date(ymd(new Date()) + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); ... timeZone: "UTC". */
   function dayOut(n) {
-    var d = new Date(ymd(new Date()) + "T12:00:00Z");
-    d.setUTCDate(d.getUTCDate() + n);
-    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+    var d = new Date();
+    d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() + n);
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   }
+  /* 6 Dec 2026, his rulings: the Founding 50 rate on Day 8 while house_parts.js FOUNDING.open is true (verify_record
+     checks the two agree), and Option A for the reminder: Stripe's own trial email, which he turns on in his dashboard. */
+  var FOUNDING_OPEN = true;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function css() {
     if (document.getElementById("tb-css")) return;
@@ -216,10 +222,10 @@
     var help = el("p", "tb-help", "Username only, never your password. The tools are added to this account."); help.id = "tb-help";
     var err = el("p", "tb-err"); err.hidden = true; err.setAttribute("role", "alert");
     var ol = el("ol");
-    ol.appendChild(step("tb-now", "Today", dayOut(0), "<b>\u20AC0</b> charged. Stripe checks your card."));
+    ol.appendChild(step("tb-now", "Today", dayOut(0), "<b>\u20AC0</b> charged. Stripe checks your card and emails you your trial end date."));
     ol.appendChild(step("", "Within the hour", "", "The Desk Suite lands on your username, or by 09:00 Madrid if you join overnight."));
     ol.appendChild(step("", "Until", dayOut(6), "Cancel any time from the billing link at the foot of every page, or with one message to me on X, and pay nothing."));
-    ol.appendChild(step("", "Day 8", dayOut(7), "<b>\u20AC99</b> a month, VAT included, until you cancel. The full terms are in the <a href=\"terms.html\">Terms of sale</a>."));
+    ol.appendChild(step("", "Day 8", dayOut(7), "<b>\u20AC99</b> a month, VAT included, until you cancel." + (FOUNDING_OPEN ? " The Founding 50 rate, locked while your subscription stays active." : "") + " The full terms are in the <a href=\"terms.html\">Terms of sale</a>."));
     var go = el("button", "tb-go", "Continue, \u20AC0 today"); go.type = "submit";
     var trust = el("p", "tb-trust", "Card details go to Stripe, never to this site. Your username goes to Stripe with the order.");
     f.appendChild(lab); f.appendChild(inp); f.appendChild(help); f.appendChild(err); f.appendChild(go);

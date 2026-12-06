@@ -367,6 +367,17 @@ function voices(where) {
 /* The plans on method.html: the site's route first, the Paid Space beside it once TradingView approves it. */
 /* 15 Nov 2026, his word: the set's Stripe checkout, one address for the plans block and the home hero. */
 const SET_CHECKOUT = "https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04";
+/* 6 Dec 2026, 13:54, his rulings: the Founding 50 rate. The first 50 founding seats pay €99 a month, VAT included,
+   locked for as long as the subscription stays continuously active; a founding seat is a paid subscription that
+   continues past its 7-day trial (trials, running or cancelled, do not count), read from Stripe. Once 50 seats fill,
+   or on 1 February 2027 if sooner, new members pay €149 a month, VAT included. A cancelled founding member who rejoins
+   pays the public price then. Site only: never on a TradingView publication (its vendor requirements). No countdown.
+   To close it: set open to false (every page and the trial box drop the line, verify_record checks), swap
+   SET_CHECKOUT to the €149 payment link, and change the prices the site shows. verify_record fails from
+   FOUNDING.until while it is still open, so the date cannot slip by unnoticed. */
+const FOUNDING = { open: true, rate: 99, next: 149, seats: 50, until: "2027-02-01" };
+const FOUNDING_LINE = "Founding 50 rate: €99 a month, locked while your subscription stays active. Once 50 founding seats fill, or on 1 February 2027 if sooner, new members pay €149 a month.";
+const foundingHtml = () => FOUNDING_LINE.replace(/^([^:]+:)(.*)$/, (m, a, b) => `<b>${esc(a)}</b>${esc(b)}`);
 /* 27 Nov 2026, 10:18, his word: the yearly Desk Suite is built and stays hidden until he gives its Stripe link, has checked
    TradingView's vendor wording, and the Terms cover the 14-day withdrawal on a yearly payment. Turn on: live true, url set. */
 const ANNUAL = { live: false, url: "", price: "€990", per: "a year, VAT included", note: "Two months free, and a private 30-minute 1:1 chart audit." };
@@ -374,7 +385,8 @@ const SET_TERMS = "7 days free, then €99 a month, VAT included. Card at checko
 function plans(R) {
   const site = `<div class="s4-route" data-route="site">
       ${SPACE_LIVE ? '<p class="s4-route-h">On this site</p>' : ""}
-      <p class="s4-price"><b>€99</b> a month for the whole Desk Suite, VAT included</p>
+      <p class="s4-price"><b>€99</b> a month for the whole Desk Suite, VAT included</p>${FOUNDING.open ? `
+      <p class="s4-found">${foundingHtml()}</p>` : ""}
       <ol class="s4-steps">
         <li>Start the 7-day trial. Nothing is charged for 7 days.</li>
         <li>Give your TradingView username at checkout, never your password.</li>
@@ -442,4 +454,4 @@ ol.house li.here{background:linear-gradient(90deg,var(--hs-here),transparent)}
 `;
 const stoneStyle = () => `<style id="hs-stone">${STONE_CSS}</style>`;
 
-module.exports = { OG_DESK, OG_LAB, ANNUAL, VOICES, VOICE_FINE, voices, menu, LESSONS, BUY, RISK, SET_TOOLS, aff, AFF, SET_CHECKOUT, MAIL_ENDPOINT, signup, PARTNER_LINE, PARTNER, SPACE, SPACE_LIVE, OUT, BOTH, SET_TERMS, proof, partner, plans, BILLING, recordSeal, leanHead, fanFoot, TV, esc, vOf, FONTS, THEME_JS, headTags, earlyTags, strip, band, hero, bot, tail, top, STONE_CSS, stoneStyle, NAV };
+module.exports = { FOUNDING, FOUNDING_LINE, foundingHtml, OG_DESK, OG_LAB, ANNUAL, VOICES, VOICE_FINE, voices, menu, LESSONS, BUY, RISK, SET_TOOLS, aff, AFF, SET_CHECKOUT, MAIL_ENDPOINT, signup, PARTNER_LINE, PARTNER, SPACE, SPACE_LIVE, OUT, BOTH, SET_TERMS, proof, partner, plans, BILLING, recordSeal, leanHead, fanFoot, TV, esc, vOf, FONTS, THEME_JS, headTags, earlyTags, strip, band, hero, bot, tail, top, STONE_CSS, stoneStyle, NAV };

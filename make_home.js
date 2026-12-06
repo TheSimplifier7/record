@@ -301,6 +301,7 @@ html.from-x .hm-fromx{display:flex}
 .hm-tier .hm-solo{margin:-4px 0 14px;font-size:15px;font-weight:500;color:var(--c-ink)}
 .hm-proof{margin:8px 0 0}
 .hm-tier .hm-math{margin:-4px 0 14px;font-size:14px;line-height:1.5;color:var(--c-sec)}
+.hm-found{margin:12px 0 16px;padding:2px 0 2px 12px;border-left:2px solid var(--c-rule-2);font-size:15px;line-height:1.5;color:var(--c-sec)}.hm-found b{font-weight:500;color:var(--c-ink)}
 .hm-tier-main::after{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;background:var(--c-gold);border-radius:0 0 2px 2px}
 .hm-jim{margin:0;padding:32px 32px 26px;max-width:44rem}
 .hm-jim blockquote{margin:0}
@@ -500,7 +501,8 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
         </article>
         <article class="hm-tier hm-tier-main gl">
           <h3>The Desk Suite</h3>
-          <p class="hm-tp"><b>€99</b> a month, VAT included</p>
+          <p class="hm-tp"><b>€99</b> a month, VAT included</p>${H.FOUNDING.open ? `
+          <p class="hm-found">${H.foundingHtml()}</p>` : ""}
           <p class="hm-tw">On your own TradingView chart: ${SUITE}.</p>
           <p class="hm-tf">For active traders who want institutional structure on their charts.</p>
           <p class="hm-solo">Standalone. No mentorship required.</p>
