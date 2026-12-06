@@ -233,8 +233,6 @@ html.from-x .hm-fromx{display:flex}
 .hm-card h3{margin:0 0 6px;font:500 18px/1.3 var(--c-ui);color:var(--c-ink)}
 .hm-card p{margin:0;font-size:15px;line-height:1.5;color:var(--c-sec)}
 .hm-row+.hm-fine{margin-top:20px}
-/* 5 Dec 2026, 00:07, his trader research audit: "Zero repainting. Confirmed on bar close." leads the Desk Suite section.
-   The intro read "... Zero clutter. Confirmed on bar close. Zero buy arrows." */
 .hm-claim{margin:0 0 14px;font:500 22px/1.3 var(--c-ui);color:var(--c-ink);text-wrap:balance}
 .hm-mk{margin-top:40px}
 .hm-mk-h{margin:0;font:500 20px/1.3 var(--c-ui);color:var(--c-ink)}
@@ -458,6 +456,10 @@ const FAQ10 = [
    2003 to 2013 (his X bio of 24 Nov) and he has traded for over two decades (mentorship.html), so the brief's "23 years of
    London metals derivatives plumbing" reads as ten years on the desk and two decades of trading. No em dashes (brand law).
    The page it replaced opened: Read gold, silver and platinum the way a desk does. */
+/* The Desk Suite section's lead line. 5 Dec 2026, 00:07, his trader research audit put "Zero repainting. Confirmed on bar
+   close." above the intro (the intro read "... Zero clutter. Confirmed on bar close. Zero buy arrows."). 6 Dec 2026, 13:34,
+   his ruling: "Zero repainting." comes off, so the site makes no claim that needs a replay check of every higher-timeframe
+   line; the line is "Confirmed on bar close." on its own. */
 const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
 
 <section class="hm-hero gl-stage as-field" aria-labelledby="hm-h1">
@@ -582,7 +584,7 @@ ${BAON ? `
   <div class="hm-in"><div>
     <div class="hm-side" data-plate-copy><h2 id="set-h">The Desk Suite</h2></div>
     <div class="hm-main">
-      <p class="hm-claim">Zero repainting. Confirmed on bar close.</p>
+      <p class="hm-claim">Confirmed on bar close.</p>
       <p class="hm-intro">The Desk Suite: four core invite-only TradingView tools built to read cleanly together. Built and tested on gold. Runs on any TradingView chart. Each tool answers one structural question, and together they show where a thesis is wrong before you commit risk. Zero clutter. Zero buy arrows.</p>
       <div class="hm-row" data-plate data-seal="${SEAL}">
         ${SET.map(x => `<article class="hm-card gl">
