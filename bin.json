@@ -1,6 +1,6 @@
 {
  "about": "The public data for /bin, written by make_bin.js from lab_desk.json. Every slug is permanent: never renamed, never removed. Optional figures appear only where the lab's records verify them. Nothing under a 30 minute chart; an entry counted before that floor says so and carries no verdict.",
- "as_of": "2 Dec 2026",
+ "as_of": "7 Dec 2026",
  "filters": [
   {
    "key": "all",
@@ -67,6 +67,36 @@
    "name": "Project 06",
    "state": "Through all six",
    "text": "Counted before it was built, built clean, no repaint, nothing squashed. Kept off TradingView Scripts on my own call."
+  },
+  {
+   "slug": "session-average-snap-back",
+   "filter": "bin",
+   "name": "Price two deviations from the session average snaps back to it",
+   "kind": "concept",
+   "text": "Written down in full before the data was opened, then counted once on gold in 2026 and on 2013 to 2024, years held back for the test. Most stretched closes did trade back to the session average before the day was out, which is where the belief comes from. Set against running the same distance further, they got back first no more often than closes at the same hour with no stretch. No pull, so it goes in the bin.",
+   "date": "7 Dec",
+   "date_span": "2013 to 2026",
+   "timeframe": "30m"
+  },
+  {
+   "slug": "idea-2026-12-06",
+   "filter": "bin",
+   "name": "One more idea",
+   "kind": "concept",
+   "text": "Written down in full before the data was opened, then counted once on gold, silver and platinum in 2026, a year held back for the test. It did not beat what traders already use by the margin set in advance, so it does not get built.",
+   "date": "6 Dec",
+   "date_span": "2026",
+   "timeframe": "30m"
+  },
+  {
+   "slug": "weekend-gaps",
+   "filter": "bin",
+   "name": "Weekend gaps always fill",
+   "kind": "concept",
+   "text": "Written down in full before the data was opened, then counted once on gold and silver from 2013 and platinum from 2016. Most weekend gaps do close in the end, which is where the belief comes from. Not all of them: on every metal some gaps were still open five days later. And a weekend gap got back to Friday's close first no more often than a mid-week reopen the same distance away. Always is false, so it goes in the bin.",
+   "date": "5 Dec",
+   "date_span": "2013 to 2026",
+   "timeframe": "30m"
   },
   {
    "slug": "london-break-of-the-asian-range",
