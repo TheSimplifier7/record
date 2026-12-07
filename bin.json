@@ -1,6 +1,6 @@
 {
  "about": "The public data for /bin, written by make_bin.js from lab_desk.json. Every slug is permanent: never renamed, never removed. Optional figures appear only where the lab's records verify them. Nothing under a 30 minute chart; an entry counted before that floor says so and carries no verdict.",
- "as_of": "6 Dec 2026",
+ "as_of": "7 Dec 2026",
  "filters": [
   {
    "key": "all",
@@ -67,6 +67,16 @@
    "name": "Project 06",
    "state": "Through all six",
    "text": "Counted before it was built, built clean, no repaint, nothing squashed. Kept off TradingView Scripts on my own call."
+  },
+  {
+   "slug": "session-average-snap-back",
+   "filter": "bin",
+   "name": "Price two deviations from the session average snaps back to it",
+   "kind": "concept",
+   "text": "Written down in full before the data was opened, then counted once on gold in 2026 and on 2013 to 2024, years held back for the test. Most stretched closes did trade back to the session average before the day was out, which is where the belief comes from. Set against running the same distance further, they got back first no more often than closes at the same hour with no stretch. No pull, so it goes in the bin.",
+   "date": "7 Dec",
+   "date_span": "2013 to 2026",
+   "timeframe": "30m"
   },
   {
    "slug": "idea-2026-12-06",
