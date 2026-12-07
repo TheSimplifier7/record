@@ -1,11 +1,11 @@
 {
  "about": "Media slots for the home page and the welcome page, 2 December 2026. A slot with an empty src stays off the page; nothing is shown in its place. Fill it, then run node make_media.js && node make_home.js && node verify_record.js. Video files are his own, his face and his voice; charts are his TradingView exports on the 30 minute floor, with TradingView's attribution visible.",
  "hero_walkthrough": {
-  "src": "",
-  "poster": "",
-  "captions": "",
-  "length": "",
-  "label": "A walk through the Desk Suite on a live 30-minute gold chart"
+  "src": "walk_desk_suite_2026-12-07-cut.mp4",
+  "poster": "walk_desk_suite_2026-12-07-poster.webp",
+  "captions": "walk_desk_suite_2026-12-07-cut.vtt",
+  "length": "1:22",
+  "label": "Four tools on one chart: 10-minute gold, EURUSD, SPX and BTC"
  },
  "welcome_quickstart": {
   "src": "",
@@ -16,18 +16,42 @@
  },
  "welcome_walkthrough": {
   "youtube": "h7r319J8W50",
-  "poster": "",
+  "poster": "welcome_cover_2026-12-07.webp",
   "length": "4:06",
   "label": "Day 1: the 4-minute walkthrough"
  },
  "markets": {
   "about": "The market switcher under the Desk Suite cards on the home page, his ruling of 4 December 2026. Five captures from one session, all four tools on default settings, watchlist collapsed, his own TradingView exports with TradingView's attribution visible. Any timeframe (his ruling of 21:41). It stays off the page until every capture has its image, height, timeframe and time.",
   "items": [
-   {"sym": "GOLD", "img": "", "h": 0, "tf": "", "at": ""},
-   {"sym": "EURUSD", "img": "", "h": 0, "tf": "", "at": ""},
-   {"sym": "SPX", "img": "", "h": 0, "tf": "", "at": ""},
-   {"sym": "BTC", "name": "BTCUSD", "img": "", "h": 0, "tf": "", "at": ""},
-   {"sym": "GBPJPY", "img": "", "h": 0, "tf": "", "at": ""}
+   {
+    "sym": "GOLD",
+    "img": "mk_gold_10m_2026-12-06",
+    "h": 710,
+    "tf": "10 minute",
+    "at": "6 December 2026, 20:58 CET"
+   },
+   {
+    "sym": "EURUSD",
+    "img": "mk_eurusd_10m_2026-12-06",
+    "h": 710,
+    "tf": "10 minute",
+    "at": "6 December 2026, 21:00 CET"
+   },
+   {
+    "sym": "SPX",
+    "img": "mk_spx_10m_2026-12-06",
+    "h": 710,
+    "tf": "10 minute",
+    "at": "6 December 2026, 20:59 CET"
+   },
+   {
+    "sym": "BTC",
+    "name": "BTCUSD",
+    "img": "mk_btc_10m_2026-12-06",
+    "h": 710,
+    "tf": "10 minute",
+    "at": "6 December 2026, 21:00 CET"
+   }
   ]
  },
  "before_after": {

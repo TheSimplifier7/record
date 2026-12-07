@@ -301,6 +301,12 @@ html.from-x .hm-fromx{display:flex}
 .hm-tier .hm-solo{margin:-4px 0 14px;font-size:15px;font-weight:500;color:var(--c-ink)}
 .hm-proof{margin:8px 0 0}
 .hm-tier .hm-math{margin:-4px 0 14px;font-size:14px;line-height:1.5;color:var(--c-sec)}
+/* 7 Dec 2026: the home video's cover shows his face and the chart with no player bar over them; one play button in the
+   middle, and the player's own controls once it plays. Without script the player keeps its controls. */
+.hm-vid{position:relative}.hm-vid video{display:block;width:100%;height:auto}
+.hm-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 16px;border:0;border-radius:999px;background:rgba(243,237,226,.94);color:#0B1A2F;font:500 16px/1 var(--c-ui);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.hm-play:focus-visible{outline:2px solid #F3EDE2;outline-offset:3px}
+.hm-play-i{width:0;height:0;border-left:12px solid #0B1A2F;border-top:7px solid transparent;border-bottom:7px solid transparent}
 .hm-found{margin:12px 0 16px;padding:2px 0 2px 12px;border-left:2px solid var(--c-rule-2);font-size:15px;line-height:1.5;color:var(--c-sec)}.hm-found b{font-weight:500;color:var(--c-ink)}
 .hm-tier-main::after{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;background:var(--c-gold);border-radius:0 0 2px 2px}
 .hm-jim{margin:0;padding:32px 32px 26px;max-width:44rem}
@@ -417,7 +423,7 @@ const MKID = x => x.sym.toLowerCase().replace(/[^a-z0-9]/g, "");
 const MKHTML = !MKON ? "" : `<div class="hm-mk" data-mk>
         <h3 class="hm-mk-h" id="mk-h">Runs on any TradingView chart.</h3>
         <div class="hm-mk-tabs" role="tablist" aria-labelledby="mk-h">${MK.map((x, i) => `<button type="button" role="tab" id="mk-t-${MKID(x)}" aria-controls="mk-p-${MKID(x)}" aria-selected="${i ? "false" : "true"}" tabindex="${i ? "-1" : "0"}">${esc(x.sym)}</button>`).join("")}</div>
-        ${MK.map((x, i) => `<figure class="hm-mk-p" role="tabpanel" id="mk-p-${MKID(x)}" aria-labelledby="mk-t-${MKID(x)}"${i ? " hidden" : ""}><img src="${x.img}-1200.webp" data-zoom="${x.img}-2400.webp" srcset="${x.img}-640.webp 640w, ${x.img}-1200.webp 1200w" sizes="(min-width: 900px) 660px, 92vw" width="1200" height="${x.h}" alt="The four Desk Suite tools on Bradley's ${esc(x.name || x.sym)} ${esc(x.tf)} chart on TradingView, ${esc(x.at)}" loading="lazy" decoding="async"><figcaption>${esc(x.name || x.sym)}, ${esc(x.tf)}, ${esc(x.at)}. All four tools on default settings. Past chart, not a live trade. Chart by TradingView.</figcaption></figure>`).join("\n        ")}
+        ${MK.map((x, i) => `<figure class="hm-mk-p" role="tabpanel" id="mk-p-${MKID(x)}" aria-labelledby="mk-t-${MKID(x)}"${i ? " hidden" : ""}><img src="${x.img}-1200.webp" data-zoom="${x.img}-2400.webp" srcset="${x.img}-640.webp 640w, ${x.img}-1200.webp 1200w" sizes="(min-width: 900px) 660px, 92vw" width="1200" height="${x.h}" alt="The four Desk Suite tools on Bradley's ${esc(x.name || x.sym)} ${esc(x.tf)} chart on TradingView, captured ${esc(x.at)}" loading="lazy" decoding="async"><figcaption>${esc(x.name || x.sym)}, ${esc(x.tf)}, captured ${esc(x.at)}. All four tools on default settings. Past chart, not a live trade. Chart by TradingView.</figcaption></figure>`).join("\n        ")}
       </div>
       <script>(function(){var r=document.querySelector("[data-mk]");if(!r)return;var t=[].slice.call(r.querySelectorAll("[role=tab]"));function go(b,f){t.forEach(function(x){var on=x===b;x.setAttribute("aria-selected",on?"true":"false");x.tabIndex=on?0:-1;var p=document.getElementById(x.getAttribute("aria-controls"));if(p)p.hidden=!on});if(f)b.focus()}t.forEach(function(b,i){b.addEventListener("click",function(){go(b)});b.addEventListener("keydown",function(e){var k=e.key,n=k==="ArrowRight"?i+1:k==="ArrowLeft"?i-1:k==="Home"?0:k==="End"?t.length-1:-9;if(n===-9)return;e.preventDefault();go(t[(n+t.length)%t.length],1)})})})();</script>`;
 /* The lab band reads bin.json, the lab's own file, with its own labels: In the bin, On the bench, Shipped. */
@@ -473,8 +479,9 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <p class="hm-micro"><b class="hm-fig">€0</b> today. <b class="hm-fig">€99</b> a month from day 8, VAT included. Cancel before day 8 and pay nothing.</p>
     </div>
     ${WALK.src ? `<figure class="hm-shot hm-walk gl">
-      <video controls preload="none" playsinline poster="${esc(WALK.poster)}" width="1280" height="720"><source src="${esc(WALK.src)}" type="video/mp4">${WALK.captions ? `<track kind="captions" src="${esc(WALK.captions)}" srclang="en" label="English" default>` : ""}</video>
-      <figcaption>${esc(WALK.label)}${WALK.length ? ", " + esc(WALK.length) : ""}. His own chart and voice.</figcaption>
+      <div class="hm-vid"><video controls preload="none" playsinline poster="${esc(WALK.poster)}" width="1280" height="720"><source src="${esc(WALK.src)}" type="video/mp4">${WALK.captions ? `<track kind="captions" src="${esc(WALK.captions)}" srclang="en" label="English" default>` : ""}</video><button type="button" class="hm-play" hidden data-x="home-walk-play"><span class="hm-play-i" aria-hidden="true"></span>Play${WALK.length ? ", " + esc(WALK.length) : ""}</button></div>
+      <script>(function(){var f=document.querySelector(".hm-walk");if(!f)return;var v=f.querySelector("video"),b=f.querySelector(".hm-play");if(!v||!b)return;v.removeAttribute("controls");b.hidden=false;b.addEventListener("click",function(){v.setAttribute("controls","");b.remove();var p=v.play();if(p&&p.catch)p.catch(function(){})})})();</script>
+      <figcaption>${esc(WALK.label)}${WALK.length ? ", " + esc(WALK.length) : ""}. My own chart and voice.</figcaption>
     </figure>` : PLATE ? `<figure class="hm-shot hm-walk gl plate-stand"><div class="hm-standin"><span>Stand-in: your 60 to 90 second walkthrough, his face and voice, a live 30-minute gold chart</span></div><figcaption>${esc(WALK.label)}. His own chart and voice.</figcaption></figure>` : `<figure class="hm-shot gl" data-plate data-seal="${SEAL}">
       <img src="${HERO.img}-1200.webp" data-zoom="${HERO.img}-2400.webp" srcset="${HERO.img}-640.webp 640w, ${HERO.img}-1200.webp 1200w" sizes="(min-width: 900px) 520px, 100vw" width="1200" height="${HERO.h}" alt="Bradley's gold chart on TradingView, ${esc(HERO.cap.replace(/^Gold, /, ""))}" decoding="async" fetchpriority="high">
       <figcaption>${esc(HERO.cap.replace(/^Gold, [^,]*, /, ""))}. Past chart, not a live trade. Chart by TradingView.</figcaption>

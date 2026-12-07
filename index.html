@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://thesimplifier7.com/og-desk-v2.png?v=53a9014a65">
 <meta name="theme-color" content="#0B1A2E">
 <meta name="color-scheme" content="dark">
-<script>(function(){var h=location.hash;var keep={"#main":1,"#hm-h1":1,"#pricing":1,"#pricing-h":1,"#lab":1,"#lab-h":1,"#remora":1,"#remora-h":1,"#set":1,"#set-h":1,"#how":1,"#how-h":1,"#desk":1,"#desk-h":1,"#email":1,"#mail-h":1,"#mail-email":1,"#mail-co":1,"#faq":1,"#faq-h":1,"#start":1,"#final-h":1};if(h==="#mentorship"){location.replace("mentorship.html"+location.search);return}if(h&&!keep[h])location.replace("record.html"+location.search+h);})();</script>
+<script>(function(){var h=location.hash;var keep={"#main":1,"#hm-h1":1,"#pricing":1,"#pricing-h":1,"#lab":1,"#lab-h":1,"#remora":1,"#remora-h":1,"#set":1,"#set-h":1,"#mk-h":1,"#mk-t-gold":1,"#mk-t-eurusd":1,"#mk-t-spx":1,"#mk-t-btc":1,"#mk-p-gold":1,"#mk-p-eurusd":1,"#mk-p-spx":1,"#mk-p-btc":1,"#how":1,"#how-h":1,"#desk":1,"#desk-h":1,"#email":1,"#mail-h":1,"#mail-email":1,"#mail-co":1,"#faq":1,"#faq-h":1,"#start":1,"#final-h":1};if(h==="#mentorship"){location.replace("mentorship.html"+location.search);return}if(h&&!keep[h])location.replace("record.html"+location.search+h);})();</script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -298,6 +298,12 @@ html.from-x .hm-fromx{display:flex}
 .hm-tier .hm-solo{margin:-4px 0 14px;font-size:15px;font-weight:500;color:var(--c-ink)}
 .hm-proof{margin:8px 0 0}
 .hm-tier .hm-math{margin:-4px 0 14px;font-size:14px;line-height:1.5;color:var(--c-sec)}
+/* 7 Dec 2026: the home video's cover shows his face and the chart with no player bar over them; one play button in the
+   middle, and the player's own controls once it plays. Without script the player keeps its controls. */
+.hm-vid{position:relative}.hm-vid video{display:block;width:100%;height:auto}
+.hm-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 16px;border:0;border-radius:999px;background:rgba(243,237,226,.94);color:#0B1A2F;font:500 16px/1 var(--c-ui);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.hm-play:focus-visible{outline:2px solid #F3EDE2;outline-offset:3px}
+.hm-play-i{width:0;height:0;border-left:12px solid #0B1A2F;border-top:7px solid transparent;border-bottom:7px solid transparent}
 .hm-found{margin:12px 0 16px;padding:2px 0 2px 12px;border-left:2px solid var(--c-rule-2);font-size:15px;line-height:1.5;color:var(--c-sec)}.hm-found b{font-weight:500;color:var(--c-ink)}
 .hm-tier-main::after{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;background:var(--c-gold);border-radius:0 0 2px 2px}
 .hm-jim{margin:0;padding:32px 32px 26px;max-width:44rem}
@@ -393,9 +399,10 @@ html.from-x .hm-fromx{display:flex}
       <p class="hm-acts"><a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="home-hero">Start 7-day free trial</a></p>
       <p class="hm-micro"><b class="hm-fig">€0</b> today. <b class="hm-fig">€99</b> a month from day 8, VAT included. Cancel before day 8 and pay nothing.</p>
     </div>
-    <figure class="hm-shot gl" data-plate data-seal="fbfa6bf7ddfaa7809d26bbfcbf64d1f54d3d165121d6603461b5de7a5d1d131f">
-      <img src="set_ratchet_gold_30m_2026-12-04-1200.webp" data-zoom="set_ratchet_gold_30m_2026-12-04-2400.webp" srcset="set_ratchet_gold_30m_2026-12-04-640.webp 640w, set_ratchet_gold_30m_2026-12-04-1200.webp 1200w" sizes="(min-width: 900px) 520px, 100vw" width="1200" height="710" alt="Bradley's gold chart on TradingView, 30 minute, 4 December 2026" decoding="async" fetchpriority="high">
-      <figcaption>4 December 2026. Past chart, not a live trade. Chart by TradingView.</figcaption>
+    <figure class="hm-shot hm-walk gl">
+      <div class="hm-vid"><video controls preload="none" playsinline poster="walk_desk_suite_2026-12-07-poster.webp" width="1280" height="720"><source src="walk_desk_suite_2026-12-07-cut.mp4" type="video/mp4"><track kind="captions" src="walk_desk_suite_2026-12-07-cut.vtt" srclang="en" label="English" default></video><button type="button" class="hm-play" hidden data-x="home-walk-play"><span class="hm-play-i" aria-hidden="true"></span>Play, 1:22</button></div>
+      <script>(function(){var f=document.querySelector(".hm-walk");if(!f)return;var v=f.querySelector("video"),b=f.querySelector(".hm-play");if(!v||!b)return;v.removeAttribute("controls");b.hidden=false;b.addEventListener("click",function(){v.setAttribute("controls","");b.remove();var p=v.play();if(p&&p.catch)p.catch(function(){})})})();</script>
+      <figcaption>Four tools on one chart: 10-minute gold, EURUSD, SPX and BTC, 1:22. My own chart and voice.</figcaption>
     </figure>
     <div class="hm-strip" role="region" aria-label="Who and how"><ul>
     <li>London metals derivatives desk<span class="hm-asof">2003 to 2013</span></li><li><a href="https://kunkafa.com/news/gold-gives-back-mondays-rebound" rel="noopener" data-x="home-strip-kunkafa">Quoted in Kunkafa News alongside Ole S. Hansen and Don Durrett</a><span class="hm-asof">24 November 2026</span></li><li><a href="https://www.tradingview.com/script/2MWmSDgx-The-Assay-TheSimplifier7/?aff_id=1174265" target="_blank" rel="sponsored noopener" data-tv="home-strip-assay">586 TradingView boosts on The Assay</a><span class="hm-asof">2 December 2026</span></li><li>On your TradingView chart within the hour<span class="hm-asof hm-asof-t">or by 09:00 Madrid overnight</span></li>
@@ -514,7 +521,15 @@ html.from-x .hm-fromx{display:flex}
         
       </div>
       <p class="hm-fine">Gold, 30 minute, 4 December 2026. Past charts, not live trades. Charts by TradingView.</p>
-      
+      <div class="hm-mk" data-mk>
+        <h3 class="hm-mk-h" id="mk-h">Runs on any TradingView chart.</h3>
+        <div class="hm-mk-tabs" role="tablist" aria-labelledby="mk-h"><button type="button" role="tab" id="mk-t-gold" aria-controls="mk-p-gold" aria-selected="true" tabindex="0">GOLD</button><button type="button" role="tab" id="mk-t-eurusd" aria-controls="mk-p-eurusd" aria-selected="false" tabindex="-1">EURUSD</button><button type="button" role="tab" id="mk-t-spx" aria-controls="mk-p-spx" aria-selected="false" tabindex="-1">SPX</button><button type="button" role="tab" id="mk-t-btc" aria-controls="mk-p-btc" aria-selected="false" tabindex="-1">BTC</button></div>
+        <figure class="hm-mk-p" role="tabpanel" id="mk-p-gold" aria-labelledby="mk-t-gold"><img src="mk_gold_10m_2026-12-06-1200.webp" data-zoom="mk_gold_10m_2026-12-06-2400.webp" srcset="mk_gold_10m_2026-12-06-640.webp 640w, mk_gold_10m_2026-12-06-1200.webp 1200w" sizes="(min-width: 900px) 660px, 92vw" width="1200" height="710" alt="The four Desk Suite tools on Bradley's GOLD 10 minute chart on TradingView, captured 6 December 2026, 20:58 CET" loading="lazy" decoding="async"><figcaption>GOLD, 10 minute, captured 6 December 2026, 20:58 CET. All four tools on default settings. Past chart, not a live trade. Chart by TradingView.</figcaption></figure>
+        <figure class="hm-mk-p" role="tabpanel" id="mk-p-eurusd" aria-labelledby="mk-t-eurusd" hidden><img src="mk_eurusd_10m_2026-12-06-1200.webp" data-zoom="mk_eurusd_10m_2026-12-06-2400.webp" srcset="mk_eurusd_10m_2026-12-06-640.webp 640w, mk_eurusd_10m_2026-12-06-1200.webp 1200w" sizes="(min-width: 900px) 660px, 92vw" width="1200" height="710" alt="The four Desk Suite tools on Bradley's EURUSD 10 minute chart on TradingView, captured 6 December 2026, 21:00 CET" loading="lazy" decoding="async"><figcaption>EURUSD, 10 minute, captured 6 December 2026, 21:00 CET. All four tools on default settings. Past chart, not a live trade. Chart by TradingView.</figcaption></figure>
+        <figure class="hm-mk-p" role="tabpanel" id="mk-p-spx" aria-labelledby="mk-t-spx" hidden><img src="mk_spx_10m_2026-12-06-1200.webp" data-zoom="mk_spx_10m_2026-12-06-2400.webp" srcset="mk_spx_10m_2026-12-06-640.webp 640w, mk_spx_10m_2026-12-06-1200.webp 1200w" sizes="(min-width: 900px) 660px, 92vw" width="1200" height="710" alt="The four Desk Suite tools on Bradley's SPX 10 minute chart on TradingView, captured 6 December 2026, 20:59 CET" loading="lazy" decoding="async"><figcaption>SPX, 10 minute, captured 6 December 2026, 20:59 CET. All four tools on default settings. Past chart, not a live trade. Chart by TradingView.</figcaption></figure>
+        <figure class="hm-mk-p" role="tabpanel" id="mk-p-btc" aria-labelledby="mk-t-btc" hidden><img src="mk_btc_10m_2026-12-06-1200.webp" data-zoom="mk_btc_10m_2026-12-06-2400.webp" srcset="mk_btc_10m_2026-12-06-640.webp 640w, mk_btc_10m_2026-12-06-1200.webp 1200w" sizes="(min-width: 900px) 660px, 92vw" width="1200" height="710" alt="The four Desk Suite tools on Bradley's BTCUSD 10 minute chart on TradingView, captured 6 December 2026, 21:00 CET" loading="lazy" decoding="async"><figcaption>BTCUSD, 10 minute, captured 6 December 2026, 21:00 CET. All four tools on default settings. Past chart, not a live trade. Chart by TradingView.</figcaption></figure>
+      </div>
+      <script>(function(){var r=document.querySelector("[data-mk]");if(!r)return;var t=[].slice.call(r.querySelectorAll("[role=tab]"));function go(b,f){t.forEach(function(x){var on=x===b;x.setAttribute("aria-selected",on?"true":"false");x.tabIndex=on?0:-1;var p=document.getElementById(x.getAttribute("aria-controls"));if(p)p.hidden=!on});if(f)b.focus()}t.forEach(function(b,i){b.addEventListener("click",function(){go(b)});b.addEventListener("keydown",function(e){var k=e.key,n=k==="ArrowRight"?i+1:k==="ArrowLeft"?i-1:k==="Home"?0:k==="End"?t.length-1:-9;if(n===-9)return;e.preventDefault();go(t[(n+t.length)%t.length],1)})})})();</script>
       <p class="hm-pb"><a href="playbook.html" data-x="home-playbook">Read the 1-page Mechanical Playbook</a></p>
       <p class="hm-acts"><a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="home-set">Start 7-day free trial</a></p>
     </div>
