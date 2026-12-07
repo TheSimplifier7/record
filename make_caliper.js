@@ -60,7 +60,7 @@ const layerHTML = l => `<section class="cl-lab gl" id="${esc(l.slot)}" aria-labe
           <div><dt>Highest, ${esc(l.highest.time_ny)} New York</dt><dd>${esc(pctTxt(l.highest.pct))}</dd></div>
         </dl>
         <p class="cl-sub">${esc(l.market)}, ${esc(tfWords(l.timeframe))}, ${esc(l.date_span)}, ${esc(l.sample_size.toLocaleString("en-US"))} ${esc(l.sample_unit)}</p>${l.rows && l.rows.length ? `
-        <table class="cl-labt"><caption class="cl-vh">${esc(l.name)}, hour by hour</caption><thead><tr><th scope="col">New York time</th><th scope="col">Touched</th></tr></thead><tbody>${l.rows.map(r => `<tr><th scope="row">${esc(r.time_ny)}</th><td>${esc(pctTxt(r.pct))}</td></tr>`).join("")}</tbody></table>` : ""}
+        <table class="cl-labt"><caption class="cl-vh">${esc(l.name)}, hour by hour</caption><thead><tr><th scope="col">New York time</th><th scope="col">Touched</th></tr></thead><tbody>${l.rows.map(r => `<tr><th scope="row">${esc(r.time_ny)}</th><td>${esc(r.pct.toFixed(1) + "%")}</td></tr>`).join("")}</tbody></table>` : ""}
         <details class="cl-how"><summary>How it was counted</summary><p>${esc(l.measure)}</p></details>
         <p class="cl-labn">A count of what gold did. It does not say what gold will do. <a href="lab.html">More from the lab</a></p>
       </section>`;
