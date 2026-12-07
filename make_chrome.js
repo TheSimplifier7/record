@@ -47,8 +47,13 @@ for (const f of pages) {
   t = t.replace(/<div class="hs-tools">\s*<a class="hs-btn hs-ghost" href="[^"]*" data-tv="(?:plans-)?([^"]*?)(?:-band)?">[^<]*<\/a>/, (m, w) => `<div class="hs-tools">\n      <a class="hs-btn hs-ghost" href="${H.SET_CHECKOUT}" data-tv="band-${w.replace(/^band-/, "")}">${H.BUY}</a>`);
   /* 5 Dec 2026: pages still marked botnav (the old icon bar) had the trial bar's contents drawn in the icon bar's grid,
      squeezed on a phone, and kept the band's button, which pushed a 360 px phone sideways. They take the house bar
-     (hs-bot) like every other page. The record keeps its own. */
-  if (f !== "record.html") t = t.replace('<nav class="botnav" aria-label="The site, on a phone">', '<nav class="hs-bot" aria-label="The site, on a phone">');
+     (hs-bot) like every other page.
+     7 Dec 2026, his word of 09:35: the record too. It had kept its botnav, so its phone bar carried the trial bar's
+     contents in the icon bar's grid with the button cut off, and its band button pushed a 360 px phone out to 412 px.
+     record.html's body carries hs-has-bot by hand (it loads neither house.js nor house.css). It read:
+     if (f !== "record.html") t = t.replace('<nav class="botnav" ...>', '<nav class="hs-bot" ...>'); with "The record
+     keeps its own." */
+  t = t.replace('<nav class="botnav" aria-label="The site, on a phone">', '<nav class="hs-bot" aria-label="The site, on a phone">');
   /* 6 Dec 2026, the churn pass: /welcome is the page a new trial lands on, so its phone bar stops selling the trial it
      has just started and points at the next step instead, the tools on their own TradingView chart. */
   t = t.replace(/(<nav class="(?:hs-bot|botnav)" aria-label="The site, on a phone">)[\s\S]*?(<\/nav>)/, (m, a, b) => a + (f === "welcome.html" ? WELCOME_BOT : botLinks(currentOf(m) || KEY[f] || "")) + b);
