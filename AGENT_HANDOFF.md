@@ -9,7 +9,7 @@ README.md explains the record (the graded calls, the daily levels, the routines 
 - The build is frozen until the Desk Suite has 10 paying members. Until then, change nothing on the site unless Bradley asks for it. The morning levels and the record keep running as README.md describes; they are not "the build".
 - Three ways in: the Empirical Lab (free), the Desk Suite (four invite-only TradingView tools: The Fan, The Hinge, The Gate, The Ratchet; 7 days free, then €99 a month), and 1:1 Desk Mentorship (by application). Every visitor is sent towards TradingView.
 - Live features you will meet: the record's strip at the head of every page (house.js), the home video with captions, the market switcher, the Founding 50 rate, the trial box with its username check, the one-page Mechanical Playbook (public and on /welcome), the Match my chart look card on /welcome, the lab, /bin and /caliper.
-- Known leftovers, measured 7 December 2026: record.html (linked from 40 pages), about.html and guest.html (linked from none) scroll sideways on a 360 px phone. record.html is the record keeper's page; fix it only with Bradley's yes.
+- Known leftover, measured 7 December 2026: guest.html, linked from no page, scrolls sideways on a 360 px phone. Parked by Bradley until 10 paying members, with a check for the Playbook (section 7).
 - Open pull requests 74, 87 and 88 are Bradley's own. Leave them alone.
 
 ## 2. Ground rules
@@ -104,6 +104,7 @@ What they guard, beyond the record itself:
 | misses.html | make_misses.js, from the record |
 | 404, disclaimer, aviso-legal | make_404.js, make_disclaimer.js, make_aviso.js |
 | site-*.css | never by hand: the sources (brand.css and the rest), then make_css.js |
+| record.html | the record keeper's, kept by hand; its body carries `hs-has-bot` by hand because it loads neither house.js nor house.css, and make_chrome gives it the house phone bar like every other page |
 | week-*.html and the bank pages | the record; leave them alone |
 | method.html body, mentorship, welcome, start, terms, privacy | the .html file itself |
 
