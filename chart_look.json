@@ -1,21 +1,90 @@
 {
- "about": "The Match my chart look card on /welcome, under the walkthrough video, his brief of 6 December 2026 (the cancel note \"i can't read it well\"). Each setting is his own, as his TradingView chart has it: hex as #RRGGBB, an optional opacity as he reads it in TradingView, or a value for a setting that is not a colour. layout_url is his shared chart layout, https://www.tradingview.com/chart/<id>/, made from a clean layout with no drawings. An empty setting is left off; the card stays off the page until it has a layout link or at least one setting.",
- "layout_url": "",
+ "about": "The Match my chart look card on /welcome, under the walkthrough video, his brief of 6 December 2026 (the cancel note \"i can't read it well\"). Each setting is his own, as his TradingView chart has it: hex as #RRGGBB, an optional opacity as he reads it in TradingView, or a value for a setting that is not a colour. layout_url is his shared chart layout, https://www.tradingview.com/chart/<id>/, made from a clean layout with no drawings. An empty setting is left off; the card stays off the page until it has a layout link or at least one setting. Filled 7 December 2026 from his settings and his two screenshots of TradingView's Settings dialog: Scales text and the border and wick opacity are read from the screenshots and the chart (his note said #8db0f5 and solid).",
+ "layout_url": "https://www.tradingview.com/chart/NZZ5LegK/",
  "groups": [
-  {"tab": "Canvas", "items": [
-   {"label": "Background", "hex": ""},
-   {"label": "Vertical grid lines", "hex": ""},
-   {"label": "Horizontal grid lines", "hex": ""},
-   {"label": "Scales text", "hex": ""},
-   {"label": "Scales text size", "value": ""}
-  ]},
-  {"tab": "Symbol", "items": [
-   {"label": "Body up", "hex": ""},
-   {"label": "Body down", "hex": ""},
-   {"label": "Borders up", "hex": ""},
-   {"label": "Borders down", "hex": ""},
-   {"label": "Wick up", "hex": ""},
-   {"label": "Wick down", "hex": ""}
-  ]}
+  {
+   "tab": "Symbol",
+   "items": [
+    {
+     "label": "Color bars based on previous close",
+     "value": "On"
+    },
+    {
+     "label": "Body up",
+     "hex": "#8DB0F5",
+     "opacity": "30%"
+    },
+    {
+     "label": "Body down",
+     "hex": "#E2574C",
+     "opacity": "30%"
+    },
+    {
+     "label": "Borders up",
+     "hex": "#8DB0F5",
+     "opacity": "80%"
+    },
+    {
+     "label": "Borders down",
+     "hex": "#E2574C",
+     "opacity": "80%"
+    },
+    {
+     "label": "Wick up",
+     "hex": "#8DB0F5",
+     "opacity": "80%"
+    },
+    {
+     "label": "Wick down",
+     "hex": "#E2574C",
+     "opacity": "80%"
+    },
+    {
+     "label": "Electronic trading hours background",
+     "value": "Off"
+    }
+   ]
+  },
+  {
+   "tab": "Canvas",
+   "items": [
+    {
+     "label": "Background, solid",
+     "hex": "#0F1E3A"
+    },
+    {
+     "label": "Vertical grid lines",
+     "value": "Off"
+    },
+    {
+     "label": "Horizontal grid lines",
+     "value": "Off"
+    },
+    {
+     "label": "Crosshair, dashed",
+     "hex": "#8DB0F5"
+    },
+    {
+     "label": "Watermark",
+     "value": "Hidden"
+    },
+    {
+     "label": "Scales text",
+     "hex": "#9AA5B5"
+    },
+    {
+     "label": "Scales text size",
+     "value": "12"
+    },
+    {
+     "label": "Scales lines",
+     "hex": "#333F56"
+    },
+    {
+     "label": "Margins",
+     "value": "Top 10%, bottom 8%, right 50 bars"
+    }
+   ]
+  }
  ]
 }
