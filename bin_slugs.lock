@@ -101,6 +101,14 @@
   "session-average-snap-back": {
    "since": "2026-12-07",
    "date": "7 Dec"
+  },
+  "rsi-overbought-sell": {
+   "since": "2026-12-08",
+   "date": "8 Dec"
+  },
+  "release-first-move-fake-out": {
+   "since": "2026-12-08",
+   "date": "8 Dec"
   }
  },
  "caliper": {

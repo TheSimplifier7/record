@@ -1,6 +1,6 @@
 {
  "about": "The public data for /bin, written by make_bin.js from lab_desk.json. Every slug is permanent: never renamed, never removed. Optional figures appear only where the lab's records verify them. Nothing under a 30 minute chart; an entry counted before that floor says so and carries no verdict.",
- "as_of": "7 Dec 2026",
+ "as_of": "8 Dec 2026",
  "filters": [
   {
    "key": "all",
@@ -67,6 +67,26 @@
    "name": "Project 06",
    "state": "Through all six",
    "text": "Counted before it was built, built clean, no repaint, nothing squashed. Kept off TradingView Scripts on my own call."
+  },
+  {
+   "slug": "rsi-overbought-sell",
+   "filter": "bin",
+   "name": "An overbought RSI is a signal to sell",
+   "kind": "concept",
+   "text": "Written down in full before the data was opened, then counted once on gold over 2013 to 2024 and 2026, years held back for the test. A sell at the first overbought close was in profit about a day later no more often than a sell at any close at the same hour. Overbought is a description of the move behind you, not a reason to sell, so it goes in the bin.",
+   "date": "8 Dec",
+   "date_span": "2013 to 2026",
+   "timeframe": "30m"
+  },
+  {
+   "slug": "release-first-move-fake-out",
+   "filter": "bin",
+   "name": "The first move after a CPI, jobs or Fed release is a fake-out",
+   "kind": "concept",
+   "text": "Written down in full before the data was opened, then counted once on gold over 2013 to 2024 and 2026, years held back for the test. Release candles do swing hard both ways inside their half hour, which is where the belief comes from. From the close of that half hour, though, the first move turned back no more often than a move of the same size at the same hours on days with no release. No fake-out to fade, so it goes in the bin.",
+   "date": "8 Dec",
+   "date_span": "2013 to 2026",
+   "timeframe": "30m"
   },
   {
    "slug": "session-average-snap-back",
