@@ -89,6 +89,30 @@
   "london-break-of-the-asian-range": {
    "since": "2026-12-02",
    "date": "2 Dec"
+  },
+  "weekend-gaps": {
+   "since": "2026-12-05",
+   "date": "5 Dec"
+  },
+  "idea-2026-12-06": {
+   "since": "2026-12-06",
+   "date": "6 Dec"
+  },
+  "session-average-snap-back": {
+   "since": "2026-12-07",
+   "date": "7 Dec"
+  },
+  "rsi-overbought-sell": {
+   "since": "2026-12-08",
+   "date": "8 Dec"
+  },
+  "release-first-move-fake-out": {
+   "since": "2026-12-08",
+   "date": "8 Dec"
+  },
+  "one-metal-leads": {
+   "since": "2026-12-11",
+   "date": "11 Dec"
   }
  },
  "caliper": {
@@ -100,7 +124,6 @@
   "472bb286aebdb192115d1753c27f0d9b5bd0a5e40cb975d29b04261350f1b1c2",
   "4b1161ee856618d4d74cf05b193084af10bd05c6437256934b2c1fe834f760ce",
   "f87e4554a6430ae0ac2ad811312f7987b00d8e67bf1cd61e0f2c95d8988cad5b",
-  "c1eda2812707ff3c516cb6a698133848878ff97f8b486effe55b649428070ef5",
   "ef8c25b3ec81a93d03f97e25464bf2feb5e9db4174561796aa780e71372225d4"
  ]
 }
