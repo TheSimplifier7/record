@@ -1,6 +1,6 @@
 {
  "about": "The public data for /bin, written by make_bin.js from lab_desk.json. Every slug is permanent: never renamed, never removed. Optional figures appear only where the lab's records verify them. Nothing under a 30 minute chart; an entry counted before that floor says so and carries no verdict.",
- "as_of": "8 Dec 2026",
+ "as_of": "11 Dec 2026",
  "filters": [
   {
    "key": "all",
@@ -67,6 +67,16 @@
    "name": "Project 06",
    "state": "Through all six",
    "text": "Counted before it was built, built clean, no repaint, nothing squashed. Kept off TradingView Scripts on my own call."
+  },
+  {
+   "slug": "one-metal-leads",
+   "filter": "bin",
+   "name": "One metal moves first and the other follows",
+   "kind": "concept",
+   "text": "Written down in full before the data was opened, then counted once on gold and silver over every other year from 2013 to 2023 and over 2026, years held back for the test. The two metals move together inside the same half hour, which is where the belief comes from. Across half hours, neither one's last move told the other's next move any more than the same half hour on other days did. No leader to watch, so it goes in the bin.",
+   "date": "11 Dec",
+   "date_span": "2013 to 2026",
+   "timeframe": "30m"
   },
   {
    "slug": "rsi-overbought-sell",
