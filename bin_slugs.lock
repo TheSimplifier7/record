@@ -113,6 +113,10 @@
   "one-metal-leads": {
    "since": "2026-12-11",
    "date": "11 Dec"
+  },
+  "closing-stop-beats-resting": {
+   "since": "2026-12-12",
+   "date": "12 Dec"
   }
  },
  "caliper": {
