@@ -1,6 +1,6 @@
 {
  "about": "The public data for /bin, written by make_bin.js from lab_desk.json. Every slug is permanent: never renamed, never removed. Optional figures appear only where the lab's records verify them. Nothing under a 30 minute chart; an entry counted before that floor says so and carries no verdict.",
- "as_of": "12 Dec 2026",
+ "as_of": "14 Dec 2026",
  "filters": [
   {
    "key": "all",
@@ -67,6 +67,16 @@
    "name": "Project 06",
    "state": "Through all six",
    "text": "Counted before it was built, built clean, no repaint, nothing squashed. Kept off TradingView Scripts on my own call."
+  },
+  {
+   "slug": "thin-volume-zones-run",
+   "filter": "bin",
+   "name": "Price runs through thin volume zones and stalls at thick ones",
+   "kind": "concept",
+   "text": "Written down in full before the data was opened, then counted once on gold, by its tick volume, over every other year from 2013 to 2023 and over 2026, years held back for the test. Thin zones crowd the edges of the day before's range, where price often travels, which is where the belief comes from. Set against a profile from another day laid over the same range, a close inside the day before's thin zones was followed by no more ground covered than a close inside its thick ones. The small lean the eye sees belongs to where the thin zones sit, not to the volume, so it goes in the bin.",
+   "date": "14 Dec",
+   "date_span": "2013 to 2026",
+   "timeframe": "30m"
   },
   {
    "slug": "closing-stop-beats-resting",

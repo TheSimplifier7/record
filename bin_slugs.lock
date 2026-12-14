@@ -117,6 +117,10 @@
   "closing-stop-beats-resting": {
    "since": "2026-12-12",
    "date": "12 Dec"
+  },
+  "thin-volume-zones-run": {
+   "since": "2026-12-14",
+   "date": "14 Dec"
   }
  },
  "caliper": {
