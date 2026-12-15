@@ -126,6 +126,51 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
   check(/<meta name="robots" content="noindex">/.test(tv) && /data-goatcounter=/.test(tv), "tv.html is counted and kept out of search");
 }
 
+/* 15 Dec 2026: omnichannel campaign tags and start.html funnel routing across every page. */
+{
+  const existingTags = ["test-grok", "x-bio", "x-pin", "x-post", "x-reply", "x-0800", "tv-sig", "tv-status", "tv-profile", "caliper", "start", "site"];
+  const omniTags = ["yt-bio", "yt-video", "yt-short", "ig-bio", "ig-reel", "substack", "sunday-read", "tv-furnace"];
+  check(Object.keys(CAMPAIGNS).length === existingTags.length + omniTags.length, "CAMPAIGNS holds all 12 existing tags and all 8 omnichannel tags");
+  for (const t of existingTags) check(CAMPAIGNS[t] === 1, "existing campaign tag stays on allowlist: " + t);
+  for (const t of omniTags) {
+    check(CAMPAIGNS[t] === 1, "omnichannel tag is on allowlist: " + t);
+    check(tagFrom("?ref=" + t) === t, "tagFrom reads ?ref=" + t);
+    check(tagFrom("?utm_source=" + t) === t, "tagFrom reads ?utm_source=" + t);
+    check(pick("site", t) === t, "pick promotes page tag when visit is untagged: " + t);
+    check(pick(t, "caliper") === t && pick(t, "start") === t, "incoming omnichannel tag is never overwritten by caliper or start: " + t);
+    check(sourceRef("tools", t) === "tools-" + t && sourceRef("home-mid", t) === "home-mid-" + t, "sourceRef carries omnichannel tag to email form: " + t);
+    const toStart = rewrite("start.html", "https://thesimplifier7.com/mentorship.html?ref=" + t, t);
+    check(toStart === "/start.html?ref=" + t, "internal funnel routing to start.html preserves ?ref=" + t);
+    const finalStripe = withUser(rewrite(set, "https://thesimplifier7.com/start.html?ref=" + t, t), "GoldTrader_UK");
+    const parsed = finalStripe ? new URL(finalStripe) : null;
+    check(
+      Boolean(parsed) &&
+      finalStripe.startsWith(set + "?") &&
+      parsed.searchParams.get("client_reference_id") === t + "__tv__GoldTrader_UK" &&
+      parsed.searchParams.get("utm_source") === t &&
+      parsed.searchParams.get("utm_medium") === "site",
+      "Stripe checkout carries client_reference_id=" + t + "__tv__GoldTrader_UK and utm_source=" + t
+    );
+  }
+  for (const bad of ["yt-comment", "ig-story", "tiktok", "substack-dm", "tv-chat"]) {
+    check(tagFrom("?ref=" + bad) === "site" && sourceRef("tools", tagFrom("?ref=" + bad)) === "tools", "unlisted tag falls back to site: " + bad);
+  }
+  check(
+    rewrite("start.html", "https://thesimplifier7.com/caliper.html", pick("site", "caliper")) === "/start.html?ref=caliper",
+    "untagged trial click on caliper.html routes to start.html?ref=caliper"
+  );
+  check(
+    (rewrite("start.html", "https://thesimplifier7.com/tools.html", pick("site", null)) || "start.html") === "start.html",
+    "untagged trial click without data-ref routes cleanly to start.html"
+  );
+  const rcSrc = require("fs").readFileSync(require("path").join(__dirname, "refcarry.js"), "utf8");
+  check(
+    rcSrc.includes('!a.hasAttribute("data-tb-modal")') &&
+    rcSrc.includes('rewrite("start.html", window.location.href, eff) || "start.html"'),
+    "refcarry.js routes all non-modal Desk Suite trial CTAs to start.html with campaign preservation"
+  );
+}
+
 if (fails.length) {
   console.error(fails.join("\n"));
   process.exit(1);

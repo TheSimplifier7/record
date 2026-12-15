@@ -22,7 +22,7 @@ const PLATE = process.env.PLATE === "1";
 const okRef = (v, what) => {
   if (!v) return;
   if (/^https:\/\/[^\s"<>]+$/.test(v)) return;
-  if (/^[A-Za-z0-9._-]+$/.test(v) && fs.existsSync(path.join(HERE, v))) return;
+  if (/^(?:assets\/)?[A-Za-z0-9._-]+$/.test(v) && fs.existsSync(path.join(HERE, v))) return;
   throw new Error("media.json: " + what + " is neither an https address nor a file in the repo (" + v + "). Nothing written.");
 };
 for (const [k, slot] of Object.entries(M)) {

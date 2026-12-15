@@ -24,7 +24,9 @@
   /* caliper marks a trial started from the Caliper page (2 Dec 2026, his plan): the page's own button carries
      data-ref="caliper", and it is used only when the visit came in untagged, so a campaign the reader arrived on
      (x-post, tv-sig) is never overwritten. */
-  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "tv-sig": 1, "tv-status": 1, "tv-profile": 1, "caliper": 1, "start": 1, "site": 1 };
+  /* 15 Dec 2026: omnichannel tags for YouTube (yt-bio, yt-video, yt-short), Instagram (ig-bio, ig-reel),
+     Substack and Sunday Desk Note (substack, sunday-read), and The Furnace on TradingView (tv-furnace). */
+  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "tv-sig": 1, "tv-status": 1, "tv-profile": 1, "caliper": 1, "start": 1, "site": 1, "yt-bio": 1, "yt-video": 1, "yt-short": 1, "ig-bio": 1, "ig-reel": 1, "substack": 1, "sunday-read": 1, "tv-furnace": 1 };
   function campaign(r) { return Object.prototype.hasOwnProperty.call(CAMPAIGNS, r) ? r : ""; }
   function pick(landing, own) { return landing === DEFAULT_TAG && own && own !== DEFAULT_TAG && campaign(own) ? own : landing; }
   function tagFrom(search) {
@@ -310,12 +312,12 @@
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a || !isSet(a.href)) return;
     e.preventDefault();
-    /* 15 Dec 2026: homepage primary trial buttons route to start.html carrying the allowlisted campaign tag;
-       on start.html itself, header and phone-bar trial buttons focus the inline activation card. */
+    /* 15 Dec 2026: all Desk Suite trial buttons route to start.html carrying the allowlisted campaign tag
+       (or page-level data-ref such as caliper when untagged), unless the anchor explicitly carries data-tb-modal;
+       on start.html itself, where st-u is mounted, header and phone-bar trial buttons focus the inline activation card. */
     var inlineIn = document.getElementById("st-u");
     if (inlineIn) { inlineIn.focus(); inlineIn.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
-    var tvAttr = a.getAttribute("data-tv") || "";
-    if (/^(?:home-|band-home$|bar-home$)/.test(tvAttr)) {
+    if (!a.hasAttribute("data-tb-modal")) {
       var eff = pick(tag, a.getAttribute("data-ref"));
       window.location.href = rewrite("start.html", window.location.href, eff) || "start.html";
       return;

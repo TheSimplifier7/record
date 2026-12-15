@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The lab · The Simplifier</title>
-<meta name="description" content="How THE SIMPLIFIER's gold indicators get made: six checks and a desk that throws most of it out. What survives goes on your chart. What dies stays on the page.">
+<meta name="description" content="The quantitative proving ground behind the 4-tool Pure-Light Desk Suite and open-source Pine Script v6 tools: pre-registered bar-close testing on gold, optical decluttering, and every rejected concept kept public in The Bin.">
 <link rel="canonical" href="https://thesimplifier7.com/lab.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Simplifier">
 <meta property="og:url" content="https://thesimplifier7.com/lab.html">
 <meta property="og:title" content="The lab · The Simplifier">
-<meta property="og:description" content="How THE SIMPLIFIER's gold indicators get made: six checks and a desk that throws most of it out. What survives goes on your chart. What dies stays on the page.">
+<meta property="og:description" content="The quantitative proving ground behind the 4-tool Pure-Light Desk Suite and open-source Pine Script v6 tools: pre-registered bar-close testing on gold, optical decluttering, and every rejected concept kept public in The Bin.">
 <meta property="og:image" content="https://thesimplifier7.com/og-lab-v2.png?v=6ffbd7530b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TheSimplifier7">
 <meta name="twitter:title" content="The lab · The Simplifier">
-<meta name="twitter:description" content="How THE SIMPLIFIER's gold indicators get made: six checks and a desk that throws most of it out. What survives goes on your chart. What dies stays on the page.">
+<meta name="twitter:description" content="The quantitative proving ground behind the 4-tool Pure-Light Desk Suite and open-source Pine Script v6 tools: pre-registered bar-close testing on gold, optical decluttering, and every rejected concept kept public in The Bin.">
 <meta name="twitter:image" content="https://thesimplifier7.com/og-lab-v2.png?v=6ffbd7530b">
 <meta name="theme-color" content="#0B1A2E">
 <meta name="color-scheme" content="dark">
@@ -232,9 +232,39 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
 .lb-log li{position:relative;display:grid;grid-template-columns:64px 1fr;gap:12px;padding:8px 0}
 .lb-log li::before{content:"";position:absolute;left:-24.5px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--c-gold)}
 .lb-log time{font:400 13px/1.9 var(--c-fig);color:var(--c-mut)}
+html body .lb .hm-say{max-width:38em!important}
+html body .lb .lb-sh-card :is(p,li){max-width:none!important}
+.lb-ship{display:grid;gap:24px}
+.lb-sh-card{padding:26px 28px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01)),#11233C;border:1px solid rgba(141,176,245,.18);box-shadow:0 18px 42px -18px rgba(0,0,0,.6)}
+.lb-sh-suite{border-color:rgba(242,196,90,.28);box-shadow:inset 0 2px 0 #F2C45A,0 18px 42px -18px rgba(0,0,0,.6)}
+.lb-sh-k{margin:0 0 8px;font:500 12px/1.35 var(--c-fig);letter-spacing:.05em;text-transform:uppercase;color:#8DB0F5}
+.lb-sh-suite .lb-sh-k{color:#F2C45A}
+.lb-sh-card h3{margin:0 0 10px;font:500 22px/1.25 var(--c-ui);color:#F3EDE2}
+.lb-sh-lead{margin:0;font-size:16px;line-height:1.58;color:var(--c-sec)}
+.lb-sh-grid{margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lb-sh-os .lb-sh-item:last-child:nth-child(odd){grid-column:1/-1}
+.lb-sh-item{padding:16px 18px;border-radius:12px;background:#0B1A2F;border:1px solid rgba(141,176,245,.14);display:grid;gap:6px;align-content:start}
+.lb-sh-idx{margin:0;font:500 11.5px/1.35 var(--c-fig);letter-spacing:.05em;text-transform:uppercase;color:#8DB0F5}
+.lb-sh-idx.lb-idx-gold{color:#F2C45A}
+.lb-sh-item h4{margin:0;font:500 17px/1.3 var(--c-ui);color:#F3EDE2}
+.lb-sh-item p{margin:0;font-size:14.5px;line-height:1.54;color:#9AA4B5}
+.lb-sh-item p.lb-sh-more{margin-top:4px;font-size:14px;color:var(--c-ink)}
+.lb-sh-furnace{margin:20px 0 0;padding:18px 20px;border-radius:12px;background:#0B1A2F;border:1px solid rgba(242,196,90,.28);border-left:3px solid #F2C45A;display:grid;gap:10px}
+.lb-sh-furnace h4{margin:0;font:500 18px/1.3 var(--c-ui);color:#F3EDE2}
+.lb-sh-furnace p{margin:0;font-size:15px;line-height:1.56;color:var(--c-sec)}
+.lb-sh-furnace p.lb-sh-stack{font-size:14.5px;color:#F3EDE2}
+.lb-sh-furnace p.lb-sh-stack b{font-weight:500;color:#F2C45A}
+.lb-sh-acts{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;max-width:none!important}
+.lb-sh-fine{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:#9AA4B5}
 @media (max-width:900px){
   .lb-steps,.lb-checks,.lb-rules,.lb-now{grid-template-columns:1fr;gap:24px}
   .lb-log li{grid-template-columns:56px 1fr}
+}
+@media (max-width:640px){
+  .lb-sh-card{padding:20px 18px}
+  .lb-sh-grid{grid-template-columns:1fr}
+  .lb-sh-furnace{padding:16px}
+  .lb-sh-acts .hs-btn{width:100%}
 }
 </style>
 <script data-goatcounter="https://thesimplifier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -273,8 +303,8 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
   <div class="hm-in">
     <div class="hm-copy">
       <h1 class="hm-h1" id="lb-h1">Tested on gold. Anything that fails goes in the bin.</h1>
-      <p class="hm-say">Most indicators are built in an afternoon and sold by evening. Ours go through a pre-registered empirical loop built to kill weak ideas on 30-minute and higher gold. What survives earns a place on your chart. What dies stays on this page in plain view.</p>
-      <p class="hm-micro">From a trader who started on a London bank metals desk in 2003.</p>
+      <p class="hm-say">Every hypothesis originates from live institutional order-flow mechanics and daily metals tape reading, undergoes pre-registered multi-regime bar-close empirical testing on gold (with silver and platinum cross-checks), and passes strict optical decluttering: zero tables, zero text labels, and zero buy or sell arrows. What holds earns a permanent slot on the glass. What fails is published transparently in <a href="bin.html">The Bin</a>.</p>
+      <p class="hm-micro">Ten years on a London metals derivatives desk (2003 to 2013) and over two decades in metals.</p>
     </div>
   </div>
   <div class="hm-in lb-trkw">
@@ -290,20 +320,20 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
     <div class="lb-kill">
       <div class="gl"><p class="lb-kt">Concepts that held</p><p class="lb-kn lb-red">0<small> / 5</small></p><p class="lb-kp">4 dead, 1 still a lead. Counted on gold and buried in plain view.</p></div>
       <div class="gl"><p class="lb-kt">Tool drafts binned</p><p class="lb-kn lb-red">7</p><p class="lb-kp">Built, tested, and thrown out. They stay in the bin, in plain view.</p></div>
-      <div class="gl"><p class="lb-kt">Shipped</p><p class="lb-kn lb-gold">2</p><p class="lb-kp">The Gate and The Flow, on TradingView. <a href="bin.html#shipped">See the full list</a></p></div>
+      <div class="gl"><p class="lb-kt">Lab ledger: shipped</p><p class="lb-kn lb-gold">2</p><p class="lb-kp">The Gate and The Flow filed in <a href="bin.html#shipped">The Bin</a> (2 Dec 2026), alongside <a href="#shipped">the 4-tool Desk Suite and open-source line</a>.</p></div>
     </div>
   </div>
 </section>
 
 <section class="hm-sec gl-stage" id="method" aria-labelledby="method-h">
   <div class="hm-in"><div>
-    <div class="hm-side"><h2 id="method-h">How a tool gets made</h2><p>One rule: nothing reaches my desk until it has earned it.</p></div>
+    <div class="hm-side"><h2 id="method-h">How a tool gets made</h2><p>One rule: no instrument earns chart real estate until it survives out-of-sample bars and optical stripping.</p></div>
     <div class="hm-main">
       <ol class="lb-steps">
-        <li><h3>The idea</h3><p>It starts with what traders actually use and argue about. If it has been done well already, I am not making another copy. If it has been done badly, that is the opening.</p></li>
-        <li><h3>The build</h3><p>Before a line of code, the idea gets written up properly, with its sources. No write-up, no code.</p></li>
-        <li><h3>The beating</h3><p>Every build runs the six checks below. Fail one and it goes back. No exceptions for ideas I happen to like.</p></li>
-        <li><h3>My desk</h3><p>If it survives all that, it goes on my own gold charts and I read the market with it the way I do every day. Plenty die here too.</p></li>
+        <li><h3>Pre-registered rule</h3><p>Every candidate begins with a structural thesis from live metals order flow. Before a line of Pine Script is written or out-of-sample bars are opened, the exact mechanics, invalidation, and null benchmark are locked in writing.</p></li>
+        <li><h3>Multi-regime count, costs paid</h3><p>The hypothesis is counted across quiet and volatile gold regimes (with silver and platinum cross-checks), realistic spread and fee deduction applied up front, and out-of-sample years held sealed until the verification run.</p></li>
+        <li><h3>The six-gate gauntlet</h3><p>Every build runs all six engineering and empirical checks below, including strict bar-close confirmation. Fail one gate and the draft goes back or lands in <a href="bin.html">The Bin</a> without exception.</p></li>
+        <li><h3>Pure-light optical discipline</h3><p>Survivors go on my own live gold glass and get stripped of tables, floating text pills, and directional arrows until only calm pure-light geometry remains. Anything redundant beside the core suite is parked or binned.</p></li>
       </ol>
     </div>
   </div></div>
@@ -311,15 +341,15 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
 
 <section class="hm-sec" id="checks" aria-labelledby="checks-h">
   <div class="hm-in"><div>
-    <div class="hm-side"><h2 id="checks-h">The six checks</h2><p>All six, every time. Fixes to a tool already on your chart run checks 2 to 4 again.</p></div>
+    <div class="hm-side"><h2 id="checks-h">The six checks</h2><p>All six, every build. Any revision to an active instrument runs checks 2 through 4 again before shipping.</p></div>
     <div class="hm-main">
       <ol class="lb-checks">
-        <li><h3>Sourced</h3><p>Every idea has to stand on something real.</p></li>
-        <li><h3>Clean</h3><p>It loads fast and does not choke your chart.</p></li>
-        <li><h3>No repaint</h3><p>If it rewrites history after the fact, it is lying to you, and it is out.</p></li>
-        <li><h3>Chart-friendly</h3><p>Your candles stay the star. Nothing on it gets in the way of reading price.</p></li>
-        <li><h3>Proven on gold</h3><p>It has to earn its place on my own gold charts.</p></li>
-        <li><h3>The bar</h3><p>It has to stand next to the best of what I already have. Fine is not finished.</p></li>
+        <li><h3>Sourced</h3><p>Grounded in real market microstructure and a pre-registered rule set before seeing out-of-sample bars, never hindsight fitting.</p></li>
+        <li><h3>Clean</h3><p>Engineered in lean Pine Script v6 so execution loads fast and runs smoothly inside TradingView Free and Essential limits.</p></li>
+        <li><h3>Confirmed on bar close</h3><p>Every structural state, permission beam, and invalidation plane locks strictly on confirmed candle close, never mid-bar.</p></li>
+        <li><h3>Pure-light optics</h3><p>Candles remain primary. Zero tables, zero text labels, and zero buy or sell arrows competing with live price on the glass.</p></li>
+        <li><h3>Proven on gold</h3><p>Tested across multi-year gold regimes after realistic spread and fee deduction, with silver and platinum cross-checks.</p></li>
+        <li><h3>The bar</h3><p>Must contribute orthogonal structural information without duplicating a clock already on the chart. Close is not shipped.</p></li>
       </ol>
     </div>
   </div></div>
@@ -419,14 +449,14 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
 
 <section class="hm-sec" id="counted" aria-labelledby="counted-h">
   <div class="hm-in"><div>
-    <div class="hm-side"><h2 id="counted-h">How a concept gets counted</h2><p>The tools are half the lab. The other half is testing what the crowd swears by. Same discipline, written down before anyone looks at the data.</p></div>
+    <div class="hm-side"><h2 id="counted-h">How a concept gets counted</h2><p>Building instruments is half the lab. The other half is testing crowd beliefs under pre-registered rules before touching out-of-sample bars.</p></div>
     <div class="hm-main">
       <ol class="lb-checks lb-rules">
-        <li><h3>The rules come first</h3><p>The test is written down before anyone looks at the data. One run, no second tries.</p></li>
-        <li><h3>A fair fight</h3><p>Every concept goes up against something dumb. If it cannot beat that, it has nothing.</p></li>
-        <li><h3>A bar to clear</h3><p>Close is not enough. The bar is set before the run, costs paid. Miss it and it does not hold.</p></li>
-        <li><h3>Years it never saw</h3><p>Some of gold's history is locked away. Nothing becomes a tool until it holds there too.</p></li>
-        <li><h3>Checked again every month</h3><p>Anything that held runs again on new data. If it flips, you see the flip.</p></li>
+        <li><h3>Pre-registered rules</h3><p>The exact definition, horizon, and pass bar are locked in writing before out-of-sample data is opened. One run, zero parameter fishing.</p></li>
+        <li><h3>Matched null baseline</h3><p>Every concept faces a matched placebo level or shuffled-candle control. If it cannot beat random structure at the same hour, it has nothing.</p></li>
+        <li><h3>Spread and fees deducted</h3><p>Gross ticks prove nothing. Realistic execution spread and transaction costs are paid up front before measuring the result.</p></li>
+        <li><h3>Sealed out-of-sample years</h3><p>Multi-year stretches of gold history stay locked away during design. Nothing earns a slot unless it holds on bars the model never saw.</p></li>
+        <li><h3>Re-audited forward</h3><p>Every surviving finding runs again as new bars print. If a verdict degrades on fresh data, the correction goes on the public ledger.</p></li>
       </ol>
     </div>
   </div></div>
@@ -447,14 +477,72 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
 
 <section class="hm-sec" id="shipped" aria-labelledby="shipped-h">
   <div class="hm-in"><div>
-    <div class="hm-side"><h2 id="shipped-h">Shipped</h2><p>Out of the lab and on TradingView.</p></div>
+    <div class="hm-side"><h2 id="shipped-h">Shipped</h2><p>Two distinct lines out of the lab: the frozen 4-tool Pure-Light Desk Suite and our public open-source Pine v6 architecture.</p></div>
     <div class="hm-main">
-      <div class="lb-tools">
-        <div class="lb-red"><h3>The Flow</h3><p class="lb-tag">Free. <a href="https://www.tradingview.com/script/gLSvGcL4-The-Flow-TheSimplifier7/?aff_id=1174265" target="_blank" rel="sponsored noopener" data-tv="lab-flow-tv">Shipped on TradingView</a>.</p><p>Which way gold has been running, and how hard, as a river on your chart. It describes; it does not predict.</p></div>
-        <div class="lb-ivory"><h3>The Gate</h3><p class="lb-tag">Paid. Shipped on TradingView, and <a href="method.html#plans">in the Desk Suite</a>.</p><p>Every bigger clock over your chart in one strip, and the line they agree on.</p></div>
+      <div class="lb-ship">
+        <article class="lb-sh-card lb-sh-suite" aria-labelledby="sh-suite-h">
+          <p class="lb-sh-k">Invite-Only · 4 Orthogonal Instruments · Fits TradingView Essential</p>
+          <h3 id="sh-suite-h">The 4-Tool Pure-Light Desk Suite</h3>
+          <p class="lb-sh-lead">Four orthogonal bar-close instruments engineered to run together inside TradingView Essential (5-indicator limit, leaving one slot free) on default settings. Zero tables, zero text labels, and zero buy or sell arrows. Confirmed strictly on bar close.</p>
+          <div class="lb-sh-grid">
+            <div class="lb-sh-item">
+              <p class="lb-sh-idx lb-idx-gold">01 / The Fan</p>
+              <h4>2-Hour Macro Gravity Spine</h4>
+              <p>Bullion gold step-hysteresis mean, knuckle vault, and right-edge 4-state status fin.</p>
+            </div>
+            <div class="lb-sh-item">
+              <p class="lb-sh-idx">02 / The Gate</p>
+              <h4>5-Clock Flow Permission Beam</h4>
+              <p>30-minute to daily alignment beam, 0.03 ATR chop deadband, and 3+2 Tactical and Macro LED spine. Grounded in 11,169 multi-clock gold turns counted since July 2014 (+0.140R a turn aligned vs -0.153R against the daily clock).</p>
+            </div>
+            <div class="lb-sh-item">
+              <p class="lb-sh-idx">03 / The Ratchet</p>
+              <h4>4.5-Hour Structural Shelf and Trailing Seam</h4>
+              <p>Stepped intermediate ceiling or floor, defended-shelf glints, and bar-close trailing flip glints.</p>
+            </div>
+            <div class="lb-sh-item">
+              <p class="lb-sh-idx">04 / The Hinge</p>
+              <h4>2-Hour Swing Chamber and MSS Fracture Plane</h4>
+              <p>Wick-snapped early-swing chamber, burning countdown fuse, and sole-suite Market Structure Shift invalidation.</p>
+            </div>
+          </div>
+          <div class="lb-sh-acts"><a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="lab-shipped">Start 7-day free trial</a><a href="method.html" data-tv="lab-shipped-method">Inspect the 4 instruments</a><a href="playbook.html" data-tv="lab-shipped-playbook">1-page Mechanical Playbook</a></div>
+          <p class="lb-sh-fine">7 days free, then €99 a month, VAT included. Activate your TradingView username directly on <a href="start.html" data-tv="lab-shipped-start">the trial setup page</a>.</p>
+        </article>
+
+        <article class="lb-sh-card lb-sh-os" aria-labelledby="sh-os-h">
+          <p class="lb-sh-k">Public Pine Script v6 · Free and Open Source</p>
+          <h3 id="sh-os-h">The Open-Source Pine v6 Line</h3>
+          <p class="lb-sh-lead">Readable Pine Script v6 engines published openly on TradingView and browser-local risk tooling on this site, so you can verify the math on your own glass before spending a euro.</p>
+          <div class="lb-sh-furnace">
+            <p class="lb-sh-idx lb-idx-gold">Next Release · Friday 18 December 2026 at 14:00 CET</p>
+            <h4>The Furnace: Thermodynamic Stop-Pool and Structural Liquidity Engine</h4>
+            <p>Maps asymmetric resting stop pockets, multi-touch liquidity walls, bar-close wick-reclaim flares, and post-sweep fuel plumes directly from native OHLCV data. Zero tables, zero text labels, and full compatibility with TradingView Free and Essential.</p>
+            <p class="lb-sh-stack"><b>Desk Suite companion mode:</b> optional Copper-Ember Thermal Palette stacks cleanly beneath the 4-tool Desk Suite, shifting warm thermal tiers from bullion gold to furnace copper with zero collision against The Fan.</p>
+            <div class="lb-sh-acts"><a class="hs-btn hs-ghost" href="https://www.tradingview.com/u/TheSimplifier7/?aff_id=1174265#published-scripts" target="_blank" rel="sponsored noopener" data-tv="lab-furnace-tv">Follow on TradingView for release</a></div>
+          </div>
+          <div class="lb-sh-grid">
+            <div class="lb-sh-item">
+              <p class="lb-sh-idx">Live Empirical Script</p>
+              <h4>The Assay</h4>
+              <p>Audits its own structural marks directly on the chart you load, separating levels that hold above baseline from visual noise. 586 TradingView boosts as of 2 December 2026.</p>
+              <p class="lb-sh-more"><a href="https://www.tradingview.com/script/2MWmSDgx-The-Assay-TheSimplifier7/?aff_id=1174265" target="_blank" rel="sponsored noopener" data-tv="lab-assay-tv">Open The Assay on TradingView</a></p>
+            </div>
+            <div class="lb-sh-item">
+              <p class="lb-sh-idx">Live Empirical Script</p>
+              <h4>The Flow</h4>
+              <p>Draws fast and slow move cadence onto price as light. Across 1,348 and 325 day-long gold legs (200 shuffled-candle controls, 2020 to 2026), the slow half flipped 4.3 times a day against the fast half's 9.7 to 9.8. Describes regime cadence; does not predict.</p>
+              <p class="lb-sh-more"><a href="https://www.tradingview.com/script/gLSvGcL4-The-Flow-TheSimplifier7/?aff_id=1174265" target="_blank" rel="sponsored noopener" data-tv="lab-flow-tv">Open The Flow on TradingView</a></p>
+            </div>
+            <div class="lb-sh-item">
+              <p class="lb-sh-idx">On-Site Risk Instrument</p>
+              <h4>The Caliper</h4>
+              <p>Browser-local position sizing for gold, silver, and platinum across spot, CFD, and whole CME futures contracts with rounding shown, paired with empirical 30-minute gold ATR stop-touch rates by New York hour.</p>
+              <p class="lb-sh-more"><a href="caliper.html" data-tv="lab-caliper">Open The Caliper</a> · <a href="tools.html" data-tv="lab-free-tools">All free open-source tools</a> · <a href="https://x.com/TheSimplifier7" rel="noopener" data-x="lab-free-lessons">Lessons on X</a></p>
+            </div>
+          </div>
+        </article>
       </div>
-      <p class="lb-s lb-cal">Free on this site: <a href="caliper.html">The Caliper</a>, position size for gold, silver and platinum from your account, your risk and your stop, with the rounding shown.</p>
-      <p class="hm-free" style="margin-top:28px">Not ready? Take the <a href="tools.html">free tools</a> and keep reading the <a href="https://x.com/TheSimplifier7" rel="noopener" data-x="lab-free-lessons">lessons on X</a>.</p>
     </div>
   </div></div>
 </section>
@@ -482,7 +570,7 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
   <div class="hm-in"><div>
     <div class="hm-side"><h2 id="final-h">Your chart, the lab's tools.</h2></div>
     <div class="hm-main">
-      <p class="hm-big">Gold, silver and platinum only. 7 days free, then €99 a month.</p>
+      <p class="hm-big">Built and tested on gold. Runs on default settings across any liquid TradingView chart. The 4-tool Desk Suite, 7 days free, then €99 a month.</p>
       <p class="hm-acts"><a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="lab-final">Start 7-day free trial</a></p>
       <p class="hm-micro">Nothing charged for 7 days. Cancel before day 8 and pay nothing.</p>
       <p class="hm-fine" style="margin-top:24px">A count describes what gold did on these years. It does not say what gold will do.</p>
@@ -504,7 +592,7 @@ html body .lb .hm-hero h1.hm-h1{max-width:11em;font:700 clamp(48px,5.6vw,84px)/.
 </nav>
 <script src="house.js?v=8681cbf5a7" defer></script>
 <script src="svgfloor.js?v=ddba5e2fe2" defer></script>
-<script src="refcarry.js?v=4492c8eb24" defer></script>
+<script src="refcarry.js?v=30b5e34a4b" defer></script>
 <script src="plate.js?v=da774d1e02" defer></script>
 </body>
 </html>

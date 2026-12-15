@@ -71,7 +71,7 @@ html body .st-head h1{margin:0;font:600 clamp(1.9rem,4.1vw,3.15rem)/1.08 "Barlow
 .st-stage-box{grid-area:vid;min-width:0}
 .st-themes{grid-area:tabs;min-width:0;padding:18px;border-radius:14px;background:#11233C;border:1px solid rgba(141,176,245,.16)}
 .st-card{grid-area:card;min-width:0;position:sticky;top:84px;padding:clamp(20px,2.6vw,28px);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01)),#11233C;border:1px solid rgba(141,176,245,.22);box-shadow:inset 0 2px 0 #F2C45A,0 22px 48px -18px rgba(0,0,0,.65)}
-.st-stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#07111F url("walk_desk_suite_2026-12-07-poster.webp") center/cover no-repeat;border:1px solid rgba(141,176,245,.2);box-shadow:0 18px 40px -18px rgba(0,0,0,.65)}
+.st-stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#07111F url("pure_light_hero_2026-12-15-poster.webp") center/cover no-repeat;border:1px solid rgba(141,176,245,.2);box-shadow:0 18px 40px -18px rgba(0,0,0,.65)}
 .st-vid{display:block;width:100%;height:100%;object-fit:cover;background:#07111F;cursor:pointer}
 .st-sound{position:absolute;right:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(141,176,245,.32);background:rgba(11,26,47,.88);color:#F3EDE2;font:500 12px/1 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .st-sound:hover{border-color:#8DB0F5;color:#fff}
@@ -207,15 +207,15 @@ html body .st-law h3{margin:0;font:600 18px/1.3 "Barlow","Barlow Fallback",syste
       <div class="st-grid-hero">
         <div class="st-stage-box">
           <div class="st-stage">
-            <video id="st-vid" class="st-vid" autoplay muted loop playsinline preload="metadata" poster="assets/desk-suite-hero.png" data-fb="walk_desk_suite_2026-12-07-cut.mp4" data-fb-poster="walk_desk_suite_2026-12-07-poster.webp" width="1280" height="720">
-              <source id="st-vsrc" src="assets/desk-suite-pure-light.mp4" type="video/mp4" onerror="var v=this.parentNode;if(v&&v.dataset.fb){if(v.dataset.fbPoster)v.poster=v.dataset.fbPoster;v.src=v.dataset.fb;v.removeAttribute('data-fb');var p=v.play();if(p&&p.catch)p.catch(function(){})}">
+            <video id="st-vid" class="st-vid" autoplay muted loop playsinline preload="metadata" poster="assets/desk-suite-hero.png" data-fb-poster="pure_light_hero_2026-12-15-poster.webp" width="1280" height="720">
+              <source id="st-vsrc" src="assets/desk-suite-pure-light.mp4" type="video/mp4" onerror="var v=this.parentNode;if(v&&v.dataset.fbPoster)v.poster=v.dataset.fbPoster">
             </video>
             <button type="button" class="st-sound" id="st-sound" aria-pressed="false" aria-label="Toggle showcase video sound">
               <span class="st-sound-dot" aria-hidden="true"></span>
               <span id="st-sound-t">Click for sound</span>
             </button>
           </div>
-          <p class="st-stage-cap">90-second live chart showcase · 100% default settings · Past charts, not live trade calls</p>
+          <p class="st-stage-cap">1:55 live chart showcase · 100% default settings · Past charts, not live trade calls</p>
         </div>
 
         <aside class="st-card" data-start-inline aria-labelledby="st-card-h">
@@ -258,11 +258,11 @@ html body .st-law h3{margin:0;font:600 18px/1.3 "Barlow","Barlow Fallback",syste
             </div>
           </div>
           <figure class="st-pan" role="tabpanel" id="st-pan-navy" aria-labelledby="st-tab-navy">
-            <img src="assets/desk-suite-navy.png" data-fb="mk_gold_10m_2026-12-06-1200.webp" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}" width="1200" height="675" alt="The 4-tool Pure-Light Desk Suite rendered on the Desk Navy canvas" loading="lazy" decoding="async">
+            <img src="assets/desk-suite-navy.png" data-fb="mk_desknavy_4m_2026-12-15-1200.webp" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}" width="1200" height="675" alt="The 4-tool Pure-Light Desk Suite rendered on the Desk Navy canvas" loading="lazy" decoding="async">
             <figcaption>Desk Navy canvas: one-click shared layout available on your post-checkout welcome page.</figcaption>
           </figure>
           <figure class="st-pan" role="tabpanel" id="st-pan-tv" aria-labelledby="st-tab-tv" hidden>
-            <img src="assets/desk-suite-tv-dark.png" data-fb="set_fan_gold_30m_2026-12-04-1200.webp" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}" width="1200" height="675" alt="The 4-tool Pure-Light Desk Suite rendered on Default TradingView Dark" loading="lazy" decoding="async">
+            <img src="assets/desk-suite-tv-dark.png" data-fb="mk_tvdark_4m_2026-12-15-1200.webp" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}" width="1200" height="675" alt="The 4-tool Pure-Light Desk Suite rendered on Default TradingView Dark" loading="lazy" decoding="async">
             <figcaption>Default TradingView Dark: drop all four scripts straight onto an untouched dark chart with zero color edits.</figcaption>
           </figure>
         </div>
@@ -494,6 +494,6 @@ html body .st-law h3{margin:0;font:600 18px/1.3 "Barlow","Barlow Fallback",syste
 </script>
 <script src="house.js?v=8681cbf5a7" defer></script>
 <script src="svgfloor.js?v=ddba5e2fe2" defer></script>
-<script src="refcarry.js?v=4492c8eb24" defer></script>
+<script src="refcarry.js?v=30b5e34a4b" defer></script>
 </body>
 </html>
