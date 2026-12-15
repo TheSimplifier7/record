@@ -710,6 +710,7 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     if (!HP.SPACE_LIVE && h.includes("scripts/marketplace/TheSimplifier7")) probs.push(f + ": carries the Paid Space's link before it is live");
     for (const a of h.match(/<aside class="as-partner"[\s\S]*?<\/aside>/g) || []) if (!/data-tv="partner-block"[\s\S]*?<p class="as-partner-d">Partner link\./.test(a)) probs.push(f + ": a partner button without its disclosure under it");
     if (/<footer class="hs-foot">/.test(h) && !/<footer class="hs-foot">[\s\S]*?href="mentorship.html"[\s\S]*?<\/footer>/.test(h)) probs.push(f + ": the foot does not reach mentorship");
+    if (/<footer class="hs-foot">[\s\S]*?href="bin\.html"[\s\S]*?<\/footer>/.test(h)) probs.push(f + ": the foot still links to retired bin.html");
     const mark = h.replace(/<script[\s\S]*?<\/script>/g, "");
     for (const u of mark.match(/href="https:\/\/www\.tradingview\.com[^"]*"/g) || []) if (!u.includes("aff_id=1174265")) { probs.push(f + ": a TradingView link without his partner tag"); break; }
     if (/<footer class="hs-foot">|id="not-advice"/.test(h) && !h.includes(HP.PARTNER_LINE)) probs.push(f + ": the foot does not carry the partner line");
@@ -815,11 +816,12 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     const forms = h.match(/<form class="as-mail"[\s\S]*?<\/form>/g) || [];
     const posts = (h.match(/script\.google\.com\/macros/g) || []).length;
     /* 27 Nov 2026, 10:18, his word: the box for The Monday Level sits on the front page (mid-page), on the lab above the last
-       call, and on levels.html. It read: const want = f === "levels.html"; (18 Nov 2026: the front page no longer carried it) */
-    const want = f === "levels.html" || f === "index.html" || f === "lab.html" || f === "tools.html" || f === "caliper.html" || f === "bin.html";   /* 28 Nov 2026: and the free tools page; 2 Dec 2026: and the Caliper and the bin */
+       call, and on levels.html. It read: const want = f === "levels.html"; (18 Nov 2026: the front page no longer carried it)
+       15 Dec 2026: lab.html streamlined to 3 Pure-Light architectural sections and bin.html converted to a canonical redirect stub to lab.html#rejected. */
+    const want = f === "levels.html" || f === "index.html" || f === "tools.html" || f === "caliper.html";
     if (want !== (forms.length === 1) || posts !== (want ? 1 : 0)) { probs.push(f + (want ? ": does not carry the one email box" : ": carries an email box or the script's address")); continue; }
     if (!want) continue;
-    const m = forms[0], base = { "levels.html": "levels", "index.html": "home-mid", "lab.html": "lab", "tools.html": "tools", "caliper.html": "caliper", "bin.html": "bin" }[f];
+    const m = forms[0], base = { "levels.html": "levels", "index.html": "home-mid", "tools.html": "tools", "caliper.html": "caliper" }[f];
     if (!m.includes(`action="${HP.MAIL_ENDPOINT}"`) || !/method="POST"/.test(m)) probs.push(f + ": the box does not post to the list's own script");
     if (!m.includes('<input type="hidden" name="action" value="signup">')) probs.push(f + ": the box does not ask the script to sign up");
     if (!m.includes(`name="source_ref" value="${base}" data-ref-base="${base}"`)) probs.push(f + ": the box does not say where it sits");
@@ -867,6 +869,23 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
   /* 2 Dec 2026: a plate build (PLATE=1) draws stand-ins for his review; none may ever reach a committed page. */
   const stand = fs.readdirSync(HERE).filter(f => f.endsWith(".html")).filter(f => /plate-stand|PLATE_(?:BEFORE|AFTER)|Stand-in:/.test(rd(f)));
   check(stand.length === 0, "no plate stand-in is on any page (a PLATE=1 build is for review only)" + (stand.length ? ": " + stand.join(", ") : ""));
+}
+{
+  /* 15 Dec 2026: Pure-Light Lab cleanup and Bin ledger retirement. lab.html carries strictly three architectural sections
+     (#standard, #shipped, #rejected) with zero running logs or bench tables, and bin.html is a noindex canonical redirect stub to lab.html#rejected. */
+  const probs = [];
+  const lab = fs.existsSync(path.join(HERE, "lab.html")) ? rd("lab.html") : "";
+  const labMain = (lab.match(/<main[\s\S]*?<\/main>/) || [""])[0];
+  const secIds = [...labMain.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map(m => m[1]);
+  if (JSON.stringify(secIds) !== JSON.stringify(["standard", "shipped", "rejected"])) probs.push("lab.html: main sections are [" + secIds.join(", ") + "], expected [standard, shipped, rejected]");
+  if (/lb-log|lb-binl|lb-trk|Project 01|On the bench/.test(labMain)) probs.push("lab.html: carries legacy running log, progress track or bench table markup");
+  if (!/href="start\.html"/.test(labMain) || !/href="tools\.html"/.test(labMain)) probs.push("lab.html: does not link start.html and tools.html from Shipped Instruments");
+  const bin = fs.existsSync(path.join(HERE, "bin.html")) ? rd("bin.html") : "";
+  if (!/<meta name="robots" content="noindex">/.test(bin)) probs.push("bin.html: missing noindex meta tag");
+  if (!/<link rel="canonical" href="https:\/\/thesimplifier7\.com\/lab\.html#rejected">/.test(bin)) probs.push("bin.html: canonical does not point to lab.html#rejected");
+  if (!/location\.replace\(/.test(bin) || !/url=lab\.html#rejected/.test(bin)) probs.push("bin.html: missing script or noscript redirect to lab.html#rejected");
+  if (/class="bn-l"|class="bn-r"/.test(bin)) probs.push("bin.html: still carries legacy row-by-row bin list");
+  check(probs.length === 0, "lab.html holds strictly three Pure-Light architectural sections and bin.html redirects cleanly to lab.html#rejected (15 Dec 2026)" + (probs.length ? "\n          " + probs.join("\n          ") : ""));
 }
 
 console.log(fails.length ? `\n${fails.length} CHECK(S) FAILED. Do not upload.` : "\nThe record verifies. Safe to upload.");
