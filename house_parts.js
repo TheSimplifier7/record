@@ -249,22 +249,23 @@ function partner(id, tag = "h2") {
      The Gate: q "Do the bigger clocks agree with the turn on your chart, and where is the line that proves the trade wrong?" / not "It says what price did at the line and whether the clocks agree. It does not say what price does next."
      The Ratchet: q "Which side of its trail is price on, and how much of the structure has turned?" / not "It is a trail that shows the structure, not an edge."
 */
+/* 15 Dec 2026, Pure-Light Desk Suite alignment: all four core tools render as pure-light geometry with zero tables
+   or text pills on the chart, ordered The Fan, The Gate, The Ratchet, The Hinge across start.html, welcome.html,
+   index.html and method.html. Earlier job lines read:
+   The Fan: Maps the market's skeleton and primary trend bias.
+   The Hinge: Confirms structural swings and marks Market Structure Shifts (MSS). / The confirmation box counts bars...
+   The Gate: Maps intermediate structural levels and prints bar-close test outcomes (THROUGH, HELD, FAILED, REJECTED)...
+   The Ratchet: Keeps you inside winning moves and signals the mechanical exit... */
 const SET_TOOLS = [
-  { name: "The Fan", win: "Know which side of the mean you are trading from.", img: "set_fan_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Fan alone on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
-    job: ["Maps the market's skeleton and primary trend bias.", "Above The Fan, my primary bias is long. Below it, short. Counter-trend moves back to The Fan only open once intermediate structure breaks.", "Price reclaims and closes on the opposite side of The Fan."] },
-  { name: "The Hinge", win: "Know when a swing is confirmed, and where the structure sits.", img: "set_hinge_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Hinge alone on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
-    job: ["Confirms structural swings and marks Market Structure Shifts (MSS).", "The confirmation box counts bars to verify whether a swing low or swing high is real. A break in the direction of the shift confirms the swing. A break through the opposite side voids it.", "Price closes back through the confirmed structural swing."] },
-  /* 27 Nov 2026, his word (the unblock order): The Gate joins the set this weekend, from JOINING on the home page. Its question
-     is the one on its TradingView page; what it will not do is drafted from that page ("not what it does next") for his edit.
-     Chart: his 30 minute shot of 1 Dec 2026, 08:09 Madrid, replaces the 10 minute picture of 20 Nov (the 30 minute floor, 26 Nov). */
-  { name: "The Gate", win: "See whether the bigger clocks agree with your turn, and the line that proves it wrong.", img: "set_gate_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Gate on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
-    job: ["Maps intermediate structural levels and prints bar-close test outcomes (THROUGH, HELD, FAILED, REJECTED).", "Shows step by step whether price is holding, rejecting, or failing at intermediate structure. Gives you objective context and hard structural invalidation before entering.", "For shorts, a confirmed close above the prior lower high. For longs, a confirmed close below the prior higher low."] },
-  /* 18 Nov 2026, his word: The Ratchet joins the set at the same price. Its question is drawn from his own TradingView
-     description (the trail that steps only on a full stride, the glow that shows how much of the structure has turned);
-     what it will not do is his sentence there. Chart: his, 30 minute, at 00:03 CET on 18 November 2026. */
-  { name: "The Ratchet", win: "See how much of the structure has turned, and the close that would flip it.", img: "set_ratchet_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Ratchet on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
+  { name: "The Fan", win: "Know which side of the 2-hour mean you are trading from.", img: "set_fan_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Fan alone on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
+    job: ["Maps the 2-hour bullion gold step-hysteresis mean, knuckle vault, and right-edge 4-state status fin.", "Above The Fan, my primary bias is long. Below it, short. Counter-trend moves back to The Fan only open once intermediate structure breaks.", "Price reclaims and closes on the opposite side of The Fan."] },
+  { name: "The Gate", win: "See whether the five clocks agree with your turn before committing risk.", img: "set_gate_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Gate on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
+    job: ["Aligns 30-minute through daily flow across a 5-clock permission beam with a 0.03 ATR chop deadband and a 3+2 Tactical and Macro right-edge LED spine.", "Luminous sapphire or coral beam confirms multi-clock trend alignment. Muted slate holds you flat in deadband chop before committing risk.", "A confirmed bar close crosses back through the permission beam or drops alignment into neutral chop."] },
+  { name: "The Ratchet", win: "Hold winning moves on the 4.5-hour shelf and take a clean bar-close exit.", img: "set_ratchet_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Ratchet on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
     tv: "https://www.tradingview.com/script/sVPjezsq-The-Ratchet-TheSimplifier7/",
-    job: ["Keeps you inside winning moves and signals the mechanical exit without arbitrary targets or premature break-even stops.", "Stay with the trend while price holds on your side of the two Ratchet trail lines.", "A candle breaks and closes back across the Ratchet trail. Take the exit cleanly without debating it."] }
+    job: ["Tracks the 4.5-hour stepped structural ceiling or floor, defended-shelf glints, and bar-close trailing flip glints without premature break-even stops.", "Stay with the move while confirmed closes hold on your side of the 4.5-hour shelf and stepped trailing seam.", "A candle breaks and closes back across the Ratchet trailing seam. Take the exit cleanly without debating it."] },
+  { name: "The Hinge", win: "Spot wick-snapped early swings and the sole-suite MSS invalidation plane.", img: "set_hinge_gold_30m_2026-12-04", h: 710, cap: "Gold, 30 minute, 4 December 2026", alt: "The Hinge alone on Bradley's gold 30 minute chart on TradingView, 4 December 2026",
+    job: ["Frames wick-snapped 2-hour early-swing chambers with a burning countdown fuse and marks the sole-suite Market Structure Shift (MSS) fracture plane.", "The shaded chamber counts down bars to verify a structural swing high or low. A confirmed break in the shift direction locks the MSS fracture plane; an opposite break voids it.", "Price closes back through the confirmed structural swing or invalidates the active MSS fracture plane."] }
 ];
 const MAIL_ENDPOINT = "https://script.google.com/macros/s/AKfycbzBzhbQC6s4R06NSsNWj75AaSExhEO9JtZkk9KUBLyu_cusOmqfNThSORKoNNYjduOr/exec";
 /* 27 Nov 2026, 10:31, his word: the email is The Sunday Desk Note, sent Sunday evening (his script moves from Saturday).
