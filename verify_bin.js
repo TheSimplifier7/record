@@ -187,6 +187,45 @@ function run() {
   }
   check(rw.length === 0, "every caliper row carries its time, share, count and interval" + (rw.length ? ": " + rw.join("; ") : ""));
 
+  /* 12: 15 Dec 2026 Pure-Light Lab 3-section architecture, Bin redirect stub, and Caliper page integrity */
+  {
+    const pgProbs = [];
+    const labPath = path.join(HERE, "lab.html");
+    const binPath = path.join(HERE, "bin.html");
+    const calPath = path.join(HERE, "caliper.html");
+    if (!fs.existsSync(labPath)) pgProbs.push("lab.html missing");
+    else {
+      const labHtml = fs.readFileSync(labPath, "utf8");
+      const labMain = (labHtml.match(/<main[\s\S]*?<\/main>/) || [""])[0];
+      const secIds = [...labMain.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map(m => m[1]);
+      if (JSON.stringify(secIds) !== JSON.stringify(["standard", "shipped", "rejected"])) pgProbs.push("lab.html sections [" + secIds.join(", ") + "] !== [standard, shipped, rejected]");
+      if (/lb-log|lb-binl|lb-trk|Project 01|On the bench/.test(labMain)) pgProbs.push("lab.html still carries legacy log or bench markup");
+      for (const tool of ["The Fan", "The Gate", "The Ratchet", "The Hinge", "The Furnace", "The Caliper", "The Assay", "The Flow"]) {
+        if (!labMain.includes(tool)) pgProbs.push("lab.html missing shipped instrument " + tool);
+      }
+      for (const l of layers.filter(x => x.published)) {
+        if (!labHtml.includes(String(l.all_hours_pct) + "%")) pgProbs.push("lab.html missing published caliper figure " + l.all_hours_pct + "%");
+      }
+    }
+    if (!fs.existsSync(binPath)) pgProbs.push("bin.html missing");
+    else {
+      const binHtml = fs.readFileSync(binPath, "utf8");
+      if (!/<meta name="robots" content="noindex">/.test(binHtml)) pgProbs.push("bin.html missing noindex");
+      if (!/<link rel="canonical" href="https:\/\/thesimplifier7\.com\/lab\.html#rejected">/.test(binHtml)) pgProbs.push("bin.html canonical not lab.html#rejected");
+      if (!/location\.replace\(/.test(binHtml) || !/url=lab\.html#rejected/.test(binHtml)) pgProbs.push("bin.html missing redirect to lab.html#rejected");
+      if (/class="bn-l"|class="bn-r"/.test(binHtml)) pgProbs.push("bin.html still renders legacy bin rows");
+    }
+    if (!fs.existsSync(calPath)) pgProbs.push("caliper.html missing");
+    else {
+      const calHtml = fs.readFileSync(calPath, "utf8");
+      if (!/data-caliper/.test(calHtml)) pgProbs.push("caliper.html missing data-caliper root");
+      for (const l of layers.filter(x => x.published)) {
+        if (!calHtml.includes('id="' + l.slot + '"')) pgProbs.push("caliper.html missing published layer #" + l.slot);
+      }
+    }
+    check(pgProbs.length === 0, "clean 3-section lab.html, bin.html redirect stub, and caliper.html integrity hold" + (pgProbs.length ? ": " + pgProbs.join("; ") : ""));
+  }
+
   console.log(fails.length ? "\n" + fails.length + " check" + (fails.length === 1 ? "" : "s") + " failed. Nothing uploads until it holds." : "\nThe bin and the caliper verify.");
   return fails.length === 0;
 }
