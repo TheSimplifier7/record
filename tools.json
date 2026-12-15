@@ -82,6 +82,15 @@
       "live": true,
       "text": "The Flow draws two speeds of the same move directly onto your candles as light, and puts one word at the edge of the chart so you never confuse a pullback with a reversal.",
       "text_from": "His own one line for the site, sent 27 Nov 2026, 15:05 Madrid, after he sharpened the opening on TradingView; published open source 27 Nov 2026, 14:32 Madrid. It read: Is the move still pushing, or is it pulling back? The Flow answers that on your candles, in one look, and one word at the edge of the chart says what it sees."
+    },
+    {
+      "key": "furnace",
+      "name": "The Furnace",
+      "title": "The Furnace: thermodynamic stop-pool and structural liquidity engine",
+      "url": "https://www.tradingview.com/u/TheSimplifier7/#published-scripts",
+      "live": false,
+      "upcoming": "Friday 18 December 2026, 14:00 CET",
+      "text": "Maps asymmetric resting stop pockets, multi-touch liquidity walls, bar-close wick-reclaim flares, and post-sweep fuel plumes directly from native OHLCV data. Zero tables, zero text labels, full compatibility with TradingView Free and Essential, and optional Copper-Ember Thermal Palette stacking beneath the 4-tool Desk Suite."
     }
   ]
 }
