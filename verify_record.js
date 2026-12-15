@@ -710,7 +710,9 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     if (!HP.SPACE_LIVE && h.includes("scripts/marketplace/TheSimplifier7")) probs.push(f + ": carries the Paid Space's link before it is live");
     for (const a of h.match(/<aside class="as-partner"[\s\S]*?<\/aside>/g) || []) if (!/data-tv="partner-block"[\s\S]*?<p class="as-partner-d">Partner link\./.test(a)) probs.push(f + ": a partner button without its disclosure under it");
     if (/<footer class="hs-foot">/.test(h) && !/<footer class="hs-foot">[\s\S]*?href="mentorship.html"[\s\S]*?<\/footer>/.test(h)) probs.push(f + ": the foot does not reach mentorship");
-    if (/<footer class="hs-foot">[\s\S]*?href="bin\.html"[\s\S]*?<\/footer>/.test(h)) probs.push(f + ": the foot still links to retired bin.html");
+    if (/<footer class="hs-foot">/.test(h) && !/<footer class="hs-foot">[\s\S]*?href="method.html">Desk Suite<\/a>[\s\S]*?<\/footer>/.test(h)) probs.push(f + ": the foot does not lead with Desk Suite");
+    if (/<header class="hs-band[\s\S]*?href="(?:lab|bin)\.html"[\s\S]*?<\/header>/.test(h)) probs.push(f + ": the top band still links to retired lab.html or bin.html");
+    if (/<footer class="hs-foot">[\s\S]*?href="(?:lab|bin)\.html"[\s\S]*?<\/footer>/.test(h)) probs.push(f + ": the foot still links to retired lab.html or bin.html");
     const mark = h.replace(/<script[\s\S]*?<\/script>/g, "");
     for (const u of mark.match(/href="https:\/\/www\.tradingview\.com[^"]*"/g) || []) if (!u.includes("aff_id=1174265")) { probs.push(f + ": a TradingView link without his partner tag"); break; }
     if (/<footer class="hs-foot">|id="not-advice"/.test(h) && !h.includes(HP.PARTNER_LINE)) probs.push(f + ": the foot does not carry the partner line");
@@ -768,8 +770,8 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
        to it. The record is above the foot there and nowhere else; the levels are above the foot nowhere. */
     { const rest = main.replace(/<section class="hm-strip hm-proof"[\s\S]*?<\/section>/, "");
       if (/href="record.html"/.test(rest) || /href="levels.html"/.test(main)) probs.push("index.html: the record or the levels are above the foot outside the proof strip"); }
-    /* 27 Nov 2026: the lab is also a tier, so the page reaches it more than once. It read: exactly one link, the desk story's. */
-    if (!/Every concept the crowd swears by[^<]*<a href="lab.html">/.test(main)) probs.push("index.html: the desk story's one line does not point to the lab");
+    /* 15 Dec 2026: The lab and The bin are retired from public navigation and content; index.html routes free visitors to Open-Source Tools (tools.html) and Desk Suite (method.html). */
+    if (/href="(?:lab|bin)\.html/.test(main)) probs.push("index.html: still links to retired lab.html or bin.html");
     const keep = (idx.match(/var keep=(\{[^}]*\})/) || [])[1]; const ids = [...main.matchAll(/\sid="([^"]+)"/g)].map(m => "#" + m[1]);
     const lost = !keep ? ids : ids.filter(id => !keep.includes(JSON.stringify(id)));
     if (lost.length) probs.push("index.html: these anchors would bounce to the record: " + lost.join(" ")); }
@@ -871,21 +873,25 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
   check(stand.length === 0, "no plate stand-in is on any page (a PLATE=1 build is for review only)" + (stand.length ? ": " + stand.join(", ") : ""));
 }
 {
-  /* 15 Dec 2026: Pure-Light Lab cleanup and Bin ledger retirement. lab.html carries strictly three architectural sections
-     (#standard, #shipped, #rejected) with zero running logs or bench tables, and bin.html is a noindex canonical redirect stub to lab.html#rejected. */
+  /* 15 Dec 2026: Public Lab & Bin complete retirement. Neither lab.html nor bin.html appears in header/footer chrome,
+     active commercial pages, or sitemap.xml; both files are lightweight noindex canonical redirect stubs to method.html
+     preserving incoming ?ref= query tags. */
   const probs = [];
-  const lab = fs.existsSync(path.join(HERE, "lab.html")) ? rd("lab.html") : "";
-  const labMain = (lab.match(/<main[\s\S]*?<\/main>/) || [""])[0];
-  const secIds = [...labMain.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map(m => m[1]);
-  if (JSON.stringify(secIds) !== JSON.stringify(["standard", "shipped", "rejected"])) probs.push("lab.html: main sections are [" + secIds.join(", ") + "], expected [standard, shipped, rejected]");
-  if (/lb-log|lb-binl|lb-trk|Project 01|On the bench/.test(labMain)) probs.push("lab.html: carries legacy running log, progress track or bench table markup");
-  if (!/href="start\.html"/.test(labMain) || !/href="tools\.html"/.test(labMain)) probs.push("lab.html: does not link start.html and tools.html from Shipped Instruments");
-  const bin = fs.existsSync(path.join(HERE, "bin.html")) ? rd("bin.html") : "";
-  if (!/<meta name="robots" content="noindex">/.test(bin)) probs.push("bin.html: missing noindex meta tag");
-  if (!/<link rel="canonical" href="https:\/\/thesimplifier7\.com\/lab\.html#rejected">/.test(bin)) probs.push("bin.html: canonical does not point to lab.html#rejected");
-  if (!/location\.replace\(/.test(bin) || !/url=lab\.html#rejected/.test(bin)) probs.push("bin.html: missing script or noscript redirect to lab.html#rejected");
-  if (/class="bn-l"|class="bn-r"/.test(bin)) probs.push("bin.html: still carries legacy row-by-row bin list");
-  check(probs.length === 0, "lab.html holds strictly three Pure-Light architectural sections and bin.html redirects cleanly to lab.html#rejected (15 Dec 2026)" + (probs.length ? "\n          " + probs.join("\n          ") : ""));
+  for (const stub of ["lab.html", "bin.html"]) {
+    const s = fs.existsSync(path.join(HERE, stub)) ? rd(stub) : "";
+    if (!s) { probs.push(stub + ": missing"); continue; }
+    if (!/<meta name="robots" content="noindex">/.test(s)) probs.push(stub + ": missing noindex meta tag");
+    if (!/<link rel="canonical" href="https:\/\/thesimplifier7\.com\/method\.html">/.test(s)) probs.push(stub + ": canonical does not point to method.html");
+    if (!/window\.location\.replace\("method\.html"\+\(window\.location\.search\|\|""\)\)/.test(s)) probs.push(stub + ": missing query-preserving instant JS redirect to method.html");
+    if (!/<noscript><meta http-equiv="refresh" content="0; url=method\.html"><\/noscript>/.test(s)) probs.push(stub + ": missing noscript refresh to method.html");
+  }
+  for (const f of ["index.html", "method.html", "tools.html", "mentorship.html", "start.html", "welcome.html", "playbook.html", "levels.html"]) {
+    const h = fs.existsSync(path.join(HERE, f)) ? rd(f) : "";
+    if (/href="(?:lab|bin)\.html/.test(h)) probs.push(f + ": still carries a link to retired lab.html or bin.html");
+  }
+  const sm = fs.existsSync(path.join(HERE, "sitemap.xml")) ? rd("sitemap.xml") : "";
+  if (/\/(?:lab|bin)\.html</.test(sm)) probs.push("sitemap.xml: still lists retired lab.html or bin.html");
+  check(probs.length === 0, "The lab and The bin are retired from chrome, active pages and sitemap.xml, and both redirect cleanly to method.html preserving ?ref= (15 Dec 2026)" + (probs.length ? "\n          " + probs.join("\n          ") : ""));
 }
 
 console.log(fails.length ? `\n${fails.length} CHECK(S) FAILED. Do not upload.` : "\nThe record verifies. Safe to upload.");

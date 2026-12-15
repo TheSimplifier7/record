@@ -48,8 +48,8 @@ ${H.band("today", "levels")}
   <div class="hm-in">
     <div class="hm-copy">
       <h1 class="hm-h1" id="hm-h1">Daily levels</h1>
-      <p class="hm-say hm-arch"><b>Archived public record, June to November 2026.</b> Every level posted in the weekly and daily series stays public here, graded against the close, with nothing deleted.${OPEN_LINE} The desk has since moved from daily price calls to open-source TradingView tools, empirical 30-minute research in the lab, and the Sunday Desk Note.</p>
-      <p class="hm-acts"><a class="hs-btn hs-ghost" href="lab.html" data-tv="levels-top-lab">Explore the Empirical Lab</a><a href="${H.SET_CHECKOUT}" data-tv="levels-top">${H.BUY}</a></p>
+      <p class="hm-say hm-arch"><b>Archived public record, June to November 2026.</b> Every level posted in the weekly and daily series stays public here, graded against the close, with nothing deleted.${OPEN_LINE} The desk has since moved from daily price calls to open-source TradingView tools, the 4-tool Pure-Light Desk Suite, and the Sunday Desk Note.</p>
+      <p class="hm-acts"><a class="hs-btn hs-ghost" href="tools.html" data-tv="levels-top-tools">Explore free tools</a><a href="${H.SET_CHECKOUT}" data-tv="levels-top">${H.BUY}</a></p>
       <div class="hm-rec">
         <p data-daily="tally">${D.tally(M)}</p>
         <p class="as-hall"><span><b>${t.held}</b> held</span><span><b>${t.wrong}</b> wrong</span><span><b>0</b> deleted</span></p>
