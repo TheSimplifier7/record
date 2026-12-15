@@ -325,6 +325,11 @@ html.from-x .hm-fromx{display:flex}
 .hm-mentor .hm-acts{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .hm-or2{font-size:15px;color:var(--c-sec)}
 .hm-final .hm-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 0}
+.hm-furnace{max-width:44rem}
+.hm-furnace-k{margin:0 0 12px;font:500 12.5px/1.35 var(--c-fig);letter-spacing:.05em;text-transform:uppercase;color:#8DB0F5}
+.hm-furnace p{margin:0 0 14px;font-size:17px;line-height:1.58;color:var(--c-ink)}
+.hm-furnace .hm-furnace-sub{font-size:15.5px;color:var(--c-sec)}
+.hm-furnace .hm-acts{margin-top:20px}
 @media (max-width:900px){
   .hm10 .hm-hero{padding:24px 0 32px}
   .hm-hero .hm-in{display:flex;flex-direction:column}
@@ -407,6 +412,8 @@ const KUNKAFA = { outlet: "Kunkafa News", date: "24 November 2026", url: "https:
    2 Dec puts the two names on the strip (his 1 Dec ruling kept them off). The Assay: 586 on its TradingView page, read
    2 Dec 2026; the count carries its date and changes only here. */
 const ASSAY = { n: 586, date: "2 December 2026", url: "https://www.tradingview.com/script/2MWmSDgx-The-Assay-TheSimplifier7/" };
+/* 15 Dec 2026: Open-Source Engineering companion card for The Furnace, ready to swap url to its script page on Friday 18 Dec 2026 at 14:00 CET. */
+const FURNACE = { url: "https://www.tradingview.com/u/TheSimplifier7/#published-scripts", release: "Friday 18 December 2026, 14:00 CET" };
 /* Media slots (media.json): a slot with no src stays off the page. PLATE=1 fills stand-ins for his review only; a plate
    build is never committed (verify_record refuses the stand-in class). */
 const MEDIA = JSON.parse(fs.readFileSync(path.join(__dirname, "media.json"), "utf8"));
@@ -593,8 +600,8 @@ ${BAON ? `
   <div class="hm-in"><div>
     <div class="hm-side" data-plate-copy><h2 id="set-h">The Desk Suite</h2></div>
     <div class="hm-main">
-      <p class="hm-claim">Confirmed on bar close.</p>
-      <p class="hm-intro">The Desk Suite: four core invite-only TradingView tools built to read cleanly together. Built and tested on gold. Runs on any TradingView chart. Each tool answers one structural question, and together they show where a thesis is wrong before you commit risk. Zero clutter. Zero buy arrows.</p>
+      <p class="hm-claim">Confirmed on bar close. Zero words on your chart.</p>
+      <p class="hm-intro">The Desk Suite: four orthogonal pure-light TradingView instruments built to read together on one chart with zero tables, zero text labels, and zero buy or sell arrows. Built and tested on gold. Runs on default settings across any TradingView chart. Each instrument answers one structural question and shows where a thesis is wrong before you commit risk.</p>
       <div class="hm-row" data-plate data-seal="${SEAL}">
         ${SET.map(x => `<article class="hm-card gl">
           <figure><img src="${x.img}-640.webp" data-zoom="${x.img}-2400.webp" srcset="${x.img}-640.webp 640w, ${x.img}-1200.webp 1200w" sizes="(min-width: 900px) 220px, 78vw" width="1200" height="${x.h}" alt="${esc(x.name)} on Bradley's gold chart on TradingView" loading="lazy" decoding="async"></figure>
@@ -612,6 +619,20 @@ ${BAON ? `
       ${MKHTML}
       <p class="hm-pb"><a href="playbook.html" data-x="home-playbook">Read the 1-page Mechanical Playbook</a></p>
       <p class="hm-acts">${BTN("set")}</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="hm-sec gl-stage" id="furnace" aria-labelledby="furnace-h">
+  <div class="hm-in"><div>
+    <div class="hm-side" data-plate-copy><h2 id="furnace-h">Open-Source Engineering: The Furnace</h2><p>Public Pine Script v6 liquidity and stop-pool architecture, built to stack cleanly beneath the 4-tool Desk Suite.</p></div>
+    <div class="hm-main">
+      <div class="hm-pane hm-furnace gl" data-plate data-seal="${SEAL}">
+        <p class="hm-furnace-k">Open-Source Pine v6 · Releasing ${esc(FURNACE.release)}</p>
+        <p>The Furnace maps asymmetric resting stop pockets, multi-touch liquidity walls, bar-close wick-reclaim flares, and post-sweep fuel plumes directly from native OHLCV data. Zero tables, zero text labels, and full compatibility with TradingView Free and Essential.</p>
+        <p class="hm-furnace-sub">Stacking it with the Desk Suite? Enable &ldquo;Copper-Ember Thermal Palette&rdquo; in The Furnace settings so warm thermal tiers shift from bullion gold to furnace copper and stack directly underneath The Fan with zero gold collision.</p>
+        <p class="hm-acts"><a class="hs-btn hs-ghost" href="${H.aff(FURNACE.url)}" ${H.OUT} data-tv="home-furnace-tv">Follow on TradingView for Friday&rsquo;s release</a><a href="tools.html" data-x="home-furnace-tools">Explore live open-source tools</a></p>
+      </div>
     </div>
   </div></div>
 </section>

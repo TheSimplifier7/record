@@ -310,11 +310,23 @@
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a || !isSet(a.href)) return;
     e.preventDefault();
+    /* 15 Dec 2026: homepage primary trial buttons route to start.html carrying the allowlisted campaign tag;
+       on start.html itself, header and phone-bar trial buttons focus the inline activation card. */
+    var inlineIn = document.getElementById("st-u");
+    if (inlineIn) { inlineIn.focus(); inlineIn.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    var tvAttr = a.getAttribute("data-tv") || "";
+    if (/^(?:home-|band-home$|bar-home$)/.test(tvAttr)) {
+      var eff = pick(tag, a.getAttribute("data-ref"));
+      window.location.href = rewrite("start.html", window.location.href, eff) || "start.html";
+      return;
+    }
     open(a.href, a);
   });
   /* 4 Dec 2026, P0-1: start.html opens the box on arrival, so /start is a link that can be shared. Its own button
-     (data-tb-auto) is the target, stamped with the tag above first. */
+     (data-tb-auto) is the target, stamped with the tag above first. 15 Dec 2026: when start.html mounts the inline
+     activation card (data-start-inline), skip opening the slide-over dialog on top of it. */
   function auto() {
+    if (document.querySelector("[data-start-inline]")) return;
     var a = document.querySelector("a[data-tb-auto]");
     if (a && isSet(a.href)) { stamp(a); open(a.href, a); }
   }
