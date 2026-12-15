@@ -121,7 +121,6 @@ const BUY = "Start 7-day free trial";
    27 Nov 2026, 10:18, his word: free tools join the menu, mentorship goes to its own page, and on a phone the menu
    opens from the band (it was hidden under 760 px, so a phone reached the lab and mentorship only from the foot). */
 const NAV = [
-  ["lab", "lab.html", "The lab"],
   ["set", "./#set", "Desk Suite"],
   ["tools", "tools.html", "Free tools"],
   ["mentorship", "mentorship.html", "Mentorship"],
@@ -201,7 +200,7 @@ const fanFoot = () => `<footer class="hs-foot"><div class="hs-wrap hs-foot-in">
     <p>${RISK}</p>
     <p>${PARTNER_LINE}</p>
   </div>
-  <nav aria-label="The site"><p class="hs-foot-h">The site</p><a href="lab.html">The lab</a><a href="caliper.html">The Caliper</a><a href="tools.html">Free tools</a><a href="${LESSONS}" rel="noopener">Lessons on X</a><a href="mentorship.html">Want it taught one to one? Ask about mentorship.</a></nav>
+  <nav aria-label="The site"><p class="hs-foot-h">The site</p><a href="method.html">Desk Suite</a><a href="caliper.html">The Caliper</a><a href="tools.html">Free tools</a><a href="${LESSONS}" rel="noopener">Lessons on X</a><a href="mentorship.html">Want it taught one to one? Ask about mentorship.</a></nav>
   <nav aria-label="The small print"><p class="hs-foot-h">The small print</p><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a><a href="aviso-legal.html">Aviso legal</a><a href="mailto:hello@thesimplifier7.com">hello@thesimplifier7.com</a><a href="${BILLING}">Manage subscription</a></nav>
 </div></footer>`;
 
@@ -279,7 +278,7 @@ function signup(where, { last = true } = {}) {
   <div class="hm-in"><div>
     <div class="hm-side"><h2 id="mail-h">The Sunday Desk Note</h2></div>
     <div class="hm-main">
-      <p>One email on Sunday evening, ahead of Monday's open: open-source TradingView scripts, receipts from the Empirical Lab and a note from the desk. No macro fairy tales. No spam. Free.</p>
+      <p>One email on Sunday evening, ahead of Monday's open: open-source TradingView scripts, verified metals plumbing receipts and a note from the desk. No macro fairy tales. No spam. Free.</p>
       <form class="as-mail" method="POST" action="${MAIL_ENDPOINT}" accept-charset="UTF-8">
         <input type="hidden" name="action" value="signup">
         <input type="hidden" name="source_ref" value="${where}" data-ref-base="${where}">

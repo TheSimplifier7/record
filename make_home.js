@@ -37,7 +37,7 @@ const X = D.X;
 const CARD = H.OG_DESK();   /* 28 Nov 2026: the site's card (make_og_cards.js); it read card_daily.jpg, the levels card */
 const TITLE = "Your chart, the desk\u2019s read · Gold, silver and platinum · The Simplifier";
 /* 28 Nov 2026, his copy polish of 11:18: six structural TradingView tools, the five core tools plus The Gate, as on og-desk-v2.png. */
-const DESC = `Gold, silver and platinum from a former London metals derivatives desk: free research in the lab, the full Desk Suite of structural TradingView tools, 7 days free then €99 a month, and 1:1 desk mentorship by application.`;
+const DESC = `Gold, silver and platinum from a former London metals derivatives desk: open-source Pine Script v6 tools, the full Desk Suite of structural TradingView tools, 7 days free then €99 a month, and 1:1 desk mentorship by application.`;
 const CW = "Why a card? So the licence carries on after day 7 without you coming back. Nothing is charged for 7 days. Cancel before day 8 from your billing page, or send me one message on X, and you pay nothing.";
 /* 15 Nov 2026, HALLMARK, his brief of 15 November (R2 reopened): the gold buttons sell the trial, and Follow on TradingView
    lives in the foot. It read: Follow on TradingView, and before that, Follow on X for the morning levels. The Paid Space line
@@ -506,12 +506,12 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
     <div class="hm-main">
       <div class="hm-tiers" data-plate data-seal="${SEAL}">
         <article class="hm-tier gl">
-          <h3>The Empirical Lab</h3>
+          <h3>Open-Source Tools</h3>
           <p class="hm-tp"><b>Free</b></p>
-          <p class="hm-tw">${NUMW[FREE.length] ? NUMW[FREE.length].replace(/^./, c => c.toUpperCase()) : FREE.length} open-source TradingView scripts${FREE_LATEST ? `, ${esc(FREE_LATEST)} the latest` : ""}, the lab&rsquo;s counts of what the crowd believes about gold, and the Sunday Desk Note by email.</p>
-          <p class="hm-tf">For traders who want to check the read on their own 30-minute gold chart before they spend a euro.</p>
-          <p class="hm-tc"><a class="hs-btn hs-ghost" href="lab.html" data-tv="home-tier-lab">Explore the lab</a></p>
-          <p class="hm-micro">No card, no sign-up. <a href="tools.html" data-x="home-tier-tools">The free tools</a></p>
+          <p class="hm-tw">${NUMW[FREE.length] ? NUMW[FREE.length].replace(/^./, c => c.toUpperCase()) : FREE.length} open-source TradingView scripts${FREE_LATEST ? `, ${esc(FREE_LATEST)} the latest` : ""}, The Caliper position-sizing engine on this site, and the Sunday Desk Note by email.</p>
+          <p class="hm-tf">For traders who want to verify our bar-close engineering on their own TradingView chart before they spend a euro.</p>
+          <p class="hm-tc"><a class="hs-btn hs-ghost" href="tools.html" data-tv="home-tier-tools">Explore free tools</a></p>
+          <p class="hm-micro">No card, no sign-up. <a href="caliper.html" data-x="home-tier-caliper">Open The Caliper</a></p>
         </article>
         <article class="hm-tier hm-tier-main gl">
           <h3>The Desk Suite</h3>
@@ -566,20 +566,6 @@ ${BAON ? `
     </div>
   </div></div>
 </section>` : ""}
-
-<section class="hm-sec" id="lab" aria-labelledby="lab-h">
-  <div class="hm-in"><div>
-    <div class="hm-side"><h2 id="lab-h">Tested on gold. The misses stay public.</h2><p>Every idea goes through the lab before it reaches a chart. Most die there, and the bin is on the page for anyone to read.</p></div>
-    <div class="hm-main">
-      <div class="hm-binc">
-        <a class="gl" href="bin.html#in-the-bin" data-x="home-lab-bin"><span class="hm-binn">${BINC("bin")}</span><span>${esc(BINL.bin)}</span></a>
-        <a class="gl" href="bin.html#on-the-bench" data-x="home-lab-bench"><span class="hm-binn">${BINC("bench")}</span><span>${esc(BINL.bench)}</span></a>
-        <a class="gl" href="bin.html#shipped" data-x="home-lab-shipped"><span class="hm-binn">${BINC("shipped")}</span><span>${esc(BINL.shipped)}</span></a>
-      </div>
-      <p class="hm-lab-more">The lab&rsquo;s bin, ${esc(BINJ.as_of)}. <a href="bin.html" data-x="home-lab-all">Read every entry</a> or <a href="lab.html" data-x="home-lab-lab">see how a tool gets made</a>.</p>
-    </div>
-  </div></div>
-</section>
 
 <section class="hm-sec gl-stage as-field" id="remora" aria-labelledby="remora-h">
   <div class="hm-in"><div>
@@ -661,7 +647,7 @@ ${BAON ? `
         <p>Today I trade my own book from Andalusia with that exact discipline. The Desk Suite puts those same habits directly onto your chart.</p>
       </div>
       <p class="hm-links"><a href="${H.LESSONS}" rel="noopener" data-x="home-desk-lesson">Today's lesson is on X</a></p>
-      <p class="hm-fine">Every concept the crowd swears by, counted on gold since 2013: <a href="lab.html">the lab</a>.</p>
+      <p class="hm-fine">Inspect the four pure-light instruments on <a href="method.html">the Desk Suite page</a> or test our <a href="tools.html">free open-source tools</a>.</p>
     </div>
   </div></div>
 </section>
@@ -710,7 +696,7 @@ const IDS = Array.from(new Set(["main"].concat((MAIN.match(/\sid="([^"]+)"/g) ||
 const KEEP = "{" + IDS.map(id => JSON.stringify("#" + id) + ":1").join(",") + "}";
 
 const html = H.leanHead({ title: TITLE, description: DESC, canonical: "https://thesimplifier7.com/", image: CARD,
-  alt: "The Simplifier: Your chart. The desk\u2019s read. The Desk Suite of structural TradingView tools, built and tested on gold, the lab and 1:1 desk mentorship.", css: CSS + CSS10,
+  alt: "The Simplifier: Your chart. The desk\u2019s read. The Desk Suite of structural TradingView tools, built and tested on gold, open-source tools and 1:1 desk mentorship.", css: CSS + CSS10,
   pre: '<script>(function(){var h=location.hash;var keep=' + KEEP + ';if(h==="#mentorship"){location.replace("mentorship.html"+location.search);return}if(h&&!keep[h])location.replace("record.html"+location.search+h);})();</script>' }) + `
 ${H.band(null, "home")}
 ${MAIN}

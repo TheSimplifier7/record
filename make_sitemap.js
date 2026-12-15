@@ -34,7 +34,7 @@ const path = require("path");
 const HERE = __dirname;
 const SITE = "https://thesimplifier7.com/";
 const R = JSON.parse(fs.readFileSync(path.join(HERE, "record.json"), "utf8"));
-const TEMPLATES = ["share_card.html", "week_card.html", "tally_card_landscape_dark.html", "tally_card_vertical_dark.html"];
+const TEMPLATES = ["share_card.html", "week_card.html", "tally_card_landscape_dark.html", "tally_card_vertical_dark.html", "lab.html", "bin.html"];
 
 const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const tradingMonday = iso => { const dow = new Date(iso + "T12:00:00Z").getUTCDay(); return dow === 0 ? addDays(iso, 1) : addDays(iso, -(dow - 1)); };
