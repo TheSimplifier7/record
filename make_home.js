@@ -413,7 +413,7 @@ const KUNKAFA = { outlet: "Kunkafa News", date: "24 November 2026", url: "https:
    2 Dec 2026; the count carries its date and changes only here. */
 const ASSAY = { n: 586, date: "2 December 2026", url: "https://www.tradingview.com/script/2MWmSDgx-The-Assay-TheSimplifier7/" };
 /* 15 Dec 2026: Open-Source Engineering companion card for The Furnace, ready to swap url to its script page on Friday 18 Dec 2026 at 14:00 CET. */
-const FURNACE = { url: "https://www.tradingview.com/u/TheSimplifier7/#published-scripts", release: "Friday 18 December 2026, 14:00 CET" };
+const FURNACE = { url: "https://www.tradingview.com/script/K4788dnV-The-Furnace-Thermodynamic-Stop-Pool-Liquidity-Engine/", release: "Live on TradingView" };
 /* Media slots (media.json): a slot with no src stays off the page. PLATE=1 fills stand-ins for his review only; a plate
    build is never committed (verify_record refuses the stand-in class). */
 const MEDIA = JSON.parse(fs.readFileSync(path.join(__dirname, "media.json"), "utf8"));
@@ -453,13 +453,13 @@ const BINC = k => BINJ.entries.filter(e => e.filter === k).length;
 const JOBDL = x => x.job ? `<dl class="hm-job"><dt>One job</dt><dd>${esc(x.job[0])}</dd><dt>Reads</dt><dd>${esc(x.job[1])}</dd><dt>Wrong when</dt><dd>${esc(x.job[2])}</dd></dl>` : `<p>${esc(x.q)}</p>`;
 const FAQ10 = [
   ["Will I be surprised by a charge on day 8?", "No. Before you start, the trial box shows the date of the first charge. Cancel before that date from the billing link at the foot of every page, or with one message to me on X, and nothing is charged."],
-  ["Do I need TradingView?", "Yes, your own TradingView account. The tools go on your username within the hour. On TradingView's free plan, which shows two indicators on a chart, start with The Gate and The Ratchet. Essential shows five, so all four core tools run together on one chart with a slot to spare."],
+  ["Do I need TradingView?", "Yes, your own TradingView account. All four invite-only scripts unlock automatically on your username within 60 seconds. On TradingView's free plan, which shows two indicators on a chart, start with The Gate and The Ratchet. Essential shows five, so all four core tools run together on one chart with a slot to spare."],
   ["Why a card for a free trial?", "So your tools keep running on day 8 if you stay. Cancel before then and nothing is charged."],
-  ["How fast do I get access?", "Added within the hour, or by 09:00 Madrid if you join overnight."],
+  ["How fast do I get access?", "Automatically within 60 seconds under TradingView Invite-Only Scripts, 24 hours a day."],
   ["How do I cancel?", `Cancel from the billing link at the foot of every page, or with one message to me on X.`],
   ["Does it make the decisions for me?", "No. Nothing on the chart says buy or sell. You read it, you decide."],
   ["Which markets?", "Built and tested on gold. Runs on any TradingView chart."],
-  ["What is the difference between the Desk Suite and mentorship?", "The Desk Suite puts the tools on your own chart for €99 a month. Mentorship is me teaching you to read the market one to one: 24 private sessions over twelve weeks, €6,000 (plus VAT where applicable), strictly by application."]
+  ["What is the difference between the Desk Suite and mentorship?", "The Desk Suite puts the four Pure-Light tools on your own chart for €99 a month (Founding 50 rate, stepping to €149 a month after Seat 50 or 1 February 2027). Mentorship is me teaching you to read the market and build a written desk protocol one to one: 24 private sessions over twelve weeks (€6,000 plus VAT where applicable, full Desk Suite included during mentorship), strictly by application."]
 ];
 /* 21 Nov 2026, his word of 19:57 ("i don't use the record anymore") and 20:18 (showcase the lab): the line under the desk story points
    to the lab. It read: Every level I name is graded in public on the close: <a href="record.html">the record</a>. */
@@ -482,8 +482,8 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <h1 class="hm-h1" id="hm-h1">Your chart. <span class="hm-gold">The desk&rsquo;s read.</span></h1>
       <p class="hm-fromx"><img src="mark.jpg" width="28" height="28" alt="" decoding="async">From @TheSimplifier7 on X</p>
       <p class="hm-say">Ten years on a London metals derivatives desk and over two decades in metals, distilled into empirical 30-minute gold research, institutional TradingView tools and 1:1 desk mentorship. No buy arrows. No macro fairy tales.</p>
-      <p class="hm-acts">${BTN("hero")}</p>
-      <p class="hm-micro"><b class="hm-fig">€0</b> today. <b class="hm-fig">€99</b> a month from day 8, VAT included. Cancel before day 8 and pay nothing.</p>
+      <p class="hm-acts">${BTN("hero")}<a class="hs-btn hs-ghost" href="playbook.html" data-tv="home-hero-playbook">Read 1-Page Playbook</a></p>
+      <p class="hm-micro"><b class="hm-fig">€0</b> today · 60-second automated activation · <b class="hm-fig">€99</b>/mo Founding 50 rate from day 8 (steps to €149/mo after Seat 50 or 1 Feb 2027). Looking for private 1:1 instruction? <a href="mentorship.html" data-tv="home-lane2-mentorship">1:1 Desk Mentorship (€6,000 + VAT)</a>.</p>
     </div>
     ${WALK.src ? `<figure class="hm-shot hm-walk gl">
       <div class="hm-vid"><video controls preload="none" playsinline poster="${esc(WALK.poster)}" width="1280" height="720"><source src="${esc(WALK.src)}" type="video/mp4">${WALK.captions ? `<track kind="captions" src="${esc(WALK.captions)}" srclang="en" label="English" default>` : ""}</video><button type="button" class="hm-play" hidden data-x="home-walk-play"><span class="hm-play-i" aria-hidden="true"></span>Play${WALK.length ? ", " + esc(WALK.length) : ""}</button></div>
@@ -494,7 +494,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <figcaption>${esc(HERO.cap.replace(/^Gold, [^,]*, /, ""))}. Past chart, not a live trade. Chart by TradingView.</figcaption>
     </figure>`}
     <div class="hm-strip" role="region" aria-label="Who and how"><ul>
-    <li>London metals derivatives desk<span class="hm-asof">2003 to 2013</span></li><li><a href="${KUNKAFA.url}" rel="noopener" data-x="home-strip-kunkafa">Quoted in ${KUNKAFA.outlet} alongside Ole S. Hansen and Don Durrett</a><span class="hm-asof">${KUNKAFA.date}</span></li><li><a href="${H.aff(ASSAY.url)}" ${H.OUT} data-tv="home-strip-assay">${ASSAY.n} TradingView boosts on The Assay</a><span class="hm-asof">${ASSAY.date}</span></li><li>On your TradingView chart within the hour<span class="hm-asof hm-asof-t">or by 09:00 Madrid overnight</span></li>
+    <li>London metals derivatives desk<span class="hm-asof">2003 to 2013</span></li><li><a href="${KUNKAFA.url}" rel="noopener" data-x="home-strip-kunkafa">Quoted in ${KUNKAFA.outlet} alongside Ole S. Hansen and Don Durrett</a><span class="hm-asof">${KUNKAFA.date}</span></li><li><a href="${H.aff(ASSAY.url)}" ${H.OUT} data-tv="home-strip-assay">${ASSAY.n} TradingView boosts on The Assay</a><span class="hm-asof">${ASSAY.date}</span></li><li>Automated 60-second activation<span class="hm-asof hm-asof-t">under TradingView Invite-Only Scripts</span></li>
     </ul></div>
   </div>
 </section>
@@ -511,27 +511,27 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
           <p class="hm-tw">${NUMW[FREE.length] ? NUMW[FREE.length].replace(/^./, c => c.toUpperCase()) : FREE.length} open-source TradingView scripts${FREE_LATEST ? `, ${esc(FREE_LATEST)} the latest` : ""}, The Caliper position-sizing engine on this site, and the Sunday Desk Note by email.</p>
           <p class="hm-tf">For traders who want to verify our bar-close engineering on their own TradingView chart before they spend a euro.</p>
           <p class="hm-tc"><a class="hs-btn hs-ghost" href="tools.html" data-tv="home-tier-tools">Explore free tools</a></p>
-          <p class="hm-micro">No card, no sign-up. <a href="caliper.html" data-x="home-tier-caliper">Open The Caliper</a></p>
+          <p class="hm-micro">No card, no sign-up. <a href="caliper.html" data-x="home-tier-caliper">The Caliper</a> · <a href="https://thesimplifier.substack.com" target="_blank" rel="noopener" data-tv="home-tier-substack">Sunday Substack Article</a></p>
         </article>
         <article class="hm-tier hm-tier-main gl">
           <h3>The Desk Suite</h3>
           <p class="hm-tp"><b>€99</b> a month, VAT included</p>${H.FOUNDING.open ? `
           <p class="hm-found">${H.foundingHtml()}</p>` : ""}
-          <p class="hm-tw">On your own TradingView chart: ${SUITE}.</p>
-          <p class="hm-tf">For active traders who want institutional structure on their charts.</p>
+          <p class="hm-tw">On your own TradingView chart in 60 seconds: ${SUITE}. Fits inside TradingView Essential (4 of 5 indicator slots).</p>
+          <p class="hm-tf">For active self-directed traders who want pure-light bar-close structure on their charts.</p>
           <p class="hm-solo">Standalone. No mentorship required.</p>
-          <p class="hm-day1">Day 1: the one-page Mechanical Playbook.</p>
+          <p class="hm-day1">Day 1: <a href="playbook.html" data-tv="home-tier-playbook">the ungated 1-page Mechanical Playbook</a>.</p>
           <p class="hm-tc">${BTN("tier")}</p>
-          <p class="hm-micro">7 days free. Cancel before day 8 and pay nothing. 14-day withdrawal right.</p>${H.ANNUAL.live && H.ANNUAL.url ? `
+          <p class="hm-micro">7 days free (€0 today). Cancel before day 8 and pay nothing. 14-day withdrawal right.</p>${H.ANNUAL.live && H.ANNUAL.url ? `
           <p class="hm-annual"><b>${esc(H.ANNUAL.price)}</b> ${esc(H.ANNUAL.per)}. ${esc(H.ANNUAL.note)} <a href="${H.ANNUAL.url}" data-tv="home-tier-annual">Pay yearly</a></p>` : ""}
         </article>
         <article class="hm-tier gl">
           <h3>1:1 Desk Mentorship</h3>
           <p class="hm-tp"><b>€6,000</b> plus VAT where applicable</p>
           <p class="hm-math">24 private sessions over twelve weeks, €250 a session, plus VAT</p>
-          <p class="hm-tw">Private, one to one, with me: protocol, discipline, structure and the Remora framework. Strictly by application. Seats are capped.</p>
-          <p class="hm-tf">For serious traders tired of inconsistency who want a real desk protocol.</p>
-          <p class="hm-tc"><a class="hs-btn hs-ghost" href="mentorship.html" data-tv="home-tier-mentorship">Apply</a></p>
+          <p class="hm-tw">Private, one to one, with me: written desk protocol, volatility risk sizing, and bar-close Remora execution. Full Desk Suite included during mentorship. Strictly capped at 4 seats per year.</p>
+          <p class="hm-tf">Ten-minute application, personal reply within 2 working days, short fit call, and written terms before payment.</p>
+          <p class="hm-tc"><a class="hs-btn hs-ghost" href="mentorship.html" data-tv="home-tier-mentorship">Apply for 1:1 mentorship</a></p>
           <p class="hm-micro">Questions first? <a href="mailto:hello@thesimplifier7.com" data-x="home-tier-mail">hello@thesimplifier7.com</a></p>
         </article>
       </div>
@@ -614,10 +614,10 @@ ${BAON ? `
     <div class="hm-side" data-plate-copy><h2 id="furnace-h">Open-Source Engineering: The Furnace</h2><p>Public Pine Script v6 liquidity and stop-pool architecture, built to stack cleanly beneath the 4-tool Desk Suite.</p></div>
     <div class="hm-main">
       <div class="hm-pane hm-furnace gl" data-plate data-seal="${SEAL}">
-        <p class="hm-furnace-k">Open-Source Pine v6 · Releasing ${esc(FURNACE.release)}</p>
+        <p class="hm-furnace-k">Open-Source Pine v6 · ${esc(FURNACE.release)}</p>
         <p>The Furnace maps asymmetric resting stop pockets, multi-touch liquidity walls, bar-close wick-reclaim flares, and post-sweep fuel plumes directly from native OHLCV data. Zero tables, zero text labels, and full compatibility with TradingView Free and Essential.</p>
         <p class="hm-furnace-sub">Stacking it with the Desk Suite? Enable &ldquo;Copper-Ember Thermal Palette&rdquo; in The Furnace settings so warm thermal tiers shift from bullion gold to furnace copper and stack directly underneath The Fan with zero gold collision.</p>
-        <p class="hm-acts"><a class="hs-btn hs-ghost" href="${H.aff(FURNACE.url)}" ${H.OUT} data-tv="home-furnace-tv">Follow on TradingView for Friday&rsquo;s release</a><a href="tools.html" data-x="home-furnace-tools">Explore live open-source tools</a></p>
+        <p class="hm-acts"><a class="hs-btn hs-ghost" href="${H.aff(FURNACE.url)}" ${H.OUT} data-tv="home-furnace-tv">Open The Furnace on TradingView</a><a href="tools.html" data-x="home-furnace-tools">Explore all 10 free tools</a></p>
       </div>
     </div>
   </div></div>
@@ -628,9 +628,9 @@ ${BAON ? `
     <div class="hm-side"><h2 id="how-h">How the trial works</h2></div>
     <div class="hm-main">
       <ol class="hm-steps">
-        <li>Start the trial with your TradingView username.</li>
-        <li>The tools land on your chart within the hour.</li>
-        <li>Keep them, or cancel before day 8.</li>
+        <li>Start the 7-day trial with your TradingView username (€0 charged today).</li>
+        <li>All four invite-only scripts unlock automatically on your chart within 60 seconds.</li>
+        <li>Keep the €99/mo Founding 50 rate, or cancel in two clicks before day 8 and pay nothing.</li>
       </ol>
       <p class="hm-acts">${BTN("how")}</p>
     </div>

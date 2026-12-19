@@ -81,7 +81,18 @@ html .hs-band .hs-btn,html .hd-band .hd-btn{min-height:36px;padding:0 16px!impor
 
 /* ---------------------------------------------------------------- the foot */
 html .hs-foot{margin-top:96px;border-top:1px solid var(--c-rule);background:var(--c-bg);color:var(--c-mut);font:400 14px/1.55 var(--c-ui)}
-html .hs-foot-in{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));gap:48px 32px;padding-block:48px 64px}
+html .hs-foot-cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-top:44px}
+html .hs-fc-card{padding:22px 24px;border-radius:14px;background:var(--c-raise);border:1px solid var(--c-rule-2);display:flex;flex-direction:column;gap:8px}
+html .hs-fc-main{border-color:rgba(232,184,79,.36);box-shadow:inset 0 2px 0 var(--c-gold)}
+html .hs-fc-k{margin:0;font:500 11.5px/1.3 var(--c-fig);letter-spacing:.05em;text-transform:uppercase;color:var(--c-mut)}
+html .hs-fc-main .hs-fc-k{color:var(--c-gold)}
+html .hs-fc-h{margin:0;font:500 19px/1.25 var(--c-ui);color:var(--c-ink)}
+html .hs-fc-p{margin:0;font:400 14.5px/1.55 var(--c-ui);color:var(--c-sec)}
+html .hs-fc-acts{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+html .hs-fc-sub{font:500 14px/1.4 var(--c-ui);color:var(--c-ink)!important;text-decoration:underline!important;text-decoration-color:var(--c-rule-2)!important;text-underline-offset:4px!important}
+html .hs-fc-sub:hover{text-decoration-color:var(--c-ink)!important}
+@media (max-width:860px){html .hs-foot-cta{grid-template-columns:minmax(0,1fr);padding-top:32px}}
+html .hs-foot-in{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));gap:48px 32px;padding-block:40px 64px}
 html .hs-foot-id p{margin:16px 0 0;max-width:26rem}
 html .hs-foot-id p+p{margin-top:8px}
 html .hs-foot-id p a{color:var(--c-ink)!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:4px!important;text-decoration-color:var(--c-rule-2)!important;border:0!important}
