@@ -560,8 +560,10 @@ html.ds-arch{
   --ds-navy-sec:#C4CFDF;
   --ds-navy-mut:#94A3B8;
   --ds-sapphire:#8DB0F5;
-  --ds-shadow:0 1px 2px rgba(11,26,46,.04),0 10px 28px -14px rgba(11,26,46,.08);
-  --ds-shadow-navy:0 2px 4px rgba(7,17,31,.24),0 20px 44px -18px rgba(7,17,31,.48);
+  --ds-shadow:0 1px 2px rgba(11,26,46,.04),0 14px 34px -10px rgba(11,26,46,.08);
+  --ds-shadow-hover:0 2px 4px rgba(11,26,46,.06),0 20px 42px -12px rgba(11,26,46,.12);
+  --ds-shadow-navy:inset 0 1px 0 rgba(255,255,255,.09),0 18px 40px -12px rgba(7,16,30,.32);
+  --ds-ease:cubic-bezier(.22,1,.36,1);
   --ds-cond:"Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif;
   --hs-link:#0B1A2E;
   --hs-link-rule:#C8C0B0;
@@ -577,6 +579,9 @@ html.ds-arch body{
   color:var(--ds-sec)!important;
 }
 html.ds-arch :focus-visible{outline:2px solid var(--ds-navy);outline-offset:3px}
+html.ds-arch :is(.ds-navy,.hs-foot,.hs-band,.hs-bot) :focus-visible{outline-color:#E8B84F}
+html.ds-arch :is(h1,h2){letter-spacing:-.025em!important;text-wrap:balance}
+html.ds-arch :is(.hm-tp,.hm-tp b,.hm-pcell-v,.hm-acc-cells,.hm-micro-bar b,.st-card-p,.st-tl-date,.st-cutoff b,.mt-spec-v,.s4-price,.hs-clock-t,.hs-buy-t,time,td,th){font-variant-numeric:tabular-nums}
 
 /* Sticky Top Navigation Band on ds-arch: Deep London-Desk Navy contrast bar + Brushed Gold CTA + Mobile Top Pill Bar */
 html.ds-arch .hs-band{
@@ -622,39 +627,46 @@ html.ds-arch .hs-band .hs-tools .hs-btn:hover{
 html.ds-arch .hs-btn{
   border-radius:9px!important;
   font:600 15px/1 var(--c-ui)!important;
+  transition:background-color .22s var(--ds-ease),border-color .22s var(--ds-ease),color .22s var(--ds-ease),box-shadow .22s var(--ds-ease),transform .22s var(--ds-ease)!important;
 }
+html.ds-arch .hs-btn:hover{transform:translateY(-1px)!important}
+html.ds-arch .hs-btn:active{transform:translateY(0)!important}
 html.ds-arch .hs-btn.hs-gold{
   background:#0B1A2E!important;
   color:#F3EDE2!important;
   border:1px solid #0B1A2E!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 12px -4px rgba(11,26,46,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 14px -4px rgba(11,26,46,.32)!important;
 }
 html.ds-arch .hs-btn.hs-gold:hover{
   background:#152C4A!important;
   border-color:#152C4A!important;
   color:#FFFFFF!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 22px -6px rgba(11,26,46,.38)!important;
 }
 html.ds-arch .hs-btn.hs-ghost{
   background:#FFFFFF!important;
   color:#0B1A2E!important;
   border:1px solid #CFC7B8!important;
+  box-shadow:0 1px 2px rgba(11,26,46,.04)!important;
 }
 html.ds-arch .hs-btn.hs-ghost:hover{
   background:#F2EFE8!important;
   border-color:#0B1A2E!important;
   color:#0B1A2E!important;
+  box-shadow:0 6px 16px -6px rgba(11,26,46,.14)!important;
 }
 /* Inside Deep Navy contrast modules (.ds-navy, .hs-foot, .hs-bot), primary CTA lights up in Brushed Bullion Gold */
 html.ds-arch :is(.ds-navy,.hs-foot,.hs-bot) .hs-btn.hs-gold{
   background:#E8B84F!important;
   color:#0B1A2E!important;
   border-color:#E8B84F!important;
-  box-shadow:0 4px 14px -4px rgba(232,184,79,.35)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px -6px rgba(232,184,79,.4)!important;
 }
 html.ds-arch :is(.ds-navy,.hs-foot,.hs-bot) .hs-btn.hs-gold:hover{
   background:#F4CA68!important;
   border-color:#F4CA68!important;
   color:#0B1A2E!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -6px rgba(232,184,79,.52)!important;
 }
 html.ds-arch :is(.ds-navy,.hs-foot) .hs-btn.hs-ghost{
   background:rgba(255,255,255,.04)!important;
@@ -667,50 +679,60 @@ html.ds-arch :is(.ds-navy,.hs-foot) .hs-btn.hs-ghost:hover{
   color:#FFFFFF!important;
 }
 
-/* Shared Bento Primitives */
+/* Shared Bento Primitives (Multi-layer ambient+key elevation & 1px specular top-edge hairlines) */
 html.ds-arch .ds-card{
   background:var(--ds-card);
   border:1px solid var(--ds-border);
   border-radius:16px;
   box-shadow:var(--ds-shadow);
   color:var(--ds-sec);
+  transition:border-color .22s var(--ds-ease),box-shadow .22s var(--ds-ease);
 }
 html.ds-arch .ds-navy{
   background:linear-gradient(180deg,#11233C 0%,#0B1A2E 100%);
-  border:1px solid rgba(141,176,245,.24);
+  border:1px solid rgba(141,176,245,.22);
   border-radius:16px;
   box-shadow:var(--ds-shadow-navy);
   color:var(--ds-navy-sec);
 }
+html.ds-arch .hs-fc-card{
+  box-shadow:var(--ds-shadow-navy);
+  transition:border-color .22s var(--ds-ease),box-shadow .22s var(--ds-ease);
+}
+html.ds-arch .hs-fc-main{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 2px 0 var(--c-gold),0 18px 40px -12px rgba(7,16,30,.32);
+}
+/* Crisp unboxed IBM Plex Mono index eyebrow (zero bordered pill fatigue) */
 html.ds-arch .ds-eyebrow{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  padding:5px 11px;
-  border-radius:999px;
-  background:var(--ds-stone);
-  border:1px solid var(--ds-border);
-  font:600 11.5px/1.2 var(--c-fig);
-  letter-spacing:.06em;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+  font:600 11.5px/1.3 var(--c-fig);
+  letter-spacing:.07em;
   text-transform:uppercase;
-  color:var(--ds-ink);
+  color:var(--ds-gold-ink);
 }
 html.ds-arch .ds-eyebrow-dot{
-  width:7px;
-  height:7px;
+  width:6px;
+  height:6px;
   border-radius:50%;
-  background:#0B1A2E;
-  box-shadow:0 0 0 3px rgba(232,184,79,.45);
+  background:#E8B84F;
+  box-shadow:0 0 0 2px rgba(232,184,79,.28);
   flex:none;
 }
 html.ds-arch .ds-navy .ds-eyebrow{
-  background:rgba(232,184,79,.12);
-  border-color:rgba(232,184,79,.36);
+  background:none;
+  border:0;
   color:#E8B84F;
 }
 html.ds-arch .ds-navy .ds-eyebrow-dot{
   background:#E8B84F;
-  box-shadow:0 0 0 3px rgba(232,184,79,.22);
+  box-shadow:0 0 0 2px rgba(232,184,79,.24);
 }
 
 /* Mobile Top Pill Navigation + Non-Overlapping Sticky Trial Bar @ <= 760px */
@@ -756,8 +778,23 @@ html.ds-arch .ds-navy .ds-eyebrow-dot{
     background:#0B1A2E!important;
     -webkit-backdrop-filter:none!important;
     backdrop-filter:none!important;
-    box-shadow:inset 0 1px 0 rgba(232,184,79,.34),0 -8px 24px -12px rgba(11,26,46,.5)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 -8px 24px -12px rgba(7,16,30,.5)!important;
     padding:0 12px env(safe-area-inset-bottom,0px)!important;
+    transition:transform .28s var(--ds-ease),opacity .22s var(--ds-ease)!important;
+    will-change:transform,opacity;
+  }
+  html.ds-arch nav.hs-bot.hs-bot-hidden{
+    transform:translateY(115%)!important;
+    opacity:0!important;
+    pointer-events:none!important;
+  }
+  html.ds-arch body.st-body nav.hs-bot,
+  html.ds-arch body.mt-body nav.hs-bot{
+    display:none!important;
+  }
+  html.ds-arch body.st-body.hs-has-bot,
+  html.ds-arch body.mt-body.hs-has-bot{
+    padding-bottom:0!important;
   }
   html.ds-arch nav.hs-bot .hs-buy-t{
     color:#F3EDE2!important;
@@ -771,6 +808,9 @@ html.ds-arch .ds-navy .ds-eyebrow-dot{
     padding:0 14px!important;
     border-radius:7px!important;
   }
+}
+@media (prefers-reduced-motion:reduce){
+  html.ds-arch .hs-btn,html.ds-arch .ds-card,html.ds-arch nav.hs-bot{transition:none!important;transform:none!important}
 }
 
 /* Footer contrast block on ds-arch */

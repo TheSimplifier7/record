@@ -1,0 +1,41 @@
+# The Simplifier (thesimplifier7.com)
+
+> Institutional metals charting tools, open-source Pine Script v6 TradingView indicators, and private 1:1 desk mentorship by Bradley van Eden (@TheSimplifier7). Ten years on a London metals derivatives desk (2003 to 2013) and over two decades in metals.
+
+## Core Public Pages
+
+- [Home](https://thesimplifier7.com/): Overview of the 4-tool Pure-Light Desk Suite, open-source TradingView tools, and 1:1 desk mentorship.
+- [1-Page Mechanical Playbook](https://thesimplifier7.com/playbook.html): Ungated operational rules explaining how The Fan, The Hinge, The Gate, and The Ratchet work together on confirmed bar closes.
+- [Start 7-Day Free Trial](https://thesimplifier7.com/start.html): Activate the 4-tool Pure-Light Desk Suite on TradingView with automated 60-second invite-only access (EUR 0 due today, then EUR 99/mo VAT included Founding 50 rate, stepping to EUR 149/mo after Seat 50 or 1 February 2027).
+- [From TradingView Bridge](https://thesimplifier7.com/tv.html): How the 10 free open-source TradingView scripts connect to the 4-tool Desk Suite, Mechanical Playbook, and 1:1 mentorship.
+- [1:1 Desk Mentorship](https://thesimplifier7.com/mentorship.html): Twelve weeks of private desk instruction (24 private 60-minute sessions, EUR 6,000 plus VAT where applicable, strictly capped at 4 seats per year by application).
+- [Free Open-Source Tools](https://thesimplifier7.com/tools.html): Full index of live open-source Pine Script v6 indicators on TradingView.
+- [Desk Suite Specifications](https://thesimplifier7.com/method.html): Instrument architecture for The Fan, The Gate, The Ratchet, and The Hinge (fits TradingView Essential).
+- [The Caliper](https://thesimplifier7.com/caliper.html): Free CME futures, CFD, and spot metals position-sizing calculator.
+- [The Graded Record](https://thesimplifier7.com/record.html): Static historical archive of publicly graded weekly gold, silver, and platinum levels with every wrong call kept online.
+
+## The 4-Tool Pure-Light Desk Suite (Invite-Only on TradingView)
+
+- **The Fan**: Maps the 2-hour bullion gold step-hysteresis mean, knuckle vault, and right-edge 4-state status fin.
+- **The Gate**: Aligns 30-minute through daily flow across a 5-clock permission beam with a 0.03 ATR chop deadband and a 3+2 Tactical and Macro right-edge LED spine.
+- **The Ratchet**: Tracks the 4.5-hour stepped structural ceiling or floor, defended-shelf glints, and bar-close trailing flip glints without premature break-even stops.
+- **The Hinge**: Frames wick-snapped 2-hour early-swing chambers with a burning countdown fuse and marks the sole-suite Market Structure Shift (MSS) fracture plane.
+
+## Live Open-Source Pine Script v6 Tools on TradingView (10 Shipped Scripts)
+
+- [The Furnace - Thermodynamic Stop-Pool & Liquidity Engine](https://www.tradingview.com/script/K4788dnV-The-Furnace-Thermodynamic-Stop-Pool-Liquidity-Engine/): Maps asymmetric resting stop pockets, multi-touch liquidity walls, bar-close wick-reclaim flares, and post-sweep fuel plumes directly from native OHLCV data. Zero tables, zero text labels, full compatibility with TradingView Free and Essential, and optional Copper-Ember Thermal Palette stacking beneath the 4-tool Desk Suite.
+- [The Week: floors and ceilings, counted](https://www.tradingview.com/script/ZIOQLsCh-The-Week-floors-and-ceilings-counted/): Last week's high is this week's ceiling. Last week's low is this week's floor. The Week draws both, with last week's close, and counts how often each one has held on the chart you load it on.
+- [The Clockface: is the day's high in yet](https://www.tradingview.com/script/85tayZVd-The-Clockface-is-the-day-s-high-in-yet/): Is today's high already in? The low? The Clockface puts odds on both three times a day, grades every one at the day's close on the chart you load it on, and prints beside each how often odds like it came true on that chart.
+- [The Atlas: odds of a touch before the close](https://www.tradingview.com/script/8pf4h4pB-The-Atlas-odds-of-a-touch-before-the-close/): Which of today's levels can price still reach before the close, and at what odds? The Atlas draws today's levels and puts one figure on each: the odds of a touch before 17:00 New York, as graded on the chart you load it on.
+- [AMA Dashboard: Flow and Structure](https://www.tradingview.com/script/Egl2nwHS-AMA-Dashboard-Flow-and-Structure/): AMA Dashboard reads the trend from two adaptive moving averages and puts the chart into plain words: which side price is on, how steep the move is, how far it has run, and one grade.
+- [Gold's Sessions: each session against its usual range](https://www.tradingview.com/script/QN8w7SnM-Gold-s-Sessions-each-session-against-its-usual-range/): Gold's Sessions draws gold's three sessions, Asia, Europe and New York, each as a shaded band from its high to its low across its hours, and around each of today's sessions a dotted frame one usual range tall, set on its open: its top half the usual over the open, its bottom half under it. A band inside its frame is a smaller session than usual; one that breaks through it, a bigger one. A label under each session and a panel set each of today's sessions against its usual: 1.52 times usual means the session ran half as far again as it usually does.
+- [The Stop Odds: how often a stop this far away was hit at this hour](https://www.tradingview.com/script/LfSTLfLy-The-Stop-Odds-how-often-a-stop-this-far-away-was-hit/): The Stop Odds shows where a stop would be hit, and how often, over the window you choose: the next two hours, the next four, or to gold's 17:00 New York close.
+- [The Tether: where this move is proven wrong](https://www.tradingview.com/script/quLBDStN-The-Tether-TheSimplifier7/): The Tether draws the level where the current move is proven wrong, as one line. It shows the odds that a stop on that line is touched before the current 2 hour bar closes, and grades those odds on the chart you load it on.
+- [The Assay: the two prices, and which one went](https://www.tradingview.com/script/2MWmSDgx-The-Assay-TheSimplifier7/): An assay is the test that tells you whether a bar of gold is what its stamp says it is. This script runs that test on its own marks.
+- [The Flow](https://www.tradingview.com/script/gLSvGcL4-The-Flow-TheSimplifier7/): The Flow draws two speeds of the same move directly onto your candles as light, and puts one word at the edge of the chart so you never confuse a pullback with a reversal.
+
+## Standards & Disclaimers
+
+- Philosophy: Remora execution discipline. Wait for institutional flow to commit first and act only on confirmed bar closes. Zero price forecasts, zero buy or sell alert signals, zero charts cluttered with tables or text labels.
+- Disclosure: Education and charting tools only. Not investment advice. Trading involves risk and you can lose money. Past charts do not predict future prices.
+- Contact: hello@thesimplifier7.com | X: https://x.com/TheSimplifier7 | Substack: https://thesimplifier.substack.com
