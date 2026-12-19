@@ -37,8 +37,15 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#0B1A2F!importan
 html[data-theme="dark"] body main :is(p,li){max-width:none!important}
 html[data-theme="dark"] body main .tool p{max-width:46rem!important}
 html[data-theme="dark"] body main .tools-suite-sub{max-width:48rem!important}
-.tools-set{margin:0 0 22px;padding:14px 18px;border-radius:12px;background:#11233C;border:1px solid rgba(141,176,245,.16);color:#9AA4B5;font:400 .98rem/1.55 "Barlow","Barlow Fallback",system-ui,sans-serif}
-.tools-set a{color:#F3EDE2;font-weight:500;text-decoration:underline;text-decoration-color:rgba(141,176,245,.45);text-underline-offset:3px}
+.tools-set{margin:0 0 22px;padding:18px 20px;border-radius:14px;background:linear-gradient(180deg,rgba(242,196,90,.06),rgba(17,35,60,.96)),#11233C;border:1px solid rgba(242,196,90,.28);display:grid;gap:12px;color:#9AA4B5;font:400 .98rem/1.55 "Barlow","Barlow Fallback",system-ui,sans-serif}
+.tools-set-k{margin:0;font:500 .75rem/1.3 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#F2C45A}
+.tools-set-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tools-set-col{padding:12px 14px;border-radius:10px;background:#0B1A2F;border:1px solid rgba(141,176,245,.16);display:grid;gap:4px;align-content:start}
+.tools-set-col b{font:600 .92rem/1.35 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#F3EDE2}
+.tools-set-col span{font:400 .9rem/1.5 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#9AA4B5}
+.tools-set-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.tools-set a:not(.hs-btn){color:#F3EDE2;font-weight:500;text-decoration:underline;text-decoration-color:rgba(141,176,245,.45);text-underline-offset:3px}
+.tool-featured{border-color:rgba(242,196,90,.34);box-shadow:inset 0 2px 0 #F2C45A}
 /* 15 Nov 2026, HALLMARK: at 360 px the buttons' long names pushed the cards past the screen. */
 .tool{min-width:0}
 .tool .go{white-space:normal;max-width:100%;text-align:left;height:auto;padding-block:10px;min-height:44px}
@@ -82,12 +89,13 @@ html body .tools-suite h2{margin:0;font:600 clamp(1.38rem,2.4vw,1.85rem)/1.18 "B
 @media (max-width:680px){
   .tool{grid-template-columns:1fr}
   .tool .go,.tools-next .go{grid-column:1;grid-row:auto;justify-self:start}
-  .tools-suite-grid{grid-template-columns:1fr}
+  .tools-suite-grid,.tools-set-cmp{grid-template-columns:1fr}
 }
 `;
 
 /* 28 Nov 2026, his copy polish of 11:18: one line each, sharper. */
 const BLURB = {
+  furnace: "Maps asymmetric resting stop pockets, multi-touch liquidity walls, bar-close wick-reclaim flares, and post-sweep fuel wakes from native OHLCV data with zero words on your chart.",
   week: "Maps last week's high, low and close with multi-year base rates on how often weekly edges break.",
   clockface: "Measures by the clock whether the session's high or low is statistically likely to be in.",
   atlas: "Shows historical touch probabilities for key daily levels before the session close.",
@@ -103,10 +111,10 @@ const title = "Free tools for your TradingView chart · The Simplifier";
 const description = "Separate free tools on TradingView. Each adds one view of price. They do not place trades or make decisions for you.";
 const img = { url: H.OG_DESK(), w: 1200, h: 630 };   /* 28 Nov 2026: the site's card; it read the record's tally card at 1920 x 1080 */
 
-const cards = live.map(t => `<article class="tool" id="${esc(t.key)}">
-    <h2><span class="n">${esc(t.name)}</span>${esc(t.title)}</h2>
+const cards = live.map(t => `<article class="tool${t.key === "furnace" ? " tool-featured" : ""}" id="${esc(t.key)}">
+    <h2><span class="n">${esc(t.key === "furnace" ? "New Open-Source Pine v6 · " + t.name : t.name)}</span>${esc(t.title)}</h2>
     <p>${esc(BLURB[t.key] || t.text || "")}</p>
-    <a class="btn quiet go" href="${H.aff(esc(t.url))}" data-tv="tools-${esc(t.key)}">Read about ${esc(t.name)} on TradingView</a>
+    <a class="btn quiet go" href="${H.aff(esc(t.url))}" data-tv="tools-${esc(t.key)}">Open ${esc(t.name)} on TradingView</a>
   </article>`).join("\n  ");
 
 /* 2 Dec 2026, his plan for /caliper: the Caliper is the top card on the free tools page. It runs on this site, not on
@@ -145,17 +153,32 @@ const DESK_SUITE = `<section class="tools-suite" aria-labelledby="tools-suite-h"
     </div>
     <div class="tools-suite-acts">
       <a class="hs-btn hs-gold" href="${H.SET_CHECKOUT}" data-tv="tools-trial">${H.BUY}</a>
+      <a class="hs-btn hs-ghost" href="playbook.html" data-tv="tools-playbook">Read 1-Page Mechanical Playbook</a>
       <a class="hs-btn hs-ghost" href="method.html" data-tv="tools-method">See the Desk Suite</a>
     </div>
-    <p class="tools-suite-fine">7 days free, then €99 a month, VAT included. Free chart notes continue at <a href="${P.X}" rel="noopener" data-x="tools-foot-lessons">Lessons on X</a>.</p>
+    <p class="tools-suite-fine">Built and tested on gold. Runs on any TradingView chart. Standalone. No mentorship required. 7 days free, then €99 a month, VAT included. Free chart notes continue at <a href="${P.X}" rel="noopener" data-x="tools-foot-lessons">Lessons on X</a>.</p>
   </section>`;
 
-/* 15 Nov 2026, HALLMARK, his brief of 15 November: a route from the free tools to the paid set, and the partner block under the intro. */
+/* 15 Nov 2026, HALLMARK, his brief of 15 November: a route from the free tools to the paid set, and the partner block under the intro.
+   19 Dec 2026, his word: side-by-side comparison bridge from free open-source scripts to the 1-Page Mechanical Playbook and 7-day trial. */
+const BRIDGE = `<section class="tools-set" aria-labelledby="tools-bridge-h">
+    <p class="tools-set-k" id="tools-bridge-h">Free Open-Source Scripts vs. The 4-Tool Desk Suite</p>
+    <div class="tools-set-cmp">
+      <div class="tools-set-col"><b>Free Open-Source Layer (Below)</b><span>Each script isolates one standalone structural or liquidity read (such as resting stop pockets in The Furnace) so you can inspect the Pine v6 code on your own chart.</span></div>
+      <div class="tools-set-col"><b>4-Tool Pure-Light Desk Suite</b><span>The Fan, The Hinge, The Gate, and The Ratchet turn liquidity context into one complete bar-close execution framework inside TradingView Essential (4 tools under the 5-indicator limit).</span></div>
+    </div>
+    <div class="tools-set-acts">
+      <a class="hs-btn hs-gold" href="${H.SET_CHECKOUT}" data-tv="tools-top-trial">${H.BUY}</a>
+      <a class="hs-btn hs-ghost" href="playbook.html" data-tv="tools-top-playbook">Read 1-Page Mechanical Playbook</a>
+      <a href="start.html" data-tv="tools-top-start">Compare on trial activation page</a>
+    </div>
+  </section>`;
+
 const html = P.head({ title, description, canonical: SITE + "tools.html", image: img.url, imageW: img.w, imageH: img.h, extraCss: CSS }) + `
 ${P.band("tools-page", "tools")}
 ${P.hero({ eyebrow: "<span>Free and open source</span>", title: "Free tools for your TradingView chart", lede: `${["No","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve"][live.length]} free, open-source TradingView scripts engineered in Pine Script. Put them on your own TradingView chart, verify the math yourself, and decide. Confirmed on bar close. Zero buy arrows.`, under: `<a class="hs-btn hs-ghost" href="${TV}" data-tv="tools-page">Join me on TradingView</a><span>Free. Not investment advice.</span>` })}
 <main><div class="wrap">
-  <p class="tools-set">These tools are free and open source. The 4-tool Pure-Light Desk Suite (The Fan, The Gate, The Ratchet, and The Hinge) runs on the same chart with zero tables and zero text labels. <a href="method.html" data-tv="tools-set">See the Desk Suite</a></p>
+  ${BRIDGE}
   ${H.partner("tools", "h2")}
   <section class="tools" aria-label="The tools">
   ${CALIPER}

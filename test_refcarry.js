@@ -128,6 +128,35 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
 
 /* 15 Dec 2026: omnichannel campaign tags and start.html funnel routing across every page. */
 {
+  const { resolveTag, REF_KEY, REF_TTL_MS } = require("./refcarry.js");
+  const makeStore = () => {
+    const m = {};
+    return {
+      getItem: k => (Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null),
+      setItem: (k, v) => { m[k] = String(v); },
+      removeItem: k => { delete m[k]; }
+    };
+  };
+  const ls = makeStore(), ss = makeStore(), t0 = 1797600000000;
+  check(resolveTag("?ref=tv-sig", t0, ls, ss) === "tv-sig", "sticky first-touch stores incoming external ?ref=tv-sig");
+  check(ss.getItem(REF_KEY) === "tv-sig" && Boolean(ls.getItem(REF_KEY)), "sticky first-touch writes both sessionStorage and localStorage");
+  check(resolveTag("", t0 + 3600000, ls, ss) === "tv-sig", "internal navigation to untagged /playbook.html or /method.html preserves tv-sig");
+  check(resolveTag("?ref=site", t0 + 5400000, ls, ss) === "tv-sig" && resolveTag("?ref=start", t0 + 5400000, ls, ss) === "tv-sig", "internal site or start query never overwrites stored external tv-sig");
+  check(resolveTag("?ref=newsletter", t0 + 6000000, ls, ss) === "tv-sig", "unlisted ?ref= falls back to site and restores stored external tv-sig");
+  check(pick(resolveTag("", t0 + 7200000, ls, ss), "start") === "tv-sig", "arrival on /start.html without query keeps sticky tv-sig instead of start/site");
+  const ssNewTab = makeStore();
+  check(resolveTag("", t0 + 5 * 86400000, ls, ssNewTab) === "tv-sig" && ssNewTab.getItem(REF_KEY) === "tv-sig", "new tab within 30 days recovers sticky tag from localStorage");
+  check(resolveTag("?ref=substack", t0 + 6 * 86400000, ls, ssNewTab) === "substack" && ssNewTab.getItem(REF_KEY) === "substack", "a new valid external ?ref= in window.location.search updates stored attribution");
+  check(resolveTag("", t0 + 7 * 86400000, ls, ssNewTab) === "substack", "subsequent untagged visit restores the updated external tag");
+  check(resolveTag("?ref=yt-video", t0 + 7 * 86400000 + REF_TTL_MS + 1000, ls, ssNewTab) === "yt-video", "after 30-day TTL expiry a fresh external campaign tag takes over cleanly");
+  const lsExp = makeStore(), ssExp = makeStore();
+  resolveTag("?ref=x-post", t0, lsExp, ssExp);
+  check(resolveTag("", t0 + REF_TTL_MS + 1000, lsExp, ssExp) === "site" && !lsExp.getItem(REF_KEY) && !ssExp.getItem(REF_KEY), "expired 30-day sticky tag clears cleanly back to site");
+  const ls2 = makeStore(), ss2 = makeStore();
+  check(resolveTag("?ref=start", t0, ls2, ss2) === "start" && !ls2.getItem(REF_KEY), "internal start/site/caliper tags never pollute sticky first-touch storage");
+  check(resolveTag("?ref=test-grok", t0, ls2, ss2) === "test-grok" && !ls2.getItem(REF_KEY), "test-grok stays ephemeral and never writes sticky storage");
+}
+{
   const existingTags = ["test-grok", "x-bio", "x-pin", "x-post", "x-reply", "x-0800", "tv-sig", "tv-status", "tv-profile", "caliper", "start", "site"];
   const omniTags = ["yt-bio", "yt-video", "yt-short", "ig-bio", "ig-reel", "substack", "sunday-read", "tv-furnace"];
   check(Object.keys(CAMPAIGNS).length === existingTags.length + omniTags.length, "CAMPAIGNS holds all 12 existing tags and all 8 omnichannel tags");
@@ -164,10 +193,15 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
     "untagged trial click without data-ref routes cleanly to start.html"
   );
   const rcSrc = require("fs").readFileSync(require("path").join(__dirname, "refcarry.js"), "utf8");
+  const stSrc = require("fs").readFileSync(require("path").join(__dirname, "start.html"), "utf8");
   check(
     rcSrc.includes('!a.hasAttribute("data-tb-modal")') &&
     rcSrc.includes('rewrite("start.html", window.location.href, eff) || "start.html"'),
     "refcarry.js routes all non-modal Desk Suite trial CTAs to start.html with campaign preservation"
+  );
+  check(
+    !rcSrc.includes("Continue and type it") && !stSrc.includes("Continue and type it"),
+    "start.html and refcarry.js hard-gate TradingView username entry before opening Stripe Checkout"
   );
 }
 
