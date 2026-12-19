@@ -120,11 +120,12 @@ const BUY = "Start 7-day free trial";
 /* 27 Nov 2026, his brief of 02:17: the menu is the three ways in. It read: The set, The lab, Pricing, Lessons.
    27 Nov 2026, 10:18, his word: free tools join the menu, mentorship goes to its own page, and on a phone the menu
    opens from the band (it was hidden under 760 px, so a phone reached the lab and mentorship only from the foot). */
+const SUBSTACK_URL = "https://thesimplifier.substack.com";
 const NAV = [
   ["set", "./#set", "Desk Suite"],
+  ["playbook", "playbook.html", "Playbook"],
   ["tools", "tools.html", "Free tools"],
-  ["mentorship", "mentorship.html", "Mentorship"],
-  ["lessons", LESSONS, "Lessons"]
+  ["mentorship", "mentorship.html", "Mentorship"]
 ];
 /* The phone's menu: the same links, opened from the band. No script needed to open it; house.js closes it after a tap. */
 const menu = current => `<details class="hs-menu">
@@ -194,13 +195,34 @@ const BILLING = "https://billing.stripe.com/p/login/4gMbJ3gw91552dx4cm5kk00";
 const RISK = "Education and charting tools only. Not investment advice. Trading involves risk and you can lose money. Past charts do not predict future prices.";
 /* 2 Dec 2026, his plan for /caliper and /bin: both join the foot after the lab; the top menu stays at five.
    21 Nov 2026, his word of 19:57: "i don't use the record anymore". The foot's first link is the lab. It read: <a href="record.html">The record</a>. record.html stays where it is, whole. */
-const fanFoot = () => `<footer class="hs-foot"><div class="hs-wrap hs-foot-in">
+const fanFoot = () => `<footer class="hs-foot">
+  <div class="hs-wrap hs-foot-cta" role="region" aria-label="Next steps">
+    <div class="hs-fc-card hs-fc-main">
+      <p class="hs-fc-k">Lane 01 · Self-Serve Charting</p>
+      <p class="hs-fc-h">The 4-Tool Pure-Light Desk Suite</p>
+      <p class="hs-fc-p">The Fan, The Gate, The Ratchet, and The Hinge on your own TradingView chart. Fits TradingView Essential, activates automatically in 60 seconds, €0 for 7 days then €99/mo Founding 50 rate.</p>
+      <div class="hs-fc-acts">
+        <a class="hs-btn hs-gold" href="start.html" data-tv="foot-cta-start">${BUY}</a>
+        <a class="hs-btn hs-ghost" href="playbook.html" data-tv="foot-cta-playbook">Read the 1-Page Playbook</a>
+      </div>
+    </div>
+    <div class="hs-fc-card">
+      <p class="hs-fc-k">Lane 02 · Private Desk Instruction &amp; Research</p>
+      <p class="hs-fc-h">1:1 Desk Mentorship · €6,000 + VAT</p>
+      <p class="hs-fc-p">Twenty-four private 60-minute sessions over 12 weeks (strictly capped at 4 seats per year by application). Not ready for a trial yet? Read the free weekly Sunday Substack Article.</p>
+      <div class="hs-fc-acts">
+        <a class="hs-btn hs-ghost" href="mentorship.html" data-tv="foot-cta-mentorship">1:1 Desk Mentorship</a>
+        <a class="hs-fc-sub" href="${SUBSTACK_URL}" target="_blank" rel="noopener" data-tv="foot-cta-substack">Free Sunday Substack Article</a>
+      </div>
+    </div>
+  </div>
+  <div class="hs-wrap hs-foot-in">
   <div class="hs-foot-id">
     <a class="hs-brand" href="./" aria-label="The Simplifier, home">THE SIMPLIFIER</a>
     <p>${RISK}</p>
     <p>${PARTNER_LINE}</p>
   </div>
-  <nav aria-label="The site"><p class="hs-foot-h">The site</p><a href="method.html">Desk Suite</a><a href="caliper.html">The Caliper</a><a href="tools.html">Free tools</a><a href="${LESSONS}" rel="noopener">Lessons on X</a><a href="mentorship.html">Want it taught one to one? Ask about mentorship.</a></nav>
+  <nav aria-label="The site"><p class="hs-foot-h">The site</p><a href="method.html">Desk Suite</a><a href="playbook.html">1-Page Playbook</a><a href="caliper.html">The Caliper</a><a href="tools.html">Free tools</a><a href="${SUBSTACK_URL}" rel="noopener">Sunday Substack Article</a><a href="${LESSONS}" rel="noopener">Lessons on X</a><a href="mentorship.html">1:1 Desk Mentorship</a></nav>
   <nav aria-label="The small print"><p class="hs-foot-h">The small print</p><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a><a href="aviso-legal.html">Aviso legal</a><a href="mailto:hello@thesimplifier7.com">hello@thesimplifier7.com</a><a href="${BILLING}">Manage subscription</a></nav>
 </div></footer>`;
 
@@ -388,9 +410,9 @@ function plans(R) {
       <p class="s4-price"><b>€99</b> a month for the whole Desk Suite, VAT included</p>${FOUNDING.open ? `
       <p class="s4-found">${foundingHtml()}</p>` : ""}
       <ol class="s4-steps">
-        <li>Start the 7-day trial. Nothing is charged for 7 days.</li>
-        <li>Give your TradingView username at checkout, never your password.</li>
-        <li>The Desk Suite is added to it within the hour, or by 09:00 Madrid if you join overnight.</li>
+        <li>Start the 7-day trial with your TradingView username, never your password. Nothing is charged for 7 days.</li>
+        <li>All four invite-only scripts unlock under TradingView Invite-Only Scripts automatically within 60 seconds.</li>
+        <li>Read the 1-Page Mechanical Playbook on arrival, or cancel in two clicks before day 8 and pay nothing.</li>
       </ol>
       <a class="hs-btn hs-gold plan-btn s4-btn" href="${SET_CHECKOUT}" data-tv="plans-site-trial" data-plan="set">${BUY}</a>
       <p class="s4-fine">${SET_TERMS}</p>

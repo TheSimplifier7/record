@@ -20,7 +20,7 @@ const path = require("path");
 const H = require("./house_parts.js");
 const R = require("./record.json");
 
-const KEY = { "levels.html": "today", "record.html": "record", "method.html": "fan", "tools.html": "tools", "mentorship.html": "mentorship", "lab.html": "lab" };
+const KEY = { "levels.html": "today", "record.html": "record", "method.html": "fan", "playbook.html": "playbook", "tools.html": "tools", "mentorship.html": "mentorship", "lab.html": "lab" };
 const currentOf = block => { const m = block.match(/<a href="([^"]+)" aria-current="page">/); return m ? KEY[m[1]] || "" : ""; };
 const NAV = H.band("", "x").match(/<nav class="hs-nav"[\s\S]*?<\/nav>/)[0];
 const navFor = cur => NAV.replace(/<a href="([^"]+)">/g, (m, href) => KEY[href] === cur ? `<a href="${href}" aria-current="page">` : m);
