@@ -50,7 +50,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="site-63cbb391a9.css" data-css="house.css assay-site.css floor.css sharp.css brand.css">
+<link rel="stylesheet" href="site-c81118c454.css" data-css="house.css assay-site.css floor.css sharp.css brand.css">
 <style id="st-css">
 html.ds-arch,html.ds-arch body.st-body{background:#FAF8F4!important;color:#2D3E56!important;margin:0;font:400 16px/1.55 "Barlow","Barlow Fallback",system-ui,-apple-system,sans-serif}
 html body [hidden]{display:none!important}
@@ -70,7 +70,7 @@ html body main.st :is(p,li,dd){max-width:none!important}
 .st-left-col{display:grid;gap:14px;min-width:0}
 
 .st-head-card{padding:clamp(20px,2.5vw,28px);border-top:3px solid #0B1A2E!important;display:grid;gap:10px}
-html.ds-arch body .st-head-card h1{margin:0;font:700 clamp(2rem,4vw,3.15rem)/.95 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;letter-spacing:.01em!important;text-transform:uppercase!important;color:#0B1A2E!important;text-wrap:balance}
+html.ds-arch body .st-head-card h1{margin:0;font:700 clamp(2rem,4vw,3.15rem)/.95 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;letter-spacing:-.025em!important;text-transform:uppercase!important;color:#0B1A2E!important;text-wrap:balance}
 .st-sub{margin:0;font:400 15.8px/1.55 "Barlow",system-ui,sans-serif;color:#2D3E56}
 
 /* Visual Horizontal Day-1 -> Day-7 -> Day-8 Local-Clock Trial Timeline */
@@ -80,7 +80,7 @@ html.ds-arch body .st-head-card h1{margin:0;font:700 clamp(2rem,4vw,3.15rem)/.95
 .st-tl-badge{margin:0;font:500 11.5px/1.3 "IBM Plex Mono",monospace;color:#5B6B82}
 .st-tl-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .st-tl-step{position:relative;padding:12px 14px;border-radius:12px;background:#FAF8F4;border:1px solid #E2DDD3;display:grid;gap:4px;align-content:start}
-.st-tl-step-now{background:#0B1A2E;border-color:#0B1A2E;border-top:3px solid #E8B84F}
+.st-tl-step-now{background:#0B1A2E;border-color:rgba(141,176,245,.22);border-top:3px solid #E8B84F;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 10px 24px -10px rgba(7,16,30,.32)}
 .st-tl-day{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font:600 11.5px/1.25 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:#7D5606}
 .st-tl-step-now .st-tl-day{color:#E8B84F}
 .st-tl-date{font:600 12px/1.2 "IBM Plex Mono",monospace;color:#0B1A2E}
@@ -123,8 +123,8 @@ html.ds-arch body .st-head-card h1{margin:0;font:700 clamp(2rem,4vw,3.15rem)/.95
 .st-soft-msg{margin:0;font:400 13px/1.45 "Barlow",system-ui,sans-serif;color:#F3EDE2}
 .st-tick{display:flex;align-items:flex-start;gap:10px;font:400 13.5px/1.4 "Barlow",system-ui,sans-serif;color:#F3EDE2;cursor:pointer}
 .st-tick input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:#E8B84F}
-html body button.st-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:4px;padding:0 20px;border:0;border-radius:10px;background:#E8B84F!important;color:#0B1A2E!important;font:700 16px/1 "Barlow",system-ui,sans-serif!important;letter-spacing:.01em;cursor:pointer;box-shadow:0 6px 18px -6px rgba(232,184,79,.45);transition:background-color .15s ease}
-html body button.st-cta:hover{background:#F4CA68!important}
+html body button.st-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:4px;padding:0 20px;border:0;border-radius:10px;background:#E8B84F!important;color:#0B1A2E!important;font:700 16px/1 "Barlow",system-ui,sans-serif!important;letter-spacing:.01em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px -6px rgba(232,184,79,.45);transition:background-color .22s cubic-bezier(.22,1,.36,1),box-shadow .22s cubic-bezier(.22,1,.36,1),transform .22s cubic-bezier(.22,1,.36,1)}
+html body button.st-cta:hover{background:#F4CA68!important;transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -6px rgba(232,184,79,.55)}
 .st-js .st-nojs{display:none!important}
 html:not(.st-js) .st-form{display:none!important}
 .st-nojs{margin:14px 0 0}
@@ -246,7 +246,7 @@ html.ds-arch body .st-inst h3{margin:0;font:600 16px/1.28 "Barlow",system-ui,san
 
           <div class="st-themes ds-card" data-st-tabs>
             <div class="st-th-top">
-              <p class="st-th-lbl" id="st-th-h">30m+ Pure-Light Optics · Zero Chart-Color Tweaking Required</p>
+              <p class="st-th-lbl" id="st-th-h">Pure-Light Chart Optics · Zero Chart-Color Tweaking Required</p>
               <div class="st-tablist" role="tablist" aria-labelledby="st-th-h">
                 <button type="button" class="st-tab" role="tab" id="st-tab-navy" aria-controls="st-pan-navy" aria-selected="true" tabindex="0">Desk Navy (#0B1A2E)</button>
                 <button type="button" class="st-tab" role="tab" id="st-tab-tv" aria-controls="st-pan-tv" aria-selected="false" tabindex="-1">Default TradingView Dark</button>
@@ -316,13 +316,7 @@ html.ds-arch body .st-inst h3{margin:0;font:600 16px/1.28 "Barlow",system-ui,san
             </div>
           </div>
 
-          <ul class="st-guarantees" aria-label="Trial guarantees">
-            <li>EUR 0 due today · Automated 60-second TradingView activation on all 4 tools.</li>
-            <li>EUR 99/mo Founding 50 rate locked permanently while continuously subscribed.</li>
-            <li>Standalone self-serve charting. Looking for 1:1 coaching? <a href="mentorship.html" style="color:#E8B84F">1:1 Mentorship</a>.</li>
-          </ul>
-
-          <p class="st-fine">Automated invite-only activation runs every 45 seconds. VAT included. Read the <a href="terms.html">Terms of sale</a> or <a href="playbook.html">1-Page Mechanical Playbook</a>.</p>
+          <p class="st-fine">Automated invite-only activation runs every 45 seconds. Standalone self-serve charting, VAT included. Read the <a href="terms.html">Terms of sale</a>, <a href="playbook.html">1-Page Mechanical Playbook</a>, or explore <a href="mentorship.html">1:1 Desk Mentorship</a>.</p>
         </aside>
       </div>
     </div>
@@ -557,7 +551,7 @@ html.ds-arch body .st-inst h3{margin:0;font:600 16px/1.28 "Barlow",system-ui,san
   });
 })();
 </script>
-<script src="house.js?v=8681cbf5a7" defer></script>
+<script src="house.js?v=0629597a8a" defer></script>
 <script src="svgfloor.js?v=ddba5e2fe2" defer></script>
 <script src="refcarry.js?v=4dac8557a7" defer></script>
 </body>

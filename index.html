@@ -56,7 +56,7 @@
 @font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(newsreader-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(newsreader-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(newsreader-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<link rel="stylesheet" href="brand.css?v=9e745a6771">
+<link rel="stylesheet" href="brand.css?v=970dfba3d3">
 <style>
 /* ================================================================ Homepage Architectural Bento Grid (19 Dec 2026) */
 .hm{padding:20px 0 32px}
@@ -65,7 +65,7 @@
 .bento-sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin:0 0 14px}
 html.ds-arch body .bento-k{margin:0 0 4px;font:600 11.5px/1.3 var(--c-fig)!important;letter-spacing:.07em!important;text-transform:uppercase!important;color:var(--ds-gold-ink)!important}
 html.ds-arch body .ds-navy .bento-k{color:#E8B84F!important}
-html.ds-arch body .bento-h2{margin:0;font:700 clamp(1.65rem,2.7vw,2.25rem)/1.04 var(--ds-cond)!important;letter-spacing:.01em!important;text-transform:uppercase!important;color:var(--ds-ink)!important}
+html.ds-arch body .bento-h2{margin:0;font:700 clamp(1.65rem,2.7vw,2.25rem)/1.04 var(--ds-cond)!important;letter-spacing:-.025em!important;text-transform:uppercase!important;color:var(--ds-ink)!important;text-wrap:balance}
 .bento-sub{margin:0;font:400 15.5px/1.5 var(--c-ui);color:var(--ds-mut);max-width:38rem!important}
 
 /* BAND 1 + BAND 2: Above-the-Fold 2-Column Bento Hero + 4-Cell Empirical Proof Strip */
@@ -90,9 +90,10 @@ html.ds-arch body .hm-hero h1.hm-h1{
   margin:14px 0 0!important;
   max-width:11em!important;
   font:700 clamp(2.45rem,4.6vw,3.95rem)/.93 var(--ds-cond)!important;
-  letter-spacing:.008em!important;
+  letter-spacing:-.025em!important;
   text-transform:uppercase!important;
   color:#0B1A2E!important;
+  text-wrap:balance;
 }
 .hm-h1 .hm-gold{
   display:block;
@@ -182,7 +183,7 @@ html.ds-arch body .hm-hero h1.hm-h1{
   flex-direction:column;
   justify-content:center;
   gap:2px;
-  transition:border-color .15s ease,background-color .15s ease,color .15s ease;
+  transition:border-color .22s var(--ds-ease),background-color .22s var(--ds-ease),color .22s var(--ds-ease);
 }
 .hm-term-tab span{
   font:500 10.5px/1 var(--c-fig);
@@ -324,18 +325,7 @@ html.ds-arch body .hm-hero h1.hm-h1{
   color:var(--ds-mut);
 }
 .hm-tier-main .hm-tier-tag{
-  color:#0B1A2E;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-}
-.hm-tier-badge{
-  display:inline-block;
-  padding:2px 8px;
-  border-radius:999px;
-  background:#E8B84F;
-  color:#0B1A2E;
-  font:700 10.5px/1.3 var(--c-fig);
+  color:var(--ds-gold-ink);
 }
 .hm-tier-exec .hm-tier-tag{color:#E8B84F}
 html.ds-arch body .hm-tier h3{
@@ -810,7 +800,7 @@ html.ds-arch body .hm-final-card h2{
 
     <div class="hm-term ds-navy" data-hero-tabs aria-label="Interactive 4-Tool Pure-Light Desk Suite showcase">
       <div class="hm-term-bar">
-        <span class="hm-term-status"><span class="hm-term-dot" aria-hidden="true"></span>GOLD · 30M · PURE-LIGHT STACK · BAR-CLOSE LOCKED</span>
+        <span class="hm-term-status"><span class="hm-term-dot" aria-hidden="true"></span>GOLD · PURE-LIGHT CHART OPTICS · BAR-CLOSE LOCKED</span>
         <a class="hm-term-link" href="playbook.html" data-tv="home-term-playbook">1-Page Mechanical Playbook</a>
       </div>
       <div class="hm-term-tabs" role="tablist" aria-label="Select Desk Suite instrument">
@@ -1069,7 +1059,7 @@ html.ds-arch body .hm-final-card h2{
 
       <article class="hm-tier hm-tier-main">
         <h3>The Desk Suite</h3>
-        <p class="hm-tier-tag"><span class="hm-tier-badge">FOUNDING 50</span> Lane 01 · Standalone Charting</p>
+        <p class="hm-tier-tag">Lane 01 · Founding 50 · Standalone Charting</p>
         <p class="hm-tp"><b>€99</b> a month, VAT included · <b>€0</b> for 7 days</p>
         <p class="hm-found"><b>Founding 50 rate:</b> €99 a month, locked while your subscription stays active. Once 50 founding seats fill, or on 1 February 2027 if sooner, new members pay €149 a month.</p>
         <ul class="hm-list">
@@ -1421,7 +1411,7 @@ html.ds-arch body .hm-final-card h2{
 <nav class="hs-bot" aria-label="The site, on a phone">
   <p class="hs-buy-t">€99 a month, 7 days free</p><a class="hs-btn hs-gold hs-buy-b" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="bar-home">Start 7-day free trial</a>
 </nav>
-<script src="house.js?v=8681cbf5a7" defer></script>
+<script src="house.js?v=0629597a8a" defer></script>
 <script src="svgfloor.js?v=ddba5e2fe2" defer></script>
 <script src="refcarry.js?v=4dac8557a7" defer></script>
 </body>

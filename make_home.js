@@ -198,7 +198,7 @@ const CSS = `
 .bento-sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin:0 0 14px}
 html.ds-arch body .bento-k{margin:0 0 4px;font:600 11.5px/1.3 var(--c-fig)!important;letter-spacing:.07em!important;text-transform:uppercase!important;color:var(--ds-gold-ink)!important}
 html.ds-arch body .ds-navy .bento-k{color:#E8B84F!important}
-html.ds-arch body .bento-h2{margin:0;font:700 clamp(1.65rem,2.7vw,2.25rem)/1.04 var(--ds-cond)!important;letter-spacing:.01em!important;text-transform:uppercase!important;color:var(--ds-ink)!important}
+html.ds-arch body .bento-h2{margin:0;font:700 clamp(1.65rem,2.7vw,2.25rem)/1.04 var(--ds-cond)!important;letter-spacing:-.025em!important;text-transform:uppercase!important;color:var(--ds-ink)!important;text-wrap:balance}
 .bento-sub{margin:0;font:400 15.5px/1.5 var(--c-ui);color:var(--ds-mut);max-width:38rem!important}
 
 /* BAND 1 + BAND 2: Above-the-Fold 2-Column Bento Hero + 4-Cell Empirical Proof Strip */
@@ -223,9 +223,10 @@ html.ds-arch body .hm-hero h1.hm-h1{
   margin:14px 0 0!important;
   max-width:11em!important;
   font:700 clamp(2.45rem,4.6vw,3.95rem)/.93 var(--ds-cond)!important;
-  letter-spacing:.008em!important;
+  letter-spacing:-.025em!important;
   text-transform:uppercase!important;
   color:#0B1A2E!important;
+  text-wrap:balance;
 }
 .hm-h1 .hm-gold{
   display:block;
@@ -315,7 +316,7 @@ html.ds-arch body .hm-hero h1.hm-h1{
   flex-direction:column;
   justify-content:center;
   gap:2px;
-  transition:border-color .15s ease,background-color .15s ease,color .15s ease;
+  transition:border-color .22s var(--ds-ease),background-color .22s var(--ds-ease),color .22s var(--ds-ease);
 }
 .hm-term-tab span{
   font:500 10.5px/1 var(--c-fig);
@@ -457,18 +458,7 @@ html.ds-arch body .hm-hero h1.hm-h1{
   color:var(--ds-mut);
 }
 .hm-tier-main .hm-tier-tag{
-  color:#0B1A2E;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-}
-.hm-tier-badge{
-  display:inline-block;
-  padding:2px 8px;
-  border-radius:999px;
-  background:#E8B84F;
-  color:#0B1A2E;
-  font:700 10.5px/1.3 var(--c-fig);
+  color:var(--ds-gold-ink);
 }
 .hm-tier-exec .hm-tier-tag{color:#E8B84F}
 html.ds-arch body .hm-tier h3{
@@ -916,7 +906,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
 
     <div class="hm-term ds-navy" data-hero-tabs aria-label="Interactive 4-Tool Pure-Light Desk Suite showcase">
       <div class="hm-term-bar">
-        <span class="hm-term-status"><span class="hm-term-dot" aria-hidden="true"></span>GOLD · 30M · PURE-LIGHT STACK · BAR-CLOSE LOCKED</span>
+        <span class="hm-term-status"><span class="hm-term-dot" aria-hidden="true"></span>GOLD · PURE-LIGHT CHART OPTICS · BAR-CLOSE LOCKED</span>
         <a class="hm-term-link" href="playbook.html" data-tv="home-term-playbook">1-Page Mechanical Playbook</a>
       </div>
       <div class="hm-term-tabs" role="tablist" aria-label="Select Desk Suite instrument">
@@ -990,7 +980,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
 
       <article class="hm-tier hm-tier-main">
         <h3>The Desk Suite</h3>
-        <p class="hm-tier-tag"><span class="hm-tier-badge">FOUNDING 50</span> Lane 01 · Standalone Charting</p>
+        <p class="hm-tier-tag">Lane 01 · Founding 50 · Standalone Charting</p>
         <p class="hm-tp"><b>\u20ac99</b> a month, VAT included · <b>\u20ac0</b> for 7 days</p>${H.FOUNDING.open ? `
         <p class="hm-found">${H.foundingHtml()}</p>` : ""}
         <ul class="hm-list">

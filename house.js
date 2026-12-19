@@ -228,3 +228,39 @@ function goldSession(wd, t) {
     btn.addEventListener("click", function () { open(img, btn); });
   });
 })();
+
+/* 20 Dec 2026: Smart mobile sticky trial bar via IntersectionObserver.
+   Suppresses bottom sticky bar on start.html & mentorship.html (CSS + guard), and on all other pages
+   automatically hides nav.hs-bot whenever an inline Start 7-day free trial button is visible in viewport. */
+(function () {
+  if (typeof document === "undefined" || typeof IntersectionObserver === "undefined") return;
+  function initStickyObserver() {
+    var bot = document.querySelector("nav.hs-bot");
+    if (!bot) return;
+    if (document.body && (document.body.classList.contains("st-body") || document.body.classList.contains("mt-body"))) {
+      bot.classList.add("hs-bot-hidden");
+      return;
+    }
+    var mainEl = document.querySelector("main") || document.body;
+    var candidates = mainEl.querySelectorAll('a[href*="buy.stripe.com"], a[href^="start.html"], button.st-cta');
+    var ctas = [];
+    for (var i = 0; i < candidates.length; i++) {
+      var el = candidates[i];
+      if (bot.contains(el)) continue;
+      if (/start 7-day free trial/i.test(el.textContent || "")) ctas.push(el);
+    }
+    if (!ctas.length) return;
+    var visible = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      for (var j = 0; j < entries.length; j++) {
+        var en = entries[j];
+        if (en.isIntersecting && en.intersectionRatio >= 0.1) visible.add(en.target);
+        else visible.delete(en.target);
+      }
+      bot.classList.toggle("hs-bot-hidden", visible.size > 0);
+    }, { threshold: [0, 0.1, 0.5] });
+    for (var k = 0; k < ctas.length; k++) io.observe(ctas[k]);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initStickyObserver);
+  else initStickyObserver();
+})();

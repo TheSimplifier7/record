@@ -26,10 +26,10 @@ html body .nf h1{margin:0;font:700 clamp(44px,6vw,72px)/.95 "Barlow Condensed","
 @media (max-width:900px){.nf{padding-top:56px}}
 `;
 
-/* 19 Dec 2026, his word: omit <link rel="canonical" href=".../404.html"> so GoatCounter records the actual missing
-   URL pathname rather than collapsing every 404 hit into /404.html, and forward retired /lab/* or /bin/* paths cleanly
-   to /playbook.html preserving incoming ?ref= query strings. */
-const REDIRECT_LEGACY_JS = `<script>(function(){var p=window.location.pathname||"";if(/^\\/(?:lab|bin)(?:\\/|$)/i.test(p)){window.location.replace("/playbook.html"+(window.location.search||""));}})();</script>`;
+/* 20 Dec 2026, his word: omit <link rel="canonical" href=".../404.html"> so GoatCounter records the actual missing
+   URL pathname rather than collapsing every 404 hit into /404.html, and auto-recover known alias slugs while
+   preserving incoming ?ref= query strings and hash fragments. */
+const REDIRECT_LEGACY_JS = `<script>(function(){var p=(window.location.pathname||"").toLowerCase(),q=(window.location.search||"")+(window.location.hash||""),t="";if(/^\\/(?:start|trial|suite)/i.test(p))t="/start.html";else if(/^\\/(?:playbook|manual|lab|bin)/i.test(p))t="/playbook.html";else if(/^\\/(?:tv|furnace|assay)/i.test(p))t="/tv.html";else if(/^\\/(?:mentor|apply)/i.test(p))t="/mentorship.html";else if(/^\\/tool/i.test(p))t="/tools.html";else if(/^\\/welcome/i.test(p))t="/welcome.html";if(t&&p!==t)window.location.replace(t+q);})();</script>`;
 const head = H.leanHead({
   title: "Not here · The Simplifier",
   description: "This address does not exist. The Desk Suite, Mechanical Playbook, free tools and mentorship are one tap away.",
