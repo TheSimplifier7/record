@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" class="ds-arch">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>From TradingView · Free Layers vs. The 4-Tool Desk Suite · The Simplifier</title>
 <meta name="description" content="Bridge from our open-source TradingView scripts (The Assay, The Flow, The Furnace) to the 4-tool Pure-Light Desk Suite, 1-Page Mechanical Playbook, and 1:1 Desk Mentorship.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://thesimplifier7.com/">
-<meta name="theme-color" content="#0B1A2F">
+<meta name="theme-color" content="#0B1A2E">
 <link rel="preload" href="barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style id="fonts">@font-face{font-family:"Barlow Fallback";font-weight:100 500;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Helvetica"),local("Roboto");size-adjust:96%;ascent-override:103%;descent-override:20.6%;line-gap-override:0%}
@@ -36,39 +36,43 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="site-f6bb5e5759.css" data-css="house.css assay-site.css floor.css sharp.css brand.css">
+<link rel="stylesheet" href="site-63cbb391a9.css" data-css="house.css assay-site.css floor.css sharp.css brand.css">
 <style id="tvb-page-css">
-html,html body.tvb-body{margin:0;background:#0B1A2F!important;color:#F3EDE2;font:400 16px/1.58 "Barlow","Barlow Fallback",system-ui,-apple-system,sans-serif}
-.skip{position:absolute;left:-9999px;top:0;z-index:99;background:#F2C45A;color:#0B1A2F;padding:12px 16px;border-radius:0 0 8px 0;font:600 14px/1 "Barlow","Barlow Fallback",system-ui,sans-serif;text-decoration:none}
+html.ds-arch,html.ds-arch body.tvb-body{margin:0;background:#FAF8F4!important;color:#2D3E56!important;font:400 16px/1.56 "Barlow","Barlow Fallback",system-ui,-apple-system,sans-serif}
+.skip{position:absolute;left:-9999px;top:0;z-index:99;background:#E8B84F;color:#0B1A2E;padding:12px 16px;border-radius:0 0 8px 0;font:600 14px/1 "Barlow",system-ui,sans-serif;text-decoration:none}
 .skip:focus{left:0}
-.tvb{overflow-x:clip;padding:clamp(24px,4vw,48px) 0 56px}
+html body main.tvb :is(p,li){max-width:none!important}
+.tvb{overflow-x:clip;padding:clamp(18px,3.2vw,36px) 0 40px}
 .tvb *{box-sizing:border-box}
-.tvb-wrap{max-width:68rem;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
-.tvb-k{margin:0 0 10px;font:500 12px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#F2C45A}
-html body .tvb h1{margin:0;font:600 clamp(1.85rem,4vw,2.95rem)/1.08 "Barlow",system-ui,sans-serif!important;letter-spacing:-.02em!important;color:#F3EDE2!important;max-width:22em;text-wrap:balance}
-.tvb-sub{margin:14px 0 0;font:400 clamp(1rem,1.3vw,1.12rem)/1.58 "Barlow",system-ui,sans-serif;color:#B8C3D4;max-width:48rem}
-.tvb-cmp{margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.tvb-box{padding:22px 24px;border-radius:14px;background:#11233C;border:1px solid rgba(141,176,245,.2);display:flex;flex-direction:column;gap:10px}
-.tvb-box-suite{border-color:rgba(242,196,90,.38);box-shadow:inset 0 2px 0 #F2C45A}
-.tvb-tag{margin:0;font:500 11.5px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:#8DB0F5}
-.tvb-box-suite .tvb-tag{color:#F2C45A}
-html body .tvb-box h2{margin:0;font:600 20px/1.25 "Barlow",system-ui,sans-serif!important;color:#F3EDE2!important}
-.tvb-box p{margin:0;font-size:15px;line-height:1.56;color:#B8C3D4}
-.tvb-list{margin:4px 0 0;padding:0 0 0 18px;display:grid;gap:7px;font-size:14.5px;line-height:1.5;color:#F3EDE2}
-.tvb-list span{color:#94A3B8}
+.tvb-wrap{max-width:72rem;margin:0 auto;padding-inline:clamp(14px,3.5vw,36px)}
+.tvb-head{padding:clamp(22px,3vw,32px);border-top:4px solid #E8B84F!important;display:grid;gap:10px}
+.tvb-k{margin:0;font:600 11.5px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#E8B84F}
+html.ds-arch body .tvb h1{margin:0;font:700 clamp(1.9rem,4vw,3.15rem)/.96 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;letter-spacing:.01em!important;text-transform:uppercase!important;color:#F3EDE2!important;max-width:22em;text-wrap:balance}
+.tvb-sub{margin:0;font:400 clamp(.98rem,1.25vw,1.08rem)/1.56 "Barlow",system-ui,sans-serif;color:#C4CFDF;max-width:52rem!important}
+.tvb-cmp{margin:16px 0 0;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:16px;align-items:stretch}
+.tvb-box{padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.tvb-box-free{border-top:3px solid #0B1A2E!important}
+.tvb-box-suite{border:2px solid #0B1A2E!important;border-top:5px solid #E8B84F!important;background:#FFFFFF!important;box-shadow:0 4px 10px rgba(11,26,46,.06),0 20px 44px -18px rgba(11,26,46,.16)!important}
+.tvb-tag{margin:0;font:600 11px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#5B6B82}
+.tvb-box-suite .tvb-tag{color:#7D5606}
+html.ds-arch body .tvb-box h2{margin:0;font:700 24px/1.08 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;text-transform:uppercase!important;letter-spacing:.01em!important;color:#0B1A2E!important}
+.tvb-box p{margin:0;font-size:15px;line-height:1.54;color:#2D3E56}
+.tvb-list{margin:4px 0 0;padding:0 0 0 18px;display:grid;gap:7px;font-size:14.5px;line-height:1.48;color:#0B1A2E}
+.tvb-list span{color:#2D3E56}
 .tvb-acts{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.tvb-lanes{margin:18px 0 0;padding:20px 24px;border-radius:14px;background:#11233C;border:1px solid rgba(243,237,226,.14);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
-.tvb-lanes p{margin:0;font-size:15px;line-height:1.55;color:#B8C3D4;max-width:42rem}
-.tvb-lanes b{color:#F3EDE2;font-weight:600}
+.tvb-lanes{margin:16px 0 0;padding:20px 24px;border-top:3px solid #E8B84F!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.tvb-lanes p{margin:0;font-size:15px;line-height:1.55;color:#C4CFDF;max-width:44rem!important}
+.tvb-lanes b{color:#E8B84F;font-weight:600}
 .tvb-lanes-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-.tvb-link{color:#F3EDE2!important;font-size:14.5px;font-weight:500;text-decoration:underline;text-decoration-color:rgba(243,237,226,.35);text-underline-offset:4px}
+.tvb-link{color:#0B1A2E!important;font-size:14px;font-weight:600;text-decoration:underline;text-decoration-color:#C8C0B0;text-underline-offset:4px}
+.tvb-lanes .tvb-link{color:#F3EDE2!important;text-decoration-color:rgba(243,237,226,.35)}
 @media (max-width:860px){.tvb-cmp{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script data-goatcounter="https://thesimplifier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>(function(){var q=location.search,to="./"+(/[?&]ref=/.test(q)?q:(q?q+"&":"?")+"ref=tv-profile")+location.hash;if(/[?&]redirect=1(?:&|$)/.test(q)){location.replace(to);return;}try{if(!/[?&]ref=/.test(q)){var now=Date.now();sessionStorage.setItem("tsv_ref","tv-profile");localStorage.setItem("tsv_ref",JSON.stringify({tag:"tv-profile",ts:now,exp:now+2592000000}));}}catch(e){}})();</script>
 <noscript><meta http-equiv="refresh" content="15; url=./?ref=tv-profile"></noscript>
 </head>
-<body class="tvb-body hs-has-bot">
+<body class="tvb-body hs-has-bot ds-arch">
 <a class="skip" href="#main">Skip to the page</a>
 
 <header class="hs-band">
@@ -98,18 +102,20 @@ html body .tvb-box h2{margin:0;font:600 20px/1.25 "Barlow",system-ui,sans-serif!
 
 <main id="main" class="tvb" tabindex="-1">
   <div class="tvb-wrap">
-    <p class="tvb-k">From TradingView (@TheSimplifier7) · London Metals Derivatives Desk (2003 to 2013)</p>
-    <h1>How our free open-source scripts connect to the 4-Tool Pure-Light Desk Suite.</h1>
-    <p class="tvb-sub">Over 18,800 traders have tested our open-source Pine Script v6 tools on TradingView. Below is how the free single-layer scripts stack against the complete 4-tool bar-close execution suite, the ungated 1-Page Mechanical Playbook, and private 1:1 desk mentorship.</p>
+    <section class="tvb-head ds-navy" aria-labelledby="tvb-h1">
+      <p class="tvb-k">From TradingView (@TheSimplifier7) · London Metals Derivatives Desk (2003 to 2013)</p>
+      <h1 id="tvb-h1">How Our Free Open-Source Scripts Connect to the 4-Tool Pure-Light Desk Suite.</h1>
+      <p class="tvb-sub">Ten open-source Pine Script v6 tools live on TradingView alongside our complete 4-tool bar-close execution suite, the ungated 1-Page Mechanical Playbook, and private 1:1 desk mentorship.</p>
+    </section>
 
     <div class="tvb-cmp">
-      <section class="tvb-box" aria-labelledby="tvb-free-h">
-        <p class="tvb-tag">Free Open-Source Layer (10 Scripts)</p>
+      <section class="tvb-box tvb-box-free ds-card" aria-labelledby="tvb-free-h">
+        <p class="tvb-tag">Lane 00 · Free Open-Source Layer (10 Scripts · €0)</p>
         <h2 id="tvb-free-h">Single-Layer Context &amp; Liquidity</h2>
         <p>Each public script isolates one verifiable piece of market physics on native OHLCV data so you can inspect every line of code on your own chart:</p>
         <ul class="tvb-list">
           <li><b>The Furnace:</b> <span>Asymmetric resting stop pockets, multi-touch walls, and bar-close reclaim flares.</span></li>
-          <li><b>The Assay:</b> <span>Self-grading structural tests separating real holds from noise.</span></li>
+          <li><b>The Assay:</b> <span>Self-grading structural tests separating real holds from noise (586 boosts, 2 Dec 2026).</span></li>
           <li><b>The Flow &amp; Caliper:</b> <span>Two-speed candle flow plus exact spot, CFD, and CME futures sizing.</span></li>
         </ul>
         <div class="tvb-acts">
@@ -118,14 +124,14 @@ html body .tvb-box h2{margin:0;font:600 20px/1.25 "Barlow",system-ui,sans-serif!
         </div>
       </section>
 
-      <section class="tvb-box tvb-box-suite" aria-labelledby="tvb-suite-h">
-        <p class="tvb-tag">Lane 01 · The 4-Tool Pure-Light Desk Suite</p>
+      <section class="tvb-box tvb-box-suite ds-card" aria-labelledby="tvb-suite-h">
+        <p class="tvb-tag">Lane 01 · The 4-Tool Pure-Light Desk Suite (Founding 50)</p>
         <h2 id="tvb-suite-h">Complete Bar-Close Execution Stack</h2>
         <p>Four orthogonal invite-only instruments with zero tables and zero words on your chart, fitting inside TradingView Essential (4 of 5 indicator slots):</p>
         <ul class="tvb-list">
           <li><b>The Fan &amp; The Hinge:</b> <span>2-hour gold gravity spine, wick-snapped swing chamber, and sole-suite MSS plane.</span></li>
           <li><b>The Gate &amp; The Ratchet:</b> <span>5-clock permission beam (30m to Daily) plus 4.5-hour stepped trailing exit.</span></li>
-          <li><b>Automated 60s Unlock:</b> <span>€0 today for 7 days. Founding 50 rate locked at €99/mo (steps to €149/mo after Seat 50 or 1 Feb 2027).</span></li>
+          <li><b>Automated 60s Unlock:</b> <span>€0 today for 7 days. Founding 50 rate locked at €99/mo VAT included (steps to €149/mo after Seat 50 or 1 Feb 2027).</span></li>
         </ul>
         <div class="tvb-acts">
           <a class="hs-btn hs-gold" href="start.html?ref=tv-profile" data-tv="tvb-start">Start 7-day free trial</a>
@@ -134,12 +140,12 @@ html body .tvb-box h2{margin:0;font:600 20px/1.25 "Barlow",system-ui,sans-serif!
       </section>
     </div>
 
-    <section class="tvb-lanes" aria-labelledby="tvb-m-h">
+    <section class="tvb-lanes ds-navy" aria-labelledby="tvb-m-h">
       <div>
         <p id="tvb-m-h"><b>Lane 02 · 1:1 Private Desk Mentorship (€6,000 + VAT):</b> Twenty-four private 60-minute sessions over 12 weeks (strictly capped at 4 seats per year). Includes full Desk Suite access during mentorship, 10-minute written application, short fit call, and personal reply within 2 working days.</p>
       </div>
       <div class="tvb-lanes-acts">
-        <a class="hs-btn hs-ghost" href="mentorship.html?ref=tv-profile" data-tv="tvb-mentorship">Explore 1:1 Mentorship</a>
+        <a class="hs-btn hs-ghost" href="mentorship.html?ref=tv-profile" data-tv="tvb-mentorship">Apply for 1:1 Mentorship</a>
         <a class="tvb-link" href="./?ref=tv-profile">Full homepage</a>
       </div>
     </section>

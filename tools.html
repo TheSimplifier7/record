@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" class="ds-arch">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Separate free tools on TradingView. Each adds one view of price. They do not place trades or make decisions for you.">
 <link rel="canonical" href="https://thesimplifier7.com/tools.html">
 <meta name="theme-color" content="#0B1A2E">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Simplifier">
 <meta property="og:title" content="Free tools for your TradingView chart · The Simplifier">
@@ -96,59 +96,75 @@ footer.pg-foot .counsel{font:400 .9375rem/1.55 var(--f-ui);color:var(--ink-3);ma
 .fig{font-family:var(--f-fig);font-variant-numeric:tabular-nums}
 @media (max-width:560px){.band nav .hide-phone{display:none}}
 
-html[data-theme="dark"],html[data-theme="dark"] body{background:#0B1A2F!important;color:#F3EDE2}
-html[data-theme="dark"] body main :is(p,li){max-width:none!important}
-html[data-theme="dark"] body main .tool p{max-width:46rem!important}
-html[data-theme="dark"] body main .tools-suite-sub{max-width:48rem!important}
-.tools-set{margin:0 0 22px;padding:18px 20px;border-radius:14px;background:linear-gradient(180deg,rgba(242,196,90,.06),rgba(17,35,60,.96)),#11233C;border:1px solid rgba(242,196,90,.28);display:grid;gap:12px;color:#9AA4B5;font:400 .98rem/1.55 "Barlow","Barlow Fallback",system-ui,sans-serif}
-.tools-set-k{margin:0;font:500 .75rem/1.3 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#F2C45A}
+html.ds-arch,html.ds-arch body{background:#FAF8F4!important;color:#2D3E56!important}
+html.ds-arch body main :is(p,li){max-width:none!important}
+html.ds-arch body main .tool p{max-width:46rem!important}
+html.ds-arch body main .tools-suite-sub{max-width:48rem!important}
+html.ds-arch .hs-hero{background:#0B1A2E!important;border-bottom:3px solid #E8B84F!important}
+html.ds-arch .hs-hero-in{padding:36px var(--c-gutter) 34px!important}
+html.ds-arch .hs-hero .hs-eyebrow{color:#E8B84F!important;font:600 11.5px/1.3 "IBM Plex Mono",monospace!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+html.ds-arch .hs-hero .hs-h1{color:#F3EDE2!important;font:700 clamp(2.1rem,4.4vw,3.35rem)/.96 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;text-transform:uppercase!important;letter-spacing:.01em!important}
+html.ds-arch .hs-hero .hs-lede{color:#C4CFDF!important;font-size:16.5px!important}
+html.ds-arch .hs-hero .hs-under{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;color:#94A3B8;font-size:14px}
+html.ds-arch .hs-hero .hs-btn.hs-ghost{background:rgba(255,255,255,.06)!important;color:#F3EDE2!important;border-color:rgba(243,237,226,.3)!important}
+html.ds-arch .wrap{max-width:70rem}
+.tools-set{margin:0 0 22px;padding:20px 22px;border-radius:16px;background:#FFFFFF;border:1px solid #E2DDD3;border-top:3px solid #0B1A2E;box-shadow:0 1px 2px rgba(11,26,46,.04),0 10px 28px -14px rgba(11,26,46,.08);display:grid;gap:12px;color:#2D3E56;font:400 .98rem/1.55 "Barlow","Barlow Fallback",system-ui,sans-serif;max-width:none!important}
+.tools-set-k{margin:0;font:600 .75rem/1.3 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#7D5606}
 .tools-set-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tools-set-col{padding:12px 14px;border-radius:10px;background:#0B1A2F;border:1px solid rgba(141,176,245,.16);display:grid;gap:4px;align-content:start}
-.tools-set-col b{font:600 .92rem/1.35 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#F3EDE2}
-.tools-set-col span{font:400 .9rem/1.5 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#9AA4B5}
+.tools-set-col{padding:14px 16px;border-radius:12px;background:#F2EFE8;border:1px solid #E2DDD3;display:grid;gap:5px;align-content:start}
+.tools-set-col:last-child{background:#0B1A2E;border-color:#0B1A2E;border-top:3px solid #E8B84F}
+.tools-set-col b{font:600 .95rem/1.35 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#0B1A2E}
+.tools-set-col span{font:400 .9rem/1.5 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#2D3E56}
+.tools-set-col:last-child b{color:#E8B84F}
+.tools-set-col:last-child span{color:#C4CFDF}
 .tools-set-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.tools-set a:not(.hs-btn){color:#F3EDE2;font-weight:500;text-decoration:underline;text-decoration-color:rgba(141,176,245,.45);text-underline-offset:3px}
-.tool-featured{border-color:rgba(242,196,90,.34);box-shadow:inset 0 2px 0 #F2C45A}
-/* 15 Nov 2026, HALLMARK: at 360 px the buttons' long names pushed the cards past the screen. */
+.tools-set a:not(.hs-btn){color:#0B1A2E!important;font-weight:600;text-decoration:underline;text-decoration-color:#C8C0B0;text-underline-offset:3px}
+html.ds-arch .as-partner{max-width:none!important;background:#FFFFFF!important;border:1px solid #E2DDD3!important;box-shadow:0 1px 2px rgba(11,26,46,.04)!important}
+html.ds-arch .as-partner .as-partner-h{color:#0B1A2E!important}
+html.ds-arch .as-partner p{color:#2D3E56!important}
+html.ds-arch .as-partner .as-partner-d{color:#5B6B82!important}
 .tool{min-width:0}
 .tool .go{white-space:normal;max-width:100%;text-align:left;height:auto;padding-block:10px;min-height:44px}
-/* 2 Dec 2026: the Caliper's card leads, a shade raised over the rest. */
-.tool-cal{border-color:rgba(141,176,245,.28);background:linear-gradient(180deg,rgba(141,176,245,.07),rgba(17,35,60,.95)),#11233C}
-
 .cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:22px 0 0}
 .cta .fine{margin:0}
-.tools{display:grid;gap:14px;margin:18px 0 0}
-.tool{border:1px solid rgba(141,176,245,.16);border-radius:14px;background:#11233C;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:start}
-.tool h2,.tool h3{margin:0;grid-column:1/2;font:600 1.22rem/1.25 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#F3EDE2}
-.tool p{margin:0;grid-column:1/2;font:400 .98rem/1.58 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#9AA4B5;max-width:44rem}
+.tools{display:grid;gap:12px;margin:18px 0 0}
+.tool{border:1px solid #E2DDD3;border-radius:14px;background:#FFFFFF;box-shadow:0 1px 2px rgba(11,26,46,.03),0 8px 20px -14px rgba(11,26,46,.07);padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:start}
+.tool-featured{border:2px solid #0B1A2E;border-top:4px solid #E8B84F}
+.tool-cal{background:#0B1A2E;border-color:#0B1A2E;border-top:3px solid #8DB0F5}
+.tool h2,.tool h3{margin:0;grid-column:1/2;font:600 1.18rem/1.25 "Barlow","Barlow Fallback",system-ui,sans-serif!important;color:#0B1A2E!important}
+.tool-cal h2{color:#F3EDE2!important}
+.tool p{margin:0;grid-column:1/2;font:400 .96rem/1.56 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#2D3E56;max-width:44rem}
+.tool-cal p{color:#C4CFDF}
 .tool .go{grid-column:2/3;grid-row:1/span 2;align-self:center}
-.tool .n{font:500 .74rem/1.2 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#8DB0F5;display:block;margin-bottom:6px}
-
-/* 15 Dec 2026: Next Open-Source Pine v6 Release Spotlight right below The Caliper. */
-.tools-next{margin:16px 0 6px;padding:22px;border-radius:16px;background:linear-gradient(180deg,rgba(242,196,90,.06),rgba(17,35,60,.96)),#11233C;border:1px solid rgba(242,196,90,.34);box-shadow:inset 0 2px 0 #F2C45A}
-.tools-next-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgba(141,176,245,.16)}
-.tools-next-k{margin:0;font:500 .76rem/1.3 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#8DB0F5}
-.tools-next-badge{margin:0;font:500 .76rem/1.3 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;letter-spacing:.04em;color:#F2C45A}
-.tools-next .tool-next{padding:0;border:0;border-radius:0;background:transparent}
-.tools-next .tool-next+.tool-next{margin-top:18px;padding-top:18px;border-top:1px solid rgba(141,176,245,.14)}
-.tools-next .tool-when{margin:0 0 6px;font:500 .8rem/1.4 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;color:#F2C45A}
+html.ds-arch .tool a.btn.quiet.go{background:#FAF8F4!important;color:#0B1A2E!important;border:1px solid #C8C0B0!important}
+html.ds-arch .tool a.btn.quiet.go:hover{background:#0B1A2E!important;color:#F3EDE2!important;border-color:#0B1A2E!important}
+html.ds-arch .tool-cal a.btn.go{background:#E8B84F!important;color:#0B1A2E!important;border-color:#E8B84F!important;font-weight:600!important}
+.tool .n{font:600 .73rem/1.2 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#7D5606;display:block;margin-bottom:5px}
+.tool-cal .n{color:#8DB0F5}
+.tools-next{margin:16px 0 6px;padding:22px;border-radius:16px;background:#0B1A2E;border:1px solid rgba(232,184,79,.38);border-top:3px solid #E8B84F}
+.tools-next-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgba(141,176,245,.18)}
+.tools-next-k{margin:0;font:600 .76rem/1.3 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#8DB0F5}
+.tools-next-badge{margin:0;font:600 .76rem/1.3 "IBM Plex Mono",monospace;letter-spacing:.04em;color:#E8B84F}
+.tools-next .tool-next{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.tools-next .tool-next h3{color:#F3EDE2!important}
+.tools-next .tool-next p{color:#C4CFDF}
+.tools-next .tool-when{margin:0 0 6px;font:500 .8rem/1.4 "IBM Plex Mono",monospace;color:#E8B84F}
 .tools-next .tool-copy{grid-column:1/2;display:grid;gap:8px;min-width:0}
 .tools-next .tool-copy h3,.tools-next .tool-copy p{grid-column:auto}
 .tools-next .go{grid-row:1/2}
-
-/* 15 Dec 2026: 4-Tool Pure-Light Desk Suite upgrade card at foot of main. */
-.tools-suite{margin:32px 0 0;padding:clamp(22px,3vw,30px);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01)),#11233C;border:1px solid rgba(141,176,245,.22);box-shadow:inset 0 2px 0 #F2C45A}
-.tools-suite-k{margin:0 0 8px;font:500 .76rem/1.3 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#8DB0F5}
-html body .tools-suite h2{margin:0;font:600 clamp(1.38rem,2.4vw,1.85rem)/1.18 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#F3EDE2}
-.tools-suite-sub{margin:10px 0 0;font:400 1rem/1.58 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#9AA4B5}
-.tools-suite-grid{margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tools-suite-item{padding:14px 16px;border-radius:12px;background:#0B1A2F;border:1px solid rgba(141,176,245,.16);display:grid;gap:6px;align-content:start}
-.tools-suite-item span{font:500 .75rem/1.3 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:#8DB0F5}
-.tools-suite-item:first-child span{color:#F2C45A}
-.tools-suite-item p{margin:0;font:400 .92rem/1.5 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#9AA4B5}
-.tools-suite-acts{margin:22px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.tools-suite-fine{margin:14px 0 0;font:400 .88rem/1.5 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#9AA4B5}
-.tools-suite-fine a{color:#F3EDE2;text-decoration:underline;text-decoration-color:rgba(141,176,245,.4);text-underline-offset:3px}
+.tools-suite{margin:28px 0 0;padding:clamp(22px,3vw,30px);border-radius:16px;background:linear-gradient(180deg,#11233C 0%,#0B1A2E 100%);border:1px solid rgba(141,176,245,.24);border-top:4px solid #E8B84F;box-shadow:0 20px 44px -18px rgba(7,17,31,.45)}
+.tools-suite-k{margin:0 0 8px;font:600 .76rem/1.3 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#E8B84F}
+html body .tools-suite h2{margin:0;font:700 clamp(1.5rem,2.6vw,2.05rem)/1.06 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;text-transform:uppercase!important;color:#F3EDE2!important}
+.tools-suite-sub{margin:10px 0 0;font:400 1rem/1.58 "Barlow",system-ui,sans-serif;color:#C4CFDF}
+.tools-suite-grid{margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tools-suite-item{padding:14px 16px;border-radius:12px;background:rgba(7,17,31,.58);border:1px solid rgba(141,176,245,.18);display:grid;gap:5px;align-content:start}
+.tools-suite-item span{font:600 .75rem/1.3 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:#8DB0F5}
+.tools-suite-item:first-child span{color:#E8B84F}
+.tools-suite-item p{margin:0;font:400 .92rem/1.5 "Barlow",system-ui,sans-serif;color:#C4CFDF}
+.tools-suite-acts{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.tools-suite-fine{margin:14px 0 0;font:400 .88rem/1.5 "Barlow",system-ui,sans-serif;color:#94A3B8}
+.tools-suite-fine a{color:#F3EDE2;text-decoration:underline;text-decoration-color:rgba(232,184,79,.45);text-underline-offset:3px}
+html.ds-arch footer.pg-foot{color:#5B6B82}
 @media (max-width:680px){
   .tool{grid-template-columns:1fr}
   .tool .go,.tools-next .go{grid-column:1;grid-row:auto;justify-self:start}
@@ -158,14 +174,14 @@ html body .tools-suite h2{margin:0;font:600 clamp(1.38rem,2.4vw,1.85rem)/1.18 "B
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="site-f6bb5e5759.css" data-css="house.css assay-site.css floor.css sharp.css brand.css">
+<link rel="stylesheet" href="site-63cbb391a9.css" data-css="house.css assay-site.css floor.css sharp.css brand.css">
 
 
 
 
 <script data-goatcounter="https://thesimplifier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body class="hs-has-bot">
+<body class="hs-has-bot ds-arch">
 <header class="hs-band">
   <div class="hs-wrap hs-band-in">
     <a class="hs-brand" href="./" aria-label="The Simplifier, home">THE SIMPLIFIER</a>

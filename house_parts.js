@@ -65,9 +65,9 @@ function headTags({ fonts = true, lean = false } = {}) {
   return ICONS + "\n" + (fonts ? FONTS + "\n" : "") + `<link rel="stylesheet" href="house.css?v=${vOf("house.css")}">\n<link rel="stylesheet" href="assay-site.css?v=${vOf("assay-site.css")}">\n<link rel="stylesheet" href="floor.css?v=${vOf("floor.css")}">\n<link rel="stylesheet" href="sharp.css?v=${vOf("sharp.css")}">\n<link rel="stylesheet" href="brand.css?v=${vOf("brand.css")}">`; /* 31 Oct 2026, note 64: sharp.css; 7 Nov 2026: brand.css, the flow in ASSAY, loaded last */
 }
 /* 12 Nov 2026, note 70: the head of a page drawn whole in the calm layer. pre is a script that must run before anything is drawn. */
-function leanHead({ title, description, canonical, image, alt, css = "", pre = "", noindex = false }) {
+function leanHead({ title, description, canonical, image, alt, css = "", pre = "", noindex = false, arch = false }) {
   return `<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="${arch ? "light" : "dark"}"${arch ? ' class="ds-arch"' : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -89,12 +89,12 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta name="descript
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${esc(image)}">
 <meta name="theme-color" content="#0B1A2E">
-${earlyTags()}
+${arch ? '<meta name="color-scheme" content="light">' : earlyTags()}
 ${pre ? pre + "\n" : ""}${headTags({ lean: true })}
 <style>${css}</style>
 <script data-goatcounter="https://thesimplifier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body class="cp hs-has-bot">
+<body class="cp hs-has-bot${arch ? " ds-arch" : ""}">
 <a class="skip" href="#main">Skip to the page</a>`;
 }
 /* 12 Nov 2026, note 70: the record's seal, as ASSAY keys it on every card (assay-core.js) and as the lamp keyed it (lamp.js):
@@ -278,14 +278,18 @@ function partner(id, tag = "h2") {
    The Gate: Maps intermediate structural levels and prints bar-close test outcomes (THROUGH, HELD, FAILED, REJECTED)...
    The Ratchet: Keeps you inside winning moves and signals the mechanical exit... */
 const SET_TOOLS = [
-  { name: "The Fan", win: "Know which side of the 2-hour mean you are trading from.", img: "pure_fan_gold_2026-12-15", h: 800, cap: "Gold, 4 minute, 14 and 15 December 2026", alt: "The Fan's 2-hour bullion gold mean, knuckle vault, and right-edge 4-state status fin on Bradley's gold 4 minute chart on TradingView, 14 and 15 December 2026",
+  { name: "The Fan", win: "Know which side of the 2-hour mean you are trading from.", img: "pure_fan_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Fan's 2-hour bullion gold mean, knuckle vault, and right-edge 4-state status fin on Bradley's gold chart on TradingView, December 2026",
+    q: "Which side of the 2-hour gold mean are we trading from, and where does primary bias flip?",
     job: ["Maps the 2-hour bullion gold step-hysteresis mean, knuckle vault, and right-edge 4-state status fin.", "Above The Fan, my primary bias is long. Below it, short. Counter-trend moves back to The Fan only open once intermediate structure breaks.", "Price reclaims and closes on the opposite side of The Fan."] },
-  { name: "The Gate", win: "See whether the five clocks agree with your turn before committing risk.", img: "pure_gate_gold_2026-12-15", h: 800, cap: "Gold, 4 minute, 14 and 15 December 2026", alt: "The Gate's 5-clock coral permission beam, muted slate chop deadband, and 3+2 right-edge LED spine on Bradley's gold 4 minute chart on TradingView, 14 and 15 December 2026",
+  { name: "The Gate", win: "See whether the five clocks agree with your turn before committing risk.", img: "pure_gate_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Gate's 5-clock coral permission beam, muted slate chop deadband, and 3+2 right-edge LED spine on Bradley's gold chart on TradingView, December 2026",
+    q: "Do the 30-minute through daily clocks align right now, or does the deadband keep us flat?",
     job: ["Aligns 30-minute through daily flow across a 5-clock permission beam with a 0.03 ATR chop deadband and a 3+2 Tactical and Macro right-edge LED spine.", "Luminous sapphire or coral beam confirms multi-clock trend alignment. Muted slate holds you flat in deadband chop before committing risk.", "A confirmed bar close crosses back through the permission beam or drops alignment into neutral chop."] },
-  { name: "The Ratchet", win: "Hold winning moves on the 4.5-hour shelf and take a clean bar-close exit.", img: "pure_ratchet_gold_2026-12-15", h: 800, cap: "Gold, 4 minute, 14 and 15 December 2026", alt: "The Ratchet's 4.5-hour coral stepped ceiling, defended-shelf glints, and bar-close sapphire floor flip on Bradley's gold 4 minute chart on TradingView, 14 and 15 December 2026",
+  { name: "The Ratchet", win: "Hold winning moves on the 4.5-hour shelf and take a clean bar-close exit.", img: "pure_ratchet_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Ratchet's 4.5-hour coral stepped ceiling, defended-shelf glints, and bar-close sapphire floor flip on Bradley's gold chart on TradingView, December 2026",
     tv: "https://www.tradingview.com/script/sVPjezsq-The-Ratchet-TheSimplifier7/",
+    q: "Is the 4.5-hour stepped shelf still holding the runner, or did a confirmed close trigger the exit?",
     job: ["Tracks the 4.5-hour stepped structural ceiling or floor, defended-shelf glints, and bar-close trailing flip glints without premature break-even stops.", "Stay with the move while confirmed closes hold on your side of the 4.5-hour shelf and stepped trailing seam.", "A candle breaks and closes back across the Ratchet trailing seam. Take the exit cleanly without debating it."] },
-  { name: "The Hinge", win: "Spot wick-snapped early swings and the sole-suite MSS invalidation plane.", img: "pure_hinge_gold_2026-12-15", h: 800, cap: "Gold, 4 minute, 14 and 15 December 2026", alt: "The Hinge's 2-hour shaded sapphire MSS fracture plane and wick-snapped structural turn on Bradley's gold 4 minute chart on TradingView, 14 and 15 December 2026",
+  { name: "The Hinge", win: "Spot wick-snapped early swings and the sole-suite MSS invalidation plane.", img: "pure_hinge_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Hinge's 2-hour shaded sapphire MSS fracture plane and wick-snapped structural turn on Bradley's gold chart on TradingView, December 2026",
+    q: "Has the 2-hour swing chamber confirmed a turn, and where sits the exact MSS invalidation line?",
     job: ["Frames wick-snapped 2-hour early-swing chambers with a burning countdown fuse and marks the sole-suite Market Structure Shift (MSS) fracture plane.", "The shaded chamber counts down bars to verify a structural swing high or low. A confirmed break in the shift direction locks the MSS fracture plane; an opposite break voids it.", "Price closes back through the confirmed structural swing or invalidates the active MSS fracture plane."] }
 ];
 const MAIL_ENDPOINT = "https://script.google.com/macros/s/AKfycbzBzhbQC6s4R06NSsNWj75AaSExhEO9JtZkk9KUBLyu_cusOmqfNThSORKoNNYjduOr/exec";
