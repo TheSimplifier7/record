@@ -100,8 +100,15 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#0B1A2F!importan
 html[data-theme="dark"] body main :is(p,li){max-width:none!important}
 html[data-theme="dark"] body main .tool p{max-width:46rem!important}
 html[data-theme="dark"] body main .tools-suite-sub{max-width:48rem!important}
-.tools-set{margin:0 0 22px;padding:14px 18px;border-radius:12px;background:#11233C;border:1px solid rgba(141,176,245,.16);color:#9AA4B5;font:400 .98rem/1.55 "Barlow","Barlow Fallback",system-ui,sans-serif}
-.tools-set a{color:#F3EDE2;font-weight:500;text-decoration:underline;text-decoration-color:rgba(141,176,245,.45);text-underline-offset:3px}
+.tools-set{margin:0 0 22px;padding:18px 20px;border-radius:14px;background:linear-gradient(180deg,rgba(242,196,90,.06),rgba(17,35,60,.96)),#11233C;border:1px solid rgba(242,196,90,.28);display:grid;gap:12px;color:#9AA4B5;font:400 .98rem/1.55 "Barlow","Barlow Fallback",system-ui,sans-serif}
+.tools-set-k{margin:0;font:500 .75rem/1.3 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#F2C45A}
+.tools-set-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tools-set-col{padding:12px 14px;border-radius:10px;background:#0B1A2F;border:1px solid rgba(141,176,245,.16);display:grid;gap:4px;align-content:start}
+.tools-set-col b{font:600 .92rem/1.35 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#F3EDE2}
+.tools-set-col span{font:400 .9rem/1.5 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#9AA4B5}
+.tools-set-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.tools-set a:not(.hs-btn){color:#F3EDE2;font-weight:500;text-decoration:underline;text-decoration-color:rgba(141,176,245,.45);text-underline-offset:3px}
+.tool-featured{border-color:rgba(242,196,90,.34);box-shadow:inset 0 2px 0 #F2C45A}
 /* 15 Nov 2026, HALLMARK: at 360 px the buttons' long names pushed the cards past the screen. */
 .tool{min-width:0}
 .tool .go{white-space:normal;max-width:100%;text-align:left;height:auto;padding-block:10px;min-height:44px}
@@ -145,7 +152,7 @@ html body .tools-suite h2{margin:0;font:600 clamp(1.38rem,2.4vw,1.85rem)/1.18 "B
 @media (max-width:680px){
   .tool{grid-template-columns:1fr}
   .tool .go,.tools-next .go{grid-column:1;grid-row:auto;justify-self:start}
-  .tools-suite-grid{grid-template-columns:1fr}
+  .tools-suite-grid,.tools-set-cmp{grid-template-columns:1fr}
 }
 </style>
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
@@ -186,12 +193,23 @@ html body .tools-suite h2{margin:0;font:600 clamp(1.38rem,2.4vw,1.85rem)/1.18 "B
 <div class="hs-hero"><div class="hs-hero-in">
   <p class="hs-eyebrow"><span>Free and open source</span></p>
   <h1 class="hs-h1">Free tools for your TradingView chart</h1>
-  <p class="hs-lede">Nine free, open-source TradingView scripts engineered in Pine Script. Put them on your own TradingView chart, verify the math yourself, and decide. Confirmed on bar close. Zero buy arrows.</p>
+  <p class="hs-lede">Ten free, open-source TradingView scripts engineered in Pine Script. Put them on your own TradingView chart, verify the math yourself, and decide. Confirmed on bar close. Zero buy arrows.</p>
   
   <div class="hs-under"><a class="hs-btn hs-ghost" href="https://www.tradingview.com/u/TheSimplifier7/?aff_id=1174265#published-scripts" data-tv="tools-page">Join me on TradingView</a><span>Free. Not investment advice.</span></div>
 </div></div>
 <main><div class="wrap">
-  <p class="tools-set">These tools are free and open source. The 4-tool Pure-Light Desk Suite (The Fan, The Gate, The Ratchet, and The Hinge) runs on the same chart with zero tables and zero text labels. <a href="method.html" data-tv="tools-set">See the Desk Suite</a></p>
+  <section class="tools-set" aria-labelledby="tools-bridge-h">
+    <p class="tools-set-k" id="tools-bridge-h">Free Open-Source Scripts vs. The 4-Tool Desk Suite</p>
+    <div class="tools-set-cmp">
+      <div class="tools-set-col"><b>Free Open-Source Layer (Below)</b><span>Each script isolates one standalone structural or liquidity read (such as resting stop pockets in The Furnace) so you can inspect the Pine v6 code on your own chart.</span></div>
+      <div class="tools-set-col"><b>4-Tool Pure-Light Desk Suite</b><span>The Fan, The Hinge, The Gate, and The Ratchet turn liquidity context into one complete bar-close execution framework inside TradingView Essential (4 tools under the 5-indicator limit).</span></div>
+    </div>
+    <div class="tools-set-acts">
+      <a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="tools-top-trial">Start 7-day free trial</a>
+      <a class="hs-btn hs-ghost" href="playbook.html" data-tv="tools-top-playbook">Read 1-Page Mechanical Playbook</a>
+      <a href="start.html" data-tv="tools-top-start">Compare on trial activation page</a>
+    </div>
+  </section>
   <aside class="as-partner" data-partner="tools" aria-labelledby="pb-tools">
   <h2 class="as-partner-h" id="pb-tools">New to TradingView?</h2>
   <p>The Desk Suite, and every free tool I publish, run on TradingView. If you do not have an account yet, open one through my link. The Basic plan is free.<span> TradingView says that once you buy your first paid plan through a partner link, you get $15 off your next one.</span></p>
@@ -204,64 +222,56 @@ html body .tools-suite h2{margin:0;font:600 clamp(1.38rem,2.4vw,1.85rem)/1.18 "B
     <p>Position size for gold, silver and platinum from your account, your risk and your stop. Exact ounces for spot and CFD, and whole CME futures contracts with the rounding shown. Calculated in your browser.</p>
     <a class="btn go" href="caliper.html">Open The Caliper</a>
   </article>
-  <section class="tools-next" aria-labelledby="tools-next-h">
-    <div class="tools-next-top">
-      <p class="tools-next-k" id="tools-next-h">Next Open-Source Pine v6 Release</p>
-      <p class="tools-next-badge">Pine Script v6 · Free and Open Source</p>
-    </div>
-    <article class="tool tool-next" id="furnace">
-      <div class="tool-copy">
-        <p class="tool-when">Releasing Friday 18 December 2026, 14:00 CET</p>
-        <h3><span class="n">The Furnace</span>The Furnace: thermodynamic stop-pool and structural liquidity engine</h3>
-        <p>Maps asymmetric resting stop pockets, multi-touch liquidity walls, bar-close wick-reclaim flares, and post-sweep fuel plumes directly from native OHLCV data. Zero tables, zero text labels, full compatibility with TradingView Free and Essential, and optional Copper-Ember Thermal Palette stacking beneath the 4-tool Desk Suite.</p>
-      </div>
-      <a class="hs-btn hs-ghost go" href="https://www.tradingview.com/u/TheSimplifier7/?aff_id=1174265#published-scripts" target="_blank" rel="sponsored noopener" data-tv="tools-furnace">Follow on TradingView for release</a>
-    </article>
-  </section>
+  
+  <article class="tool tool-featured" id="furnace">
+    <h2><span class="n">New Open-Source Pine v6 · The Furnace</span>The Furnace - Thermodynamic Stop-Pool &amp; Liquidity Engine</h2>
+    <p>Maps asymmetric resting stop pockets, multi-touch liquidity walls, bar-close wick-reclaim flares, and post-sweep fuel wakes from native OHLCV data with zero words on your chart.</p>
+    <a class="btn quiet go" href="https://www.tradingview.com/script/K4788dnV-The-Furnace-Thermodynamic-Stop-Pool-Liquidity-Engine/?aff_id=1174265" data-tv="tools-furnace">Open The Furnace on TradingView</a>
+  </article>
   <article class="tool" id="week">
     <h2><span class="n">The Week</span>The Week: floors and ceilings, counted</h2>
     <p>Maps last week's high, low and close with multi-year base rates on how often weekly edges break.</p>
-    <a class="btn quiet go" href="https://www.tradingview.com/script/ZIOQLsCh-The-Week-floors-and-ceilings-counted/?aff_id=1174265" data-tv="tools-week">Read about The Week on TradingView</a>
+    <a class="btn quiet go" href="https://www.tradingview.com/script/ZIOQLsCh-The-Week-floors-and-ceilings-counted/?aff_id=1174265" data-tv="tools-week">Open The Week on TradingView</a>
   </article>
   <article class="tool" id="clockface">
     <h2><span class="n">The Clockface</span>The Clockface: is the day's high in yet</h2>
     <p>Measures by the clock whether the session's high or low is statistically likely to be in.</p>
-    <a class="btn quiet go" href="https://www.tradingview.com/script/85tayZVd-The-Clockface-is-the-day-s-high-in-yet/?aff_id=1174265" data-tv="tools-clockface">Read about The Clockface on TradingView</a>
+    <a class="btn quiet go" href="https://www.tradingview.com/script/85tayZVd-The-Clockface-is-the-day-s-high-in-yet/?aff_id=1174265" data-tv="tools-clockface">Open The Clockface on TradingView</a>
   </article>
   <article class="tool" id="atlas">
     <h2><span class="n">The Atlas</span>The Atlas: odds of a touch before the close</h2>
     <p>Shows historical touch probabilities for key daily levels before the session close.</p>
-    <a class="btn quiet go" href="https://www.tradingview.com/script/8pf4h4pB-The-Atlas-odds-of-a-touch-before-the-close/?aff_id=1174265" data-tv="tools-atlas">Read about The Atlas on TradingView</a>
+    <a class="btn quiet go" href="https://www.tradingview.com/script/8pf4h4pB-The-Atlas-odds-of-a-touch-before-the-close/?aff_id=1174265" data-tv="tools-atlas">Open The Atlas on TradingView</a>
   </article>
   <article class="tool" id="ama">
     <h2><span class="n">AMA Dashboard</span>AMA Dashboard: Flow and Structure</h2>
     <p>A single clean readout of adaptive trend direction and structural position.</p>
-    <a class="btn quiet go" href="https://www.tradingview.com/script/Egl2nwHS-AMA-Dashboard-Flow-and-Structure/?aff_id=1174265" data-tv="tools-ama">Read about AMA Dashboard on TradingView</a>
+    <a class="btn quiet go" href="https://www.tradingview.com/script/Egl2nwHS-AMA-Dashboard-Flow-and-Structure/?aff_id=1174265" data-tv="tools-ama">Open AMA Dashboard on TradingView</a>
   </article>
   <article class="tool" id="sessions">
     <h2><span class="n">Gold's Sessions</span>Gold's Sessions: each session against its usual range</h2>
     <p>Measures Asia, London and New York ranges against their historical norms so you spot stretched sessions early.</p>
-    <a class="btn quiet go" href="https://www.tradingview.com/script/QN8w7SnM-Gold-s-Sessions-each-session-against-its-usual-range/?aff_id=1174265" data-tv="tools-sessions">Read about Gold's Sessions on TradingView</a>
+    <a class="btn quiet go" href="https://www.tradingview.com/script/QN8w7SnM-Gold-s-Sessions-each-session-against-its-usual-range/?aff_id=1174265" data-tv="tools-sessions">Open Gold's Sessions on TradingView</a>
   </article>
   <article class="tool" id="stopodds">
     <h2><span class="n">The Stop Odds</span>The Stop Odds: how often a stop this far away was hit at this hour</h2>
     <p>Shows how often a chosen stop distance actually got tagged at that hour on historical gold.</p>
-    <a class="btn quiet go" href="https://www.tradingview.com/script/LfSTLfLy-The-Stop-Odds-how-often-a-stop-this-far-away-was-hit/?aff_id=1174265" data-tv="tools-stopodds">Read about The Stop Odds on TradingView</a>
+    <a class="btn quiet go" href="https://www.tradingview.com/script/LfSTLfLy-The-Stop-Odds-how-often-a-stop-this-far-away-was-hit/?aff_id=1174265" data-tv="tools-stopodds">Open The Stop Odds on TradingView</a>
   </article>
   <article class="tool" id="tether">
     <h2><span class="n">The Tether</span>The Tether: where this move is proven wrong</h2>
     <p>Marks the exact structural invalidation line where the current move is proven wrong.</p>
-    <a class="btn quiet go" href="https://www.tradingview.com/script/quLBDStN-The-Tether-TheSimplifier7/?aff_id=1174265" data-tv="tools-tether">Read about The Tether on TradingView</a>
+    <a class="btn quiet go" href="https://www.tradingview.com/script/quLBDStN-The-Tether-TheSimplifier7/?aff_id=1174265" data-tv="tools-tether">Open The Tether on TradingView</a>
   </article>
   <article class="tool" id="assay">
     <h2><span class="n">The Assay</span>The Assay: the two prices, and which one went</h2>
     <p>Tests its own marks automatically on your chart, separating real structural holds from noise.</p>
-    <a class="btn quiet go" href="https://www.tradingview.com/script/2MWmSDgx-The-Assay-TheSimplifier7/?aff_id=1174265" data-tv="tools-assay">Read about The Assay on TradingView</a>
+    <a class="btn quiet go" href="https://www.tradingview.com/script/2MWmSDgx-The-Assay-TheSimplifier7/?aff_id=1174265" data-tv="tools-assay">Open The Assay on TradingView</a>
   </article>
   <article class="tool" id="flow">
     <h2><span class="n">The Flow</span>The Flow</h2>
     <p>Reads whether 30-minute gold is pushing cleanly or pulling back, summarized in one calm word at the chart edge.</p>
-    <a class="btn quiet go" href="https://www.tradingview.com/script/gLSvGcL4-The-Flow-TheSimplifier7/?aff_id=1174265" data-tv="tools-flow">Read about The Flow on TradingView</a>
+    <a class="btn quiet go" href="https://www.tradingview.com/script/gLSvGcL4-The-Flow-TheSimplifier7/?aff_id=1174265" data-tv="tools-flow">Open The Flow on TradingView</a>
   </article>
   </section>
   <section class="tools-suite" aria-labelledby="tools-suite-h">
@@ -276,9 +286,10 @@ html body .tools-suite h2{margin:0;font:600 clamp(1.38rem,2.4vw,1.85rem)/1.18 "B
     </div>
     <div class="tools-suite-acts">
       <a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="tools-trial">Start 7-day free trial</a>
+      <a class="hs-btn hs-ghost" href="playbook.html" data-tv="tools-playbook">Read 1-Page Mechanical Playbook</a>
       <a class="hs-btn hs-ghost" href="method.html" data-tv="tools-method">See the Desk Suite</a>
     </div>
-    <p class="tools-suite-fine">7 days free, then €99 a month, VAT included. Free chart notes continue at <a href="https://x.com/TheSimplifier7" rel="noopener" data-x="tools-foot-lessons">Lessons on X</a>.</p>
+    <p class="tools-suite-fine">Built and tested on gold. Runs on any TradingView chart. Standalone. No mentorship required. 7 days free, then €99 a month, VAT included. Free chart notes continue at <a href="https://x.com/TheSimplifier7" rel="noopener" data-x="tools-foot-lessons">Lessons on X</a>.</p>
   </section>
 </div></main>
 <section class="hm-sec hm-last hm-mail" id="email" aria-labelledby="mail-h">
@@ -317,6 +328,6 @@ html body .tools-suite h2{margin:0;font:600 clamp(1.38rem,2.4vw,1.85rem)/1.18 "B
 </nav>
 <script src="house.js?v=8681cbf5a7" defer></script>
 <script src="svgfloor.js?v=ddba5e2fe2" defer></script>
-<script src="refcarry.js?v=30b5e34a4b" defer></script>
+<script src="refcarry.js?v=4dac8557a7" defer></script>
 </body>
 </html>

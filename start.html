@@ -67,6 +67,14 @@ html body main.st :is(p,li,dd){max-width:none!important}
 .st-head{max-width:54rem;margin:0 0 clamp(22px,3vw,32px)}
 html body .st-head h1{margin:0;font:600 clamp(1.9rem,4.1vw,3.15rem)/1.08 "Barlow","Barlow Fallback",system-ui,sans-serif!important;letter-spacing:-.02em!important;color:#F3EDE2!important;text-wrap:balance;max-width:22em!important}
 .st-sub{margin:14px 0 0;font:400 clamp(1rem,1.35vw,1.125rem)/1.58 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#9AA4B5;max-width:50rem!important}
+.st-contrast{margin:0 0 22px;padding:18px 20px;border-radius:14px;background:#11233C;border:1px solid rgba(141,176,245,.2);display:grid;gap:14px}
+.st-contrast-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-bottom:10px;border-bottom:1px solid rgba(243,237,226,.1)}
+.st-contrast-k{margin:0;font:500 12px/1.35 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:#F2C45A}
+.st-contrast-fit{margin:0;font:500 12px/1.35 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;color:#8DB0F5}
+.st-contrast-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.st-contrast-item{padding:12px 14px;border-radius:10px;background:#0B1A2F;border:1px solid rgba(141,176,245,.14);display:grid;gap:5px;align-content:start}
+.st-contrast-item b{font:600 14px/1.35 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#F3EDE2}
+.st-contrast-item span{font:400 13.5px/1.48 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#9AA4B5}
 .st-grid-hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"vid card" "tabs card";gap:22px 32px;align-items:start}
 .st-stage-box{grid-area:vid;min-width:0}
 .st-themes{grid-area:tabs;min-width:0;padding:18px;border-radius:14px;background:#11233C;border:1px solid rgba(141,176,245,.16)}
@@ -114,6 +122,15 @@ html:not(.st-js) .st-form{display:none!important}
 .st-nojs{margin:14px 0 0}
 .st-nojs .hs-btn{width:100%}
 .st-wallets{margin:10px 0 0;font:400 12.5px/1.45 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#9AA4B5;text-align:center}
+.st-cutoff{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:rgba(11,26,47,.82);border:1px solid rgba(242,196,90,.32);font:400 13px/1.52 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#F3EDE2}
+.st-cutoff b{font-weight:600;color:#F2C45A;font-family:"IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace}
+.st-pb-bridge{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:rgba(141,176,245,.07);border:1px solid rgba(141,176,245,.22)}
+.st-pb-bridge summary{cursor:pointer;font:500 13.5px/1.4 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#F3EDE2;list-style-position:outside;margin-left:16px}
+.st-pb-steps{margin:10px 0 12px;padding-left:18px;display:grid;gap:6px;font:400 13px/1.48 "Barlow","Barlow Fallback",system-ui,sans-serif;color:#9AA4B5}
+.st-pb-steps b{color:#F3EDE2;font-weight:600}
+.st-pb-cta{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding-top:10px;border-top:1px solid rgba(141,176,245,.16)}
+.st-pb-link{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(141,176,245,.34);background:#0B1A2F;color:#F3EDE2!important;font:500 13px/1.2 "Barlow","Barlow Fallback",system-ui,sans-serif;text-decoration:none}
+.st-pb-link:hover{border-color:#8DB0F5}
 .st-guarantees{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid rgba(243,237,226,.1);display:grid;gap:10px}
 .st-guarantees li{position:relative;padding-left:16px;font:400 12.5px/1.5 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;color:#F3EDE2}
 .st-guarantees li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:#8DB0F5}
@@ -142,7 +159,7 @@ html body .st-law h3{margin:0;font:600 18px/1.3 "Barlow","Barlow Fallback",syste
 @media (max-width:960px){
   .st-grid-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"vid" "card" "tabs";gap:18px}
   .st-card{position:static}
-  .st-laws{grid-template-columns:minmax(0,1fr)}
+  .st-laws,.st-contrast-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:720px){
   .st-hero{padding:16px 0 36px}
@@ -199,8 +216,29 @@ html body .st-law h3{margin:0;font:600 18px/1.3 "Barlow","Barlow Fallback",syste
     <div class="st-wrap">
       <div class="st-head">
         <h1 id="st-h1">Four Pure-Light Instruments. Zero Words on Your Chart.</h1>
-        <p class="st-sub">Ten years on a London metals derivatives desk and over two decades of daily live tape reading distilled into four orthogonal TradingView instruments: The Fan, The Gate, The Ratchet, and The Hinge. Zero tables. Zero text labels. Zero buy or sell arrows. Confirmed strictly on bar close.</p>
+        <p class="st-sub">Ten years on a London metals derivatives desk (2003 to 2013) and over two decades in metals distilled into the 4-tool Desk Suite: The Fan, The Hinge, The Gate, and The Ratchet. Built and tested on gold. Runs on any TradingView chart. Confirmed strictly on bar close.</p>
       </div>
+
+      <section class="st-contrast" aria-labelledby="st-contrast-h">
+        <div class="st-contrast-top">
+          <p class="st-contrast-k" id="st-contrast-h">Free Open-Source Scripts vs. The 4-Tool Desk Suite</p>
+          <p class="st-contrast-fit">TradingView Essential Fit (4 of 5 Indicator Slots) · Standalone. No mentorship required.</p>
+        </div>
+        <div class="st-contrast-grid">
+          <div class="st-contrast-item">
+            <b>1. Beyond Single-Layer Free Scripts</b>
+            <span>Our open-source tools (such as The Furnace) map where resting liquidity pools sit. The 4-tool Desk Suite turns those locations into a complete bar-close execution sequence: bias, invalidation, multi-clock permission, and trailing exit.</span>
+          </div>
+          <div class="st-contrast-item">
+            <b>2. Built on Gold, Runs on Any Liquid Ticker</b>
+            <span>Runs at 100% default settings across Gold, Silver, ES, NQ, FX, and BTC on any timeframe, fitting cleanly inside a standard TradingView Essential plan with an indicator slot to spare.</span>
+          </div>
+          <div class="st-contrast-item">
+            <b>3. Standalone Execution Framework</b>
+            <span>Zero tables, zero text pills, and zero signal rooms. Includes the ungated <a href="playbook.html" style="color:#F3EDE2;text-decoration:underline;text-underline-offset:3px">1-Page Mechanical Playbook</a> and 4:06 onboarding setup walkthrough on arrival.</span>
+          </div>
+        </div>
+      </section>
 
       <div class="st-grid-hero">
         <div class="st-stage-box">
@@ -225,26 +263,44 @@ html body .st-law h3{margin:0;font:600 18px/1.3 "Barlow","Barlow Fallback",syste
           <form id="st-form" class="st-form" novalidate>
             <label class="st-label" for="st-u">Your TradingView username</label>
             <input id="st-u" class="st-input" type="text" name="tvu" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g. TheSimplifier7" aria-describedby="st-help">
-            <p id="st-help" class="st-help">Username only, never your password. Invite-only script access attaches directly to this profile.</p>
+            <p id="st-help" class="st-help">Username only, never your password. All four invite-only scripts unlock under TradingView Invite-Only Scripts automatically within 60 seconds of EUR 0 trial confirmation.</p>
             <p id="st-preview" class="st-preview" hidden><span id="st-preview-u"></span><a id="st-preview-a" href="https://www.tradingview.com/?aff_id=1174265" target="_blank" rel="noopener">Verify profile</a></p>
             <p id="st-err" class="st-err" role="alert" hidden></p>
             <div id="st-soft-wrap" class="st-soft-wrap" hidden>
               <p id="st-soft-msg" class="st-soft-msg"></p>
               <label class="st-tick" for="st-tick"><input id="st-tick" type="checkbox"><span>I opened my TradingView profile and confirmed this exact username.</span></label>
             </div>
-            <button type="submit" id="st-submit" class="st-cta">Start 7-Day Free Trial <span aria-hidden="true">-&gt;</span></button>
+            <button type="submit" id="st-submit" class="st-cta">Start 7-day free trial <span aria-hidden="true">-&gt;</span></button>
           </form>
 
           <p class="st-nojs"><a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-ref="start" data-tb-auto data-tv="start-page">Start 7-day free trial</a></p>
           <p class="st-wallets">Instant checkout on Stripe with Apple Pay, Google Pay, Link, or card.</p>
 
+          <p class="st-cutoff" id="st-cutoff-box"><b>EUR 0</b> charged today. Cancel in two clicks in Stripe Billing Portal before <b id="st-cutoff-date">day 8</b> and pay <b>EUR 0</b>. Founding 50 rate locked at EUR 99 a month, VAT included, stepping up to EUR 149 a month after Seat 50.</p>
+
+          <div class="st-pb-bridge">
+            <details>
+              <summary>45-second preview: How the 4 tools work together on bar close</summary>
+              <ol class="st-pb-steps">
+                <li><b>The Fan (2h Gold Mean):</b> Sets primary directional side and value anchor.</li>
+                <li><b>The Hinge (2h Swing &amp; MSS):</b> Frames wick-snapped structural turns and exact invalidation.</li>
+                <li><b>The Gate (5-Clock Beam):</b> Filters deadband chop until 30m-to-Daily flow aligns.</li>
+                <li><b>The Ratchet (4.5h Trail):</b> Holds runners and marks the mechanical bar-close exit.</li>
+              </ol>
+            </details>
+            <div class="st-pb-cta">
+              <span style="font-size:12.5px;color:#9AA4B5">Want to inspect the rules before starting?</span>
+              <a class="st-pb-link" href="playbook.html" data-tv="start-playbook-bridge">Read 1-Page Mechanical Playbook</a>
+            </div>
+          </div>
+
           <ul class="st-guarantees" aria-label="Trial guarantees">
-            <li>€0 due today · Full 7-day access on your live TradingView charts.</li>
-            <li>€99/mo Founding Rate grandfathered permanently while active.</li>
-            <li>Cancel in 1 click before day 8 if it is not the cleanest chart you have ever traded.</li>
+            <li>EUR 0 due today · Automated 60-second TradingView activation on all 4 tools.</li>
+            <li>EUR 99/mo Founding 50 rate locked permanently while continuously subscribed.</li>
+            <li>Cancel in two clicks from any page footer; keep full trial access until day 8.</li>
           </ul>
 
-          <p class="st-fine">Access activates within the hour, or by 09:00 Madrid overnight. VAT included. Read the <a href="terms.html">Terms of sale</a> or <a href="playbook.html">1-page Mechanical Playbook</a>.</p>
+          <p class="st-fine">Automated invite-only activation runs every 45 seconds. VAT included. Read the <a href="terms.html">Terms of sale</a> or <a href="playbook.html">1-page Mechanical Playbook</a>.</p>
         </aside>
 
         <div class="st-themes" data-st-tabs>
@@ -354,6 +410,16 @@ html body .st-law h3{margin:0;font:600 18px/1.3 "Barlow","Barlow Fallback",syste
   probe.src = "assets/desk-suite-hero.png";
 
   document.addEventListener("DOMContentLoaded", function () {
+    var cutoffEl = document.getElementById("st-cutoff-date");
+    if (cutoffEl) {
+      try {
+        var cd = new Date();
+        cd.setHours(12, 0, 0, 0);
+        cd.setDate(cd.getDate() + 7);
+        cutoffEl.textContent = cd.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+      } catch (eDate) {}
+    }
+
     var vid = document.getElementById("st-vid");
     var snd = document.getElementById("st-sound");
     var sndT = document.getElementById("st-sound-t");
@@ -408,17 +474,13 @@ html body .st-law h3{margin:0;font:600 18px/1.3 "Barlow","Barlow Fallback",syste
     var tick = document.getElementById("st-tick");
     if (!RC || !form || !inp) return;
 
-    var effTag = RC.pick(RC.tagFrom(window.location.search), "start");
+    var effTag = RC.pick((RC.resolveTag ? RC.resolveTag(window.location.search) : RC.tagFrom(window.location.search)), "start");
     var baseCheckout = RC.rewrite(RC.SET, window.location.href, effTag) || RC.SET;
 
     function showBlock(msg) {
       prev.hidden = true;
       softWrap.hidden = true;
-      err.textContent = msg + " ";
-      var escA = document.createElement("a");
-      escA.href = baseCheckout;
-      escA.textContent = "Continue and type it on Stripe instead";
-      err.appendChild(escA);
+      err.textContent = msg;
       err.hidden = false;
       inp.setAttribute("aria-invalid", "true");
     }
@@ -467,7 +529,13 @@ html body .st-law h3{margin:0;font:600 18px/1.3 "Barlow","Barlow Fallback",syste
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var c = RC.checkUser(inp.value);
+      var rawVal = inp.value || "";
+      if (!rawVal.trim()) {
+        showBlock("Enter your TradingView username above so all four invite-only scripts activate automatically within 60 seconds.");
+        inp.focus();
+        return;
+      }
+      var c = RC.checkUser(rawVal);
       if (c.name) inp.value = c.name;
       if (c.block) { showBlock(c.block); inp.focus(); return; }
       refresh(true);
@@ -492,6 +560,6 @@ html body .st-law h3{margin:0;font:600 18px/1.3 "Barlow","Barlow Fallback",syste
 </script>
 <script src="house.js?v=8681cbf5a7" defer></script>
 <script src="svgfloor.js?v=ddba5e2fe2" defer></script>
-<script src="refcarry.js?v=30b5e34a4b" defer></script>
+<script src="refcarry.js?v=4dac8557a7" defer></script>
 </body>
 </html>
