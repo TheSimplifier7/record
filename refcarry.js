@@ -35,6 +35,71 @@
     catch (e) { return DEFAULT_TAG; }
     return campaign(q.get("ref") || q.get("utm_source")) || DEFAULT_TAG;
   }
+  /* 19 Dec 2026, D-029: 30-day sticky first-touch attribution in localStorage + sessionStorage so internal navigation
+     across /, /playbook.html, /method.html, /tools.html and /start.html never overwrites an external acquisition tag
+     with site, start or caliper. */
+  var REF_KEY = "tsv_ref";
+  var REF_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+  var INTERNAL_TAGS = { "site": 1, "start": 1, "caliper": 1 };
+  function isExternalTag(t) { return Boolean(campaign(t) && !Object.prototype.hasOwnProperty.call(INTERNAL_TAGS, t)); }
+  function readStoredTag(nowMs, ls, ss) {
+    var now = typeof nowMs === "number" ? nowMs : Date.now();
+    try {
+      var lStore = ls || (typeof localStorage !== "undefined" ? localStorage : null);
+      if (lStore) {
+        var raw = lStore.getItem(REF_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.tag === "string" && isExternalTag(parsed.tag)) {
+            if (typeof parsed.exp === "number" && parsed.exp > now) {
+              try {
+                var sSync = ss || (typeof sessionStorage !== "undefined" ? sessionStorage : null);
+                if (sSync) sSync.setItem(REF_KEY, parsed.tag);
+              } catch (eSync) {}
+              return parsed.tag;
+            }
+            lStore.removeItem(REF_KEY);
+            try {
+              var sExp = ss || (typeof sessionStorage !== "undefined" ? sessionStorage : null);
+              if (sExp) sExp.removeItem(REF_KEY);
+            } catch (eExp) {}
+            return "";
+          }
+        }
+      }
+    } catch (e) {}
+    try {
+      var sStore = ss || (typeof sessionStorage !== "undefined" ? sessionStorage : null);
+      if (sStore) {
+        var sv = sStore.getItem(REF_KEY);
+        if (sv && isExternalTag(sv)) return sv;
+      }
+    } catch (e2) {}
+    return "";
+  }
+  function saveStoredTag(t, nowMs, ls, ss) {
+    if (!isExternalTag(t)) return;
+    var now = typeof nowMs === "number" ? nowMs : Date.now();
+    try {
+      var sStore = ss || (typeof sessionStorage !== "undefined" ? sessionStorage : null);
+      if (sStore) sStore.setItem(REF_KEY, t);
+    } catch (e) {}
+    try {
+      var lStore = ls || (typeof localStorage !== "undefined" ? localStorage : null);
+      if (lStore) lStore.setItem(REF_KEY, JSON.stringify({ tag: t, ts: now, exp: now + REF_TTL_MS }));
+    } catch (e2) {}
+  }
+  function resolveTag(search, nowMs, ls, ss) {
+    var incoming = tagFrom(search);
+    if (incoming === "test-grok") return incoming;
+    var kept = readStoredTag(nowMs, ls, ss);
+    if (kept) return kept;
+    if (isExternalTag(incoming)) {
+      saveStoredTag(incoming, nowMs, ls, ss);
+      return incoming;
+    }
+    return incoming;
+  }
   function rewrite(href, pageHref, tag) {
     if (!campaign(tag) || !href) return null;
     try {
@@ -120,10 +185,10 @@
     } catch (e) { return null; }
   }
   function isSet(href) { return typeof href === "string" && href.indexOf(SET) === 0; }
-  var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, normUser: normUser, checkUser: checkUser, MSG: MSG, withUser: withUser, isSet: isSet, SET: SET, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
+  var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, resolveTag: resolveTag, readStoredTag: readStoredTag, saveStoredTag: saveStoredTag, isExternalTag: isExternalTag, REF_KEY: REF_KEY, REF_TTL_MS: REF_TTL_MS, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, normUser: normUser, checkUser: checkUser, MSG: MSG, withUser: withUser, isSet: isSet, SET: SET, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
-  var tag = tagFrom(window.location.search);
+  var tag = resolveTag(window.location.search);
   function stamp(a) {
     var next = rewrite(a.getAttribute("href") || "", window.location.href, pick(tag, a.getAttribute("data-ref")));
     if (next) a.href = next;
@@ -225,7 +290,7 @@
     var err = el("p", "tb-err"); err.hidden = true; err.setAttribute("role", "alert");
     var ol = el("ol");
     ol.appendChild(step("tb-now", "Today", dayOut(0), "<b>\u20AC0</b> charged. Stripe checks your card and emails you your trial end date."));
-    ol.appendChild(step("", "Within the hour", "", "The Desk Suite lands on your username, or by 09:00 Madrid if you join overnight."));
+    ol.appendChild(step("", "Within 60 seconds", "", "The Desk Suite activates automatically on your username."));
     ol.appendChild(step("", "Until", dayOut(6), "Cancel any time from the billing link at the foot of every page, or with one message to me on X, and pay nothing."));
     ol.appendChild(step("", "Day 8", dayOut(7), "<b>\u20AC99</b> a month, VAT included, until you cancel." + (FOUNDING_OPEN ? " The Founding 50 rate, locked while your subscription stays active." : "") + " The full terms are in the <a href=\"terms.html\">Terms of sale</a>."));
     var go = el("button", "tb-go", "Continue, \u20AC0 today"); go.type = "submit";

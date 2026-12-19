@@ -26,21 +26,27 @@ html body .nf h1{margin:0;font:700 clamp(44px,6vw,72px)/.95 "Barlow Condensed","
 @media (max-width:900px){.nf{padding-top:56px}}
 `;
 
+/* 19 Dec 2026, D-029: omit <link rel="canonical" href=".../404.html"> so GoatCounter records the actual missing
+   URL pathname rather than collapsing every 404 hit into /404.html, and forward retired /lab/* or /bin/* paths cleanly
+   to /playbook.html preserving incoming ?ref= query strings. */
+const REDIRECT_LEGACY_JS = `<script>(function(){var p=window.location.pathname||"";if(/^\\/(?:lab|bin)(?:\\/|$)/i.test(p)){window.location.replace("/playbook.html"+(window.location.search||""));}})();</script>`;
 const head = H.leanHead({
   title: "Not here · The Simplifier",
-  description: "This address does not exist. The Desk Suite, free tools and mentorship are one tap away.",
+  description: "This address does not exist. The Desk Suite, Mechanical Playbook, free tools and mentorship are one tap away.",
   canonical: "https://thesimplifier7.com/404.html",
   image: H.OG_DESK(),   /* 28 Nov 2026: the site's card; it read the record's tally card */
   alt: "The Simplifier. Gold, silver and platinum levels, graded on the close.",
   css: CSS
-}).replace("<head>\n", '<head>\n<base href="/">\n<meta name="robots" content="noindex">\n');
+})
+  .replace('\n<link rel="canonical" href="https://thesimplifier7.com/404.html">', "")
+  .replace("<head>\n", `<head>\n<base href="/">\n<meta name="robots" content="noindex">\n${REDIRECT_LEGACY_JS}\n`);
 
 const html = head + `
 ${H.band(null, "404")}
 <main id="main" class="nf" tabindex="-1"><div class="nf-in">
   <h1>This page is not here</h1>
   <p>The address you followed does not exist. Nothing on the record is ever removed, so if a link to a level brought you here, the level is on the record.</p>
-  <p class="nf-acts"><a class="hs-btn hs-gold" href="./" data-tv="nf-home">See the set</a><a href="record.html">The record</a></p>
+  <p class="nf-acts"><a class="hs-btn hs-gold" href="./" data-tv="nf-home">See the Desk Suite</a><a href="playbook.html">1-Page Mechanical Playbook</a><a href="tools.html">Free tools</a><a href="record.html">The record</a></p>
 </div></main>
 ${H.tail(null)}
 </body>
