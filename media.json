@@ -1,11 +1,11 @@
 {
  "about": "Media slots for the home page and the welcome page, 2 December 2026. A slot with an empty src stays off the page; nothing is shown in its place. Fill it, then run node make_media.js && node make_home.js && node verify_record.js. Video files are his own, his face and his voice; charts are his TradingView exports on the 30 minute floor, with TradingView's attribution visible.",
  "hero_walkthrough": {
-  "src": "assets/desk-suite-pure-light.mp4",
-  "poster": "pure_light_hero_2026-12-15-poster.webp",
+  "src": "",
+  "poster": "",
   "captions": "",
-  "length": "1:55",
-  "label": "Four pure-light instruments on live gold, default settings, zero tables and zero text labels"
+  "length": "",
+  "label": "Four pure-light instruments on 30-minute gold, default settings, zero tables and zero text labels"
  },
  "welcome_quickstart": {
   "src": "",
@@ -21,25 +21,8 @@
   "label": "Day 1: the 4-minute walkthrough"
  },
  "markets": {
-  "about": "The canvas switcher under the Desk Suite cards on the home page, updated 15 December 2026 for Pure-Light alignment across Desk Navy and Default TradingView Dark. All four tools on default settings, watchlist collapsed, his own TradingView exports with TradingView's attribution visible. It stays off the page until every capture has its image, height, timeframe and time.",
-  "items": [
-   {
-    "sym": "Desk Navy",
-    "name": "Gold on Desk Navy (#0B1A2F)",
-    "img": "mk_desknavy_4m_2026-12-15",
-    "h": 675,
-    "tf": "4 minute",
-    "at": "15 December 2026, 11:12 CET"
-   },
-   {
-    "sym": "TV Dark",
-    "name": "Gold on Default TradingView Dark (#131722)",
-    "img": "mk_tvdark_4m_2026-12-15",
-    "h": 675,
-    "tf": "4 minute",
-    "at": "15 December 2026, 11:12 CET"
-   }
-  ]
+  "about": "The canvas switcher under the Desk Suite cards on the home page. All four tools on default settings, watchlist collapsed, his own TradingView exports on the 30 minute floor. It stays off the page until every 30m+ capture has its image, height, timeframe and time.",
+  "items": []
  },
  "before_after": {
   "before": "",

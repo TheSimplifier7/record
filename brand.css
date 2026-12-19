@@ -533,3 +533,283 @@ html .hs-menu{display:none}
    step into flat navy. The lightest point sits at three quarters down; the grain fades out with it. It read: flat navy
    to 38%, navy-25 at the very foot, faded at the head only. */
 html .as-field{background:linear-gradient(0deg,var(--navy-0) 0,rgba(11,26,47,0) 22%),linear-gradient(180deg,var(--navy-0) 0,rgba(11,26,47,0) 16%),var(--grain) 0 0/180px 180px repeat,linear-gradient(180deg,var(--navy-0) 0%,var(--navy-0) 30%,var(--navy-25) 78%,var(--navy-25) 100%)!important}
+
+/* ================================================================ 19 Dec 2026: ARCHITECTURAL DUAL-SURFACE BENTO SYSTEM (ds-arch)
+   Pairs warm architectural stone (#FAF8F4) and elevated #FFFFFF 1px #E2DDD3 bento modules with Deep London-Desk Navy
+   (#0B1A2E / #11233C) + Brushed Bullion Gold (#E8B84F) contrast terminals and executive cards. Scoped strictly to
+   html.ds-arch / body.ds-arch so historical archive pages (record.html, levels.html, week-*.html, bank pages) stay untouched. */
+html.ds-arch{
+  --ds-bg:#FAF8F4;
+  --ds-card:#FFFFFF;
+  --ds-stone:#F2EFE8;
+  --ds-stone-2:#EAE5DA;
+  --ds-border:#E2DDD3;
+  --ds-border-hi:#C8C0B0;
+  --ds-ink:#0B1A2E;
+  --ds-sec:#2D3E56;
+  --ds-mut:#5B6B82;
+  --ds-gold:#E8B84F;
+  --ds-gold-hi:#F4CA68;
+  --ds-gold-ink:#7D5606;
+  --ds-GoldBg:rgba(232,184,79,.13);
+  --ds-navy:#0B1A2E;
+  --ds-navy-2:#11233C;
+  --ds-navy-3:#172F4F;
+  --ds-navy-border:rgba(141,176,245,.22);
+  --ds-navy-ink:#F3EDE2;
+  --ds-navy-sec:#C4CFDF;
+  --ds-navy-mut:#94A3B8;
+  --ds-sapphire:#8DB0F5;
+  --ds-shadow:0 1px 2px rgba(11,26,46,.04),0 10px 28px -14px rgba(11,26,46,.08);
+  --ds-shadow-navy:0 2px 4px rgba(7,17,31,.24),0 20px 44px -18px rgba(7,17,31,.48);
+  --ds-cond:"Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif;
+  background:var(--ds-bg)!important;
+  color-scheme:light;
+}
+html.ds-arch body{
+  background:var(--ds-bg)!important;
+  color:var(--ds-sec)!important;
+}
+html.ds-arch :focus-visible{outline:2px solid var(--ds-navy);outline-offset:3px}
+
+/* Sticky Top Navigation Band on ds-arch: Deep London-Desk Navy contrast bar + Brushed Gold CTA + Mobile Top Pill Bar */
+html.ds-arch .hs-band{
+  background:#0B1A2E!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  box-shadow:inset 0 -1px 0 rgba(232,184,79,.28),0 6px 20px -12px rgba(11,26,46,.32)!important;
+}
+html.ds-arch .hs-band .hs-nav a{
+  min-height:36px!important;
+  align-self:center;
+  border-radius:999px!important;
+  padding:0 14px!important;
+  font:500 14.5px/1 var(--c-ui)!important;
+  color:#C4CFDF!important;
+}
+html.ds-arch .hs-band .hs-nav a:hover{
+  color:#F3EDE2!important;
+  background:rgba(243,237,226,.07)!important;
+}
+html.ds-arch .hs-band .hs-nav a[aria-current="page"]{
+  color:#0B1A2E!important;
+  background:#E8B84F!important;
+  box-shadow:none!important;
+  font-weight:600!important;
+}
+html.ds-arch .hs-band .hs-tools .hs-btn{
+  background:#E8B84F!important;
+  color:#0B1A2E!important;
+  border-color:#E8B84F!important;
+  font-weight:600!important;
+  border-radius:8px!important;
+  min-height:38px!important;
+  padding:0 16px!important;
+}
+html.ds-arch .hs-band .hs-tools .hs-btn:hover{
+  background:#F4CA68!important;
+  border-color:#F4CA68!important;
+  color:#0B1A2E!important;
+}
+
+/* Primary & Ghost Buttons across Light Stone vs Deep Navy Cards */
+html.ds-arch .hs-btn{
+  border-radius:9px!important;
+  font:600 15px/1 var(--c-ui)!important;
+}
+html.ds-arch .hs-btn.hs-gold{
+  background:#0B1A2E!important;
+  color:#F3EDE2!important;
+  border:1px solid #0B1A2E!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 12px -4px rgba(11,26,46,.28)!important;
+}
+html.ds-arch .hs-btn.hs-gold:hover{
+  background:#152C4A!important;
+  border-color:#152C4A!important;
+  color:#FFFFFF!important;
+}
+html.ds-arch .hs-btn.hs-ghost{
+  background:#FFFFFF!important;
+  color:#0B1A2E!important;
+  border:1px solid #CFC7B8!important;
+}
+html.ds-arch .hs-btn.hs-ghost:hover{
+  background:#F2EFE8!important;
+  border-color:#0B1A2E!important;
+  color:#0B1A2E!important;
+}
+/* Inside Deep Navy contrast modules (.ds-navy, .hs-foot, .hs-bot), primary CTA lights up in Brushed Bullion Gold */
+html.ds-arch :is(.ds-navy,.hs-foot,.hs-bot) .hs-btn.hs-gold{
+  background:#E8B84F!important;
+  color:#0B1A2E!important;
+  border-color:#E8B84F!important;
+  box-shadow:0 4px 14px -4px rgba(232,184,79,.35)!important;
+}
+html.ds-arch :is(.ds-navy,.hs-foot,.hs-bot) .hs-btn.hs-gold:hover{
+  background:#F4CA68!important;
+  border-color:#F4CA68!important;
+  color:#0B1A2E!important;
+}
+html.ds-arch :is(.ds-navy,.hs-foot) .hs-btn.hs-ghost{
+  background:rgba(255,255,255,.04)!important;
+  color:#F3EDE2!important;
+  border-color:rgba(243,237,226,.26)!important;
+}
+html.ds-arch :is(.ds-navy,.hs-foot) .hs-btn.hs-ghost:hover{
+  background:rgba(255,255,255,.1)!important;
+  border-color:#E8B84F!important;
+  color:#FFFFFF!important;
+}
+
+/* Shared Bento Primitives */
+html.ds-arch .ds-card{
+  background:var(--ds-card);
+  border:1px solid var(--ds-border);
+  border-radius:16px;
+  box-shadow:var(--ds-shadow);
+  color:var(--ds-sec);
+}
+html.ds-arch .ds-navy{
+  background:linear-gradient(180deg,#11233C 0%,#0B1A2E 100%);
+  border:1px solid rgba(141,176,245,.24);
+  border-radius:16px;
+  box-shadow:var(--ds-shadow-navy);
+  color:var(--ds-navy-sec);
+}
+html.ds-arch .ds-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 11px;
+  border-radius:999px;
+  background:var(--ds-stone);
+  border:1px solid var(--ds-border);
+  font:600 11.5px/1.2 var(--c-fig);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--ds-ink);
+}
+html.ds-arch .ds-eyebrow-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#0B1A2E;
+  box-shadow:0 0 0 3px rgba(232,184,79,.45);
+  flex:none;
+}
+html.ds-arch .ds-navy .ds-eyebrow{
+  background:rgba(232,184,79,.12);
+  border-color:rgba(232,184,79,.36);
+  color:#E8B84F;
+}
+html.ds-arch .ds-navy .ds-eyebrow-dot{
+  background:#E8B84F;
+  box-shadow:0 0 0 3px rgba(232,184,79,.22);
+}
+
+/* Mobile Top Pill Navigation + Non-Overlapping Sticky Trial Bar @ <= 760px */
+@media (max-width:760px){
+  html.ds-arch .hs-menu{display:none!important}
+  html.ds-arch .hs-band .hs-wrap.hs-band-in{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;
+    row-gap:6px!important;
+    column-gap:8px!important;
+    padding:8px 12px 10px!important;
+    min-height:0!important;
+  }
+  html.ds-arch .hs-band .hs-nav{
+    display:grid!important;
+    grid-column:1/-1!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:4px!important;
+    margin:0!important;
+    width:100%!important;
+  }
+  html.ds-arch .hs-band .hs-nav .hs-clock{display:none!important}
+  html.ds-arch .hs-band .hs-nav a{
+    justify-content:center!important;
+    min-height:32px!important;
+    padding:0 4px!important;
+    border-radius:999px!important;
+    background:rgba(255,255,255,.06)!important;
+    border:1px solid rgba(243,237,226,.14)!important;
+    font:500 12px/1 var(--c-ui)!important;
+    text-align:center!important;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  html.ds-arch .hs-band .hs-nav a[aria-current="page"]{
+    background:#E8B84F!important;
+    border-color:#E8B84F!important;
+    color:#0B1A2E!important;
+    font-weight:600!important;
+  }
+  html.ds-arch nav.hs-bot{
+    background:#0B1A2E!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    box-shadow:inset 0 1px 0 rgba(232,184,79,.34),0 -8px 24px -12px rgba(11,26,46,.5)!important;
+    padding:0 12px env(safe-area-inset-bottom,0px)!important;
+  }
+  html.ds-arch nav.hs-bot .hs-buy-t{
+    color:#F3EDE2!important;
+    font:500 13px/1.25 var(--c-ui)!important;
+  }
+  html.ds-arch nav.hs-bot a.hs-btn.hs-buy-b{
+    background:#E8B84F!important;
+    color:#0B1A2E!important;
+    border-color:#E8B84F!important;
+    font:600 13.5px/1 var(--c-ui)!important;
+    padding:0 14px!important;
+    border-radius:7px!important;
+  }
+}
+
+/* Footer contrast block on ds-arch */
+html.ds-arch .hs-foot{
+  margin-top:56px;
+  background:#0B1A2E!important;
+  border-top:2px solid #E8B84F!important;
+  color:#94A3B8!important;
+}
+/* Voices Bento Cards on ds-arch */
+html.ds-arch .vx-c.gl{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  border:1px solid var(--ds-border)!important;
+  box-shadow:var(--ds-shadow)!important;
+  border-radius:16px!important;
+}
+html.ds-arch .vx-c.gl::before{display:none!important}
+html.ds-arch .vx-c .vx-q{color:var(--ds-ink)!important;font-size:18.5px!important;line-height:1.42!important}
+html.ds-arch .vx-c .vx-ba{border-color:var(--ds-border)!important}
+html.ds-arch .vx-c .vx-ba>div:first-child dt{color:var(--ds-mut)!important}
+html.ds-arch .vx-c .vx-ba>div:first-child dd{color:var(--ds-mut)!important;font-size:14.5px!important}
+html.ds-arch .vx-c .vx-ba>div:last-child{border-left:2.5px solid #0B1A2E!important}
+html.ds-arch .vx-c .vx-ba>div:last-child dt{color:var(--ds-gold-ink)!important;font-weight:600!important}
+html.ds-arch .vx-c .vx-ba>div:last-child dd{color:var(--ds-ink)!important;font-size:14.5px!important}
+html.ds-arch .vx-c .vx-also{color:var(--ds-sec)!important;font-size:15px!important}
+html.ds-arch .vx-c figcaption{color:var(--ds-ink)!important;font-weight:600!important}
+html.ds-arch .vx-c figcaption span{color:var(--ds-mut)!important;font-weight:400!important}
+html.ds-arch .vx-c .vx-full>summary span{color:var(--ds-ink)!important;text-decoration-color:var(--ds-border-hi)!important}
+html.ds-arch .vx-c .vx-full .vx-p{color:var(--ds-sec)!important}
+html.ds-arch .vx-fine{color:var(--ds-mut)!important}
+
+/* Email Signup Bento Card on ds-arch */
+html.ds-arch .hm-mail .as-mail input[type="email"]{
+  background:#FFFFFF!important;
+  border:1px solid #C8C0B0!important;
+  border-radius:8px!important;
+  color:#0B1A2E!important;
+}
+html.ds-arch .hm-mail .as-mail input[type="email"]:focus{
+  outline:2px solid #0B1A2E!important;
+}
+html.ds-arch .hm-mail .as-mail-l,html.ds-arch .hm-mail #mail-h{color:#0B1A2E!important}
+html.ds-arch .hm-mail .as-mail-ok,html.ds-arch .hm-mail p{color:var(--ds-sec)!important}
+html.ds-arch .hm-mail .as-mail-ok a{color:#0B1A2E!important;text-decoration-color:#94A3B8!important}
+html.ds-arch .hm-mail .as-mail-fine{color:var(--ds-mut)!important}

@@ -110,9 +110,9 @@ var s=document.querySelector("script[data-goatcounter]");if(s)s.addEventListener
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[data-tv]"):null;if(a)ev("door-tradingview/"+(a.getAttribute("data-tv")||""),"A door used: TradingView")},true);
 }catch(e){}})();</script>`;
 
-function head({ title, description, canonical, image, imageW, imageH, extraCss }) {
+function head({ title, description, canonical, image, imageW, imageH, extraCss, arch = false }) {
   return `<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="${arch ? "light" : "dark"}"${arch ? ' class="ds-arch"' : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -120,7 +120,7 @@ function head({ title, description, canonical, image, imageW, imageH, extraCss }
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
 <meta name="theme-color" content="#0B1A2E">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="${arch ? "light" : "dark"}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Simplifier">
 <meta property="og:title" content="${esc(title)}">
@@ -136,7 +136,7 @@ ${H.FONTS}
 ${H.headTags({ fonts: false })}
 ${GC_TAG}
 </head>
-<body class="hs-has-bot">`;
+<body class="hs-has-bot${arch ? " ds-arch" : ""}">`;
 }
 
 /* 22 Oct 2026, note 53: the band is the record's own, from house_parts.js, with the strip above it. It read: */
