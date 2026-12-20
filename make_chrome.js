@@ -29,7 +29,7 @@ const botLinks = cur => H.bot(cur).replace(/^<nav[^>]*>/, "").replace(/<\/nav>$/
 const WELCOME_BOT = `
   <p class="hs-buy-t">Your Desk Suite trial</p><a class="hs-btn hs-gold hs-buy-b" href="${H.aff("https://www.tradingview.com/chart/")}" target="_blank" rel="noopener" data-x="bar-welcome">Open TradingView</a>
 `;
-const SHARED = ["brand.css", "house.js", "refcarry.js", "plate.js", "assay-site.css", "sharp.css", "assay.css", "lamp.css", "plans.css", "og-desk-v2.png", "og-lab-v2.png"];
+const SHARED = ["brand.css", "house.js", "refcarry.js", "terminal_optics.js", "plate.js", "assay-site.css", "sharp.css", "assay.css", "lamp.css", "plans.css", "og-desk-v2.png", "og-lab-v2.png"];
 const SLOTS = {
   "welcome-space": () => H.SPACE_LIVE ? `<p class="as-both">If you already pay for the set on TradingView, do not also subscribe here. Email <a href="mailto:hello@thesimplifier7.com">hello@thesimplifier7.com</a> and I will sort it.</p>` : "",
   "faq-both": () => H.SPACE_LIVE ? `<p>${H.BOTH}</p>` : ""
