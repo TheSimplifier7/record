@@ -195,27 +195,8 @@ const BILLING = "https://billing.stripe.com/p/login/4gMbJ3gw91552dx4cm5kk00";
 const RISK = "Education and charting tools only. Not investment advice. Trading involves risk and you can lose money. Past charts do not predict future prices.";
 /* 2 Dec 2026, his plan for /caliper and /bin: both join the foot after the lab; the top menu stays at five.
    21 Nov 2026, his word of 19:57: "i don't use the record anymore". The foot's first link is the lab. It read: <a href="record.html">The record</a>. record.html stays where it is, whole. */
+/* 20 Dec 2026: calm institutional footer without redundant duplicate LANE 01/02 card pile-ups. */
 const fanFoot = () => `<footer class="hs-foot">
-  <div class="hs-wrap hs-foot-cta" role="region" aria-label="Next steps">
-    <div class="hs-fc-card hs-fc-main">
-      <p class="hs-fc-k">Lane 01 · Self-Serve Charting</p>
-      <p class="hs-fc-h">The 4-Tool Pure-Light Desk Suite</p>
-      <p class="hs-fc-p">The Fan, The Gate, The Ratchet, and The Hinge on your own TradingView chart. Fits TradingView Essential, activates automatically in 60 seconds, €0 for 7 days then €99/mo Founding 50 rate.</p>
-      <div class="hs-fc-acts">
-        <a class="hs-btn hs-gold" href="start.html" data-tv="foot-cta-start">${BUY}</a>
-        <a class="hs-btn hs-ghost" href="playbook.html" data-tv="foot-cta-playbook">Read the 1-Page Playbook</a>
-      </div>
-    </div>
-    <div class="hs-fc-card">
-      <p class="hs-fc-k">Lane 02 · Private Desk Instruction &amp; Research</p>
-      <p class="hs-fc-h">1:1 Desk Mentorship · €6,000 + VAT</p>
-      <p class="hs-fc-p">Twenty-four private 60-minute sessions over 12 weeks (strictly capped at 4 seats per year by application). Not ready for a trial yet? Read the free weekly Sunday Substack Article.</p>
-      <div class="hs-fc-acts">
-        <a class="hs-btn hs-ghost" href="mentorship.html" data-tv="foot-cta-mentorship">1:1 Desk Mentorship</a>
-        <a class="hs-fc-sub" href="${SUBSTACK_URL}" target="_blank" rel="noopener" data-tv="foot-cta-substack">Free Sunday Substack Article</a>
-      </div>
-    </div>
-  </div>
   <div class="hs-wrap hs-foot-in">
   <div class="hs-foot-id">
     <a class="hs-brand" href="./" aria-label="The Simplifier, home">THE SIMPLIFIER</a>
