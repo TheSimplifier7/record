@@ -25,8 +25,9 @@
      data-ref="caliper", and it is used only when the visit came in untagged, so a campaign the reader arrived on
      (x-post, tv-sig) is never overwritten. */
   /* 15 Dec 2026: omnichannel tags for YouTube (yt-bio, yt-video, yt-short), Instagram (ig-bio, ig-reel),
-     Substack and Sunday Desk Note (substack, sunday-read), and The Furnace on TradingView (tv-furnace). */
-  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "tv-sig": 1, "tv-status": 1, "tv-profile": 1, "caliper": 1, "start": 1, "site": 1, "yt-bio": 1, "yt-video": 1, "yt-short": 1, "ig-bio": 1, "ig-reel": 1, "substack": 1, "sunday-read": 1, "tv-furnace": 1 };
+     Substack and Sunday Desk Note (substack, sunday-read), and The Furnace on TradingView (tv-furnace).
+     20 Dec 2026: add substack-note and tv-idea alongside existing x-reply for full 30-day sticky attribution. */
+  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "tv-sig": 1, "tv-status": 1, "tv-profile": 1, "tv-idea": 1, "caliper": 1, "start": 1, "site": 1, "yt-bio": 1, "yt-video": 1, "yt-short": 1, "ig-bio": 1, "ig-reel": 1, "substack": 1, "substack-note": 1, "sunday-read": 1, "tv-furnace": 1 };
   function campaign(r) { return Object.prototype.hasOwnProperty.call(CAMPAIGNS, r) ? r : ""; }
   function pick(landing, own) { return landing === DEFAULT_TAG && own && own !== DEFAULT_TAG && campaign(own) ? own : landing; }
   function tagFrom(search) {
