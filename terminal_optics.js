@@ -835,7 +835,7 @@
       { k: "01:15 TO 01:30 · [5] + THE RATCHET", t: "Dashed red Ratchet ceiling caps the trap at 3,647.0, then tightens its dotted trail to 3,641.0 on the 13:39 breakdown to 3,637.10." }
     ];
 
-    var mp4Checked = false, mp4Ready = false;
+    var mp4Failed = false, mp4Mounted = false;
     var elapsed = 0, playing = false, rafId = 0, lastTs = 0, curStep = -1;
 
     function fmtClock(sec) {
@@ -889,34 +889,53 @@
       rafId = requestAnimationFrame(tick);
     }
 
-    function checkMp4ThenRun() {
-      if (mp4Ready) {
-        var v = vidWrap && vidWrap.querySelector("video");
-        if (v) { try { v.currentTime = 0; v.play(); } catch (e) {} }
+    function fallbackToCanvas() {
+      mp4Failed = true;
+      if (vidWrap) vidWrap.hidden = true;
+      if (stageWrap) stageWrap.hidden = false;
+      startLoop(true);
+    }
+
+    function launchVideoOrFallback() {
+      if (mp4Failed || !vidWrap) {
+        fallbackToCanvas();
         return;
       }
-      if (!mp4Checked && window.fetch) {
-        mp4Checked = true;
-        fetch("assets/hero-walkthrough-90s.mp4", { method: "HEAD" }).then(function (r) {
-          var ct = (r.headers && r.headers.get("content-type")) || "";
-          if (r.ok && /video/i.test(ct) && vidWrap && stageWrap) {
-            mp4Ready = true;
-            stopLoop();
-            stageWrap.hidden = true;
-            vidWrap.hidden = false;
-            vidWrap.innerHTML = '<video class="ds-walk-video" controls autoplay playsinline poster="assets/x-card-20261221.png" src="assets/hero-walkthrough-90s.mp4"></video>';
-          }
-        }).catch(function () {});
+      if (stageWrap) stageWrap.hidden = true;
+      vidWrap.hidden = false;
+      var v = vidWrap.querySelector("video");
+      if (!mp4Mounted || !v) {
+        mp4Mounted = true;
+        vidWrap.innerHTML =
+          '<video class="ds-walk-video" controls autoplay playsinline preload="metadata" poster="assets/hero-walkthrough-poster.jpg">' +
+          '<source src="assets/hero-walkthrough-90s.mp4" type="video/mp4">' +
+          '<track kind="captions" src="assets/hero-walkthrough-90s.vtt" srclang="en" label="English" default>' +
+          '</video>';
+        v = vidWrap.querySelector("video");
+        if (v) {
+          v.addEventListener("error", fallbackToCanvas);
+          var srcEl = v.querySelector("source");
+          if (srcEl) srcEl.addEventListener("error", fallbackToCanvas);
+          v.addEventListener("loadedmetadata", function () {
+            try {
+              if (v.textTracks && v.textTracks.length) v.textTracks[0].mode = "showing";
+            } catch (e) {}
+          });
+        }
       }
-      if (stageWrap) stageWrap.hidden = false;
-      if (vidWrap) vidWrap.hidden = true;
-      startLoop(true);
+      if (v) {
+        try {
+          if (v.textTracks && v.textTracks.length) v.textTracks[0].mode = "showing";
+          var p = v.play();
+          if (p && typeof p.catch === "function") p.catch(function () {});
+        } catch (e) {}
+      }
     }
 
     openBtn.addEventListener("click", function () {
       if (!dlg.open) dlg.showModal();
       curStep = -1;
-      setTimeout(checkMp4ThenRun, 20);
+      setTimeout(launchVideoOrFallback, 15);
       try {
         if (window.goatcounter && typeof window.goatcounter.count === "function") {
           window.goatcounter.count({ path: "modal/watch-90s-desk-read", title: "90s Desk Read modal opened", event: true });
@@ -952,7 +971,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (dlg.open && !mp4Ready && curStep >= 0) renderChapter(curStep);
+      if (dlg.open && mp4Failed && curStep >= 0) renderChapter(curStep);
     });
   }
 

@@ -354,7 +354,7 @@
   .s4-eyebrow{margin:0;font:500 16px/1.4 var(--f-ui);color:var(--c-mut,#94A3B8)}
   html body .s4-head h1.s4-h1{margin:16px 0 0;max-width:none;font:700 clamp(44px,6vw,84px)/.92 var(--f-cond)!important;letter-spacing:.01em!important;text-transform:uppercase!important;color:var(--c-ink,#F3EDE2)!important;text-wrap:balance}
   .s4-dek{margin:24px 0 0;max-width:34rem;font:400 20px/1.5 var(--f-ui);color:var(--c-sec,#B8C3D4)}
-  .s4-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin:28px 0 0;font:500 16px/1.4 var(--f-ui)}
+  .s4-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:28px 0 0;font:500 16px/1.4 var(--f-ui)}
   .s4-links a{color:var(--c-ink,#F3EDE2);text-underline-offset:4px;text-decoration-color:var(--c-rule-2,#2A4468)}
   .s4-plan{background:var(--c-raise,#11233C);border:1px solid #1A3050;border-radius:18px;padding:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 3px rgba(0,0,0,.35),4px 26px 46px -14px rgba(0,0,0,.6)}
   .s4-plan h2{margin:0;font:600 16px/1.3 var(--f-ui);color:var(--c-ink,#F3EDE2)}
@@ -444,7 +444,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="site-b5e178e3d8.css" data-css="house.css assay-site.css floor.css sharp.css brand.css">
+<link rel="stylesheet" href="site-de871adcce.css" data-css="house.css assay-site.css floor.css sharp.css brand.css">
 
 
 
@@ -494,7 +494,7 @@
     <p class="s4-eyebrow">Built and tested on gold. Runs on any TradingView chart.</p>
     <h1 id="fan-h" class="s4-h1">The Fan, The Gate, The Ratchet and The Hinge.</h1>
     <p class="s4-dek">Four pure-light invite-only instruments on your own TradingView chart. Zero tables, zero text labels, zero buy or sell arrows, confirmed strictly on bar close.</p>
-    <p class="s4-links"><a href="#tools">See what each one shows</a><a href="playbook.html">Read the 1-page Mechanical Playbook</a></p>
+    <p class="s4-links"><button type="button" class="hs-btn hs-ghost hm-watch-btn" id="hm-watch-open"><svg viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1.5 1.2L9 6 1.5 10.8V1.2z" fill="currentColor"/></svg>Watch 90s Desk Read</button><a href="#tools">See what each one shows</a><a href="playbook.html">Read the 1-page Mechanical Playbook</a></p>
   </div>
   <section id="plans" class="s4-plan gl" data-plate data-seal="fbfa6bf7ddfaa7809d26bbfcbf64d1f54d3d165121d6603461b5de7a5d1d131f" aria-labelledby="plans-h">
     <h2 id="plans-h">The Desk Suite</h2>
@@ -628,6 +628,39 @@
     </section>
   </article>
 </div>
+<dialog id="hm-walk-dialog" class="ds-walk-dlg" data-walkthrough-modal aria-labelledby="hm-walk-title">
+  <div class="ds-walk-head">
+    <p class="ds-walk-title" id="hm-walk-title">Dec 21 · Live Gold Desk Read (96s)</p>
+    <button type="button" class="ds-walk-close" data-walk-close>Close (Esc)</button>
+  </div>
+  <div class="ds-walk-video-wrap" data-walk-video-wrap hidden></div>
+  <div class="ds-walk-stage" data-walk-stage hidden>
+    <canvas class="ds-walk-canvas" data-walk-canvas aria-label="90-second stepped walkthrough of the Dec 21 Gold sequence through 13:39 CET across all 5 desk layers"></canvas>
+    <div class="ds-walk-prog" aria-hidden="true"><div class="ds-walk-fill" data-walk-fill></div></div>
+    <div class="ds-walk-cap">
+      <p class="ds-walk-k" data-walk-k>00:00 TO 00:15 · [0] BARE 6M CANDLES</p>
+      <p class="ds-walk-text" data-walk-text>10:00 to 12:45 CET: Gold chops sideways (3,642 to 3,650.5) for three hours, trapping bare-candle dip-buyers four times before breaking to 3,637.10.</p>
+    </div>
+    <div class="ds-walk-ctrl">
+      <div class="ds-walk-steps" role="group" aria-label="Jump to walkthrough chapter">
+        <button type="button" class="ds-walk-step" data-walk-step="0" aria-pressed="true">00 Bare</button>
+        <button type="button" class="ds-walk-step" data-walk-step="1" aria-pressed="false">01 Furnace</button>
+        <button type="button" class="ds-walk-step" data-walk-step="2" aria-pressed="false">02 Hinge</button>
+        <button type="button" class="ds-walk-step" data-walk-step="3" aria-pressed="false">03 Fan</button>
+        <button type="button" class="ds-walk-step" data-walk-step="4" aria-pressed="false">04 Gate</button>
+        <button type="button" class="ds-walk-step" data-walk-step="5" aria-pressed="false">05 Ratchet</button>
+      </div>
+      <div class="ds-walk-right">
+        <span class="ds-walk-clock" data-walk-clock>00:00 / 01:30</span>
+        <button type="button" class="ds-walk-play" data-walk-play>Pause</button>
+      </div>
+    </div>
+  </div>
+  <div class="ds-walk-foot">
+    <p class="ds-walk-foot-note"><b>The Furnace</b> is free on TradingView · 4-tool <b>Desk Suite</b> €0 for 7 days</p>
+    <a class="ds-walk-cta" href="start.html">Start 7-Day Free Trial · €0 Today</a>
+  </div>
+</dialog>
 </main>
 
 
@@ -652,6 +685,6 @@
 <script src="refcarry.js?v=5a86af2cb4" defer></script>
 <script src="trust.js?v=660fc62f08" defer></script>
 <script src="plate.js?v=da774d1e02" defer></script>
-<script src="terminal_optics.js?v=8d308f701b" defer></script>
+<script src="terminal_optics.js?v=24bc42d56a" defer></script>
 </body>
 </html>

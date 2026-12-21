@@ -686,11 +686,11 @@ ${H.signup("home-mid", { last: false })}
 
 <dialog id="hm-walk-dialog" class="ds-walk-dlg" data-walkthrough-modal aria-labelledby="hm-walk-title">
   <div class="ds-walk-head">
-    <p class="ds-walk-title" id="hm-walk-title">Dec 21 · 02:00 to 13:39 CET · 90-Second Desk Read</p>
+    <p class="ds-walk-title" id="hm-walk-title">Dec 21 · Live Gold Desk Read (96s)</p>
     <button type="button" class="ds-walk-close" data-walk-close>Close (Esc)</button>
   </div>
-  <div data-walk-video-wrap hidden></div>
-  <div class="ds-walk-stage" data-walk-stage>
+  <div class="ds-walk-video-wrap" data-walk-video-wrap hidden></div>
+  <div class="ds-walk-stage" data-walk-stage hidden>
     <canvas class="ds-walk-canvas" data-walk-canvas aria-label="90-second stepped walkthrough of the Dec 21 Gold sequence through 13:39 CET across all 5 desk layers"></canvas>
     <div class="ds-walk-prog" aria-hidden="true"><div class="ds-walk-fill" data-walk-fill></div></div>
     <div class="ds-walk-cap">
@@ -709,9 +709,12 @@ ${H.signup("home-mid", { last: false })}
       <div class="ds-walk-right">
         <span class="ds-walk-clock" data-walk-clock>00:00 / 01:30</span>
         <button type="button" class="ds-walk-play" data-walk-play>Pause</button>
-        <a class="ds-stack-cta" href="start.html">Start 7-day trial</a>
       </div>
     </div>
+  </div>
+  <div class="ds-walk-foot">
+    <p class="ds-walk-foot-note"><b>The Furnace</b> is free on TradingView · 4-tool <b>Desk Suite</b> \u20ac0 for 7 days</p>
+    <a class="ds-walk-cta" href="start.html">Start 7-Day Free Trial · \u20ac0 Today</a>
   </div>
 </dialog>
 
@@ -778,7 +781,7 @@ const html = H.leanHead({
 ${H.band(null, "home")}
 ${MAIN}
 ${H.tail("home")}
-<script src="terminal_optics.js?v=20261221v4" defer></script>
+<script src="terminal_optics.js?v=20261221v5" defer></script>
 </body>
 </html>
 `;
