@@ -199,6 +199,19 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
     rcSrc.includes('rewrite("start.html", window.location.href, eff) || "start.html"'),
     "refcarry.js routes all non-modal Desk Suite trial CTAs to start.html with campaign preservation"
   );
+  /* 21 Dec 2026: strip stray trailing/leading punctuation (backticks, quotes, periods) on incoming ?ref= tags. */
+  check(tagFrom("?ref=tv-profile`") === "tv-profile", "trailing backtick on tv-profile normalizes cleanly");
+  check(tagFrom("?ref=x-post%60") === "x-post", "percent-encoded trailing backtick normalizes cleanly");
+  check(tagFrom('?ref="x-reply".') === "x-reply", "quotes and trailing period around x-reply normalize cleanly");
+  check(tagFrom("?ref=ss-note,") === "ss-note", "trailing comma on ss-note normalizes cleanly");
+  check(tagFrom("?ref=Bradley`") === "site", "unlisted tag with trailing punctuation still falls back to site");
+  {
+    const lsP = {}, ssP = {};
+    const mk = o => ({ getItem: k => (Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: k => { delete o[k]; } });
+    const { resolveTag } = require("./refcarry.js");
+    check(resolveTag("?ref=tv-profile`", 1797900000000, mk(lsP), mk(ssP)) === "tv-profile", "resolveTag persists cleaned tv-profile into sticky 30-day storage");
+    check(ssP.tsv_ref === "tv-profile", "sticky sessionStorage stores clean tv-profile without backtick");
+  }
   check(
     !rcSrc.includes("Continue and type it") && !stSrc.includes("Continue and type it"),
     "start.html and refcarry.js hard-gate TradingView username entry before opening Stripe Checkout"
