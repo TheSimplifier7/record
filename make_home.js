@@ -66,38 +66,48 @@ if (RT.held + RT.wrong !== RT.resolved || RT.resolved + RT.never_reached + RT.op
 const BTN = where => `<a class="hs-btn hs-gold" href="${H.SET_CHECKOUT}" data-tv="home-${where}">${H.BUY}</a>`;
 const byToolName = name => SET.find(x => x.name === name) || SET[0];
 
-const SHOWCASE_TABS = [
+const STACK_LAYERS = [
   {
-    id: "fan",
-    num: "01",
-    name: "The Fan",
-    clock: "2H Mean",
-    tool: byToolName("The Fan"),
-    question: "Which side of the 2-hour gold mean are we trading from?"
+    idx: 0,
+    tag: "0 · Bare",
+    name: "Bare 6m",
+    label: "0 Bare 6m Candles",
+    rule: "10:05 CET $7.50 bounce off 3,640 to 3,647.5. Without desk structure, dip-buyers guess blind."
   },
   {
-    id: "hinge",
-    num: "02",
-    name: "The Hinge",
-    clock: "2H Break",
-    tool: byToolName("The Hinge"),
-    question: "Has the 2-hour swing chamber confirmed a turn and locked invalidation?"
+    idx: 1,
+    tag: "1 · Free",
+    name: "Furnace",
+    label: "1 Free: The Furnace",
+    rule: "Maps resting stop pockets free: 3,691 trap swept, 3,643.5 harvested, 3,628 and 3,611 below."
   },
   {
-    id: "gate",
-    num: "03",
-    name: "The Gate",
-    clock: "5-Clock",
-    tool: byToolName("The Gate"),
-    question: "Do the 30-minute through daily clocks align, or does chop hold us flat?"
+    idx: 2,
+    tag: "2 · Shift",
+    name: "+ Hinge",
+    label: "2 + The Hinge",
+    rule: "Frames the multi-session structural chamber and confirms the 09:45 CET downward regime shift."
   },
   {
-    id: "ratchet",
-    num: "04",
-    name: "The Ratchet",
-    clock: "4.5H Trail",
-    tool: byToolName("The Ratchet"),
-    question: "Is the 4.5-hour stepped shelf holding the runner on bar close?"
+    idx: 3,
+    tag: "3 · 2H Mean",
+    name: "+ Fan",
+    label: "3 + The Fan",
+    rule: "Adaptive 2-hour gold mean slopes down, confirming downward expansion and keeping bias short."
+  },
+  {
+    idx: 4,
+    tag: "4 · 5-Clock",
+    name: "+ Gate",
+    label: "4 + The Gate",
+    rule: "Coral bar-close permission beam lights up, blocking premature longs on the 3,647.5 bounce."
+  },
+  {
+    idx: 5,
+    tag: "5 · Suite",
+    name: "+ Ratchet",
+    label: "5 + The Ratchet",
+    rule: "Stepped trailing ceiling locks at 3,650.5, governing bar-close risk across the full Desk Suite."
   }
 ];
 
@@ -305,6 +315,11 @@ html.ds-arch body .hm-shark{margin:0!important;font:700 clamp(1.85rem,3vw,2.5rem
 .hm-portrait img{display:block;width:100%;height:300px;object-fit:cover;object-position:center 28%;border-radius:8px}
 .hm-portrait figcaption{font:400 13px/1.48 var(--c-ui);color:var(--ds-sec)}
 .hm-portrait figcaption b{color:#0B1A2E;font-weight:600}
+.hm-andalusia{margin-top:24px;padding-top:24px;border-top:1px solid var(--ds-hair);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:center}
+.hm-andalusia picture,.hm-andalusia img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:8px}
+.hm-andalusia-copy{display:grid;gap:8px;align-content:center}
+html.ds-arch body .hm-andalusia-copy h3{margin:0!important;font:700 clamp(1.4rem,2.3vw,1.9rem)/1.04 var(--ds-cond)!important;text-transform:uppercase!important;color:#0B1A2E!important}
+.hm-andalusia-copy p{margin:0;font:400 15px/1.55 var(--c-ui);color:var(--ds-sec);max-width:none!important}
 
 /* BAND 6: Open Hairline Archive Strip (zero cards) */
 .hm-acc-band{border-top:1px solid var(--ds-hair);border-bottom:1px solid var(--ds-hair);padding:28px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center}
@@ -334,7 +349,7 @@ html.ds-arch body .hm-final-card h2{margin:0 0 6px!important;font:700 clamp(1.75
 
 @media (max-width:980px){
   .hm-hero .hm-in{display:flex!important;flex-direction:column!important;align-items:stretch!important}
-  .arch-head,.hm-tiers,.hm-split,.hm-remora-grid,.hm-faq-grid,.hm-acc-band{grid-template-columns:minmax(0,1fr)}
+  .arch-head,.hm-tiers,.hm-split,.hm-remora-grid,.hm-andalusia,.hm-faq-grid,.hm-acc-band{grid-template-columns:minmax(0,1fr)}
   .hm-proof-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hm-pcol{padding:16px!important;border-right:0;border-bottom:1px solid var(--ds-hair)}
   .hm-pcol:nth-last-child(-n+2){border-bottom:0}
@@ -361,6 +376,13 @@ html.ds-arch body .hm-final-card h2{margin:0 0 6px!important;font:700 clamp(1.75
 
 const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
 
+<div class="ds-cohort-bar" role="region" aria-label="Founding 50 cohort rate lock">
+  <div class="ds-cohort-in">
+    <span class="ds-cohort-dot" aria-hidden="true"></span>
+    <span><b>FOUNDING 50 COHORT</b> · \u20ac99/MO LOCKED WHILE SUBSCRIBED · STEPS UP TO \u20ac149/MO ON <span class="nw">1 FEB 2027</span> (OR SEAT 50)</span>
+  </div>
+</div>
+
 <section class="hm-hero" aria-labelledby="hm-h1">
   <div class="hm-in">
     <div class="hm-copy">
@@ -368,28 +390,29 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <p class="ds-eyebrow"><span class="ds-eyebrow-dot" aria-hidden="true"></span><span>LONDON METALS DESK · <span class="nw">2003 TO 2013</span></span></p>
       <h1 class="hm-h1" id="hm-h1">Your chart. <span class="hm-gold">The desk&rsquo;s read.</span></h1>
       <p class="hm-say">Ten years on a London metals derivatives desk, distilled into four bar-close TradingView instruments. Built on gold. Zero words, tables, or buy arrows.</p>
-      <p class="hm-acts">${BTN("hero")}<a class="hs-btn hs-ghost" href="mentorship.html" data-tv="home-hero-mentorship">Apply for 1:1 mentorship</a></p>
-      <p class="hm-micro-line"><span class="nw">\u20ac0 today</span> · <span class="nw">60s activation</span> · <span class="nw">\u20ac99/mo after Day 7</span></p>
+      <p class="hm-acts">${BTN("hero")}<button type="button" class="hs-btn hs-ghost hm-watch-btn" id="hm-watch-open"><svg viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1.5 1.2L9 6 1.5 10.8V1.2z" fill="currentColor"/></svg>Watch 90s Desk Read</button></p>
+      <p class="hm-micro-line"><span class="nw">\u20ac0 today</span> · <span class="nw">1 to 2 min provisioning</span> · <span class="nw">\u20ac99/mo Founding 50</span></p>
     </div>
 
-    <div class="hm-term" data-hero-tabs data-chart-showcase aria-label="Interactive 96-bar Gold Pure-Light terminal">
-      <div class="hm-term-bar">
-        <span class="hm-term-hud" id="hm-hero-hud">GOLD · TVC · BAR-CLOSE · O 3,656.4  H 3,660.1  L 3,655.2  C 3,658.4</span>
-        <button type="button" class="hm-furnace-btn" id="hm-furnace-toggle" aria-pressed="true">+ Furnace Pools</button>
+    <div class="ds-stack hm-term" data-desk-stack data-stack-default="5" data-chart-showcase aria-label="Interactive 5-layer Dec 21 6m Gold Desk Stack">
+      <div class="ds-stack-bar">
+        <span class="ds-stack-hud" id="hm-hero-hud" data-stack-hud>GOLD · 6M · DEC 21 · O 3,646.9 H 3,647.2 L 3,644.1 C 3,644.6</span>
+        <button type="button" class="ds-stack-cmp" data-stack-compare aria-pressed="false">Compare: Free vs. Full Suite</button>
       </div>
-      <div class="hm-term-tabs" role="tablist" aria-label="Select Desk Suite instrument">
-        ${SHOWCASE_TABS.map((tb, i) => `<button type="button" class="hm-term-tab" role="tab" data-tool="${tb.id}" id="ht-tab-${tb.id}" aria-controls="ht-pan-${tb.id}" aria-selected="${i === 0 ? "true" : "false"}" tabindex="${i === 0 ? "0" : "-1"}"><span>${tb.num} · ${esc(tb.clock)}</span>${esc(tb.name)}</button>`).join("\n        ")}
+      <div class="ds-stack-pills" role="tablist" aria-label="Select cumulative desk layer">
+        ${STACK_LAYERS.map(ly => `<button type="button" class="ds-stack-pill" role="tab" data-stack-state="${ly.idx}" id="hm-st-tab-${ly.idx}" aria-controls="hm-st-pan-${ly.idx}" aria-selected="${ly.idx === 5 ? "true" : "false"}" tabindex="${ly.idx === 5 ? "0" : "-1"}"><span>${esc(ly.tag)}</span>${esc(ly.name)}</button>`).join("\n        ")}
       </div>
-      <div class="hm-term-stage">
-        <canvas id="hm-hero-canvas" class="hm-term-canvas" data-chart-role="hero" data-bars="96" aria-label="96-bar intraday Gold OHLCV institutional tape with Pure-Light bar-close geometry"></canvas>
+      <div class="ds-stack-stage">
+        <canvas id="hm-hero-canvas" class="ds-stack-canvas" data-chart-role="hero" data-bars="96" aria-label="96-bar Dec 21 6m Gold institutional chart from 3,691 trap to 3,650.5 Ratchet ceiling"></canvas>
       </div>
-      ${SHOWCASE_TABS.map((tb, i) => `<div class="hm-term-pane" role="tabpanel" id="ht-pan-${tb.id}" aria-labelledby="ht-tab-${tb.id}"${i === 0 ? "" : " hidden"}>
-        <p class="hm-term-q"><b>${tb.num} ${esc(tb.name)}:</b> ${esc(tb.question)}</p>
-        <div class="hm-term-meta">
-          <div class="hm-term-cell"><b>Reads on bar close</b>${esc(tb.tool.job[1])}</div>
-          <div class="hm-term-cell"><b>Invalidated when</b>${esc(tb.tool.job[2])}</div>
-        </div>
-      </div>`).join("\n      ")}
+      <div class="ds-stack-foot">
+        ${STACK_LAYERS.map(ly => `<div class="ds-stack-panel" role="tabpanel" id="hm-st-pan-${ly.idx}" aria-labelledby="hm-st-tab-${ly.idx}" data-stack-panel="${ly.idx}"${ly.idx === 5 ? "" : " hidden"}><p class="ds-stack-rule"><b>${esc(ly.label)}</b> ${esc(ly.rule)}</p></div>`).join("\n        ")}
+        <a class="ds-stack-cta" href="start.html">Start 7-day trial</a>
+      </div>
+      <div class="ds-stack-keys">
+        <span>Keys 0 to 5 switch layers · Hover candles for OHLC</span>
+        <span>Dec 21 · 6m Gold · 3,691 trap to 3,650.5 ceiling</span>
+      </div>
     </div>
   </div>
 
@@ -482,6 +505,33 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
         </div>
       </article>
     </div>
+
+    <div class="ds-cmp" aria-labelledby="cmp-h">
+      <div class="ds-cmp-top">
+        <h3 class="ds-cmp-h" id="cmp-h">Map (Free) vs. Governance (Paid Desk Suite)</h3>
+        <p class="ds-cmp-anchor">Seat economics: \u20ac99/mo is under $1.00/oz on 1 COMEX GC contract</p>
+      </div>
+      <div class="ds-cmp-grid">
+        <div class="ds-cmp-col">
+          <p class="ds-cmp-k">Free Open-Source Map · \u20ac0</p>
+          <h3>The Furnace Alone</h3>
+          <ul class="ds-cmp-list">
+            <li><b>Resting stop pools</b> mapped free in open-source Pine v6 on TradingView.</li>
+            <li><b>Shows where liquidity sits</b> above highs and below lows before sweeps occur.</li>
+            <li><b>Manual governance:</b> directional permission and trailing exits remain unmapped.</li>
+          </ul>
+        </div>
+        <div class="ds-cmp-col ds-cmp-col-paid">
+          <p class="ds-cmp-k">Paid Execution Governance · \u20ac0 Trial then \u20ac99/mo</p>
+          <h3>The 4-Tool Desk Suite</h3>
+          <ul class="ds-cmp-list">
+            <li><b>Full bar-close governance</b> across bias, 5-clock permission, swing shifts, and trailing exits.</li>
+            <li><b>Stops premature dip-buys</b> like the Dec 21 3,647.5 bounce under the 3,650.5 ceiling.</li>
+            <li><b>Institutional cost floor:</b> less than $1.00/oz per month on one 100 oz COMEX GC contract.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -502,12 +552,12 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
             <p class="hm-sp-tag">Eliminated · Typical Retail Stack</p>
             <h3>Oscillator Soup &amp; Mid-Bar Whipsaw</h3>
           </div>
-          <span class="hm-sp-note">80 bars · 3,716 raid</span>
+          <span class="hm-sp-note">84 bars · Dec 21 3,691 raid</span>
         </div>
-        <canvas id="hm-split-retail" class="hm-split-canvas" data-chart-role="split-retail" data-bars="80" aria-label="Cluttered retail chart with tangled moving averages, overlapping rectangles, mid-bar markers, and cramped oscillators on 80 Gold bars"></canvas>
+        <canvas id="hm-split-retail" class="hm-split-canvas" data-chart-role="split-retail" data-bars="84" aria-label="Cluttered retail chart with tangled moving averages, overlapping rectangles, mid-bar markers, and cramped oscillators on 84 Dec 21 Gold bars"></canvas>
         <ul class="hm-sp-rows">
           <li><b>Mid-candle arrows</b> flash on wicks and vanish before close.</li>
-          <li><b>Floating tables &amp; zones</b> bury resting stop structure at 3,716.</li>
+          <li><b>Floating tables &amp; zones</b> bury resting stop structure at 3,691.</li>
           <li><b>Lagging oscillators</b> fight each other in mid-range chop.</li>
           <li><b>Zero mechanical invalidation</b> leaves stops guessed after entry.</li>
         </ul>
@@ -524,7 +574,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
           </div>
           <a class="hm-sp-note" href="method.html">Specifications</a>
         </div>
-        <canvas id="hm-split-pure" class="hm-split-canvas" data-chart-role="split-pure" data-bars="80" aria-label="Clean 4-tool Desk Suite rendered on the same 80 Gold bars showing 3,716 stop raid and bar-close selloff"></canvas>
+        <canvas id="hm-split-pure" class="hm-split-canvas" data-chart-role="split-pure" data-bars="84" aria-label="Clean 4-tool Desk Suite rendered on the same 84 Dec 21 Gold bars showing 3,691 stop raid and 3,650.5 trailing ceiling"></canvas>
         <ul class="hm-sp-rows">
           ${SET.map((x, idx) => `<li><span class="sp-idx">0${idx + 1}</span><b>${esc(x.name)}</b>${esc(x.win)}</li>`).join("\n          ")}
         </ul>
@@ -563,6 +613,18 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
         <img src="terrace_2026-12-02-620.webp" srcset="terrace_2026-12-02-400.webp 400w, terrace_2026-12-02-620.webp 620w" sizes="(min-width: 900px) 380px, 100vw" width="620" height="775" decoding="async" alt="Bradley van Eden at his private derivatives desk terrace in Andalusia.">
         <figcaption><b>Bradley van Eden (@TheSimplifier7)</b> · Private desk in Andalusia.</figcaption>
       </figure>
+    </div>
+
+    <div class="hm-andalusia">
+      <picture>
+        <source srcset="assets/andalusia-desk-16x9.webp" type="image/webp">
+        <img src="assets/andalusia-desk-16x9.jpg" width="1600" height="900" decoding="async" alt="Mediterranean coastline viewed over whitewashed Andalusian rooftops from Bradley van Eden's base in southern Spain.">
+      </picture>
+      <div class="hm-andalusia-copy">
+        <p class="arch-k">Private Desk · Andalusia, Spain</p>
+        <h3>Built Away From the Noise</h3>
+        <p>Direct execution across London and New York COMEX metals hours from the Mediterranean coast. Zero signal rooms, zero studio props, strictly confirmed bar-close structure.</p>
+      </div>
     </div>
 
     ${H.voices("home")}
@@ -621,6 +683,37 @@ ${H.signup("home-mid", { last: false })}
     </div>
   </div>
 </section>
+
+<dialog id="hm-walk-dialog" class="ds-walk-dlg" data-walkthrough-modal aria-labelledby="hm-walk-title">
+  <div class="ds-walk-head">
+    <p class="ds-walk-title" id="hm-walk-title">Dec 21 · 6m Gold · 90-Second Desk Read</p>
+    <button type="button" class="ds-walk-close" data-walk-close>Close (Esc)</button>
+  </div>
+  <div data-walk-video-wrap hidden></div>
+  <div class="ds-walk-stage" data-walk-stage>
+    <canvas class="ds-walk-canvas" data-walk-canvas aria-label="90-second stepped walkthrough of the Dec 21 6m Gold sequence across all 5 desk layers"></canvas>
+    <div class="ds-walk-prog" aria-hidden="true"><div class="ds-walk-fill" data-walk-fill></div></div>
+    <div class="ds-walk-cap">
+      <p class="ds-walk-k" data-walk-k>00:00 TO 00:15 · [0] BARE 6M CANDLES</p>
+      <p class="ds-walk-text" data-walk-text>Dec 21 10:05 CET: Gold bounces $7.50 off the 3,640 sweep to 3,647.5. Without desk structure, dip-buyers guess blind.</p>
+    </div>
+    <div class="ds-walk-ctrl">
+      <div class="ds-walk-steps" role="group" aria-label="Jump to walkthrough chapter">
+        <button type="button" class="ds-walk-step" data-walk-step="0" aria-pressed="true">00 Bare</button>
+        <button type="button" class="ds-walk-step" data-walk-step="1" aria-pressed="false">01 Furnace</button>
+        <button type="button" class="ds-walk-step" data-walk-step="2" aria-pressed="false">02 Hinge</button>
+        <button type="button" class="ds-walk-step" data-walk-step="3" aria-pressed="false">03 Fan</button>
+        <button type="button" class="ds-walk-step" data-walk-step="4" aria-pressed="false">04 Gate</button>
+        <button type="button" class="ds-walk-step" data-walk-step="5" aria-pressed="false">05 Ratchet</button>
+      </div>
+      <div class="ds-walk-right">
+        <span class="ds-walk-clock" data-walk-clock>00:00 / 01:30</span>
+        <button type="button" class="ds-walk-play" data-walk-play>Pause</button>
+        <a class="ds-stack-cta" href="start.html">Start 7-day trial</a>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <script>
 (function(){
@@ -685,7 +778,7 @@ const html = H.leanHead({
 ${H.band(null, "home")}
 ${MAIN}
 ${H.tail("home")}
-<script src="terminal_optics.js?v=20261220a" defer></script>
+<script src="terminal_optics.js?v=20261221v3" defer></script>
 </body>
 </html>
 `;

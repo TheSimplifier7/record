@@ -148,11 +148,11 @@
    Friday 17:00 to Sunday 18:00. New York time carries its own summer and winter shift, so the clock moves when the tool does.
    Exchange holidays are not known here. The time shown beside it is Madrid's. */
 function goldSession(wd, t) {
-  if (wd === "Sat" || (wd === "Sun" && t < 1080) || (wd === "Fri" && t >= 1020)) return ["Gold closed", false];
-  if (t >= 1020 && t < 1080) return ["Daily break", false];
-  if (t >= 1080 || t < 180) return ["Asia session", true];
-  if (t < 480) return ["London session", true];
-  return ["New York session", true];
+  if (wd === "Sat" || (wd === "Sun" && t < 1080) || (wd === "Fri" && t >= 1020)) return ["COMEX CLOSED", false];
+  if (t >= 1020 && t < 1080) return ["DAILY BREAK", false];
+  if (t >= 1080 || t < 180) return ["ASIA LIVE", true];
+  if (t < 480) return ["LONDON LIVE", true];
+  return ["NY COMEX LIVE", true];
 }
 (function () {
   if (typeof document === "undefined") return;
@@ -164,7 +164,7 @@ function goldSession(wd, t) {
   function tick() {
     var now = new Date(), p = ny.formatToParts(now), r = goldSession(part(p, "weekday"), (+part(p, "hour") % 24) * 60 + +part(p, "minute"));
     S.textContent = r[0];
-    T.textContent = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }) + " Madrid";
+    T.textContent = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }) + " CET";
     el.classList.toggle("on", r[1]);
     el.setAttribute("aria-label", r[0] + ", " + T.textContent);
   }

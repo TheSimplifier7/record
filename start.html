@@ -52,7 +52,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="site-f44a45e18b.css" data-css="house.css assay-site.css floor.css sharp.css brand.css">
+<link rel="stylesheet" href="site-b5e178e3d8.css" data-css="house.css assay-site.css floor.css sharp.css brand.css">
 <style id="st-css">
 html.ds-arch,html.ds-arch body.st-body{background:#FAF8F4!important;color:#243347!important;margin:0;font:400 16px/1.55 "Barlow","Barlow Fallback",system-ui,-apple-system,sans-serif}
 html body [hidden]{display:none!important}
@@ -62,8 +62,9 @@ html body main.st,html body main.st *{-webkit-box-sizing:border-box;box-sizing:b
 html body main.st :is(p,li,dd){max-width:none!important}
 .st{overflow-x:clip;margin-top:0!important;padding:0 0 clamp(44px,5vw,72px)!important}
 .st-wrap{max-width:74rem;margin:0 auto;padding-inline:clamp(16px,3.6vw,40px)}
-.st-strip{background:#07111F;border-bottom:1px solid rgba(232,184,79,.28)}
-.st-strip-in{max-width:74rem;margin:0 auto;padding:7px clamp(14px,3.6vw,40px);display:flex;align-items:center;gap:8px;font:500 10.5px/1.35 "IBM Plex Mono",monospace;letter-spacing:.05em;color:#F3EDE2;overflow-wrap:anywhere}
+.st-strip{background:#07111F;border-bottom:1px solid rgba(204,163,113,.28)}
+.st-strip-in{max-width:74rem;margin:0 auto;padding:8px clamp(14px,3.6vw,40px);display:flex;align-items:center;gap:8px;font:500 10.5px/1.35 "IBM Plex Mono",monospace;letter-spacing:.055em;color:#F3EDE2;overflow-wrap:anywhere}
+.st-strip-in b{color:#E8B84F;font-weight:600}
 .st-strip-dot{flex:none;width:6px;height:6px;border-radius:50%;background:#E8B84F;box-shadow:0 0 0 2.5px rgba(232,184,79,.22)}
 
 /* Part 1: Balanced 2-Column Open Stone + Obsidian Activation Terminal (zero vertical void) */
@@ -84,8 +85,9 @@ html.ds-arch body .st-left h1{margin:12px 0 0!important;font:700 clamp(2.75rem,4
 .st-tl-desc{margin:0;font:400 14.5px/1.5 "Barlow",system-ui,sans-serif;color:#243347}
 
 /* Right Column: Obsidian Activation Terminal (single frame, height-matched to left column) */
-.st-card{position:relative;overflow:hidden;padding:clamp(24px,2.8vw,30px);border-radius:10px;background:#07111F;border:1px solid rgba(141,176,245,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 12px 30px -18px rgba(7,17,31,.35);min-width:0}
-.st-card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#E8B84F;pointer-events:none}
+.st-card{position:relative;overflow:hidden;padding:clamp(24px,2.8vw,30px);border-radius:10px;background:#11233C;border:1px solid rgba(214,218,223,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 34px -18px rgba(7,17,31,.42);min-width:0;transition:border-color .2s ease}
+.st-card:hover,.st-card:focus-within{border-color:rgba(204,163,113,.48)}
+.st-card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#CCA371;pointer-events:none}
 .st-card-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 12px;padding-bottom:14px;border-bottom:1px solid rgba(148,163,184,.18)}
 .st-card-k{margin:0;font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:#E8B84F}
 .st-card-p{margin:0;font:700 30px/1 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif;color:#F3EDE2;font-variant-numeric:tabular-nums}
@@ -115,16 +117,16 @@ html:not(.st-js) .st-form{display:none!important}
 
 /* Part 2: Full-Width 1160px Architectural 96-Bar Pure-Light Glass (74% canvas + 26% flush hairline legend) */
 .st-optics-sec{padding:clamp(56px,6.5vw,88px) 0 0}
-.st-optics{position:relative;overflow:hidden;border-radius:10px;background:#07111F;border:1px solid rgba(141,176,245,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 30px -18px rgba(7,17,31,.35)}
-.st-optics::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#E8B84F;pointer-events:none;z-index:2}
-.st-op-top{padding:12px 18px;border-bottom:1px solid rgba(148,163,184,.16);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.st-optics{position:relative;overflow:hidden;border-radius:10px;background:#11233C;border:1px solid rgba(214,218,223,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 34px -18px rgba(7,17,31,.42)}
+.st-optics::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#CCA371;pointer-events:none;z-index:2}
+.st-op-top{padding:12px 18px;border-bottom:1px solid rgba(214,218,223,.10);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:#0D1C31}
 .st-op-hud{font:500 11.5px/1.3 "IBM Plex Mono",monospace;letter-spacing:.025em;color:#E8B84F;font-variant-numeric:tabular-nums}
-.st-tablist{display:inline-flex;border:1px solid rgba(148,163,184,.24);border-radius:6px;overflow:hidden}
-.st-tab{min-height:30px;padding:6px 12px;border:0;border-right:1px solid rgba(148,163,184,.2);background:transparent;color:#CBD5E1;font:600 11px/1 "Barlow",system-ui,sans-serif;cursor:pointer;transition:background-color .18s ease,color .18s ease}
+.st-tablist{display:inline-flex;border:1px solid rgba(214,218,223,.18);border-radius:4px;overflow:hidden}
+.st-tab{min-height:30px;padding:6px 12px;border:0;border-right:1px solid rgba(214,218,223,.16);background:transparent;color:#CBD5E1;font:600 11px/1 "Barlow",system-ui,sans-serif;cursor:pointer;transition:background-color .18s ease,color .18s ease}
 .st-tab:last-child{border-right:0}
-.st-tab[aria-selected="true"]{background:#E8B84F;color:#07111F}
+.st-tab[aria-selected="true"]{background:#E8B84F;color:#0B1A2F}
 .st-op-body{display:grid;grid-template-columns:minmax(0,74fr) minmax(0,26fr);align-items:stretch}
-.st-op-stage{background:#07111F;min-width:0}
+.st-op-stage{background:#0B1A2F;min-width:0}
 .st-op-canvas{display:block;width:100%;height:396px;cursor:crosshair}
 .st-op-legend{border-left:1px solid rgba(148,163,184,.16);display:flex;flex-direction:column}
 .st-op-leg-h{margin:0;padding:12px 16px;border-bottom:1px solid rgba(148,163,184,.14);font:600 10.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#94A3B8;white-space:nowrap}
@@ -195,7 +197,7 @@ html:not(.st-js) .st-form{display:none!important}
   <div class="st-strip" role="region" aria-label="Founding cohort status">
     <div class="st-strip-in">
       <span class="st-strip-dot" aria-hidden="true"></span>
-      <span>FOUNDING 50 · €99/MO AFTER DAY 7 (€149/MO AT SEAT 50 OR <span class="nw">1 FEB 2027</span>)</span>
+      <span><b>FOUNDING 50 COHORT</b> · €99/MO LOCKED WHILE SUBSCRIBED · STEPS UP TO €149/MO ON <span class="nw">1 FEB 2027</span> (OR SEAT 50)</span>
     </div>
   </div>
 
@@ -204,23 +206,23 @@ html:not(.st-js) .st-form{display:none!important}
       <div class="st-grid-hero">
         <div class="st-left">
           <div class="st-intro">
-            <p class="ds-eyebrow"><span class="ds-eyebrow-dot" aria-hidden="true"></span>60-SECOND ACTIVATION</p>
+            <p class="ds-eyebrow"><span class="ds-eyebrow-dot" aria-hidden="true"></span>AUTOMATED PROVISIONING · 1 TO 2 MIN</p>
             <h1 id="st-h1">Four Bar-Close Instruments. Zero Chart Text.</h1>
-            <p class="st-sub">Ten years on a London metals derivatives desk. Built and tested on gold, confirmed strictly on bar close.</p>
+            <p class="st-sub">Ten years on a London metals derivatives desk. Built on gold, confirmed strictly on bar close.</p>
           </div>
 
           <ol class="st-tl" aria-label="7-day trial timeline">
             <li>
-              <div class="st-tl-meta"><span class="st-tl-day">Day 1 · Start</span><span class="st-tl-date" id="st-tl-d1">Today</span></div>
-              <div class="st-tl-body"><p class="st-tl-title">€0 Charged Today</p><p class="st-tl-desc">All 4 invite-only scripts authorize on your TradingView profile.</p></div>
+              <div class="st-tl-meta"><span class="st-tl-day">Day 0 · Today</span><span class="st-tl-date" id="st-tl-d1">Today</span></div>
+              <div class="st-tl-body"><p class="st-tl-title">€0.00 Charged Today</p><p class="st-tl-desc">Typical provisioning within 1 to 2 minutes of Stripe checkout under Invite-Only Scripts.</p></div>
             </li>
             <li>
-              <div class="st-tl-meta"><span class="st-tl-day">Day 7 · Cutoff</span><span class="st-tl-date" id="st-tl-d7">In 6 days</span></div>
-              <div class="st-tl-body"><p class="st-tl-title">Live Test · Two-Click Exit</p><p class="st-tl-desc">Test on your own ticker. Cancel in Stripe before <span id="st-cutoff-date" class="nw" style="font-weight:600;color:#0B1A2E;font-family:'IBM Plex Mono',monospace">day 8</span> and pay <span class="nw">€0.</span></p></div>
+              <div class="st-tl-meta"><span class="st-tl-day">Day 5 · Reminder</span><span class="st-tl-date" id="st-tl-d5">In 5 days</span></div>
+              <div class="st-tl-body"><p class="st-tl-title">Email Reminder Sent</p><p class="st-tl-desc">Cancel in one click before <span id="st-cutoff-date" class="nw" style="font-weight:600;color:#0B1A2E;font-family:'IBM Plex Mono',monospace">day 8</span> and pay <span class="nw">€0.</span></p></div>
             </li>
             <li>
-              <div class="st-tl-meta"><span class="st-tl-day">Day 8 · Lock</span><span class="st-tl-date" id="st-tl-d8">In 7 days</span></div>
-              <div class="st-tl-body"><p class="st-tl-title">€99/mo Founding 50 Rate</p><p class="st-tl-desc">VAT included. Locked while active ahead of €149/mo.</p></div>
+              <div class="st-tl-meta"><span class="st-tl-day">Day 8 · Rate Lock</span><span class="st-tl-date" id="st-tl-d8">In 7 days</span></div>
+              <div class="st-tl-body"><p class="st-tl-title">€99/mo VAT Incl. · 1-Click Cancel</p><p class="st-tl-desc">Founding 50 rate locked while subscribed ahead of €149/mo.</p></div>
             </li>
           </ol>
         </div>
@@ -257,7 +259,7 @@ html:not(.st-js) .st-form{display:none!important}
     <div class="st-wrap">
       <div class="st-optics" id="st-optics" data-chart-showcase>
         <div class="st-op-top">
-          <span class="st-op-hud" id="st-optics-hud">GOLD · TVC · BAR-CLOSE · O 3,656.4  H 3,660.1  L 3,655.2  C 3,658.4</span>
+          <span class="st-op-hud" id="st-optics-hud">GOLD · 6M · TVC · DEC 21 · O 3,646.9 H 3,647.2 L 3,644.1 C 3,644.6</span>
           <div class="st-tablist" role="tablist" aria-label="Chart surface theme">
             <button type="button" class="st-tab" role="tab" data-st-theme="navy" aria-selected="true" tabindex="0">Desk Navy</button>
             <button type="button" class="st-tab" role="tab" data-st-theme="tv" aria-selected="false" tabindex="-1">TradingView Dark</button>
@@ -287,7 +289,7 @@ html:not(.st-js) .st-form{display:none!important}
             </button>
             <button type="button" class="st-lyr-btn" data-st-layer="furnace" aria-pressed="true">
               <span class="st-lyr-top"><span>+ Furnace Pools (Free)</span><span class="st-lyr-swatch" style="background:#D97724"></span></span>
-              <span class="st-lyr-desc">Copper-amber 3,716 stop pocket and reclaim flare.</span>
+              <span class="st-lyr-desc">3,691 trap, 3,643.5 sweep, 3,628 and 3,611 pockets.</span>
             </button>
           </div>
         </div>
@@ -348,10 +350,10 @@ html:not(.st-js) .st-form{display:none!important}
       var cutoffEl = document.getElementById("st-cutoff-date");
       if (cutoffEl) cutoffEl.textContent = fmtOffset(7, false);
       var d1 = document.getElementById("st-tl-d1");
-      var d7 = document.getElementById("st-tl-d7");
+      var d5 = document.getElementById("st-tl-d5");
       var d8 = document.getElementById("st-tl-d8");
       if (d1) d1.textContent = fmtOffset(0, false);
-      if (d7) d7.textContent = fmtOffset(6, false);
+      if (d5) d5.textContent = fmtOffset(5, false);
       if (d8) d8.textContent = fmtOffset(7, false);
     } catch (eDate) {}
 
@@ -394,7 +396,7 @@ html:not(.st-js) .st-form{display:none!important}
       }
       err.hidden = true;
       inp.removeAttribute("aria-invalid");
-      prevU.textContent = "tradingview.com/u/" + c.name + "/";
+      prevU.textContent = "Provisioning 4 invite-only tools to TradingView user: " + c.name;
       prevA.href = "https://www.tradingview.com/u/" + encodeURIComponent(c.name) + "/?aff_id=1174265";
       prev.hidden = false;
       if (c.soft) {
@@ -412,7 +414,21 @@ html:not(.st-js) .st-form{display:none!important}
       if (saved && !inp.value) { inp.value = saved; refresh(true); }
     } catch (e) {}
 
-    inp.addEventListener("input", function () { refresh(true); });
+    inp.addEventListener("input", function () {
+      var v = inp.value || "";
+      if (!/tradingview\.com\/u\//i.test(v)) {
+        var cleaned = v.replace(/\s+/g, "").replace(/^@+/, "");
+        if (cleaned !== v) {
+          var pos = inp.selectionStart;
+          inp.value = cleaned;
+          if (typeof pos === "number") {
+            var nextPos = Math.max(0, pos - (v.length - cleaned.length));
+            try { inp.setSelectionRange(nextPos, nextPos); } catch (ePos) {}
+          }
+        }
+      }
+      refresh(true);
+    });
     inp.addEventListener("blur", function () {
       if (!inp.value.trim()) return;
       var c = RC.checkUser(inp.value);
@@ -451,9 +467,9 @@ html:not(.st-js) .st-form{display:none!important}
   });
 })();
 </script>
-<script src="house.js?v=0629597a8a" defer></script>
+<script src="house.js?v=1a0638a537" defer></script>
 <script src="svgfloor.js?v=ddba5e2fe2" defer></script>
 <script src="refcarry.js?v=5a86af2cb4" defer></script>
-<script src="terminal_optics.js?v=6ab97709d9" defer></script>
+<script src="terminal_optics.js?v=c5599e669a" defer></script>
 </body>
 </html>
