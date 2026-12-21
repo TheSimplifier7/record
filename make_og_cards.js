@@ -30,7 +30,7 @@ const STRIP = `Open-source lab <i>&middot;</i> The full Desk Suite <i>&middot;</
 const CARDS = [
   { file: "og-desk-v2.png",
     head: `Your chart.<span>The desk&rsquo;s read.</span>`,
-    sub: "Empirical 30-minute gold research, institutional TradingView tools and 1:1 desk mentorship." },
+    sub: "Ten open-source TradingView scripts, the 4-tool bar-close Desk Suite, and 1:1 desk mentorship." },
   { file: "og-lab-v2.png",
     head: `The Empirical<span>Lab</span>`,
     sub: "Tested on 30-minute gold. Ideas that fail go in the bin." }
