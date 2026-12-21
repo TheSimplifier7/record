@@ -67,11 +67,13 @@ function headTags({ fonts = true, lean = false } = {}) {
   return ICONS + "\n" + (fonts ? FONTS + "\n" : "") + `<link rel="stylesheet" href="house.css?v=${vOf("house.css")}">\n<link rel="stylesheet" href="assay-site.css?v=${vOf("assay-site.css")}">\n<link rel="stylesheet" href="floor.css?v=${vOf("floor.css")}">\n<link rel="stylesheet" href="sharp.css?v=${vOf("sharp.css")}">\n<link rel="stylesheet" href="brand.css?v=${vOf("brand.css")}">`; /* 31 Oct 2026, note 64: sharp.css; 7 Nov 2026: brand.css, the flow in ASSAY, loaded last */
 }
 /* 12 Nov 2026, note 70: the head of a page drawn whole in the calm layer. pre is a script that must run before anything is drawn. */
-function leanHead({ title, description, canonical, image, alt, socialTitle = "", socialDescription = "", css = "", pre = "", noindex = false, arch = false }) {
+function leanHead({ title, description, canonical, image, alt, socialTitle = "", socialDescription = "", css = "", pre = "", noindex = false, arch = false, obsidian = false }) {
   const sTitle = socialTitle || title;
   const sDesc = socialDescription || description;
+  const isLight = arch && !obsidian;
+  const archCls = arch ? (obsidian ? "ds-arch ds-obsidian" : "ds-arch") : "";
   return `<!DOCTYPE html>
-<html lang="en" data-theme="${arch ? "light" : "dark"}"${arch ? ' class="ds-arch"' : ""}>
+<html lang="en" data-theme="${isLight ? "light" : "dark"}"${archCls ? ` class="${archCls}"` : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -92,13 +94,13 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta name="descript
 <meta name="twitter:title" content="${esc(sTitle)}">
 <meta name="twitter:description" content="${esc(sDesc)}">
 <meta name="twitter:image" content="${esc(image)}">
-<meta name="theme-color" content="#0B1A2E">
-${arch ? '<meta name="color-scheme" content="light">' : earlyTags()}
+<meta name="theme-color" content="${obsidian ? "#060E1A" : "#0B1A2E"}">
+${isLight ? '<meta name="color-scheme" content="light">' : earlyTags()}
 ${pre ? pre + "\n" : ""}${headTags({ lean: true })}
 <style>${css}</style>
 <script data-goatcounter="https://thesimplifier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body class="cp hs-has-bot${arch ? " ds-arch" : ""}">
+<body class="cp hs-has-bot${archCls ? " " + archCls : ""}">
 <a class="skip" href="#main">Skip to the page</a>`;
 }
 /* 12 Nov 2026, note 70: the record's seal, as ASSAY keys it on every card (assay-core.js) and as the lamp keyed it (lamp.js):

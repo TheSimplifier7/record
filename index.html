@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" class="ds-arch">
+<html lang="en" data-theme="dark" class="ds-arch ds-obsidian">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,9 +20,9 @@
 <meta name="twitter:title" content="Your Chart, The Desk's Read · The Simplifier">
 <meta name="twitter:description" content="6m/10m Gold bar-close tools on TradingView: free Furnace stops + 4-tool Desk Suite (€0 trial).">
 <meta name="twitter:image" content="https://thesimplifier7.com/assets/x-card-20261221.png">
-<meta name="theme-color" content="#0B1A2E">
-<meta name="color-scheme" content="light">
-<script>(function(){var h=location.hash;var keep={"#main":1,"#hm-h1":1,"#hm-watch-open":1,"#hm-hero-hud":1,"#hm-st-tab-0":1,"#hm-st-tab-1":1,"#hm-st-tab-2":1,"#hm-st-tab-3":1,"#hm-st-tab-4":1,"#hm-st-tab-5":1,"#hm-hero-canvas":1,"#hm-st-pan-0":1,"#hm-st-pan-1":1,"#hm-st-pan-2":1,"#hm-st-pan-3":1,"#hm-st-pan-4":1,"#hm-st-pan-5":1,"#pricing":1,"#pricing-h":1,"#hm-tvu":1,"#hm-tvu-msg":1,"#cmp-h":1,"#set":1,"#set-h":1,"#hm-split-retail":1,"#hm-split-pure":1,"#remora":1,"#remora-h":1,"#how":1,"#faq":1,"#faq-h":1,"#email":1,"#mail-h":1,"#mail-email":1,"#mail-co":1,"#start":1,"#final-h":1,"#hm-walk-dialog":1,"#hm-walk-title":1};if(h==="#mentorship"){location.replace("mentorship.html"+location.search);return}if(h&&!keep[h])location.replace("record.html"+location.search+h);})();</script>
+<meta name="theme-color" content="#060E1A">
+<meta name="color-scheme" content="dark">
+<script>(function(){var h=location.hash;var keep={"#main":1,"#hm-h1":1,"#hm-watch-open":1,"#hm-hero-hud":1,"#hm-st-tab-0":1,"#hm-st-tab-1":1,"#hm-st-tab-2":1,"#hm-st-tab-3":1,"#hm-st-tab-4":1,"#hm-st-tab-5":1,"#hm-hero-canvas":1,"#hm-st-pan-0":1,"#hm-st-pan-1":1,"#hm-st-pan-2":1,"#hm-st-pan-3":1,"#hm-st-pan-4":1,"#hm-st-pan-5":1,"#assembly":1,"#asm-h":1,"#instruments":1,"#inst-h":1,"#set":1,"#set-h":1,"#hm-split-retail":1,"#hm-split-pure":1,"#pricing":1,"#pricing-h":1,"#hm-tvu":1,"#hm-tvu-msg":1,"#cmp-h":1,"#remora":1,"#remora-h":1,"#how":1,"#faq":1,"#faq-h":1,"#email":1,"#mail-h":1,"#mail-email":1,"#mail-co":1,"#start":1,"#final-h":1,"#hm-walk-dialog":1,"#hm-walk-title":1};if(h==="#mentorship"){location.replace("mentorship.html"+location.search);return}if(h&&!keep[h])location.replace("record.html"+location.search+h);})();</script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -56,263 +56,347 @@
 @font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(newsreader-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(newsreader-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(newsreader-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<link rel="stylesheet" href="brand.css?v=f24371d70a">
+<link rel="stylesheet" href="brand.css?v=cdfd9815d9">
 <style>
-/* ================================================================ Minimalist Architectural Homepage (20 Dec 2026) */
-.hm{padding:0 0 clamp(32px,4vw,56px)}
-.hm-in{max-width:74rem;margin:0 auto;padding-inline:clamp(16px,3.6vw,40px)}
-.arch-sec,.hm-proof{margin-top:clamp(72px,8vw,116px);scroll-margin-top:96px}
-.arch-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:16px 40px;align-items:end;padding-top:24px;border-top:1px solid var(--ds-hair);margin:0 0 clamp(28px,3.2vw,40px)}
-html.ds-arch body .arch-k{margin:0 0 8px;font:600 11.5px/1.3 var(--c-fig)!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--ds-gold-ink)!important}
-html.ds-arch body .ds-navy .arch-k{color:#E8B84F!important}
-html.ds-arch body .arch-h2{margin:0;font:700 clamp(2rem,3.6vw,3rem)/.96 var(--ds-cond)!important;letter-spacing:-.028em!important;text-transform:uppercase!important;color:var(--ds-ink)!important;text-wrap:balance}
-.arch-sub{margin:0;font:400 16px/1.55 var(--c-ui);color:var(--ds-sec);max-width:34rem!important}
+/* ================================================================ Kinetic Dark Obsidian Flagship v4 (21 Dec 2026) */
+.hm{padding:0;background:#060E1A;color:#CBD5E1;overflow-x:clip}
+.hm-in{max-width:78rem;margin:0 auto;padding-inline:clamp(16px,3.6vw,40px)}
+.arch-sec,.hm-proof{padding:clamp(68px,7.5vw,108px) 0 0;scroll-margin-top:92px}
+.arch-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:16px 40px;align-items:end;padding-top:24px;border-top:1px solid rgba(214,218,223,.12);margin:0 0 clamp(28px,3.2vw,40px)}
+html.ds-obsidian body .arch-k{margin:0 0 8px;font:600 11.5px/1.3 var(--c-fig)!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:#E8B84F!important}
+html.ds-obsidian body .arch-h2{margin:0;font:700 clamp(2.1rem,3.8vw,3.15rem)/.95 var(--ds-cond)!important;letter-spacing:-.025em!important;text-transform:uppercase!important;color:#F3EDE2!important;text-wrap:balance}
+.arch-sub{margin:0;font:400 16px/1.55 var(--c-ui);color:#CBD5E1;max-width:34rem!important}
 
-/* BAND 1: Open Architectural Stone Hero + Obsidian 96-Bar Terminal Glass */
-.hm-hero{padding:clamp(34px,4.5vw,58px) 0 0!important}
-.hm-hero .hm-in{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;gap:clamp(28px,3.6vw,48px)!important;align-items:center!important}
+/* BAND 1: Full-Bleed Dark Obsidian Hero + Ambient Bullion Glow + Orbiting 3D Telemetry Chips */
+.kx-hero{
+  position:relative;
+  padding:clamp(38px,5vw,68px) 0 clamp(32px,4vw,52px)!important;
+  background:
+    radial-gradient(960px 540px at 74% 34%,rgba(232,184,79,.13),rgba(11,26,47,.18) 46%,transparent 74%),
+    radial-gradient(640px 420px at 14% 12%,rgba(141,176,245,.08),transparent 70%),
+    linear-gradient(180deg,#060E1A 0%,#091628 62%,#060E1A 100%);
+  border-bottom:1px solid rgba(214,218,223,.10);
+  overflow-x:clip;
+}
+.kx-hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(214,218,223,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(214,218,223,.032) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 42%,#000 35%,transparent 92%);
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 42%,#000 35%,transparent 92%);
+}
+.kx-hero .hm-in{position:relative;z-index:1;display:grid!important;grid-template-columns:minmax(0,4.7fr) minmax(0,7.3fr)!important;gap:clamp(28px,3.6vw,52px)!important;align-items:center!important}
 .hm-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.hm-fromx{display:none;align-items:center;gap:8px;margin:0 0 12px;font:500 13px/1.3 var(--c-ui);color:var(--ds-mut)}
-.hm-fromx img{width:24px;height:24px;border-radius:50%;border:1px solid var(--ds-border-hi)}
+.hm-fromx{display:none;align-items:center;gap:8px;margin:0 0 12px;font:500 13px/1.3 var(--c-ui);color:#9CB4D4}
+.hm-fromx img{width:24px;height:24px;border-radius:50%;border:1px solid rgba(232,184,79,.45)}
 html.from-x .hm-fromx{display:inline-flex}
-html.ds-arch body .hm-hero h1.hm-h1{
+html.ds-obsidian body .kx-hero h1.hm-h1{
   margin:14px 0 0!important;
   max-width:10.5em!important;
-  font:700 clamp(3.25rem,6vw,5.25rem)/.89 var(--ds-cond)!important;
-  letter-spacing:-.03em!important;
+  font:700 clamp(3.35rem,6.3vw,5.5rem)/.88 var(--ds-cond)!important;
+  letter-spacing:-.028em!important;
   text-transform:uppercase!important;
-  color:#0B1A2E!important;
+  color:#F3EDE2!important;
   text-wrap:balance;
 }
-.hm-h1 .hm-gold{display:block;color:#754E04}
-.hm-hero .hm-say{
+.hm-h1 .hm-gold{display:block;color:#E8B84F}
+.kx-hero .hm-say{
   margin:18px 0 0!important;
-  font:400 17.5px/1.54 var(--c-ui)!important;
-  color:var(--ds-sec)!important;
+  font:400 17.5px/1.55 var(--c-ui)!important;
+  color:#CBD5E1!important;
   max-width:30rem!important;
 }
-.hm-hero .hm-acts{margin:26px 0 0!important;display:flex;flex-wrap:wrap;gap:10px 12px!important}
-.hm-hero .hm-acts .hs-btn{min-height:48px!important;padding:0 22px!important;font-size:15px!important}
+.kx-hero .hm-acts{margin:26px 0 0!important;display:flex;flex-wrap:wrap;gap:10px 12px!important}
+.kx-hero .hm-acts .hs-btn{min-height:48px!important;padding:0 22px!important;font-size:15px!important}
 .hm-micro-line{
-  margin:16px 0 0!important;
-  padding:0!important;
-  border:0!important;
-  background:transparent!important;
-  font:500 12.5px/1.5 var(--c-fig)!important;
-  color:var(--ds-mut)!important;
-  letter-spacing:.01em;
-  max-width:none!important;
+  margin:16px 0 0!important;padding:0!important;border:0!important;background:transparent!important;
+  font:500 12.5px/1.5 var(--c-fig)!important;color:#9CB4D4!important;letter-spacing:.015em;max-width:none!important;
 }
 
-/* Obsidian 96-Bar Terminal: uniform 1px border + flat ::before accent bar (zero corner crescent horns) */
-.hm-term{
-  position:relative;
-  background:#07111F;
-  border:1px solid rgba(141,176,245,.22);
-  border-radius:10px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 30px -18px rgba(7,17,31,.35);
-  overflow:hidden;
-  min-width:0;
+/* Hero Live Stage + 4 Floating 3D Specular Telemetry Chips */
+.kx-stage-wrap{position:relative;perspective:1200px;min-width:0}
+.kx-stage-wrap .ds-stack{box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 28px 64px -22px rgba(0,0,0,.78),0 0 0 1px rgba(232,184,79,.16)}
+.kx-chips{
+  margin-top:12px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  transform-style:preserve-3d;
 }
-.hm-term::before,.hm-tier-main::before,.hm-tier-exec::before,.hm-split-pure::before,.hm-remora-card::before,.hm-final-card::before{
-  content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#E8B84F;pointer-events:none;z-index:2;
+.kx-chip{
+  display:flex;align-items:center;gap:7px;padding:8px 10px;border:0;border-radius:7px;
+  background:rgba(13,28,49,.86);
+  box-shadow:inset 0 0 0 1px rgba(214,218,223,.16),inset 0 1px 0 rgba(255,255,255,.12),0 14px 28px -14px rgba(0,0,0,.72);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font:600 10.5px/1.25 var(--c-fig);letter-spacing:.035em;text-transform:uppercase;color:#F3EDE2;
+  will-change:transform;min-width:0;
 }
-.hm-split-retail::before{
-  content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#C94A42;pointer-events:none;z-index:2;
-}
-.hm-term-bar{
-  display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;
-  padding:9px 12px;
-  border-bottom:1px solid rgba(148,163,184,.16);
-}
-.hm-term-hud{
-  font:500 10.5px/1.2 var(--c-fig);
-  letter-spacing:.015em;
-  color:#E8B84F;
-  font-variant-numeric:tabular-nums;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
-}
-.hm-furnace-btn{
-  flex:none;
-  min-height:26px;padding:0 9px;border:1px solid rgba(217,119,36,.48);border-radius:4px;
-  background:rgba(217,119,36,.16);color:#F7D88E;
-  font:600 10px/1 var(--c-fig);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;white-space:nowrap;
-  transition:background-color .18s var(--ds-ease),border-color .18s var(--ds-ease);
-}
-.hm-furnace-btn[aria-pressed="false"]{background:transparent;border-color:rgba(148,163,184,.28);color:#CBD5E1}
-.hm-term-tabs{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  border-bottom:1px solid rgba(148,163,184,.16);
-}
-.hm-term-tab{
-  min-height:42px;padding:7px 10px;border:0;border-right:1px solid rgba(148,163,184,.14);border-bottom:2px solid transparent;border-radius:0;
-  background:transparent;color:#94A3B8;font:600 12.5px/1.2 var(--c-ui);
-  cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px;
-  transition:color .18s var(--ds-ease),background-color .18s var(--ds-ease);
-}
-.hm-term-tab:last-child{border-right:0}
-.hm-term-tab span{font:500 10px/1 var(--c-fig);color:#8EA0B8;letter-spacing:.04em;text-transform:uppercase}
-.hm-term-tab:hover{color:#F3EDE2;background:rgba(255,255,255,.03)}
-.hm-term-tab[aria-selected="true"]{color:#F3EDE2;background:rgba(232,184,79,.07);border-bottom-color:#E8B84F}
-.hm-term-tab[aria-selected="true"] span{color:#E8B84F}
-.hm-term-stage{position:relative;background:#07111F}
-.hm-term-canvas{display:block;width:100%;height:308px;cursor:crosshair}
-.hm-term-pane{border-top:1px solid rgba(148,163,184,.16)}
-.hm-term-pane[hidden]{display:none!important}
-.hm-term-q{
-  margin:0;padding:10px 14px;border-bottom:1px solid rgba(148,163,184,.12);
-  font:500 13.5px/1.4 var(--c-ui);color:#F3EDE2;max-width:none!important;
-}
-.hm-term-q b{font:600 10.5px/1 var(--c-fig);letter-spacing:.06em;text-transform:uppercase;color:#E8B84F;margin-right:8px}
-.hm-term-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.hm-term-cell{padding:10px 14px;font:400 12.5px/1.45 var(--c-ui);color:#CBD5E1;border-right:1px solid rgba(148,163,184,.12)}
-.hm-term-cell:last-child{border-right:0}
-.hm-term-cell b{display:block;margin-bottom:3px;font:600 10px/1.2 var(--c-fig);letter-spacing:.06em;text-transform:uppercase;color:#8DB0F5}
+.kx-chip-dot{flex:none;width:7px;height:7px;border-radius:50%}
+.kx-chip-gold{box-shadow:inset 0 0 0 1px rgba(232,184,79,.46),inset 0 1px 0 rgba(255,246,220,.25),0 14px 28px -14px rgba(0,0,0,.72)}
+.kx-chip-gold .kx-chip-dot{background:#FFCE54;box-shadow:0 0 8px rgba(255,206,84,.7)}
+.kx-chip-coral .kx-chip-dot{background:#E2574C;box-shadow:0 0 8px rgba(226,87,76,.65)}
+.kx-chip-red .kx-chip-dot{background:#F0604A;box-shadow:0 0 8px rgba(240,96,74,.65)}
+.kx-chip-cu .kx-chip-dot{background:#D97724;box-shadow:0 0 8px rgba(217,119,36,.7)}
+.kx-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* BAND 2: Open Architectural 4-Column Hairline Proof Strip (zero cards, full 74rem span) */
+/* 4-Column Obsidian Hairline Proof Strip */
 .hm-proof-strip{
   grid-column:1/-1;
-  margin-top:clamp(44px,5.5vw,68px);
-  border-top:1px solid var(--ds-hair);
-  border-bottom:1px solid var(--ds-hair);
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-top:clamp(34px,4.5vw,56px);
+  border-top:1px solid rgba(214,218,223,.12);
+  border-bottom:1px solid rgba(214,218,223,.12);
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
 }
-.hm-pcol{padding:20px 20px 20px 0;border-right:1px solid var(--ds-hair);display:grid;gap:4px;align-content:start}
+.hm-pcol{padding:18px 20px 18px 0;border-right:1px solid rgba(214,218,223,.12);display:grid;gap:4px;align-content:start}
 .hm-pcol:not(:first-child){padding-left:20px}
 .hm-pcol:last-child{border-right:0;padding-right:0}
-.hm-pcell-k{margin:0;font:600 10.5px/1.25 var(--c-fig);letter-spacing:.07em;text-transform:uppercase;color:var(--ds-gold-ink)}
-.hm-pcell-v{margin:0;font:700 17px/1.2 var(--c-ui);color:var(--ds-ink)}
-.hm-pcell-s{margin:0;font:400 12.5px/1.4 var(--c-fig);color:var(--ds-mut)}
+.hm-pcell-k{margin:0;font:600 10.5px/1.25 var(--c-fig);letter-spacing:.07em;text-transform:uppercase;color:#E8B84F}
+.hm-pcell-v{margin:0;font:700 16.5px/1.2 var(--c-ui);color:#F3EDE2}
+.hm-pcell-s{margin:0;font:400 12.5px/1.4 var(--c-fig);color:#9CB4D4}
 
-/* BAND 3: Three Ways Onto the Desk (3 Crisp Cards) */
-.hm-tiers{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.16fr) minmax(0,.98fr);gap:18px;align-items:stretch}
-.hm-tier{position:relative;overflow:hidden;padding:24px 24px 22px;display:flex;flex-direction:column;gap:12px;min-width:0;border-radius:10px}
-.hm-tier-free{background:transparent;border:0;border-top:1px solid var(--ds-hair);border-radius:0;padding:24px 16px 22px 0;overflow:visible}
-.hm-tier-main{background:#FFFFFF;border:1px solid #0B1A2E;box-shadow:0 1px 2px rgba(11,26,46,.04),0 12px 26px -16px rgba(11,26,46,.14)}
-.hm-tier-exec{background:#07111F;border:1px solid rgba(141,176,245,.22);box-shadow:var(--ds-shadow-navy)}
-.hm-tier-tag{order:-1;margin:0;font:600 11px/1.25 var(--c-fig);letter-spacing:.07em;text-transform:uppercase;color:var(--ds-mut)}
-.hm-tier-main .hm-tier-tag{color:var(--ds-gold-ink)}
-.hm-tier-exec .hm-tier-tag{color:#E8B84F}
-html.ds-arch body .hm-tier h3{margin:0!important;font:700 26px/1.04 var(--ds-cond)!important;letter-spacing:-.01em!important;text-transform:uppercase!important;color:var(--ds-ink)!important}
-html.ds-arch body .hm-tier-exec h3{color:#F3EDE2!important}
-.hm-tp{margin:0;padding-bottom:12px;border-bottom:1px solid var(--ds-hair);font:400 14px/1.4 var(--c-ui);color:var(--ds-sec)}
-.hm-tier-exec .hm-tp{border-bottom-color:rgba(148,163,184,.2);color:#CBD5E1}
-.hm-tp b{display:inline-block;margin-right:6px;font:700 40px/1 var(--ds-cond);color:var(--ds-ink);font-variant-numeric:tabular-nums}
-.hm-tier-exec .hm-tp b{color:#E8B84F}
-.hm-found{margin:0;padding:8px 0 8px 12px;border-left:2.5px solid #E8B84F;font:400 13.5px/1.48 var(--c-ui);color:var(--ds-sec);max-width:none!important}
-.hm-found b{font-weight:600;color:#0B1A2E}
-.hm-list{margin:0;padding-left:1.1em;display:grid;gap:7px;font:400 14.5px/1.5 var(--c-ui);color:var(--ds-sec)}
-.hm-list li{max-width:none!important}
-.hm-list b{color:var(--ds-ink);font-weight:600}
-.hm-tier-exec .hm-list{color:#CBD5E1}
-.hm-tier-exec .hm-list b{color:#F3EDE2}
-.hm-ql{margin:4px 0 0;padding-top:10px;border-top:1px solid var(--ds-hair);display:grid;gap:6px}
-.hm-ql label{font:600 12px/1.3 var(--c-fig);letter-spacing:.03em;color:#0B1A2E;text-transform:uppercase}
-.hm-ql input{width:100%;min-height:42px;padding:0 12px;border-radius:6px;border:1px solid #B5AC9A;background:#FAF8F4;color:#0B1A2E;font:500 14px/1.2 var(--c-fig)}
-.hm-ql input::placeholder{color:#5B6B82}
-.hm-ql input:focus{outline:none;border-color:#0B1A2E;background:#FFFFFF}
-.hm-ql-msg{margin:0;font:500 12.5px/1.4 var(--c-ui);color:#754E04;max-width:none!important}
-.hm-tc{margin-top:auto;padding-top:8px;display:grid;gap:8px}
-.hm-tc .hs-btn{width:100%;justify-content:center;min-height:46px!important}
-.hm-tier-links{margin:0;font:500 13px/1.45 var(--c-ui);color:var(--ds-mut);text-align:center;max-width:none!important}
-.hm-tier-exec .hm-tier-links{color:#CBD5E1}
-
-/* BAND 4: Dual-Canvas 80-Bar Clutter vs Pure-Light Glass Split (matched visual rhythm, zero dead void) */
-.hm-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
-.hm-split-pane{
-  position:relative;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0;
+/* BAND 2: Pinned Scroll-Choreographed 3D Stack Assembly Theater (~300vh desktop sticky) */
+.kx-asm{
+  position:relative;
+  padding:clamp(68px,7.5vw,108px) 0 clamp(48px,6vw,84px);
+  background:linear-gradient(180deg,#060E1A 0%,#091628 50%,#060E1A 100%);
+  border-bottom:1px solid rgba(214,218,223,.10);
 }
+.kx-asm-grid{
+  display:grid;grid-template-columns:minmax(0,4.5fr) minmax(0,7.5fr);gap:clamp(24px,3.6vw,48px);
+  align-items:stretch;
+}
+.kx-asm-steps{display:flex;flex-direction:column;gap:clamp(14px,2.2vw,24px);padding-bottom:clamp(12px,2vw,24px)}
+.kx-asm-step{
+  text-align:left;width:100%;padding:20px 22px;border:0;border-left:2px solid rgba(214,218,223,.16);border-radius:0 8px 8px 0;
+  background:rgba(14,30,54,.44);cursor:pointer;display:grid;gap:6px;
+  transition:background-color .22s var(--ds-ease),border-color .22s var(--ds-ease),opacity .22s var(--ds-ease);
+  min-height:132px;align-content:center;
+}
+.kx-asm-step:hover{background:rgba(17,35,60,.74)}
+.kx-asm-step[data-locked="true"]{border-left-color:rgba(232,184,79,.48)}
+.kx-asm-step[data-active="true"]{background:rgba(17,35,60,.96);border-left-color:#E8B84F;box-shadow:inset 0 0 0 1px rgba(232,184,79,.28)}
+.kx-asm-step-k{font:600 10.5px/1.25 var(--c-fig);letter-spacing:.07em;text-transform:uppercase;color:#E8B84F}
+.kx-asm-step-h{font:700 24px/1.05 var(--ds-cond);letter-spacing:-.01em;text-transform:uppercase;color:#F3EDE2}
+.kx-asm-step-p{margin:0;font:400 14.5px/1.5 var(--c-ui);color:#CBD5E1;max-width:none!important}
+.kx-asm-col-r{position:relative;min-width:0}
+.kx-asm-sticky{position:sticky;top:92px;perspective:1400px}
+.kx-asm-frame{
+  position:relative;border:1px solid rgba(232,184,79,.32);border-radius:12px;
+  background:#0B1A2F;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 30px 72px -24px rgba(0,0,0,.84);
+  overflow:hidden;transform-style:preserve-3d;will-change:transform;
+  transition:transform .12s linear;
+}
+.kx-asm-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#0D1C31;border-bottom:1px solid rgba(214,218,223,.12)}
+.kx-asm-readout{font:600 10.5px/1.25 var(--c-fig);letter-spacing:.04em;color:#E8B84F;text-transform:uppercase}
+.kx-asm-hint{font:500 10px/1.2 var(--c-fig);letter-spacing:.05em;color:#9CB4D4;text-transform:uppercase}
+.kx-asm-prog-track{height:2px;background:rgba(214,218,223,.12);overflow:hidden}
+.kx-asm-prog-fill{height:100%;width:100%;background:#E8B84F;transform-origin:left center;transform:scaleX(.2);will-change:transform}
+.kx-asm-canvas-box{position:relative;width:100%;height:420px;background:#0B1A2F;transform-style:preserve-3d}
+.kx-asm-canvas-box canvas{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform,opacity}
+.kx-asm-canvas-box canvas[data-asm-layer]{pointer-events:none}
+@media (min-width:981px){
+  .kx-asm-steps{gap:clamp(140px,22vh,220px);padding:24px 0 80px}
+}
+
+/* BAND 3: 4-Card Tactile Animated Instrument Deck (Squarespace Dark Bento Homage) */
+.kx-deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kx-inst{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;
+  background:linear-gradient(165deg,#102340 0%,#081426 100%);
+  border:1px solid rgba(214,218,223,.15);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 18px 38px -18px rgba(0,0,0,.7);
+  transition:border-color .22s var(--ds-ease),box-shadow .22s var(--ds-ease),transform .18s var(--ds-ease);
+  will-change:transform;min-width:0;
+}
+.kx-inst::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:rgba(141,176,245,.55);pointer-events:none;z-index:2}
+.kx-inst-fan::before{background:#E8B84F}
+.kx-inst-gate::before{background:#E2574C}
+.kx-inst-ratchet::before{background:#F0604A}
+.kx-inst:hover{border-color:rgba(232,184,79,.48);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 26px 52px -18px rgba(0,0,0,.82)}
+.kx-inst-canvas{display:block;width:100%;height:184px;border-bottom:1px solid rgba(214,218,223,.10)}
+.kx-inst-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kx-inst-k{margin:0;font:600 10px/1.25 var(--c-fig);letter-spacing:.07em;text-transform:uppercase;color:#E8B84F}
+html.ds-obsidian body .kx-inst h3{margin:0!important;font:700 26px/1.02 var(--ds-cond)!important;text-transform:uppercase!important;color:#F3EDE2!important}
+.kx-inst-p{margin:0;font:400 14px/1.5 var(--c-ui);color:#CBD5E1;max-width:none!important}
+.kx-inst-spec{margin:auto 0 0;padding-top:12px;border-top:1px solid rgba(214,218,223,.10);font:500 11px/1.35 var(--c-fig);color:#9CB4D4}
+
+/* BAND 4: Dual-Canvas Retail Clutter vs Clean Bar-Close Glass */
+.hm-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.hm-split-pane{position:relative;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .hm-split-retail{background:#131722;border:1px solid rgba(255,255,255,.14)}
-.hm-split-pure{background:#07111F;border:1px solid rgba(141,176,245,.22);box-shadow:var(--ds-shadow-navy)}
-.hm-sp-top{padding:14px 16px;border-bottom:1px solid rgba(148,163,184,.16);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
+.hm-split-pure{background:#091628;border:1px solid rgba(232,184,79,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 42px -18px rgba(0,0,0,.72)}
+.hm-split-retail::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#C94A42;pointer-events:none;z-index:2}
+.hm-split-pure::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#E8B84F;pointer-events:none;z-index:2}
+.hm-sp-top{padding:14px 16px;border-bottom:1px solid rgba(214,218,223,.12);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
 .hm-sp-tag{margin:0;font:600 10.5px/1.25 var(--c-fig);letter-spacing:.07em;text-transform:uppercase;color:#F08078}
 .hm-split-pure .hm-sp-tag{color:#E8B84F}
-html.ds-arch body .hm-sp-top h3{margin:0!important;font:700 21px/1.08 var(--ds-cond)!important;text-transform:uppercase!important;color:#F3EDE2!important}
-.hm-split-canvas{display:block;width:100%;height:290px}
-.hm-sp-rows{list-style:none;margin:0;padding:0;border-top:1px solid rgba(148,163,184,.16);display:grid}
-.hm-sp-rows li{padding:11px 16px;border-bottom:1px solid rgba(148,163,184,.1);font:400 13.5px/1.45 var(--c-ui);color:#CBD5E1;max-width:none!important}
+html.ds-obsidian body .hm-sp-top h3{margin:0!important;font:700 22px/1.08 var(--ds-cond)!important;text-transform:uppercase!important;color:#F3EDE2!important}
+.hm-split-canvas{display:block;width:100%;height:300px}
+.hm-sp-rows{list-style:none;margin:0;padding:0;border-top:1px solid rgba(214,218,223,.12);display:grid}
+.hm-sp-rows li{padding:11px 16px;border-bottom:1px solid rgba(214,218,223,.08);font:400 13.8px/1.48 var(--c-ui);color:#CBD5E1;max-width:none!important}
 .hm-sp-rows li:last-child{border-bottom:0}
 .hm-sp-rows b{color:#F3EDE2;font-weight:600;margin-right:6px}
 .hm-sp-rows .sp-idx{font:600 11px/1 var(--c-fig);color:#E8B84F;margin-right:8px}
-.hm-sp-foot{margin-top:auto;padding:14px 16px;border-top:1px solid rgba(148,163,184,.16);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
+.hm-sp-foot{margin-top:auto;padding:14px 16px;border-top:1px solid rgba(214,218,223,.12);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
 .hm-sp-note{font:400 12.5px/1.4 var(--c-fig);color:#CBD5E1}
 .hm-sp-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 
-/* BAND 5: Remora Philosophy + Portrait + Verbatim Voices */
+/* BAND 5: Three Ways Onto the Desk (Obsidian Tiers) */
+.hm-tiers{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.16fr) minmax(0,.98fr);gap:18px;align-items:stretch}
+.hm-tier{position:relative;overflow:hidden;padding:24px 24px 22px;display:flex;flex-direction:column;gap:12px;min-width:0;border-radius:12px}
+.hm-tier-free{background:transparent;border:0;border-top:1px solid rgba(214,218,223,.16);border-radius:0;padding:24px 16px 22px 0;overflow:visible}
+.hm-tier-main{background:linear-gradient(170deg,#122645 0%,#0A182D 100%);border:1px solid rgba(232,184,79,.52);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 22px 48px -20px rgba(0,0,0,.78)}
+.hm-tier-main::before,.hm-tier-exec::before,.hm-remora-card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#E8B84F;pointer-events:none;z-index:2}
+.hm-tier-exec{background:#091628;border:1px solid rgba(214,218,223,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 36px -20px rgba(0,0,0,.68)}
+.hm-tier-tag{order:-1;margin:0;font:600 11px/1.25 var(--c-fig);letter-spacing:.07em;text-transform:uppercase;color:#9CB4D4}
+.hm-tier-main .hm-tier-tag,.hm-tier-exec .hm-tier-tag{color:#E8B84F}
+html.ds-obsidian body .hm-tier h3{margin:0!important;font:700 26px/1.04 var(--ds-cond)!important;letter-spacing:-.01em!important;text-transform:uppercase!important;color:#F3EDE2!important}
+.hm-tp{margin:0;padding-bottom:12px;border-bottom:1px solid rgba(214,218,223,.14);font:400 14px/1.4 var(--c-ui);color:#CBD5E1}
+.hm-tp b{display:inline-block;margin-right:6px;font:700 40px/1 var(--ds-cond);color:#F3EDE2;font-variant-numeric:tabular-nums}
+.hm-tier-main .hm-tp b,.hm-tier-exec .hm-tp b{color:#E8B84F}
+.hm-found{margin:0;padding:8px 0 8px 12px;border-left:2.5px solid #E8B84F;font:400 13.5px/1.48 var(--c-ui);color:#CBD5E1;max-width:none!important}
+.hm-found b{font-weight:600;color:#F3EDE2}
+.hm-list{margin:0;padding-left:1.1em;display:grid;gap:7px;font:400 14.5px/1.5 var(--c-ui);color:#CBD5E1}
+.hm-list li{max-width:none!important}
+.hm-list b{color:#F3EDE2;font-weight:600}
+.hm-ql{margin:4px 0 0;padding-top:10px;border-top:1px solid rgba(214,218,223,.14);display:grid;gap:6px}
+.hm-ql label{font:600 12px/1.3 var(--c-fig);letter-spacing:.03em;color:#E8B84F;text-transform:uppercase}
+.hm-ql input{width:100%;min-height:42px;padding:0 12px;border-radius:6px;border:1px solid rgba(214,218,223,.26);background:#071222;color:#F3EDE2;font:500 14px/1.2 var(--c-fig)}
+.hm-ql input::placeholder{color:#9CB4D4}
+.hm-ql input:focus{outline:none;border-color:#E8B84F;background:#0B1A2F}
+.hm-ql-msg{margin:0;font:500 12.5px/1.4 var(--c-ui);color:#F4CA68;max-width:none!important}
+.hm-tc{margin-top:auto;padding-top:8px;display:grid;gap:8px}
+.hm-tc .hs-btn{width:100%;justify-content:center;min-height:46px!important}
+.hm-tier-links{margin:0;font:500 13px/1.45 var(--c-ui);color:#CBD5E1;text-align:center;max-width:none!important}
+
+/* BAND 6: Remora Pedigree + Andalusia + Verbatim Voices */
 .hm-remora-grid{display:grid;grid-template-columns:minmax(0,7.6fr) minmax(0,4.4fr);gap:24px;align-items:stretch}
-.hm-remora-card{position:relative;overflow:hidden;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-radius:10px;background:#07111F;border:1px solid rgba(141,176,245,.2);box-shadow:var(--ds-shadow-navy)}
-html.ds-arch body .hm-shark{margin:0!important;font:700 clamp(1.85rem,3vw,2.5rem)/.98 var(--ds-cond)!important;text-transform:uppercase!important;letter-spacing:-.02em!important;color:#F3EDE2!important;max-width:none!important}
+.hm-remora-card{position:relative;overflow:hidden;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-radius:12px;background:#091628;border:1px solid rgba(214,218,223,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 44px -22px rgba(0,0,0,.72)}
+html.ds-obsidian body .hm-shark{margin:0!important;font:700 clamp(1.85rem,3vw,2.5rem)/.98 var(--ds-cond)!important;text-transform:uppercase!important;letter-spacing:-.02em!important;color:#F3EDE2!important;max-width:none!important}
 .hm-shark span{color:#E8B84F}
 .hm-remora-card p{margin:0;font:400 15.5px/1.58 var(--c-ui);color:#CBD5E1;max-width:44rem!important}
 .hm-pull{margin:6px 0 0;padding:10px 0 10px 16px;border-left:2.5px solid #E8B84F}
 .hm-pull p{margin:0;font:500 16.5px/1.42 var(--c-ui);color:#F3EDE2}
 .hm-pull footer{margin-top:6px;font:400 12.5px/1.4 var(--c-fig);color:#CBD5E1}
 .hm-portrait{margin:0;display:flex;flex-direction:column;gap:10px}
-.hm-portrait img{display:block;width:100%;height:300px;object-fit:cover;object-position:center 28%;border-radius:8px}
-.hm-portrait figcaption{font:400 13px/1.48 var(--c-ui);color:var(--ds-sec)}
-.hm-portrait figcaption b{color:#0B1A2E;font-weight:600}
-.hm-andalusia{margin-top:24px;padding-top:24px;border-top:1px solid var(--ds-hair);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:center}
-.hm-andalusia picture,.hm-andalusia img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:8px}
+.hm-portrait img{display:block;width:100%;height:300px;object-fit:cover;object-position:center 28%;border-radius:10px}
+.hm-portrait figcaption{font:400 13px/1.48 var(--c-ui);color:#CBD5E1}
+.hm-portrait figcaption b{color:#F3EDE2;font-weight:600}
+.hm-andalusia{margin-top:24px;padding-top:24px;border-top:1px solid rgba(214,218,223,.12);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:center}
+.hm-andalusia picture,.hm-andalusia img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:10px}
 .hm-andalusia-copy{display:grid;gap:8px;align-content:center}
-html.ds-arch body .hm-andalusia-copy h3{margin:0!important;font:700 clamp(1.4rem,2.3vw,1.9rem)/1.04 var(--ds-cond)!important;text-transform:uppercase!important;color:#0B1A2E!important}
-.hm-andalusia-copy p{margin:0;font:400 15px/1.55 var(--c-ui);color:var(--ds-sec);max-width:none!important}
+html.ds-obsidian body .hm-andalusia-copy h3{margin:0!important;font:700 clamp(1.45rem,2.4vw,2rem)/1.04 var(--ds-cond)!important;text-transform:uppercase!important;color:#F3EDE2!important}
+.hm-andalusia-copy p{margin:0;font:400 15px/1.55 var(--c-ui);color:#CBD5E1;max-width:none!important}
 
-/* BAND 6: Open Hairline Archive Strip (zero cards) */
-.hm-acc-band{border-top:1px solid var(--ds-hair);border-bottom:1px solid var(--ds-hair);padding:28px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center}
+/* BAND 7: Closed Public Archive Strip + Direct Answers FAQ */
+.hm-acc-band{border-top:1px solid rgba(214,218,223,.14);border-bottom:1px solid rgba(214,218,223,.14);padding:28px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center}
 .hm-acc-cells{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.hm-acc-cells li{padding-right:14px;border-right:1px solid var(--ds-hair);font:600 15px/1.35 var(--c-ui);color:var(--ds-ink);max-width:none!important}
+.hm-acc-cells li{padding-right:14px;border-right:1px solid rgba(214,218,223,.12);font:600 15px/1.35 var(--c-ui);color:#F3EDE2;max-width:none!important}
 .hm-acc-cells li:last-child{border-right:0}
-.hm-acc-cells .hm-asof{display:block;margin-top:4px;font:400 12px/1.35 var(--c-fig);color:var(--ds-mut)}
+.hm-acc-cells .hm-asof{display:block;margin-top:4px;font:400 12px/1.35 var(--c-fig);color:#9CB4D4}
 .hm-acc-acts{display:flex;flex-direction:column;gap:8px;min-width:210px}
 .hm-acc-acts .hs-btn{width:100%;justify-content:center}
-
-/* BAND 7: Open 2-Column Hairline FAQ (zero bordered cards) */
 .hm-faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;align-items:start}
-.hm-faq-grid details{border-top:1px solid var(--ds-hair);padding:0}
-.hm-faq-grid details:nth-last-child(-n+2){border-bottom:1px solid var(--ds-hair)}
-.hm-faq-grid summary{cursor:pointer;list-style:none;position:relative;padding:18px 28px 18px 0;font:600 15.5px/1.38 var(--c-ui);color:var(--ds-ink)}
+.hm-faq-grid details{border-top:1px solid rgba(214,218,223,.14);padding:0}
+.hm-faq-grid details:nth-last-child(-n+2){border-bottom:1px solid rgba(214,218,223,.14)}
+.hm-faq-grid summary{cursor:pointer;list-style:none;position:relative;padding:18px 28px 18px 0;font:600 15.5px/1.38 var(--c-ui);color:#F3EDE2}
 .hm-faq-grid summary::-webkit-details-marker{display:none}
-.hm-faq-grid summary::before,.hm-faq-grid summary::after{content:"";position:absolute;right:2px;top:50%;width:12px;height:1.5px;background:var(--ds-ink);transition:transform .15s ease}
+.hm-faq-grid summary::before,.hm-faq-grid summary::after{content:"";position:absolute;right:2px;top:50%;width:12px;height:1.5px;background:#E8B84F;transition:transform .15s ease}
 .hm-faq-grid summary::after{transform:rotate(90deg)}
 .hm-faq-grid details[open] summary::after{transform:rotate(0)}
-.hm-faq-grid details p{margin:0;padding:0 8px 18px 0;font:400 14.8px/1.55 var(--c-ui);color:var(--ds-sec);max-width:none!important}
+.hm-faq-grid details p{margin:0;padding:0 8px 18px 0;font:400 14.8px/1.55 var(--c-ui);color:#CBD5E1;max-width:none!important}
 
-/* BAND 9: Single Obsidian Closing Strip */
-.hm-final-card{position:relative;overflow:hidden;padding:28px 32px;border-radius:10px;background:#07111F;border:1px solid rgba(141,176,245,.22);box-shadow:var(--ds-shadow-navy);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px}
-html.ds-arch body .hm-final-card h2{margin:0 0 6px!important;font:700 clamp(1.75rem,2.8vw,2.35rem)/1.02 var(--ds-cond)!important;text-transform:uppercase!important;color:#F3EDE2!important}
-.hm-final-card p{margin:0;font:400 15px/1.5 var(--c-ui);color:#CBD5E1;max-width:36rem!important}
-.hm-final-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+/* BAND 8: Blueprint-Style Zero-Gravity 3D Floating Constellation CTA Theater */
+.kx-const{
+  position:relative;margin-top:clamp(64px,7.5vw,108px);
+  padding:clamp(92px,10vw,148px) 0;
+  background:
+    radial-gradient(620px 380px at 50% 50%,rgba(232,184,79,.16),rgba(11,26,47,.32) 48%,transparent 76%),
+    radial-gradient(900px 540px at 50% 100%,rgba(141,176,245,.08),transparent 72%),
+    #040A13;
+  border-top:1px solid rgba(232,184,79,.24);
+  overflow:hidden;
+  perspective:1200px;
+}
+.kx-const::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(214,218,223,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(214,218,223,.035) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 28%,transparent 80%);
+  mask-image:radial-gradient(circle at 50% 50%,#000 28%,transparent 80%);
+}
+.kx-const-in{position:relative;max-width:78rem;margin:0 auto;padding-inline:clamp(16px,3.6vw,40px);min-height:560px;display:flex;align-items:center;justify-content:center}
+.kx-const-core{position:relative;z-index:3;text-align:center;max-width:39rem;display:flex;flex-direction:column;align-items:center;gap:14px}
+html.ds-obsidian body .kx-const-core h2{
+  margin:0!important;font:700 clamp(2.5rem,5.2vw,4.35rem)/.91 var(--ds-cond)!important;
+  letter-spacing:-.026em!important;text-transform:uppercase!important;color:#F3EDE2!important;text-wrap:balance;
+}
+.kx-const-core h2 span{display:block;color:#E8B84F}
+.kx-const-sub{margin:0;font:400 16.5px/1.55 var(--c-ui);color:#CBD5E1;max-width:31rem!important}
+.kx-const-acts{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px}
+.kx-const-acts .hs-btn{min-height:48px!important;padding:0 24px!important}
+.kx-orbit-ring{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;z-index:2}
+.kx-orb{
+  position:absolute;pointer-events:auto;
+  padding:10px 14px;border:0;border-radius:10px;
+  background:rgba(13,28,49,.88);
+  box-shadow:inset 0 0 0 1px rgba(214,218,223,.18),inset 0 1px 0 rgba(255,255,255,.14),0 22px 44px -16px rgba(0,0,0,.85);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  display:grid;gap:3px;will-change:transform;
+}
+.kx-orb-gold{box-shadow:inset 0 0 0 1px rgba(232,184,79,.46),inset 0 1px 0 rgba(255,246,220,.24),0 22px 44px -16px rgba(0,0,0,.85)}
+.kx-orb-k{font:600 9.5px/1.2 var(--c-fig);letter-spacing:.07em;text-transform:uppercase;color:#E8B84F}
+.kx-orb-v{font:600 13px/1.25 var(--c-ui);color:#F3EDE2;white-space:nowrap}
+.kx-orb-photo{padding:6px;width:172px}
+.kx-orb-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:5px}
+.kx-orb-photo .kx-orb-v{font-size:11.5px;padding:0 4px 2px}
+/* 8 outer perimeter orbital coordinates (clear center focal lock on 1280px+ desktop, zero overlap) */
+.kx-o1{top:1%;left:2%}
+.kx-o2{top:1%;right:3%}
+.kx-o3{top:32%;left:0%}
+.kx-o4{top:20%;right:0%}
+.kx-o5{bottom:20%;left:1%}
+.kx-o6{bottom:18%;right:1%}
+.kx-o7{bottom:0%;left:17%}
+.kx-o8{bottom:0%;right:17%}
 
+@media (max-width:1180px){
+  .kx-deck{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kx-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1019px){
+  .kx-const{padding:clamp(56px,8vw,84px) 0}
+  .kx-const-in{min-height:0;flex-direction:column;gap:28px}
+  .kx-orbit-ring{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;pointer-events:auto}
+  .kx-orb{position:static;width:auto!important}
+  .kx-orb-v{white-space:normal}
+}
 @media (max-width:980px){
-  .hm-hero .hm-in{display:flex!important;flex-direction:column!important;align-items:stretch!important}
-  .arch-head,.hm-tiers,.hm-split,.hm-remora-grid,.hm-andalusia,.hm-faq-grid,.hm-acc-band{grid-template-columns:minmax(0,1fr)}
+  .kx-hero .hm-in{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+  .arch-head,.kx-asm-grid,.hm-tiers,.hm-split,.hm-remora-grid,.hm-andalusia,.hm-faq-grid,.hm-acc-band{grid-template-columns:minmax(0,1fr)}
+  .kx-asm-sticky{position:static}
+  .kx-asm-canvas-box{height:310px}
+  .kx-asm-step{min-height:0;padding:16px 18px}
   .hm-proof-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hm-pcol{padding:16px!important;border-right:0;border-bottom:1px solid var(--ds-hair)}
+  .hm-pcol{padding:16px!important;border-right:0;border-bottom:1px solid rgba(214,218,223,.12)}
   .hm-pcol:nth-last-child(-n+2){border-bottom:0}
   .hm-acc-cells{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hm-acc-cells li{border-right:0;padding-right:0}
   .hm-acc-acts{min-width:0;flex-direction:row;flex-wrap:wrap}
 }
 @media (max-width:600px){
-  .hm-term-bar{flex-wrap:nowrap;padding:8px 10px}
-  .hm-term-hud{font-size:9.5px}
-  .hm-furnace-btn{padding:0 7px;font-size:9.5px;min-height:24px}
-  .hm-hero .hm-acts .hs-btn{width:100%;justify-content:center}
-  .hm-term-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .hm-term-tab{min-height:36px;padding:6px 4px;font-size:11px;align-items:center;text-align:center}
-  .hm-term-tab span{display:none}
-  .hm-term-meta,.hm-acc-cells{grid-template-columns:minmax(0,1fr)}
-  .hm-term-cell{border-right:0;border-bottom:1px solid rgba(148,163,184,.12)}
-  .hm-term-cell:last-child{border-bottom:0}
-  .hm-term-canvas{height:230px}
+  .kx-hero .hm-acts .hs-btn{width:100%;justify-content:center}
+  .kx-deck,.kx-chips{grid-template-columns:minmax(0,1fr)}
   .hm-split-canvas{height:240px}
-  .hm-final-card{padding:22px 18px}
+  .kx-asm-canvas-box{height:260px}
+  .hm-acc-cells{grid-template-columns:minmax(0,1fr)}
+  .kx-const-acts .hs-btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .kx-inst,.kx-asm-frame,.kx-chip,.kx-orb{transition:none!important;transform:none!important}
 }
 </style>
 <script data-goatcounter="https://thesimplifier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body class="cp hs-has-bot ds-arch">
+<body class="cp hs-has-bot ds-arch ds-obsidian">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="hs-band">
   <div class="hs-wrap hs-band-in">
@@ -347,7 +431,7 @@ html.ds-arch body .hm-final-card h2{margin:0 0 6px!important;font:700 clamp(1.75
   </div>
 </div>
 
-<section class="hm-hero" aria-labelledby="hm-h1">
+<section class="hm-hero kx-hero" data-float-field aria-labelledby="hm-h1">
   <div class="hm-in">
     <div class="hm-copy">
       <p class="hm-fromx"><img src="mark.jpg" width="24" height="24" alt="" decoding="async">From @TheSimplifier7 on X</p>
@@ -358,34 +442,46 @@ html.ds-arch body .hm-final-card h2{margin:0 0 6px!important;font:700 clamp(1.75
       <p class="hm-micro-line"><span class="nw">€0 today</span> · <span class="nw">1 to 2 min provisioning</span> · <span class="nw">€99/mo Founding 50</span></p>
     </div>
 
-    <div class="ds-stack hm-term" data-desk-stack data-stack-default="5" data-chart-showcase aria-label="Interactive 5-layer Dec 21 6m Gold Desk Stack">
-      <div class="ds-stack-bar">
-        <span class="ds-stack-hud" id="hm-hero-hud" data-stack-hud>GOLD · DEC 21 · 13:39 CET · O 3,638.1 H 3,638.6 L 3,636.8 C 3,637.1</span>
-        <button type="button" class="ds-stack-cmp" data-stack-compare aria-pressed="false">Compare: Free vs. Full Suite</button>
+    <div class="kx-stage-wrap">
+      <div class="ds-stack hm-term" data-desk-stack data-stack-default="5" data-chart-showcase aria-label="Interactive 5-layer Dec 21 6m Gold Desk Stack through 15:06 CET">
+        <div class="ds-stack-bar">
+          <span class="ds-stack-hud" id="hm-hero-hud" data-stack-hud>GOLD · DEC 21 · 15:06 CET · O 3,629.4 H 3,629.9 L 3,627.6 C 3,628.0</span>
+          <div class="ds-stack-bar-acts">
+            <button type="button" class="ds-stack-zoom" data-stack-zoom aria-pressed="false">Scale: 6m + 2H Band</button>
+            <button type="button" class="ds-stack-cmp" data-stack-compare aria-pressed="false">Compare: Free vs. Full Suite</button>
+          </div>
+        </div>
+        <div class="ds-stack-pills" role="tablist" aria-label="Select cumulative desk layer">
+          <button type="button" class="ds-stack-pill" role="tab" data-stack-state="0" id="hm-st-tab-0" aria-controls="hm-st-pan-0" aria-selected="false" tabindex="-1"><span>0 · Bare</span>Bare 6m</button>
+          <button type="button" class="ds-stack-pill" role="tab" data-stack-state="1" id="hm-st-tab-1" aria-controls="hm-st-pan-1" aria-selected="false" tabindex="-1"><span>1 · Free</span>Furnace</button>
+          <button type="button" class="ds-stack-pill" role="tab" data-stack-state="2" id="hm-st-tab-2" aria-controls="hm-st-pan-2" aria-selected="false" tabindex="-1"><span>2 · Shift</span>+ Hinge</button>
+          <button type="button" class="ds-stack-pill" role="tab" data-stack-state="3" id="hm-st-tab-3" aria-controls="hm-st-pan-3" aria-selected="false" tabindex="-1"><span>3 · 2H Flat</span>+ Fan</button>
+          <button type="button" class="ds-stack-pill" role="tab" data-stack-state="4" id="hm-st-tab-4" aria-controls="hm-st-pan-4" aria-selected="false" tabindex="-1"><span>4 · 5-Clock</span>+ Gate</button>
+          <button type="button" class="ds-stack-pill" role="tab" data-stack-state="5" id="hm-st-tab-5" aria-controls="hm-st-pan-5" aria-selected="true" tabindex="0"><span>5 · Suite</span>+ Ratchet</button>
+        </div>
+        <div class="ds-stack-stage">
+          <canvas id="hm-hero-canvas" class="ds-stack-canvas" data-chart-role="hero" data-bars="120" aria-label="120-bar Dec 21 Gold institutional chart through 15:06 CET showing flat 3,753.0 2H Fan bullion spine, 3,691 trap, 3-hour midday trap, and 3,628.02 Furnace pocket hit"></canvas>
+        </div>
+        <div class="ds-stack-foot">
+          <div class="ds-stack-panel" role="tabpanel" id="hm-st-pan-0" aria-labelledby="hm-st-tab-0" data-stack-panel="0" hidden><p class="ds-stack-rule"><b>0 Bare 6m Candles</b> 10:00 to 12:45 CET: 3-hour midday trap (3,642 to 3,650.5) catches dip-buyers before dropping to 3,628.02.</p></div>
+          <div class="ds-stack-panel" role="tabpanel" id="hm-st-pan-1" aria-labelledby="hm-st-tab-1" data-stack-panel="1" hidden><p class="ds-stack-rule"><b>1 Free: The Furnace</b> 3,691.0 trap swept (-$47), 3,643.5 harvested at 09:45, Friday 3,626.5 to 3,629.0 pocket tagged at 15:06.</p></div>
+          <div class="ds-stack-panel" role="tabpanel" id="hm-st-pan-2" aria-labelledby="hm-st-tab-2" data-stack-panel="2" hidden><p class="ds-stack-rule"><b>2 + The Hinge</b> 06:00 rejects 3,666.5 Hinge plane; breakdown steps the 2-hour MSS fracture plane cleanly to 3,655.5.</p></div>
+          <div class="ds-stack-panel" role="tabpanel" id="hm-st-pan-3" aria-labelledby="hm-st-tab-3" data-stack-panel="3" hidden><p class="ds-stack-rule"><b>3 + The Fan</b> 999-bar 2H macro bullion spine stands dead-flat overhead at 3,753.0 with its 3,727.0 knuckle vault.</p></div>
+          <div class="ds-stack-panel" role="tabpanel" id="hm-st-pan-4" aria-labelledby="hm-st-tab-4" data-stack-panel="4" hidden><p class="ds-stack-rule"><b>4 + The Gate</b> Coral permission beam and 3+2 LED spine refuse long entries across every midday bounce into 15:06.</p></div>
+          <div class="ds-stack-panel" role="tabpanel" id="hm-st-pan-5" aria-labelledby="hm-st-tab-5" data-stack-panel="5"><p class="ds-stack-rule"><b>5 + The Ratchet</b> Dashed red ceiling holds 3,647.0 across the trap, clicking down to 3,641.0 and 3,631.5 at 3,628.02.</p></div>
+          <a class="ds-stack-cta" href="start.html">Start 7-day trial</a>
+        </div>
+        <div class="ds-stack-keys">
+          <span>Keys 0 to 5 switch layers · Toggle 2H Macro Scale</span>
+          <span>Dec 21 · 02:00 to 15:06 CET · 3,628.02 Pocket Hit</span>
+        </div>
       </div>
-      <div class="ds-stack-pills" role="tablist" aria-label="Select cumulative desk layer">
-        <button type="button" class="ds-stack-pill" role="tab" data-stack-state="0" id="hm-st-tab-0" aria-controls="hm-st-pan-0" aria-selected="false" tabindex="-1"><span>0 · Bare</span>Bare 6m</button>
-        <button type="button" class="ds-stack-pill" role="tab" data-stack-state="1" id="hm-st-tab-1" aria-controls="hm-st-pan-1" aria-selected="false" tabindex="-1"><span>1 · Free</span>Furnace</button>
-        <button type="button" class="ds-stack-pill" role="tab" data-stack-state="2" id="hm-st-tab-2" aria-controls="hm-st-pan-2" aria-selected="false" tabindex="-1"><span>2 · Shift</span>+ Hinge</button>
-        <button type="button" class="ds-stack-pill" role="tab" data-stack-state="3" id="hm-st-tab-3" aria-controls="hm-st-pan-3" aria-selected="false" tabindex="-1"><span>3 · 2H Mean</span>+ Fan</button>
-        <button type="button" class="ds-stack-pill" role="tab" data-stack-state="4" id="hm-st-tab-4" aria-controls="hm-st-pan-4" aria-selected="false" tabindex="-1"><span>4 · 5-Clock</span>+ Gate</button>
-        <button type="button" class="ds-stack-pill" role="tab" data-stack-state="5" id="hm-st-tab-5" aria-controls="hm-st-pan-5" aria-selected="true" tabindex="0"><span>5 · Suite</span>+ Ratchet</button>
-      </div>
-      <div class="ds-stack-stage">
-        <canvas id="hm-hero-canvas" class="ds-stack-canvas" data-chart-role="hero" data-bars="104" aria-label="104-bar Dec 21 6m Gold institutional chart through 13:39 CET from 3,691 trap and 3-hour midday trap to 3,637.10 breakdown"></canvas>
-      </div>
-      <div class="ds-stack-foot">
-        <div class="ds-stack-panel" role="tabpanel" id="hm-st-pan-0" aria-labelledby="hm-st-tab-0" data-stack-panel="0" hidden><p class="ds-stack-rule"><b>0 Bare 6m Candles</b> 10:00 to 12:45 CET: 3-hour trap (3,642 to 3,650.5) catches 4 dip-buys before breaking to 3,637.10.</p></div>
-        <div class="ds-stack-panel" role="tabpanel" id="hm-st-pan-1" aria-labelledby="hm-st-tab-1" data-stack-panel="1" hidden><p class="ds-stack-rule"><b>1 Free: The Furnace</b> 3,691.0 trap swept (-$47), 3,643.5 harvested at 09:45, untouched 3,626.5 to 3,629.0 pocket below.</p></div>
-        <div class="ds-stack-panel" role="tabpanel" id="hm-st-pan-2" aria-labelledby="hm-st-tab-2" data-stack-panel="2" hidden><p class="ds-stack-rule"><b>2 + The Hinge</b> 06:00 rejects 3,666.5 Hinge plane; 12:55 to 13:39 breakdown steps plane down cleanly to 3,655.5.</p></div>
-        <div class="ds-stack-panel" role="tabpanel" id="hm-st-pan-3" aria-labelledby="hm-st-tab-3" data-stack-panel="3" hidden><p class="ds-stack-rule"><b>3 + The Fan</b> 2-hour bullion mean slopes down overhead from 3,682.0 to 3,650.5, keeping structural bias short.</p></div>
-        <div class="ds-stack-panel" role="tabpanel" id="hm-st-pan-4" aria-labelledby="hm-st-tab-4" data-stack-panel="4" hidden><p class="ds-stack-rule"><b>4 + The Gate</b> Coral permission beam and 3+2 LED spine block long entries across all four midday trap bounces.</p></div>
-        <div class="ds-stack-panel" role="tabpanel" id="hm-st-pan-5" aria-labelledby="hm-st-tab-5" data-stack-panel="5"><p class="ds-stack-rule"><b>5 + The Ratchet</b> Dashed ceiling holds 3,647.0 across the trap, tightening to 3,641.0 on the 3,637.10 breakdown.</p></div>
-        <a class="ds-stack-cta" href="start.html">Start 7-day trial</a>
-      </div>
-      <div class="ds-stack-keys">
-        <span>Keys 0 to 5 switch layers · Hover candles for OHLC</span>
-        <span>Dec 21 · 02:00 to 13:39 CET · 3,691 trap to 3,637.10</span>
+
+      <div class="kx-chips" aria-label="Live Dec 21 Gold desk telemetry">
+        <div class="kx-chip kx-chip-gold" data-float-node data-amp-x="3" data-amp-y="4" data-depth="0.55" data-rx="3" data-ry="-4"><i class="kx-chip-dot" aria-hidden="true"></i><span>FAN 2H · 3,753 FLAT</span></div>
+        <div class="kx-chip kx-chip-coral" data-float-node data-amp-x="4" data-amp-y="3" data-depth="0.65" data-rx="-2" data-ry="3"><i class="kx-chip-dot" aria-hidden="true"></i><span>GATE 5-CLK · CORAL</span></div>
+        <div class="kx-chip kx-chip-red" data-float-node data-amp-x="3" data-amp-y="4" data-depth="0.60" data-rx="2" data-ry="4"><i class="kx-chip-dot" aria-hidden="true"></i><span>RATCHET · 3,631.5</span></div>
+        <div class="kx-chip kx-chip-cu" data-float-node data-amp-x="4" data-amp-y="3" data-depth="0.70" data-rx="-3" data-ry="-3"><i class="kx-chip-dot" aria-hidden="true"></i><span>FURNACE · 3,628 HIT</span></div>
       </div>
     </div>
   </div>
@@ -399,11 +495,11 @@ html.ds-arch body .hm-final-card h2{margin:0 0 6px!important;font:700 clamp(1.75
       </div>
       <div class="hm-pcol">
         <p class="hm-pcell-k">02 · Open-Source Proof</p>
-        <p class="hm-pcell-v"><a href="tools.html" data-tv="home-bento-tools">10 free scripts · 1,100+ boosts</a></p>
-        <p class="hm-pcell-s">The Assay (586, 2 Dec 2026) &amp; The Furnace</p>
+        <p class="hm-pcell-v"><a href="tools.html" data-tv="home-bento-tools">10 free scripts · 1,430+ boosts</a></p>
+        <p class="hm-pcell-s">The Assay (586) &amp; The Furnace (304)</p>
       </div>
       <div class="hm-pcol">
-        <p class="hm-pcell-k">03 · Clean Charts</p>
+        <p class="hm-pcell-k">03 · Clean Glass</p>
         <p class="hm-pcell-v">4 instruments · 0 chart text</p>
         <p class="hm-pcell-s">Automated 24/7 Invite-Only access</p>
       </div>
@@ -411,6 +507,177 @@ html.ds-arch body .hm-final-card h2{margin:0 0 6px!important;font:700 clamp(1.75
         <p class="hm-pcell-k">04 · Graded Record</p>
         <p class="hm-pcell-v"><a href="misses.html" data-x="home-bento-misses">Every miss kept online</a></p>
         <p class="hm-pcell-s">36 held · 11 wrong · 0 deleted</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="kx-asm" id="assembly" data-assembly-section aria-labelledby="asm-h">
+  <div class="hm-in">
+    <div class="arch-head">
+      <div>
+        <p class="arch-k">Scroll-Choreographed 3D Glass Assembly</p>
+        <h2 class="arch-h2" id="asm-h">Five Layers Locking Onto Live Gold</h2>
+      </div>
+      <p class="arch-sub">Scroll or click any chapter to watch each orthogonal clock glide into place over Dec 21 Gold through the 15:06 CET Furnace hit.</p>
+    </div>
+
+    <div class="kx-asm-grid">
+      <div class="kx-asm-steps" role="list" aria-label="Five cumulative desk layers">
+        <button type="button" class="kx-asm-step" data-asm-step="0" data-active="true" data-locked="true">
+          <span class="kx-asm-step-k">01 · Slowest 2H Macro Bullion Spine</span>
+          <span class="kx-asm-step-h">The Fan</span>
+          <p class="kx-asm-step-p">999-bar 2-hour step-hysteresis stands dead-flat overhead at 3,753.0 with its 3,727.0 dotted knuckle vault and right-edge status fin.</p>
+        </button>
+        <button type="button" class="kx-asm-step" data-asm-step="1" data-active="false" data-locked="false">
+          <span class="kx-asm-step-k">02 · 2H MSS Fracture Chamber</span>
+          <span class="kx-asm-step-h">The Hinge</span>
+          <p class="kx-asm-step-p">Smoked-glass swing chamber counts down confirmed closes and locks the sole-suite Market Structure Shift fracture plane at 3,655.5.</p>
+        </button>
+        <button type="button" class="kx-asm-step" data-asm-step="2" data-active="false" data-locked="false">
+          <span class="kx-asm-step-k">03 · 5-Clock Coral Permission + 3+2 Spine</span>
+          <span class="kx-asm-step-h">The Gate</span>
+          <p class="kx-asm-step-p">Stays muted slate inside 0.03 ATR chop and lights coral across five aligned clocks to block premature dip-buys.</p>
+        </button>
+        <button type="button" class="kx-asm-step" data-asm-step="3" data-active="false" data-locked="false">
+          <span class="kx-asm-step-k">04 · Asymmetric Pawl-and-Stride Trail</span>
+          <span class="kx-asm-step-h">The Ratchet</span>
+          <p class="kx-asm-step-p">Clicks down monotonically on confirmed closes from 3,647.0 to 3,641.0 and 3,631.5 without stepping backward against the trend.</p>
+        </button>
+        <button type="button" class="kx-asm-step" data-asm-step="4" data-active="false" data-locked="false">
+          <span class="kx-asm-step-k">05 · Free Open-Source Stop Pools</span>
+          <span class="kx-asm-step-h">The Furnace</span>
+          <p class="kx-asm-step-p">Maps where resting stops sit: 3,691.0 swept in Asia, 3,643.5 harvested at 09:45, and 3,628.02 tagged at 15:06 CET.</p>
+        </button>
+      </div>
+
+      <div class="kx-asm-col-r">
+        <div class="kx-asm-sticky">
+          <div class="kx-asm-frame" data-assembly-stage>
+            <div class="kx-asm-bar">
+              <span class="kx-asm-readout" data-asm-readout>01 · THE FAN LOCKED · 3,753.0 FLAT 2H BULLION SPINE</span>
+              <span class="kx-asm-hint">Scroll to assemble</span>
+            </div>
+            <div class="kx-asm-prog-track" aria-hidden="true"><div class="kx-asm-prog-fill" data-asm-progress></div></div>
+            <div class="kx-asm-canvas-box">
+              <canvas data-asm-base data-chart-role="asm-base" data-bars="120" aria-label="120-bar Dec 21 Gold base candles inside 3D stack assembly"></canvas>
+              <canvas data-asm-layer="fan" aria-hidden="true"></canvas>
+              <canvas data-asm-layer="hinge" aria-hidden="true"></canvas>
+              <canvas data-asm-layer="gate" aria-hidden="true"></canvas>
+              <canvas data-asm-layer="ratchet" aria-hidden="true"></canvas>
+              <canvas data-asm-layer="furnace" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="arch-sec" id="instruments" aria-labelledby="inst-h">
+  <div class="hm-in">
+    <div class="arch-head">
+      <div>
+        <p class="arch-k">Four Tactile Bar-Close Engines</p>
+        <h2 class="arch-h2" id="inst-h">One Structural Job Per Instrument</h2>
+      </div>
+      <p class="arch-sub">Every instrument owns one dedicated clock and optical frequency so all four stack cleanly with zero visual collision.</p>
+    </div>
+
+    <div class="kx-deck" data-inst-deck>
+      <article class="kx-inst kx-inst-fan" data-tilt-card>
+        <canvas class="kx-inst-canvas" data-micro-tool="fan" data-chart-role="micro-fan" data-bars="30" aria-label="Live animated mechanical diagram of The Fan"></canvas>
+        <div class="kx-inst-body">
+          <p class="kx-inst-k">01 · 2H Macro Gravity · Sole Bullion Gold</p>
+          <h3>The Fan</h3>
+          <p class="kx-inst-p">Slowest anchor on the chart. Dead-flat 999-bar bullion ceiling at 3,753.0 with 3,727.0 knuckle vault and 4-state fin.</p>
+          <p class="kx-inst-spec">PER 999 · 7.5x Stride · Zero Intraday Whip</p>
+        </div>
+      </article>
+      <article class="kx-inst kx-inst-hinge" data-tilt-card>
+        <canvas class="kx-inst-canvas" data-micro-tool="hinge" data-chart-role="micro-hinge" data-bars="30" aria-label="Live animated mechanical diagram of The Hinge"></canvas>
+        <div class="kx-inst-body">
+          <p class="kx-inst-k">02 · 2H Early Swing &amp; MSS Fracture</p>
+          <h3>The Hinge</h3>
+          <p class="kx-inst-p">Cocked smoked-glass chamber burns its proportional fuse to lock wick-snapped swings and 3-bar MSS acceptance bridges.</p>
+          <p class="kx-inst-spec">Keel 20 River · x1/x2/x3+ Standing Rails</p>
+        </div>
+      </article>
+      <article class="kx-inst kx-inst-gate" data-tilt-card>
+        <canvas class="kx-inst-canvas" data-micro-tool="gate" data-chart-role="micro-gate" data-bars="30" aria-label="Live animated mechanical diagram of The Gate"></canvas>
+        <div class="kx-inst-body">
+          <p class="kx-inst-k">03 · 5-Clock Permission · 3+2 LED Spine</p>
+          <h3>The Gate</h3>
+          <p class="kx-inst-p">40-bar EMA with 0.03 ATR deadband separates flat chop from aligned 30m, 2H, 4H, 8H, and Daily directional flow.</p>
+          <p class="kx-inst-spec">SHUT Slate · TACTICAL · FULL OPEN Coral</p>
+        </div>
+      </article>
+      <article class="kx-inst kx-inst-ratchet" data-tilt-card>
+        <canvas class="kx-inst-canvas" data-micro-tool="ratchet" data-chart-role="micro-ratchet" data-bars="30" aria-label="Live animated mechanical diagram of The Ratchet"></canvas>
+        <div class="kx-inst-body">
+          <p class="kx-inst-k">04 · Dual-E5 &amp; 4.5H Pawl-and-Stride</p>
+          <h3>The Ratchet</h3>
+          <p class="kx-inst-p">Asymmetric bar-close trailing seam locks in progress notch by notch with ivory defended-shelf glints on failed probes.</p>
+          <p class="kx-inst-spec">Monotonic Trail · Never Steps Backward</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="arch-sec" id="set" aria-labelledby="set-h">
+  <div class="hm-in">
+    <div class="arch-head">
+      <div>
+        <p class="arch-k">Optical Comparison · Identical 110 Gold Bars</p>
+        <h2 class="arch-h2" id="set-h">Retail Clutter vs. Clean Bar-Close Glass</h2>
+      </div>
+      <p class="arch-sub">Built and tested on gold, confirmed strictly on bar close. Default settings run on any liquid symbol.</p>
+    </div>
+
+    <div class="hm-split" data-chart-showcase>
+      <div class="hm-split-pane hm-split-retail">
+        <div class="hm-sp-top">
+          <div>
+            <p class="hm-sp-tag">Eliminated · Typical Retail Stack</p>
+            <h3>Oscillator Soup &amp; Mid-Bar Whipsaw</h3>
+          </div>
+          <span class="hm-sp-note">110 bars · Dec 21 15:06 CET</span>
+        </div>
+        <canvas id="hm-split-retail" class="hm-split-canvas" data-chart-role="split-retail" data-bars="110" aria-label="Cluttered retail chart with tangled moving averages, overlapping rectangles, mid-bar markers, and cramped oscillators on 110 Dec 21 Gold bars through 15:06 CET"></canvas>
+        <ul class="hm-sp-rows">
+          <li><b>Mid-candle arrows</b> trap five dip-buys inside the midday range and breakdown.</li>
+          <li><b>Floating tables &amp; zones</b> bury resting stop structure at 3,691 and 3,626.5.</li>
+          <li><b>Lagging oscillators</b> fight each other in mid-range chop.</li>
+          <li><b>Zero mechanical invalidation</b> leaves stops guessed after entry.</li>
+        </ul>
+        <div class="hm-sp-foot">
+          <span class="hm-sp-note">5+ conflicting layers · zero bar-close rule</span>
+        </div>
+      </div>
+
+      <div class="hm-split-pane hm-split-pure ds-navy">
+        <div class="hm-sp-top">
+          <div>
+            <p class="hm-sp-tag">The 4-Tool Desk Suite</p>
+            <h3>Four Orthogonal Clocks. Zero Chart Text.</h3>
+          </div>
+          <a class="hm-sp-note" href="method.html">Specifications</a>
+        </div>
+        <canvas id="hm-split-pure" class="hm-split-canvas" data-chart-role="split-pure" data-bars="110" aria-label="Clean 4-tool Desk Suite rendered on the same 110 Dec 21 Gold bars showing flat 3,753.0 Fan spine, 3,691 trap, 3,631.5 Ratchet trail, and 3,628.02 Furnace hit"></canvas>
+        <ul class="hm-sp-rows">
+          <li><span class="sp-idx">01</span><b>The Fan</b>Know which side of the 2-hour mean you are trading from.</li>
+          <li><span class="sp-idx">02</span><b>The Gate</b>See whether the five clocks agree with your turn before committing risk.</li>
+          <li><span class="sp-idx">03</span><b>The Ratchet</b>Hold winning moves on the 4.5-hour shelf and take a clean bar-close exit.</li>
+          <li><span class="sp-idx">04</span><b>The Hinge</b>Spot wick-snapped early swings and the sole-suite MSS invalidation plane.</li>
+        </ul>
+        <div class="hm-sp-foot">
+          <span class="hm-sp-note">Pair with free <a href="https://www.tradingview.com/script/K4788dnV-The-Furnace-Thermodynamic-Stop-Pool-Liquidity-Engine/?aff_id=1174265" target="_blank" rel="sponsored noopener" data-tv="home-furnace-tv">The Furnace</a> underneath.</span>
+          <div class="hm-sp-acts">
+            <a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="home-set">Start 7-day free trial</a>
+            <a class="hs-btn hs-ghost" href="playbook.html" data-x="home-playbook">1-Page Playbook</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -499,67 +766,9 @@ html.ds-arch body .hm-final-card h2{margin:0 0 6px!important;font:700 clamp(1.75
           <h3>The 4-Tool Desk Suite</h3>
           <ul class="ds-cmp-list">
             <li><b>Full bar-close governance</b> across bias, 5-clock permission, swing shifts, and trailing exits.</li>
-            <li><b>Stops premature dip-buys</b> across the 3-hour 3,642 to 3,650.5 bull trap before 3,637.10.</li>
+            <li><b>Stops premature dip-buys</b> across the 3-hour 3,642 to 3,650.5 bull trap down to 3,628.02.</li>
             <li><b>Institutional cost floor:</b> less than $1.00/oz per month on one 100 oz COMEX GC contract.</li>
           </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="arch-sec" id="set" aria-labelledby="set-h">
-  <div class="hm-in">
-    <div class="arch-head">
-      <div>
-        <p class="arch-k">Optical Comparison · Identical 80 Gold Bars</p>
-        <h2 class="arch-h2" id="set-h">Retail Clutter vs. Clean Bar-Close Glass</h2>
-      </div>
-      <p class="arch-sub">Built and tested on gold, confirmed strictly on bar close. Default settings run on any liquid symbol.</p>
-    </div>
-
-    <div class="hm-split" data-chart-showcase>
-      <div class="hm-split-pane hm-split-retail">
-        <div class="hm-sp-top">
-          <div>
-            <p class="hm-sp-tag">Eliminated · Typical Retail Stack</p>
-            <h3>Oscillator Soup &amp; Mid-Bar Whipsaw</h3>
-          </div>
-          <span class="hm-sp-note">94 bars · Dec 21 13:39 CET</span>
-        </div>
-        <canvas id="hm-split-retail" class="hm-split-canvas" data-chart-role="split-retail" data-bars="94" aria-label="Cluttered retail chart with tangled moving averages, overlapping rectangles, mid-bar markers, and cramped oscillators on 94 Dec 21 Gold bars through 13:39 CET"></canvas>
-        <ul class="hm-sp-rows">
-          <li><b>Mid-candle arrows</b> trap four dip-buys inside the 3-hour midday range.</li>
-          <li><b>Floating tables &amp; zones</b> bury resting stop structure at 3,691 and 3,626.5.</li>
-          <li><b>Lagging oscillators</b> fight each other in mid-range chop.</li>
-          <li><b>Zero mechanical invalidation</b> leaves stops guessed after entry.</li>
-        </ul>
-        <div class="hm-sp-foot">
-          <span class="hm-sp-note">5+ conflicting layers · zero bar-close rule</span>
-        </div>
-      </div>
-
-      <div class="hm-split-pane hm-split-pure ds-navy">
-        <div class="hm-sp-top">
-          <div>
-            <p class="hm-sp-tag">The 4-Tool Desk Suite</p>
-            <h3>Four Orthogonal Clocks. Zero Chart Text.</h3>
-          </div>
-          <a class="hm-sp-note" href="method.html">Specifications</a>
-        </div>
-        <canvas id="hm-split-pure" class="hm-split-canvas" data-chart-role="split-pure" data-bars="94" aria-label="Clean 4-tool Desk Suite rendered on the same 94 Dec 21 Gold bars showing 3,691 trap, 3-hour midday trap, and 3,641.0 trail above 3,637.10"></canvas>
-        <ul class="hm-sp-rows">
-          <li><span class="sp-idx">01</span><b>The Fan</b>Know which side of the 2-hour mean you are trading from.</li>
-          <li><span class="sp-idx">02</span><b>The Gate</b>See whether the five clocks agree with your turn before committing risk.</li>
-          <li><span class="sp-idx">03</span><b>The Ratchet</b>Hold winning moves on the 4.5-hour shelf and take a clean bar-close exit.</li>
-          <li><span class="sp-idx">04</span><b>The Hinge</b>Spot wick-snapped early swings and the sole-suite MSS invalidation plane.</li>
-        </ul>
-        <div class="hm-sp-foot">
-          <span class="hm-sp-note">Pair with free <a href="https://www.tradingview.com/script/K4788dnV-The-Furnace-Thermodynamic-Stop-Pool-Liquidity-Engine/?aff_id=1174265" target="_blank" rel="sponsored noopener" data-tv="home-furnace-tv">The Furnace</a> underneath.</span>
-          <div class="hm-sp-acts">
-            <a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="home-set">Start 7-day free trial</a>
-            <a class="hs-btn hs-ghost" href="playbook.html" data-x="home-playbook">1-Page Playbook</a>
-          </div>
         </div>
       </div>
     </div>
@@ -703,17 +912,51 @@ html.ds-arch body .hm-final-card h2{margin:0 0 6px!important;font:700 clamp(1.75
   </div></div>
 </section>
 
-<section class="arch-sec hm-final" id="start" aria-labelledby="final-h">
-  <div class="hm-in">
-    <div class="hm-final-card ds-navy">
-      <div>
-        <p class="arch-k">Founding 50 Rate Lock · €0 Today</p>
-        <h2 id="final-h">Put Clean Structure on Your Chart.</h2>
-        <p>Seven days free on TradingView, then €99 a month VAT included (before €149/mo).</p>
-      </div>
-      <div class="hm-final-acts">
+<section class="kx-const" id="start" data-float-field aria-labelledby="final-h">
+  <div class="kx-const-in">
+    <div class="kx-const-core">
+      <p class="ds-eyebrow"><span class="ds-eyebrow-dot" aria-hidden="true"></span><span>FOUNDING 50 RATE LOCK · €0 TODAY</span></p>
+      <h2 id="final-h">Four instruments.<span>Zero words on the glass.</span></h2>
+      <p class="kx-const-sub">Seven days free on TradingView, then €99 a month VAT included (before 1 Feb €149/mo).</p>
+      <div class="kx-const-acts">
         <a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="home-final">Start 7-day free trial</a>
         <a class="hs-btn hs-ghost" href="playbook.html" data-tv="home-final-playbook">1-Page Playbook</a>
+      </div>
+    </div>
+
+    <div class="kx-orbit-ring" aria-label="Desk Suite proof highlights">
+      <div class="kx-orb kx-orb-gold kx-o1" data-float-node data-amp-x="8" data-amp-y="11" data-depth="0.9" data-rx="5" data-ry="-7">
+        <span class="kx-orb-k">TradingView Native</span>
+        <span class="kx-orb-v">Invite-Only Ready</span>
+      </div>
+      <div class="kx-orb kx-o2" data-float-node data-amp-x="9" data-amp-y="9" data-depth="1.1" data-rx="-4" data-ry="7">
+        <span class="kx-orb-k">Execution Horizon</span>
+        <span class="kx-orb-v">6m &amp; 10m Bar-Close</span>
+      </div>
+      <div class="kx-orb kx-o3" data-float-node data-amp-x="7" data-amp-y="12" data-depth="0.85" data-rx="4" data-ry="6">
+        <span class="kx-orb-k">Seat Economics</span>
+        <span class="kx-orb-v">&lt; $1.00/oz COMEX GC</span>
+      </div>
+      <div class="kx-orb kx-orb-photo kx-o4" data-float-node data-amp-x="8" data-amp-y="10" data-depth="1.2" data-rx="-5" data-ry="-6">
+        <img src="assets/andalusia-desk-16x9.jpg" width="320" height="180" loading="lazy" alt="Andalusia private desk view">
+        <span class="kx-orb-k">Andalusia Desk</span>
+        <span class="kx-orb-v">London &amp; NY Metals</span>
+      </div>
+      <div class="kx-orb kx-orb-gold kx-o5" data-float-node data-amp-x="10" data-amp-y="8" data-depth="1.0" data-rx="-3" data-ry="5">
+        <span class="kx-orb-k">Open-Source Flagship</span>
+        <span class="kx-orb-v">Furnace 304+ Boosts</span>
+      </div>
+      <div class="kx-orb kx-orb-gold kx-o6" data-float-node data-amp-x="8" data-amp-y="11" data-depth="0.95" data-rx="5" data-ry="-5">
+        <span class="kx-orb-k">Slowest Anchor</span>
+        <span class="kx-orb-v">Fan 2H Bullion Spine</span>
+      </div>
+      <div class="kx-orb kx-o7" data-float-node data-amp-x="9" data-amp-y="9" data-depth="0.8" data-rx="4" data-ry="-4">
+        <span class="kx-orb-k">Provisioning</span>
+        <span class="kx-orb-v">1-2 Min Auto-Access</span>
+      </div>
+      <div class="kx-orb kx-o8" data-float-node data-amp-x="7" data-amp-y="10" data-depth="0.85" data-rx="-4" data-ry="5">
+        <span class="kx-orb-k">Public Archive</span>
+        <span class="kx-orb-v">36 Held · 11 Wrong</span>
       </div>
     </div>
   </div>
@@ -726,11 +969,11 @@ html.ds-arch body .hm-final-card h2{margin:0 0 6px!important;font:700 clamp(1.75
   </div>
   <div class="ds-walk-video-wrap" data-walk-video-wrap hidden></div>
   <div class="ds-walk-stage" data-walk-stage hidden>
-    <canvas class="ds-walk-canvas" data-walk-canvas aria-label="90-second stepped walkthrough of the Dec 21 Gold sequence through 13:39 CET across all 5 desk layers"></canvas>
+    <canvas class="ds-walk-canvas" data-walk-canvas aria-label="90-second stepped walkthrough of the Dec 21 Gold sequence through 15:06 CET across all 5 desk layers"></canvas>
     <div class="ds-walk-prog" aria-hidden="true"><div class="ds-walk-fill" data-walk-fill></div></div>
     <div class="ds-walk-cap">
       <p class="ds-walk-k" data-walk-k>00:00 TO 00:15 · [0] BARE 6M CANDLES</p>
-      <p class="ds-walk-text" data-walk-text>10:00 to 12:45 CET: Gold chops sideways (3,642 to 3,650.5) for three hours, trapping bare-candle dip-buyers four times before breaking to 3,637.10.</p>
+      <p class="ds-walk-text" data-walk-text>10:00 to 12:45 CET: Gold chops sideways (3,642 to 3,650.5) for three hours, trapping bare-candle dip-buyers before breaking to 3,628.02.</p>
     </div>
     <div class="ds-walk-ctrl">
       <div class="ds-walk-steps" role="group" aria-label="Jump to walkthrough chapter">
@@ -813,6 +1056,6 @@ html.ds-arch body .hm-final-card h2{margin:0 0 6px!important;font:700 clamp(1.75
 <script src="house.js?v=1a0638a537" defer></script>
 <script src="svgfloor.js?v=ddba5e2fe2" defer></script>
 <script src="refcarry.js?v=5a86af2cb4" defer></script>
-<script src="terminal_optics.js?v=20261221v5" defer></script>
+<script src="terminal_optics.js?v=20261221v6" defer></script>
 </body>
 </html>
