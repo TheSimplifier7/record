@@ -358,24 +358,54 @@ html.ds-obsidian body .hm-tier h3{margin:0!important;font:700 26px/1.04 var(--ds
 .hm-tc .hs-btn{width:100%;justify-content:center;min-height:46px!important}
 .hm-tier-links{margin:0;font:500 13px/1.45 var(--c-ui);color:#CBD5E1;text-align:center;max-width:none!important}
 
-/* BAND 6: Remora Pedigree + Andalusia + Verbatim Voices */
-.hm-remora-grid{display:grid;grid-template-columns:minmax(0,7.6fr) minmax(0,4.4fr);gap:24px;align-items:stretch}
-.hm-remora-card{position:relative;overflow:hidden;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-radius:12px;background:#091628;border:1px solid rgba(214,218,223,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 44px -22px rgba(0,0,0,.72)}
-html.ds-obsidian body .hm-shark{margin:0!important;font:700 clamp(1.85rem,3vw,2.5rem)/.98 var(--ds-cond)!important;text-transform:uppercase!important;letter-spacing:-.02em!important;color:#F3EDE2!important;max-width:none!important}
-.hm-shark span{color:#E8B84F}
-.hm-remora-card p{margin:0;font:400 15.5px/1.58 var(--c-ui);color:#CBD5E1;max-width:44rem!important}
-.hm-pull{margin:6px 0 0;padding:10px 0 10px 16px;border-left:2.5px solid #E8B84F}
-.hm-pull p{margin:0;font:500 16.5px/1.42 var(--c-ui);color:#F3EDE2}
+/* BAND 6: Full-Bleed Dark Obsidian Architectural Founder Section + Verbatim Voices */
+.hm-founder-sec{
+  margin-top:clamp(64px,7.5vw,108px);
+  padding:clamp(56px,6.5vw,88px) 0;
+  background:
+    radial-gradient(640px 420px at 18% 36%,rgba(204,163,113,.11),transparent 68%),
+    linear-gradient(180deg,#091628 0%,#0B1A2F 54%,#07111F 100%);
+  border-top:1px solid rgba(204,163,113,.26);
+  border-bottom:1px solid rgba(204,163,113,.26);
+  scroll-margin-top:96px;
+}
+.hm-founder-grid{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,7.4fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hm-founder-frame{
+  margin:0;border-radius:12px;overflow:hidden;
+  background:#11233C;
+  border:1px solid rgba(204,163,113,.26);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 28px 60px -22px rgba(0,0,0,.84);
+}
+.hm-founder-frame picture,.hm-founder-frame img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center top}
+.hm-founder-cap{
+  padding:13px 16px;
+  background:#0B1A2F;
+  border-top:1px solid rgba(204,163,113,.22);
+  font:600 10.5px/1.48 var(--c-fig);letter-spacing:.065em;text-transform:uppercase;color:#E8B84F;
+}
+.hm-founder-copy{display:flex;flex-direction:column;gap:16px;min-width:0}
+html.ds-obsidian body .hm-founder-h2{
+  margin:0!important;font:700 clamp(2.15rem,3.9vw,3.35rem)/.94 var(--ds-cond)!important;
+  letter-spacing:-.022em!important;text-transform:uppercase!important;color:#F3EDE2!important;text-wrap:balance;max-width:none!important;
+}
+.hm-founder-h2 span{color:#E8B84F}
+.hm-founder-copy p{margin:0;font:400 16px/1.62 var(--c-ui);color:#CBD5E1;max-width:44rem!important}
+.hm-founder-copy p b,.hm-founder-copy p strong{color:#F3EDE2;font-weight:600}
+.hm-founder-stats{
+  list-style:none;margin:4px 0 0;padding:16px 0 0;
+  border-top:1px solid rgba(204,163,113,.22);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+}
+.hm-founder-stats li{display:grid;gap:3px;padding-right:12px;border-right:1px solid rgba(214,218,223,.12);max-width:none!important}
+.hm-founder-stats li:last-child{border-right:0;padding-right:0}
+.hm-founder-stats b{font:700 18px/1.15 var(--ds-cond);letter-spacing:.02em;text-transform:uppercase;color:#F3EDE2}
+.hm-founder-stats span{font:500 11px/1.35 var(--c-fig);letter-spacing:.04em;text-transform:uppercase;color:#9CB4D4}
+.hm-pull{margin:4px 0 0;padding:10px 0 10px 16px;border-left:2.5px solid #E8B84F}
+.hm-pull p{margin:0;font:500 16px/1.45 var(--c-ui);color:#F3EDE2}
 .hm-pull footer{margin-top:6px;font:400 12.5px/1.4 var(--c-fig);color:#CBD5E1}
-.hm-portrait{margin:0;display:flex;flex-direction:column;gap:10px}
-.hm-portrait img{display:block;width:100%;height:300px;object-fit:cover;object-position:center 28%;border-radius:10px}
-.hm-portrait figcaption{font:400 13px/1.48 var(--c-ui);color:#CBD5E1}
-.hm-portrait figcaption b{color:#F3EDE2;font-weight:600}
-.hm-andalusia{margin-top:24px;padding-top:24px;border-top:1px solid rgba(214,218,223,.12);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:center}
-.hm-andalusia picture,.hm-andalusia img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:10px}
-.hm-andalusia-copy{display:grid;gap:8px;align-content:center}
-html.ds-obsidian body .hm-andalusia-copy h3{margin:0!important;font:700 clamp(1.45rem,2.4vw,2rem)/1.04 var(--ds-cond)!important;text-transform:uppercase!important;color:#F3EDE2!important}
-.hm-andalusia-copy p{margin:0;font:400 15px/1.55 var(--c-ui);color:#CBD5E1;max-width:none!important}
+.hm-founder-acts{margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.hm-founder-acts .hs-btn{min-height:46px!important;padding:0 22px!important}
+.hm-founder-voices{margin-top:clamp(36px,4.5vw,56px);padding-top:clamp(28px,3.5vw,40px);border-top:1px solid rgba(214,218,223,.12)}
 
 /* BAND 7: Closed Public Archive Strip + Direct Answers FAQ */
 .hm-acc-band{border-top:1px solid rgba(214,218,223,.14);border-bottom:1px solid rgba(214,218,223,.14);padding:28px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center}
@@ -464,7 +494,7 @@ html.ds-obsidian body .kx-const-core h2{
 }
 @media (max-width:980px){
   .kx-hero .hm-in{display:flex!important;flex-direction:column!important;align-items:stretch!important}
-  .arch-head,.kx-asm-grid,.hm-tiers,.hm-split,.hm-remora-grid,.hm-andalusia,.hm-faq-grid,.hm-acc-band{grid-template-columns:minmax(0,1fr)}
+  .arch-head,.kx-asm-grid,.hm-tiers,.hm-split,.hm-founder-grid,.hm-faq-grid,.hm-acc-band{grid-template-columns:minmax(0,1fr)}
   .kx-asm-sticky{position:static}
   .kx-asm-step{min-height:0;padding:16px 18px}
   .hm-proof-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -478,6 +508,10 @@ html.ds-obsidian body .kx-const-core h2{
   .kx-hero .hm-acts .hs-btn{width:100%;justify-content:center}
   .kx-deck,.kx-gallery-ring{grid-template-columns:minmax(0,1fr)}
   .hm-acc-cells{grid-template-columns:minmax(0,1fr)}
+  .hm-founder-stats{grid-template-columns:minmax(0,1fr);gap:12px}
+  .hm-founder-stats li{border-right:0;padding-right:0;padding-bottom:10px;border-bottom:1px solid rgba(214,218,223,.12)}
+  .hm-founder-stats li:last-child{border-bottom:0;padding-bottom:0}
+  .hm-founder-acts .hs-btn{width:100%;justify-content:center}
   .kx-const-acts .hs-btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
@@ -780,44 +814,41 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
   </div>
 </section>
 
-<section class="arch-sec" id="remora" aria-labelledby="remora-h">
+<section class="hm-founder-sec" id="remora" aria-labelledby="remora-h">
   <div class="hm-in">
-    <div class="arch-head">
-      <div>
-        <p class="arch-k">Desk Pedigree &amp; Client Record</p>
-        <h2 class="arch-h2" id="remora-h">The Remora Philosophy</h2>
-      </div>
-      <p class="arch-sub">Ten years on a London metals derivatives desk through 2008, May 2011 CME silver margin hikes, and April 2013.</p>
-    </div>
+    <div class="hm-founder-grid">
+      <figure class="hm-founder-frame">
+        <picture>
+          <source srcset="assets/founder-andalusia-4x5.webp" type="image/webp">
+          <img src="assets/founder-andalusia-4x5.jpg" width="960" height="1200" decoding="async" alt="Bradley van Eden seated on a glass-balustrade terrace in Andalusia with whitewashed coastal villas, palm trees, and the Mediterranean sea behind him.">
+        </picture>
+        <figcaption class="hm-founder-cap">BRADLEY VAN EDEN · ANDALUSIA, SPAIN · LONDON METALS DERIVATIVES (2003 TO 2013)</figcaption>
+      </figure>
 
-    <div class="hm-remora-grid">
-      <div class="hm-remora-card ds-navy">
-        <p class="hm-shark">Sharks move the market. <span>Remoras get paid.</span></p>
-        <p>Size moves on collateral, margin, and liquidity, never stories. In May 2011 silver, five CME margin hikes in eight days forced leveraged longs out in waves. Wait for size to commit, mark invalidation, and ride what the close proves.</p>
+      <div class="hm-founder-copy">
+        <p class="arch-k">The Desk Behind the Instruments</p>
+        <h2 class="hm-founder-h2" id="remora-h">Built for My Own <span>Gold Book First.</span></h2>
+        <p><b>Ten years on a London precious metals derivatives desk (2003 to 2013) and over two decades in metals.</b> Through 2008, May 2011 CME silver margin hikes, and April 2013, size moved on collateral and liquidity, never stories. Today I trade 6m and 10m Gold, Silver, and Platinum quietly from Andalusia.</p>
+        <p>The Furnace (free open-source) maps resting stop pools; the 4-tool Desk Suite (The Fan, The Hinge, The Gate, The Ratchet) strips words, tables, and lag off my own TradingView glass. Wait for institutional flow to commit, mark bar-close invalidation, and keep every public call and miss online (${RT.held} held · ${RT.wrong} wrong).</p>
+        <ul class="hm-founder-stats">
+          <li><b>2003 to 2013</b><span>London Metals Desk</span></li>
+          <li><b>6m &amp; 10m Close</b><span>Live Gold Execution</span></li>
+          <li><b>${RT.held} Held · ${RT.wrong} Wrong</b><span>Public Archive Online</span></li>
+        </ul>
         <blockquote class="hm-pull">
           <p>&ldquo;${esc(KUNKAFA.quote)}&rdquo;</p>
           <footer><a href="${KUNKAFA.url}" rel="noopener" data-x="home-remora-kunkafa">${KUNKAFA.outlet}</a> · ${KUNKAFA.date}</footer>
         </blockquote>
-      </div>
-      <figure class="hm-portrait">
-        <img src="terrace_2026-12-02-620.webp" srcset="terrace_2026-12-02-400.webp 400w, terrace_2026-12-02-620.webp 620w" sizes="(min-width: 900px) 380px, 100vw" width="620" height="775" decoding="async" alt="Bradley van Eden at his private derivatives desk terrace in Andalusia.">
-        <figcaption><b>Bradley van Eden (@TheSimplifier7)</b> · Private desk in Andalusia.</figcaption>
-      </figure>
-    </div>
-
-    <div class="hm-andalusia">
-      <picture>
-        <source srcset="assets/andalusia-desk-16x9.webp" type="image/webp">
-        <img src="assets/andalusia-desk-16x9.jpg" width="1600" height="900" decoding="async" alt="Mediterranean coastline viewed over whitewashed Andalusian rooftops from Bradley van Eden's base in southern Spain.">
-      </picture>
-      <div class="hm-andalusia-copy">
-        <p class="arch-k">Private Desk · Andalusia, Spain</p>
-        <h3>Built Away From the Noise</h3>
-        <p>Direct execution across London and New York COMEX metals hours from the Mediterranean coast. Zero signal rooms, zero studio props, strictly confirmed bar-close structure.</p>
+        <div class="hm-founder-acts">
+          <a class="hs-btn hs-gold" href="${H.SET_CHECKOUT}" data-tv="home-founder-trial">${H.BUY}</a>
+          <a class="hs-btn hs-ghost" href="mentorship.html" data-x="home-founder-mentorship">1:1 Desk Mentorship (4 seats/yr)</a>
+        </div>
       </div>
     </div>
 
-    ${H.voices("home")}
+    <div class="hm-founder-voices">
+      ${H.voices("home")}
+    </div>
   </div>
 </section>
 
