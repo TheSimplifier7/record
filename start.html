@@ -52,7 +52,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="site-9b1fe1f86f.css" data-css="house.css assay-site.css floor.css sharp.css brand.css">
+<link rel="stylesheet" href="site-bb8a59d5a7.css" data-css="house.css assay-site.css floor.css sharp.css brand.css">
 <style id="st-css">
 html.ds-arch,html.ds-arch body.st-body{background:#FAF8F4!important;color:#243347!important;margin:0;font:400 16px/1.55 "Barlow","Barlow Fallback",system-ui,-apple-system,sans-serif}
 html body [hidden]{display:none!important}
@@ -126,16 +126,20 @@ html:not(.st-js) .st-form{display:none!important}
 .st-tab:last-child{border-right:0}
 .st-tab[aria-selected="true"]{background:#E8B84F;color:#0B1A2F}
 .st-op-body{display:grid;grid-template-columns:minmax(0,74fr) minmax(0,26fr);align-items:stretch}
-.st-op-stage{background:#0B1A2F;min-width:0}
-.st-op-canvas{display:block;width:100%;height:396px;cursor:crosshair}
-.st-op-legend{border-left:1px solid rgba(148,163,184,.16);display:flex;flex-direction:column}
-.st-op-leg-h{margin:0;padding:12px 16px;border-bottom:1px solid rgba(148,163,184,.14);font:600 10.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#94A3B8;white-space:nowrap}
-.st-lyr-btn{width:100%;padding:12px 16px;border:0;border-bottom:1px solid rgba(148,163,184,.12);background:transparent;color:#F3EDE2;text-align:left;cursor:pointer;display:grid;gap:3px;transition:background-color .18s ease}
+.st-op-stage{position:relative;background:#0C1B33;min-width:0;aspect-ratio:2048/1226;overflow:hidden}
+.st-op-legend{border-left:1px solid rgba(148,163,184,.16);display:flex;flex-direction:column;background:#0B172B}
+.st-op-leg-h{margin:0;padding:12px 16px;border-bottom:1px solid rgba(148,163,184,.14);display:flex;align-items:center;justify-content:space-between;font:600 10.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#CBD5E1;white-space:nowrap}
+.st-lyr-btn{width:100%;padding:12px 16px;border:0;border-bottom:1px solid rgba(148,163,184,.12);background:transparent;color:#F3EDE2;text-align:left;cursor:pointer;display:grid;gap:4px;transition:background-color .18s ease}
 .st-lyr-btn:last-of-type{border-bottom:0}
-.st-lyr-btn:hover{background:rgba(255,255,255,.03)}
-.st-lyr-btn[aria-pressed="false"]{opacity:.5}
+.st-lyr-btn:hover{background:rgba(255,255,255,.05)}
+.st-lyr-btn[aria-pressed="false"]{color:#9CB4D4}
+.st-lyr-btn[aria-pressed="false"] .st-lyr-title{text-decoration:line-through;text-decoration-color:rgba(156,180,212,.55)}
+.st-lyr-btn[aria-pressed="true"] .tv-eye-off{display:none}
+.st-lyr-btn[aria-pressed="false"] .tv-eye-on{display:none}
+.st-lyr-btn[aria-pressed="true"] .tv-eye{color:#E8B84F}
 .st-lyr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 13.5px/1.2 "Barlow",system-ui,sans-serif;color:#F3EDE2}
-.st-lyr-swatch{width:10px;height:10px;flex:none;display:inline-block}
+.st-lyr-name{display:inline-flex;align-items:center;gap:8px}
+.st-lyr-swatch{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
 .st-lyr-desc{font:400 12.5px/1.4 "Barlow",system-ui,sans-serif;color:#CBD5E1}
 
 /* Part 3: Compact Open Hairline Proof Row (zero cards) */
@@ -257,39 +261,42 @@ html:not(.st-js) .st-form{display:none!important}
 
   <section class="st-optics-sec" aria-labelledby="st-opt-h">
     <div class="st-wrap">
-      <div class="st-optics" id="st-optics" data-chart-showcase>
+      <div class="st-optics" id="st-optics" data-tv-stage data-tv-default="31" data-chart-showcase>
         <div class="st-op-top">
-          <span class="st-op-hud" id="st-optics-hud">GOLD · DEC 21 · 13:39 CET · O 3,638.1 H 3,638.6 L 3,636.8 C 3,637.1</span>
-          <div class="st-tablist" role="tablist" aria-label="Chart surface theme">
-            <button type="button" class="st-tab" role="tab" data-st-theme="navy" aria-selected="true" tabindex="0">Desk Navy</button>
-            <button type="button" class="st-tab" role="tab" data-st-theme="tv" aria-selected="false" tabindex="-1">TradingView Dark</button>
+          <span class="st-op-hud">REAL TRADINGVIEW · TVC:GOLD · 6M · DEC 17 TO DEC 21</span>
+          <div class="tv-presets" role="group" aria-label="Indicator presets">
+            <button type="button" class="tv-preset" data-tv-preset="0" aria-pressed="false">Bare Candles</button>
+            <button type="button" class="tv-preset" data-tv-preset="1" aria-pressed="false">Free Furnace Only</button>
+            <button type="button" class="tv-preset" data-tv-preset="30" aria-pressed="false">Full 4-Tool Suite</button>
+            <button type="button" class="tv-preset" data-tv-preset="31" aria-pressed="true">All 5</button>
           </div>
         </div>
         <div class="st-op-body">
           <div class="st-op-stage">
-            <canvas id="st-optics-canvas" class="st-op-canvas" data-chart-role="start-full" data-bars="104" aria-label="Full-width 104-bar Dec 21 Gold institutional chart through 13:39 CET with all four Pure-Light Desk Suite instruments"></canvas>
+            <img class="tv-plate-img is-front" data-tv-img-a data-real-tv-img="start-full" src="assets/tv-real/stack-11111.webp" width="2048" height="1226" decoding="async" alt="Full-width real TradingView Supercharts TVC:GOLD 6m capture with all four Desk Suite instruments and open-source The Furnace">
+            <img class="tv-plate-img" data-tv-img-b src="assets/tv-real/stack-00000.webp" width="2048" height="1226" decoding="async" alt="" aria-hidden="true">
           </div>
-          <div class="st-op-legend" aria-label="Toggle Pure-Light instrument layers">
-            <p class="st-op-leg-h" id="st-opt-h">Glass Layers</p>
-            <button type="button" class="st-lyr-btn" data-st-layer="fan" aria-pressed="true">
-              <span class="st-lyr-top"><span>01 · The Fan</span><span class="st-lyr-swatch" style="background:#E8B84F"></span></span>
-              <span class="st-lyr-desc">2-hour gold mean and right-edge regime marker.</span>
+          <div class="st-op-legend" aria-label="Toggle real Pine v6 indicators on TradingView chart">
+            <p class="st-op-leg-h" id="st-opt-h"><span>TradingView Eye Toggles</span><span style="color:#E8B84F" data-tv-count>5/5 ON</span></p>
+            <button type="button" class="st-lyr-btn" data-tv-row data-tv-bit="16" aria-pressed="true" aria-label="Toggle The Ratchet on chart">
+              <span class="st-lyr-top"><span class="st-lyr-name"><span class="st-lyr-swatch" style="background:#F0604A"></span><span class="st-lyr-title">The Ratchet</span></span><span class="tv-eye" aria-hidden="true"><svg class="tv-eye-on" viewBox="0 0 18 18" width="16" height="16" fill="none"><path d="M1.8 9s2.7-4.5 7.2-4.5S16.2 9 16.2 9s-2.7 4.5-7.2 4.5S1.8 9 1.8 9z" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="9" r="2.2" fill="currentColor"/></svg><svg class="tv-eye-off" viewBox="0 0 18 18" width="16" height="16" fill="none"><path d="M2.2 2.2l13.6 13.6M7.2 4.8A7.6 7.6 0 019 4.5c4.5 0 7.2 4.5 7.2 4.5a12.8 12.8 0 01-2.5 2.9M5 6.3A12.4 12.4 0 001.8 9s2.7 4.5 7.2 4.5c1 0 2-.2 2.9-.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span></span>
+              <span class="st-lyr-desc">4.5H stepped shelf and bar-close trailing seam.</span>
             </button>
-            <button type="button" class="st-lyr-btn" data-st-layer="hinge" aria-pressed="true">
-              <span class="st-lyr-top"><span>02 · The Hinge</span><span class="st-lyr-swatch" style="background:#8DB0F5"></span></span>
-              <span class="st-lyr-desc">Wick-snapped swing chamber and structural break plane.</span>
+            <button type="button" class="st-lyr-btn" data-tv-row data-tv-bit="8" aria-pressed="true" aria-label="Toggle The Gate on chart">
+              <span class="st-lyr-top"><span class="st-lyr-name"><span class="st-lyr-swatch" style="background:#E2574C"></span><span class="st-lyr-title">The Gate</span></span><span class="tv-eye" aria-hidden="true"><svg class="tv-eye-on" viewBox="0 0 18 18" width="16" height="16" fill="none"><path d="M1.8 9s2.7-4.5 7.2-4.5S16.2 9 16.2 9s-2.7 4.5-7.2 4.5S1.8 9 1.8 9z" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="9" r="2.2" fill="currentColor"/></svg><svg class="tv-eye-off" viewBox="0 0 18 18" width="16" height="16" fill="none"><path d="M2.2 2.2l13.6 13.6M7.2 4.8A7.6 7.6 0 019 4.5c4.5 0 7.2 4.5 7.2 4.5a12.8 12.8 0 01-2.5 2.9M5 6.3A12.4 12.4 0 001.8 9s2.7 4.5 7.2 4.5c1 0 2-.2 2.9-.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span></span>
+              <span class="st-lyr-desc">5-clock coral permission beam and 3+2 LED spine.</span>
             </button>
-            <button type="button" class="st-lyr-btn" data-st-layer="gate" aria-pressed="true">
-              <span class="st-lyr-top"><span>03 · The Gate</span><span class="st-lyr-swatch" style="background:#E06C65"></span></span>
-              <span class="st-lyr-desc">5-clock permission beam and right-edge LED spine.</span>
+            <button type="button" class="st-lyr-btn" data-tv-row data-tv-bit="4" aria-pressed="true" aria-label="Toggle The Fan on chart">
+              <span class="st-lyr-top"><span class="st-lyr-name"><span class="st-lyr-swatch" style="background:#FFCE54"></span><span class="st-lyr-title">The Fan</span></span><span class="tv-eye" aria-hidden="true"><svg class="tv-eye-on" viewBox="0 0 18 18" width="16" height="16" fill="none"><path d="M1.8 9s2.7-4.5 7.2-4.5S16.2 9 16.2 9s-2.7 4.5-7.2 4.5S1.8 9 1.8 9z" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="9" r="2.2" fill="currentColor"/></svg><svg class="tv-eye-off" viewBox="0 0 18 18" width="16" height="16" fill="none"><path d="M2.2 2.2l13.6 13.6M7.2 4.8A7.6 7.6 0 019 4.5c4.5 0 7.2 4.5 7.2 4.5a12.8 12.8 0 01-2.5 2.9M5 6.3A12.4 12.4 0 001.8 9s2.7 4.5 7.2 4.5c1 0 2-.2 2.9-.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span></span>
+              <span class="st-lyr-desc">Dead-flat 3,753.0 2H macro bullion spine and fin.</span>
             </button>
-            <button type="button" class="st-lyr-btn" data-st-layer="ratchet" aria-pressed="true">
-              <span class="st-lyr-top"><span>04 · The Ratchet</span><span class="st-lyr-swatch" style="background:#F3EDE2"></span></span>
-              <span class="st-lyr-desc">4.5-hour stepped shelf and bar-close trailing exit.</span>
+            <button type="button" class="st-lyr-btn" data-tv-row data-tv-bit="2" aria-pressed="true" aria-label="Toggle The Hinge on chart">
+              <span class="st-lyr-top"><span class="st-lyr-name"><span class="st-lyr-swatch" style="background:#8DB0F5"></span><span class="st-lyr-title">The Hinge</span></span><span class="tv-eye" aria-hidden="true"><svg class="tv-eye-on" viewBox="0 0 18 18" width="16" height="16" fill="none"><path d="M1.8 9s2.7-4.5 7.2-4.5S16.2 9 16.2 9s-2.7 4.5-7.2 4.5S1.8 9 1.8 9z" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="9" r="2.2" fill="currentColor"/></svg><svg class="tv-eye-off" viewBox="0 0 18 18" width="16" height="16" fill="none"><path d="M2.2 2.2l13.6 13.6M7.2 4.8A7.6 7.6 0 019 4.5c4.5 0 7.2 4.5 7.2 4.5a12.8 12.8 0 01-2.5 2.9M5 6.3A12.4 12.4 0 001.8 9s2.7 4.5 7.2 4.5c1 0 2-.2 2.9-.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span></span>
+              <span class="st-lyr-desc">2H swing chamber and upper structural shelf.</span>
             </button>
-            <button type="button" class="st-lyr-btn" data-st-layer="furnace" aria-pressed="true">
-              <span class="st-lyr-top"><span>+ Furnace Pools (Free)</span><span class="st-lyr-swatch" style="background:#D97724"></span></span>
-              <span class="st-lyr-desc">3,691 trap, 3,643.5 sweep, 3,626.5 to 3,629 pocket.</span>
+            <button type="button" class="st-lyr-btn" data-tv-row data-tv-bit="1" aria-pressed="true" aria-label="Toggle The Furnace on chart">
+              <span class="st-lyr-top"><span class="st-lyr-name"><span class="st-lyr-swatch" style="background:#D97724"></span><span class="st-lyr-title">The Furnace (Free)</span></span><span class="tv-eye" aria-hidden="true"><svg class="tv-eye-on" viewBox="0 0 18 18" width="16" height="16" fill="none"><path d="M1.8 9s2.7-4.5 7.2-4.5S16.2 9 16.2 9s-2.7 4.5-7.2 4.5S1.8 9 1.8 9z" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="9" r="2.2" fill="currentColor"/></svg><svg class="tv-eye-off" viewBox="0 0 18 18" width="16" height="16" fill="none"><path d="M2.2 2.2l13.6 13.6M7.2 4.8A7.6 7.6 0 019 4.5c4.5 0 7.2 4.5 7.2 4.5a12.8 12.8 0 01-2.5 2.9M5 6.3A12.4 12.4 0 001.8 9s2.7 4.5 7.2 4.5c1 0 2-.2 2.9-.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span></span>
+              <span class="st-lyr-desc">Open-source 3,720, 3,691, and 3,612.5 stop pools.</span>
             </button>
           </div>
         </div>
@@ -469,7 +476,7 @@ html:not(.st-js) .st-form{display:none!important}
 </script>
 <script src="house.js?v=1a0638a537" defer></script>
 <script src="svgfloor.js?v=ddba5e2fe2" defer></script>
-<script src="refcarry.js?v=5a86af2cb4" defer></script>
-<script src="terminal_optics.js?v=14eadd6775" defer></script>
+<script src="refcarry.js?v=5c1b1a7c6d" defer></script>
+<script src="terminal_optics.js?v=d0c8145709" defer></script>
 </body>
 </html>

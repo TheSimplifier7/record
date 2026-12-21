@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /* =========================================================================
-   make_home.js  ·  21 December 2026, KINETIC DARK OBSIDIAN FLAGSHIP v4
+   make_home.js  ·  21 December 2026, KINETIC DARK OBSIDIAN FLAGSHIP v4.1
 
    Writes index.html from record.json, daily.json, daily.js, tools.json and
-   house_parts.js. Full-bleed dark obsidian (#060E1A -> #0B1A2F) architecture,
-   faithful Pine v6 4-tool + Furnace 120-bar Gold canvas through 15:06 CET
-   (3,628.02 Furnace pocket hit; dead-flat 3,753.0 2H Bullion Gold Fan spine),
-   pinned 3D scroll-choreographed stack assembly, 4 animated instrument cards,
-   zero-gravity 3D floating Blueprint CTA constellation, and live 96s video modal.
+   house_parts.js. Full-bleed dark obsidian (#060E1A -> #0B1A2F), 32 real
+   pixel-locked TradingView Supercharts Retina plates (TVC:GOLD 6m, 0.00px
+   drift) with authentic interactive Eye-Icon legend toggles, 5 real-pixel
+   Porter-Duff transparent 3D scroll-choreographed assembly layers, 4 real
+   zoomed Bento crossfade cards, Squarespace-clean 5-card floating
+   constellation, and live 96s video walkthrough modal.
 
    BRAND LAW. No em dashes, en dashes, hashtags, exclamation marks, emoji,
    HTML comments, or price forecasts.
@@ -68,49 +69,14 @@ if (RT.held + RT.wrong !== RT.resolved || RT.resolved + RT.never_reached + RT.op
 
 const BTN = where => `<a class="hs-btn hs-gold" href="${H.SET_CHECKOUT}" data-tv="home-${where}">${H.BUY}</a>`;
 
-const STACK_LAYERS = [
-  {
-    idx: 0,
-    tag: "0 · Bare",
-    name: "Bare 6m",
-    label: "0 Bare 6m Candles",
-    rule: "10:00 to 12:45 CET: 3-hour midday trap (3,642 to 3,650.5) catches dip-buyers before dropping to 3,628.02."
-  },
-  {
-    idx: 1,
-    tag: "1 · Free",
-    name: "Furnace",
-    label: "1 Free: The Furnace",
-    rule: "3,691.0 trap swept (-$47), 3,643.5 harvested at 09:45, Friday 3,626.5 to 3,629.0 pocket tagged at 15:06."
-  },
-  {
-    idx: 2,
-    tag: "2 · Shift",
-    name: "+ Hinge",
-    label: "2 + The Hinge",
-    rule: "06:00 rejects 3,666.5 Hinge plane; breakdown steps the 2-hour MSS fracture plane cleanly to 3,655.5."
-  },
-  {
-    idx: 3,
-    tag: "3 · 2H Flat",
-    name: "+ Fan",
-    label: "3 + The Fan",
-    rule: "999-bar 2H macro bullion spine stands dead-flat overhead at 3,753.0 with its 3,727.0 knuckle vault."
-  },
-  {
-    idx: 4,
-    tag: "4 · 5-Clock",
-    name: "+ Gate",
-    label: "4 + The Gate",
-    rule: "Coral permission beam and 3+2 LED spine refuse long entries across every midday bounce into 15:06."
-  },
-  {
-    idx: 5,
-    tag: "5 · Suite",
-    name: "+ Ratchet",
-    label: "5 + The Ratchet",
-    rule: "Dashed red ceiling holds 3,647.0 across the trap, clicking down to 3,641.0 and 3,631.5 at 3,628.02."
-  }
+const EYE_SVG = `<span class="tv-eye" aria-hidden="true"><svg class="tv-eye-on" viewBox="0 0 18 18" width="15" height="15" fill="none"><path d="M1.8 9s2.7-4.5 7.2-4.5S16.2 9 16.2 9s-2.7 4.5-7.2 4.5S1.8 9 1.8 9z" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="9" r="2.2" fill="currentColor"/></svg><svg class="tv-eye-off" viewBox="0 0 18 18" width="15" height="15" fill="none"><path d="M2.2 2.2l13.6 13.6M7.2 4.8A7.6 7.6 0 019 4.5c4.5 0 7.2 4.5 7.2 4.5a12.8 12.8 0 01-2.5 2.9M5 6.3A12.4 12.4 0 001.8 9s2.7 4.5 7.2 4.5c1 0 2-.2 2.9-.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>`;
+
+const TV_LEGEND_ITEMS = [
+  { bit: 16, name: "The Ratchet", color: "#F0604A", free: false },
+  { bit: 8,  name: "The Gate",    color: "#E2574C", free: false },
+  { bit: 4,  name: "The Fan",     color: "#FFCE54", free: false },
+  { bit: 2,  name: "The Hinge",   color: "#8DB0F5", free: false },
+  { bit: 1,  name: "The Furnace", color: "#D97724", free: true }
 ];
 
 const ASSEMBLY_STEPS = [
@@ -118,13 +84,13 @@ const ASSEMBLY_STEPS = [
     num: "01",
     name: "The Fan",
     tag: "Slowest 2H Macro Bullion Spine",
-    body: "999-bar 2-hour step-hysteresis stands dead-flat overhead at 3,753.0 with its 3,727.0 dotted knuckle vault and right-edge status fin."
+    body: "999-bar 2-hour step-hysteresis stands dead-flat overhead at 3,753.0 with its right-edge luminous status fin."
   },
   {
     num: "02",
     name: "The Hinge",
-    tag: "2H MSS Fracture Chamber",
-    body: "Smoked-glass swing chamber counts down confirmed closes and locks the sole-suite Market Structure Shift fracture plane at 3,655.5."
+    tag: "2H Swing Chamber & MSS Plane",
+    body: "Smoked-glass swing chamber counts down confirmed closes and locks the upper 3,690 structural resistance shelf."
   },
   {
     num: "03",
@@ -135,14 +101,14 @@ const ASSEMBLY_STEPS = [
   {
     num: "04",
     name: "The Ratchet",
-    tag: "Asymmetric Pawl-and-Stride Trail",
-    body: "Clicks down monotonically on confirmed closes from 3,647.0 to 3,641.0 and 3,631.5 without stepping backward against the trend."
+    tag: "4.5H Shelf & Pawl-and-Stride Trail",
+    body: "Steps down monotonically across Dec 18 and Dec 21 with crisp white defended-shelf glints on failed probes."
   },
   {
     num: "05",
     name: "The Furnace",
     tag: "Free Open-Source Stop Pools",
-    body: "Maps where resting stops sit: 3,691.0 swept in Asia, 3,643.5 harvested at 09:45, and 3,628.02 tagged at 15:06 CET."
+    body: "Maps where resting stops sit: 3,720 ceiling, 3,691 Asian trap, and the 3,612.5 lower floor tagged live."
   }
 ];
 
@@ -152,32 +118,32 @@ const INST_CARDS = [
     tool: "fan",
     name: "The Fan",
     clock: "2H Macro Gravity · Sole Bullion Gold",
-    body: "Slowest anchor on the chart. Dead-flat 999-bar bullion ceiling at 3,753.0 with 3,727.0 knuckle vault and 4-state fin.",
-    spec: "PER 999 · 7.5x Stride · Zero Intraday Whip"
+    body: "Slowest anchor on the chart. Dead-flat 999-bar bullion beam at 3,753.0 with its right-edge 4-state status fin.",
+    spec: "PER 999 · 7.5x Stride · Real 6m TV Capture"
   },
   {
     idx: "02",
     tool: "hinge",
     name: "The Hinge",
     clock: "2H Early Swing & MSS Fracture",
-    body: "Cocked smoked-glass chamber burns its proportional fuse to lock wick-snapped swings and 3-bar MSS acceptance bridges.",
-    spec: "Keel 20 River · x1/x2/x3+ Standing Rails"
+    body: "Cocked smoked-glass chamber burns its proportional white fuse to lock wick-snapped swings and 3,690 shelves.",
+    spec: "Keel 20 River · Real 6m TV Capture"
   },
   {
     idx: "03",
     tool: "gate",
     name: "The Gate",
     clock: "5-Clock Permission · 3+2 LED Spine",
-    body: "40-bar EMA with 0.03 ATR deadband separates flat chop from aligned 30m, 2H, 4H, 8H, and Daily directional flow.",
-    spec: "SHUT Slate · TACTICAL · FULL OPEN Coral"
+    body: "40-bar EMA with 0.03 ATR deadband separates flat slate chop from aligned 30m through Daily coral flow.",
+    spec: "SHUT Slate · FULL OPEN Coral · Real TV Capture"
   },
   {
     idx: "04",
     tool: "ratchet",
     name: "The Ratchet",
     clock: "Dual-E5 & 4.5H Pawl-and-Stride",
-    body: "Asymmetric bar-close trailing seam locks in progress notch by notch with ivory defended-shelf glints on failed probes.",
-    spec: "Monotonic Trail · Never Steps Backward"
+    body: "Asymmetric bar-close trailing seam clicks lower step by step with ivory defended-shelf glints on failed probes.",
+    spec: "Monotonic Trail · Real 6m TV Capture"
   }
 ];
 
@@ -191,7 +157,7 @@ const FAQ6 = [
 ];
 
 const CSS = `
-/* ================================================================ Kinetic Dark Obsidian Flagship v4 (21 Dec 2026) */
+/* ================================================================ Kinetic Dark Obsidian Flagship v4.1 (Real TradingView Pixels) */
 .hm{padding:0;background:#060E1A;color:#CBD5E1;overflow-x:clip}
 .hm-in{max-width:78rem;margin:0 auto;padding-inline:clamp(16px,3.6vw,40px)}
 .arch-sec,.hm-proof{padding:clamp(68px,7.5vw,108px) 0 0;scroll-margin-top:92px}
@@ -200,25 +166,25 @@ html.ds-obsidian body .arch-k{margin:0 0 8px;font:600 11.5px/1.3 var(--c-fig)!im
 html.ds-obsidian body .arch-h2{margin:0;font:700 clamp(2.1rem,3.8vw,3.15rem)/.95 var(--ds-cond)!important;letter-spacing:-.025em!important;text-transform:uppercase!important;color:#F3EDE2!important;text-wrap:balance}
 .arch-sub{margin:0;font:400 16px/1.55 var(--c-ui);color:#CBD5E1;max-width:34rem!important}
 
-/* BAND 1: Full-Bleed Dark Obsidian Hero + Ambient Bullion Glow + Orbiting 3D Telemetry Chips */
+/* BAND 1: Full-Bleed Dark Obsidian Hero + Clean Real TradingView Interactive Glass (Zero HUD Chips) */
 .kx-hero{
   position:relative;
-  padding:clamp(38px,5vw,68px) 0 clamp(32px,4vw,52px)!important;
+  padding:clamp(38px,5vw,64px) 0 clamp(32px,4vw,52px)!important;
   background:
-    radial-gradient(960px 540px at 74% 34%,rgba(232,184,79,.13),rgba(11,26,47,.18) 46%,transparent 74%),
-    radial-gradient(640px 420px at 14% 12%,rgba(141,176,245,.08),transparent 70%),
+    radial-gradient(960px 540px at 74% 34%,rgba(232,184,79,.12),rgba(11,26,47,.18) 46%,transparent 74%),
+    radial-gradient(640px 420px at 14% 12%,rgba(141,176,245,.07),transparent 70%),
     linear-gradient(180deg,#060E1A 0%,#091628 62%,#060E1A 100%);
   border-bottom:1px solid rgba(214,218,223,.10);
   overflow-x:clip;
 }
 .kx-hero::before{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(214,218,223,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(214,218,223,.032) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(214,218,223,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(214,218,223,.03) 1px,transparent 1px);
   background-size:64px 64px;
   -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 42%,#000 35%,transparent 92%);
   mask-image:radial-gradient(ellipse 80% 70% at 50% 42%,#000 35%,transparent 92%);
 }
-.kx-hero .hm-in{position:relative;z-index:1;display:grid!important;grid-template-columns:minmax(0,4.7fr) minmax(0,7.3fr)!important;gap:clamp(28px,3.6vw,52px)!important;align-items:center!important}
+.kx-hero .hm-in{position:relative;z-index:1;display:grid!important;grid-template-columns:minmax(0,4.5fr) minmax(0,7.5fr)!important;gap:clamp(28px,3.6vw,48px)!important;align-items:center!important}
 .hm-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .hm-fromx{display:none;align-items:center;gap:8px;margin:0 0 12px;font:500 13px/1.3 var(--c-ui);color:#9CB4D4}
 .hm-fromx img{width:24px;height:24px;border-radius:50%;border:1px solid rgba(232,184,79,.45)}
@@ -226,7 +192,7 @@ html.from-x .hm-fromx{display:inline-flex}
 html.ds-obsidian body .kx-hero h1.hm-h1{
   margin:14px 0 0!important;
   max-width:10.5em!important;
-  font:700 clamp(3.35rem,6.3vw,5.5rem)/.88 var(--ds-cond)!important;
+  font:700 clamp(3.35rem,6.2vw,5.4rem)/.88 var(--ds-cond)!important;
   letter-spacing:-.028em!important;
   text-transform:uppercase!important;
   color:#F3EDE2!important;
@@ -245,30 +211,8 @@ html.ds-obsidian body .kx-hero h1.hm-h1{
   margin:16px 0 0!important;padding:0!important;border:0!important;background:transparent!important;
   font:500 12.5px/1.5 var(--c-fig)!important;color:#9CB4D4!important;letter-spacing:.015em;max-width:none!important;
 }
-
-/* Hero Live Stage + 4 Floating 3D Specular Telemetry Chips */
-.kx-stage-wrap{position:relative;perspective:1200px;min-width:0}
-.kx-stage-wrap .ds-stack{box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 28px 64px -22px rgba(0,0,0,.78),0 0 0 1px rgba(232,184,79,.16)}
-.kx-chips{
-  margin-top:12px;
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
-  transform-style:preserve-3d;
-}
-.kx-chip{
-  display:flex;align-items:center;gap:7px;padding:8px 10px;border:0;border-radius:7px;
-  background:rgba(13,28,49,.86);
-  box-shadow:inset 0 0 0 1px rgba(214,218,223,.16),inset 0 1px 0 rgba(255,255,255,.12),0 14px 28px -14px rgba(0,0,0,.72);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  font:600 10.5px/1.25 var(--c-fig);letter-spacing:.035em;text-transform:uppercase;color:#F3EDE2;
-  will-change:transform;min-width:0;
-}
-.kx-chip-dot{flex:none;width:7px;height:7px;border-radius:50%}
-.kx-chip-gold{box-shadow:inset 0 0 0 1px rgba(232,184,79,.46),inset 0 1px 0 rgba(255,246,220,.25),0 14px 28px -14px rgba(0,0,0,.72)}
-.kx-chip-gold .kx-chip-dot{background:#FFCE54;box-shadow:0 0 8px rgba(255,206,84,.7)}
-.kx-chip-coral .kx-chip-dot{background:#E2574C;box-shadow:0 0 8px rgba(226,87,76,.65)}
-.kx-chip-red .kx-chip-dot{background:#F0604A;box-shadow:0 0 8px rgba(240,96,74,.65)}
-.kx-chip-cu .kx-chip-dot{background:#D97724;box-shadow:0 0 8px rgba(217,119,36,.7)}
-.kx-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kx-stage-wrap{position:relative;min-width:0}
+.kx-stage-wrap .tv-stage{box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 28px 64px -22px rgba(0,0,0,.82),0 0 0 1px rgba(232,184,79,.16)}
 
 /* 4-Column Obsidian Hairline Proof Strip */
 .hm-proof-strip{
@@ -285,7 +229,7 @@ html.ds-obsidian body .kx-hero h1.hm-h1{
 .hm-pcell-v{margin:0;font:700 16.5px/1.2 var(--c-ui);color:#F3EDE2}
 .hm-pcell-s{margin:0;font:400 12.5px/1.4 var(--c-fig);color:#9CB4D4}
 
-/* BAND 2: Pinned Scroll-Choreographed 3D Stack Assembly Theater (~300vh desktop sticky) */
+/* BAND 2: Pinned 3D Scroll-Choreographed Real TradingView Layer Assembly */
 .kx-asm{
   position:relative;
   padding:clamp(68px,7.5vw,108px) 0 clamp(48px,6vw,84px);
@@ -293,7 +237,7 @@ html.ds-obsidian body .kx-hero h1.hm-h1{
   border-bottom:1px solid rgba(214,218,223,.10);
 }
 .kx-asm-grid{
-  display:grid;grid-template-columns:minmax(0,4.5fr) minmax(0,7.5fr);gap:clamp(24px,3.6vw,48px);
+  display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr);gap:clamp(24px,3.6vw,48px);
   align-items:stretch;
 }
 .kx-asm-steps{display:flex;flex-direction:column;gap:clamp(14px,2.2vw,24px);padding-bottom:clamp(12px,2vw,24px)}
@@ -313,23 +257,23 @@ html.ds-obsidian body .kx-hero h1.hm-h1{
 .kx-asm-sticky{position:sticky;top:92px;perspective:1400px}
 .kx-asm-frame{
   position:relative;border:1px solid rgba(232,184,79,.32);border-radius:12px;
-  background:#0B1A2F;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 30px 72px -24px rgba(0,0,0,.84);
+  background:#0C1B33;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 30px 72px -24px rgba(0,0,0,.84);
   overflow:hidden;transform-style:preserve-3d;will-change:transform;
   transition:transform .12s linear;
 }
-.kx-asm-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#0D1C31;border-bottom:1px solid rgba(214,218,223,.12)}
+.kx-asm-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#0B172B;border-bottom:1px solid rgba(214,218,223,.12)}
 .kx-asm-readout{font:600 10.5px/1.25 var(--c-fig);letter-spacing:.04em;color:#E8B84F;text-transform:uppercase}
-.kx-asm-hint{font:500 10px/1.2 var(--c-fig);letter-spacing:.05em;color:#9CB4D4;text-transform:uppercase}
+.kx-asm-hint{font:500 10px/1.2 var(--c-fig);letter-spacing:.05em;color:#CBD5E1;text-transform:uppercase}
 .kx-asm-prog-track{height:2px;background:rgba(214,218,223,.12);overflow:hidden}
 .kx-asm-prog-fill{height:100%;width:100%;background:#E8B84F;transform-origin:left center;transform:scaleX(.2);will-change:transform}
-.kx-asm-canvas-box{position:relative;width:100%;height:420px;background:#0B1A2F;transform-style:preserve-3d}
-.kx-asm-canvas-box canvas{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform,opacity}
-.kx-asm-canvas-box canvas[data-asm-layer]{pointer-events:none}
+.kx-asm-stage{position:relative;width:100%;aspect-ratio:2048/1226;background:#0C1B33;transform-style:preserve-3d;overflow:hidden}
+.kx-asm-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none;user-select:none}
+.kx-asm-stage img[data-asm-layer]{will-change:transform,opacity;opacity:0}
 @media (min-width:981px){
   .kx-asm-steps{gap:clamp(140px,22vh,220px);padding:24px 0 80px}
 }
 
-/* BAND 3: 4-Card Tactile Animated Instrument Deck (Squarespace Dark Bento Homage) */
+/* BAND 3: 4-Instrument Real-Chart Dark Bento Deck (Pixel-Locked Bare vs Active Crossfade) */
 .kx-deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .kx-inst{
   position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;
@@ -339,30 +283,44 @@ html.ds-obsidian body .kx-hero h1.hm-h1{
   transition:border-color .22s var(--ds-ease),box-shadow .22s var(--ds-ease),transform .18s var(--ds-ease);
   will-change:transform;min-width:0;
 }
-.kx-inst::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:rgba(141,176,245,.55);pointer-events:none;z-index:2}
+.kx-inst::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:rgba(141,176,245,.55);pointer-events:none;z-index:3}
 .kx-inst-fan::before{background:#E8B84F}
 .kx-inst-gate::before{background:#E2574C}
 .kx-inst-ratchet::before{background:#F0604A}
 .kx-inst:hover{border-color:rgba(232,184,79,.48);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 26px 52px -18px rgba(0,0,0,.82)}
-.kx-inst-canvas{display:block;width:100%;height:184px;border-bottom:1px solid rgba(214,218,223,.10)}
+.kx-bento-media{position:relative;width:100%;aspect-ratio:880/520;background:#0C1B33;border-bottom:1px solid rgba(214,218,223,.10);overflow:hidden}
+.kx-bento-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none;user-select:none}
+.kx-bento-on{opacity:1;transition:opacity 180ms ease}
+.kx-inst[data-bento-active="false"] .kx-bento-on{opacity:0}
+.kx-bento-btn{
+  position:absolute;top:8px;left:8px;z-index:2;
+  display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:0 8px;
+  border:0;border-radius:4px;background:rgba(8,19,36,.88);
+  box-shadow:inset 0 0 0 1px rgba(214,218,223,.22);color:#F3EDE2;
+  font:600 9.5px/1 var(--c-fig);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;
+  transition:background-color .15s ease,color .15s ease;
+}
+.kx-bento-btn:hover{background:#E8B84F;color:#07111F;box-shadow:none}
 .kx-inst-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .kx-inst-k{margin:0;font:600 10px/1.25 var(--c-fig);letter-spacing:.07em;text-transform:uppercase;color:#E8B84F}
 html.ds-obsidian body .kx-inst h3{margin:0!important;font:700 26px/1.02 var(--ds-cond)!important;text-transform:uppercase!important;color:#F3EDE2!important}
 .kx-inst-p{margin:0;font:400 14px/1.5 var(--c-ui);color:#CBD5E1;max-width:none!important}
 .kx-inst-spec{margin:auto 0 0;padding-top:12px;border-top:1px solid rgba(214,218,223,.10);font:500 11px/1.35 var(--c-fig);color:#9CB4D4}
 
-/* BAND 4: Dual-Canvas Retail Clutter vs Clean Bar-Close Glass */
+/* BAND 4: Retail Clutter vs Real TradingView Supercharts Clean Glass */
 .hm-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
 .hm-split-pane{position:relative;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .hm-split-retail{background:#131722;border:1px solid rgba(255,255,255,.14)}
 .hm-split-pure{background:#091628;border:1px solid rgba(232,184,79,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 42px -18px rgba(0,0,0,.72)}
 .hm-split-retail::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#C94A42;pointer-events:none;z-index:2}
 .hm-split-pure::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#E8B84F;pointer-events:none;z-index:2}
-.hm-sp-top{padding:14px 16px;border-bottom:1px solid rgba(214,218,223,.12);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
+.hm-sp-top{padding:14px 16px;border-bottom:1px solid rgba(214,218,223,.12);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
 .hm-sp-tag{margin:0;font:600 10.5px/1.25 var(--c-fig);letter-spacing:.07em;text-transform:uppercase;color:#F08078}
 .hm-split-pure .hm-sp-tag{color:#E8B84F}
 html.ds-obsidian body .hm-sp-top h3{margin:0!important;font:700 22px/1.08 var(--ds-cond)!important;text-transform:uppercase!important;color:#F3EDE2!important}
-.hm-split-canvas{display:block;width:100%;height:300px}
+.hm-split-canvas,.hm-split-real{display:block;width:100%;aspect-ratio:2048/1226;height:auto;object-fit:cover;background:#0C1B33}
+.hm-sp-toggle{min-height:28px;padding:0 10px;border:1px solid rgba(232,184,79,.48);border-radius:4px;background:rgba(232,184,79,.12);color:#F3EDE2;font:600 10px/1 var(--c-fig);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.hm-sp-toggle:hover{background:#E8B84F;color:#07111F;border-color:#E8B84F}
 .hm-sp-rows{list-style:none;margin:0;padding:0;border-top:1px solid rgba(214,218,223,.12);display:grid}
 .hm-sp-rows li{padding:11px 16px;border-bottom:1px solid rgba(214,218,223,.08);font:400 13.8px/1.48 var(--c-ui);color:#CBD5E1;max-width:none!important}
 .hm-sp-rows li:last-child{border-bottom:0}
@@ -437,13 +395,13 @@ html.ds-obsidian body .hm-andalusia-copy h3{margin:0!important;font:700 clamp(1.
 .hm-faq-grid details[open] summary::after{transform:rotate(0)}
 .hm-faq-grid details p{margin:0;padding:0 8px 18px 0;font:400 14.8px/1.55 var(--c-ui);color:#CBD5E1;max-width:none!important}
 
-/* BAND 8: Blueprint-Style Zero-Gravity 3D Floating Constellation CTA Theater */
+/* BAND 8: Squarespace-Clean 5-Card Gallery Constellation CTA Theater (Zero Crypto HUD Pills) */
 .kx-const{
   position:relative;margin-top:clamp(64px,7.5vw,108px);
-  padding:clamp(92px,10vw,148px) 0;
+  padding:clamp(92px,10vw,144px) 0;
   background:
-    radial-gradient(620px 380px at 50% 50%,rgba(232,184,79,.16),rgba(11,26,47,.32) 48%,transparent 76%),
-    radial-gradient(900px 540px at 50% 100%,rgba(141,176,245,.08),transparent 72%),
+    radial-gradient(620px 380px at 50% 50%,rgba(232,184,79,.15),rgba(11,26,47,.30) 48%,transparent 76%),
+    radial-gradient(900px 540px at 50% 100%,rgba(141,176,245,.07),transparent 72%),
     #040A13;
   border-top:1px solid rgba(232,184,79,.24);
   overflow:hidden;
@@ -451,13 +409,13 @@ html.ds-obsidian body .hm-andalusia-copy h3{margin:0!important;font:700 clamp(1.
 }
 .kx-const::before{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(214,218,223,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(214,218,223,.035) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(214,218,223,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(214,218,223,.032) 1px,transparent 1px);
   background-size:56px 56px;
   -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 28%,transparent 80%);
   mask-image:radial-gradient(circle at 50% 50%,#000 28%,transparent 80%);
 }
-.kx-const-in{position:relative;max-width:78rem;margin:0 auto;padding-inline:clamp(16px,3.6vw,40px);min-height:560px;display:flex;align-items:center;justify-content:center}
-.kx-const-core{position:relative;z-index:3;text-align:center;max-width:39rem;display:flex;flex-direction:column;align-items:center;gap:14px}
+.kx-const-in{position:relative;max-width:78rem;margin:0 auto;padding-inline:clamp(16px,3.6vw,40px);min-height:610px;display:flex;align-items:center;justify-content:center}
+.kx-const-core{position:relative;z-index:3;text-align:center;max-width:38rem;display:flex;flex-direction:column;align-items:center;gap:14px}
 html.ds-obsidian body .kx-const-core h2{
   margin:0!important;font:700 clamp(2.5rem,5.2vw,4.35rem)/.91 var(--ds-cond)!important;
   letter-spacing:-.026em!important;text-transform:uppercase!important;color:#F3EDE2!important;text-wrap:balance;
@@ -466,47 +424,48 @@ html.ds-obsidian body .kx-const-core h2{
 .kx-const-sub{margin:0;font:400 16.5px/1.55 var(--c-ui);color:#CBD5E1;max-width:31rem!important}
 .kx-const-acts{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px}
 .kx-const-acts .hs-btn{min-height:48px!important;padding:0 24px!important}
-.kx-orbit-ring{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;z-index:2}
-.kx-orb{
+
+.kx-gallery-ring{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;z-index:2}
+.kx-gal{
   position:absolute;pointer-events:auto;
-  padding:10px 14px;border:0;border-radius:10px;
-  background:rgba(13,28,49,.88);
-  box-shadow:inset 0 0 0 1px rgba(214,218,223,.18),inset 0 1px 0 rgba(255,255,255,.14),0 22px 44px -16px rgba(0,0,0,.85);
+  padding:8px;border:0;border-radius:10px;
+  background:rgba(11,24,44,.90);
+  box-shadow:inset 0 0 0 1px rgba(214,218,223,.18),inset 0 1px 0 rgba(255,255,255,.14),0 24px 48px -18px rgba(0,0,0,.86);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  display:grid;gap:3px;will-change:transform;
+  display:grid;gap:6px;will-change:transform;
 }
-.kx-orb-gold{box-shadow:inset 0 0 0 1px rgba(232,184,79,.46),inset 0 1px 0 rgba(255,246,220,.24),0 22px 44px -16px rgba(0,0,0,.85)}
-.kx-orb-k{font:600 9.5px/1.2 var(--c-fig);letter-spacing:.07em;text-transform:uppercase;color:#E8B84F}
-.kx-orb-v{font:600 13px/1.25 var(--c-ui);color:#F3EDE2;white-space:nowrap}
-.kx-orb-photo{padding:6px;width:172px}
-.kx-orb-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:5px}
-.kx-orb-photo .kx-orb-v{font-size:11.5px;padding:0 4px 2px}
-/* 8 outer perimeter orbital coordinates (clear center focal lock on 1280px+ desktop, zero overlap) */
-.kx-o1{top:1%;left:2%}
-.kx-o2{top:1%;right:3%}
-.kx-o3{top:32%;left:0%}
-.kx-o4{top:20%;right:0%}
-.kx-o5{bottom:20%;left:1%}
-.kx-o6{bottom:18%;right:1%}
-.kx-o7{bottom:0%;left:17%}
-.kx-o8{bottom:0%;right:17%}
+.kx-gal-gold{box-shadow:inset 0 0 0 1px rgba(232,184,79,.46),inset 0 1px 0 rgba(255,246,220,.22),0 24px 48px -18px rgba(0,0,0,.86)}
+.kx-gal img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px}
+.kx-gal-photo img{aspect-ratio:16/9}
+.kx-gal-meta{padding:2px 4px 2px;display:grid;gap:2px}
+.kx-gal-k{font:600 9.5px/1.2 var(--c-fig);letter-spacing:.07em;text-transform:uppercase;color:#E8B84F}
+.kx-gal-v{font:600 12.5px/1.25 var(--c-ui);color:#F3EDE2}
+.kx-gal-mini-list{list-style:none;margin:0;padding:4px 6px;border-radius:6px;background:#091628;display:grid;gap:4px}
+.kx-gal-mini-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 11px/1.25 var(--c-ui);color:#F3EDE2}
+.kx-gal-mini-l{display:inline-flex;align-items:center;gap:6px}
+.kx-gal-mini-dot{width:6px;height:6px;border-radius:50%;flex:none}
+.kx-gal-mini-tag{font:600 9px/1 var(--c-fig);color:#E8B84F;text-transform:uppercase}
+/* 5 clean outer gallery coordinates (wide negative-space separation on 1280px+ desktop) */
+.kx-g1{top:2%;left:1%;width:214px}
+.kx-g2{top:3%;right:1%;width:210px}
+.kx-g3{bottom:22%;left:0%;width:222px}
+.kx-g4{bottom:10%;right:1%;width:224px}
+.kx-g5{bottom:0%;left:21%;width:218px;padding:12px 14px}
 
 @media (max-width:1180px){
   .kx-deck{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .kx-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:1019px){
   .kx-const{padding:clamp(56px,8vw,84px) 0}
   .kx-const-in{min-height:0;flex-direction:column;gap:28px}
-  .kx-orbit-ring{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;pointer-events:auto}
-  .kx-orb{position:static;width:auto!important}
-  .kx-orb-v{white-space:normal}
+  .kx-gallery-ring{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;pointer-events:auto}
+  .kx-gal{position:static;width:auto!important}
+  .kx-g5{grid-column:1/-1}
 }
 @media (max-width:980px){
   .kx-hero .hm-in{display:flex!important;flex-direction:column!important;align-items:stretch!important}
   .arch-head,.kx-asm-grid,.hm-tiers,.hm-split,.hm-remora-grid,.hm-andalusia,.hm-faq-grid,.hm-acc-band{grid-template-columns:minmax(0,1fr)}
   .kx-asm-sticky{position:static}
-  .kx-asm-canvas-box{height:310px}
   .kx-asm-step{min-height:0;padding:16px 18px}
   .hm-proof-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hm-pcol{padding:16px!important;border-right:0;border-bottom:1px solid rgba(214,218,223,.12)}
@@ -517,14 +476,12 @@ html.ds-obsidian body .kx-const-core h2{
 }
 @media (max-width:600px){
   .kx-hero .hm-acts .hs-btn{width:100%;justify-content:center}
-  .kx-deck,.kx-chips{grid-template-columns:minmax(0,1fr)}
-  .hm-split-canvas{height:240px}
-  .kx-asm-canvas-box{height:260px}
+  .kx-deck,.kx-gallery-ring{grid-template-columns:minmax(0,1fr)}
   .hm-acc-cells{grid-template-columns:minmax(0,1fr)}
   .kx-const-acts .hs-btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
-  .kx-inst,.kx-asm-frame,.kx-chip,.kx-orb{transition:none!important;transform:none!important}
+  .kx-inst,.kx-asm-frame,.kx-gal,.kx-bento-on{transition:none!important;transform:none!important}
 }
 `;
 
@@ -537,47 +494,44 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
   </div>
 </div>
 
-<section class="hm-hero kx-hero" data-float-field aria-labelledby="hm-h1">
+<section class="hm-hero kx-hero" aria-labelledby="hm-h1">
   <div class="hm-in">
     <div class="hm-copy">
       <p class="hm-fromx"><img src="mark.jpg" width="24" height="24" alt="" decoding="async">From @TheSimplifier7 on X</p>
       <p class="ds-eyebrow"><span class="ds-eyebrow-dot" aria-hidden="true"></span><span>LONDON METALS DESK · <span class="nw">2003 TO 2013</span></span></p>
       <h1 class="hm-h1" id="hm-h1">Your chart. <span class="hm-gold">The desk&rsquo;s read.</span></h1>
-      <p class="hm-say">Ten years on a London metals derivatives desk, distilled into four bar-close TradingView instruments. Built on gold. Zero words, tables, or buy arrows.</p>
+      <p class="hm-say">Ten years on a London metals derivatives desk, distilled into four bar-close TradingView instruments. Toggle each real indicator on or off directly on live gold.</p>
       <p class="hm-acts">${BTN("hero")}<button type="button" class="hs-btn hs-ghost hm-watch-btn" id="hm-watch-open"><svg viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1.5 1.2L9 6 1.5 10.8V1.2z" fill="currentColor"/></svg>Watch 90s Desk Read</button></p>
       <p class="hm-micro-line"><span class="nw">\u20ac0 today</span> · <span class="nw">1 to 2 min provisioning</span> · <span class="nw">\u20ac99/mo Founding 50</span></p>
     </div>
 
     <div class="kx-stage-wrap">
-      <div class="ds-stack hm-term" data-desk-stack data-stack-default="5" data-chart-showcase aria-label="Interactive 5-layer Dec 21 6m Gold Desk Stack through 15:06 CET">
-        <div class="ds-stack-bar">
-          <span class="ds-stack-hud" id="hm-hero-hud" data-stack-hud>GOLD · DEC 21 · 15:06 CET · O 3,629.4 H 3,629.9 L 3,627.6 C 3,628.0</span>
-          <div class="ds-stack-bar-acts">
-            <button type="button" class="ds-stack-zoom" data-stack-zoom aria-pressed="false">Scale: 6m + 2H Band</button>
-            <button type="button" class="ds-stack-cmp" data-stack-compare aria-pressed="false">Compare: Free vs. Full Suite</button>
+      <div class="tv-stage hm-term" data-tv-stage data-tv-default="31" data-chart-showcase aria-label="Interactive real TradingView Supercharts TVC:GOLD 6m capture with independent indicator eye toggles">
+        <div class="tv-bar">
+          <span class="tv-bar-id"><span class="tv-bar-dot" aria-hidden="true"></span>REAL TRADINGVIEW · TVC:GOLD · 6M</span>
+          <div class="tv-presets" role="group" aria-label="Indicator presets">
+            <button type="button" class="tv-preset" data-tv-preset="0" aria-pressed="false">Bare Candles</button>
+            <button type="button" class="tv-preset" data-tv-preset="1" aria-pressed="false">Free Furnace Only</button>
+            <button type="button" class="tv-preset" data-tv-preset="30" aria-pressed="false">Full 4-Tool Suite</button>
+            <button type="button" class="tv-preset" data-tv-preset="31" aria-pressed="true">All 5</button>
           </div>
         </div>
-        <div class="ds-stack-pills" role="tablist" aria-label="Select cumulative desk layer">
-          ${STACK_LAYERS.map(ly => `<button type="button" class="ds-stack-pill" role="tab" data-stack-state="${ly.idx}" id="hm-st-tab-${ly.idx}" aria-controls="hm-st-pan-${ly.idx}" aria-selected="${ly.idx === 5 ? "true" : "false"}" tabindex="${ly.idx === 5 ? "0" : "-1"}"><span>${esc(ly.tag)}</span>${esc(ly.name)}</button>`).join("\n          ")}
+        <div class="tv-glass">
+          <img class="tv-plate-img is-front" data-tv-img-a data-real-tv-img="hero" src="assets/tv-real/stack-11111.webp" width="2048" height="1226" fetchpriority="high" decoding="async" alt="Real TradingView Supercharts capture of TVC:GOLD 6m from Dec 17 to Dec 21 with The Fan, The Hinge, The Gate, The Ratchet, and free open-source The Furnace">
+          <img class="tv-plate-img" data-tv-img-b src="assets/tv-real/stack-00000.webp" width="2048" height="1226" decoding="async" alt="" aria-hidden="true">
+          <div class="tv-legend" role="group" aria-label="Toggle real Pine v6 indicators on TradingView chart">
+            <div class="tv-leg-head"><span>GOLD · 6 · TVC</span><span class="tv-leg-cnt" data-tv-count>5/5 ON</span></div>
+            ${TV_LEGEND_ITEMS.map(it => `<button type="button" class="tv-leg-row" data-tv-row data-tv-bit="${it.bit}" aria-pressed="true" aria-label="Toggle ${esc(it.name)} on chart"><span class="tv-leg-l"><i class="tv-leg-sw" style="background:${it.color}" aria-hidden="true"></i><span class="tv-leg-name">${esc(it.name)}</span>${it.free ? `<span class="tv-leg-free">Free</span>` : ""}</span>${EYE_SVG}</button>`).join("\n            ")}
+          </div>
         </div>
-        <div class="ds-stack-stage">
-          <canvas id="hm-hero-canvas" class="ds-stack-canvas" data-chart-role="hero" data-bars="120" aria-label="120-bar Dec 21 Gold institutional chart through 15:06 CET showing flat 3,753.0 2H Fan bullion spine, 3,691 trap, 3-hour midday trap, and 3,628.02 Furnace pocket hit"></canvas>
-        </div>
-        <div class="ds-stack-foot">
-          ${STACK_LAYERS.map(ly => `<div class="ds-stack-panel" role="tabpanel" id="hm-st-pan-${ly.idx}" aria-labelledby="hm-st-tab-${ly.idx}" data-stack-panel="${ly.idx}"${ly.idx === 5 ? "" : " hidden"}><p class="ds-stack-rule"><b>${esc(ly.label)}</b> ${esc(ly.rule)}</p></div>`).join("\n          ")}
+        <div class="tv-foot">
+          <p class="tv-foot-copy"><b data-tv-status-tag>All 5 Real Scripts Active</b><span data-tv-status-text>Full 4-tool Desk Suite stacked cleanly over free open-source Furnace stop pools with zero words on the glass.</span></p>
           <a class="ds-stack-cta" href="start.html">Start 7-day trial</a>
         </div>
-        <div class="ds-stack-keys">
-          <span>Keys 0 to 5 switch layers · Toggle 2H Macro Scale</span>
-          <span>Dec 21 · 02:00 to 15:06 CET · 3,628.02 Pocket Hit</span>
+        <div class="tv-keys">
+          <span>Click any eye icon · 32 real Supercharts states · Keys 0 to 5</span>
+          <span>Dec 17 to Dec 21 · Locked Scale 3,602 to 3,764</span>
         </div>
-      </div>
-
-      <div class="kx-chips" aria-label="Live Dec 21 Gold desk telemetry">
-        <div class="kx-chip kx-chip-gold" data-float-node data-amp-x="3" data-amp-y="4" data-depth="0.55" data-rx="3" data-ry="-4"><i class="kx-chip-dot" aria-hidden="true"></i><span>FAN 2H · 3,753 FLAT</span></div>
-        <div class="kx-chip kx-chip-coral" data-float-node data-amp-x="4" data-amp-y="3" data-depth="0.65" data-rx="-2" data-ry="3"><i class="kx-chip-dot" aria-hidden="true"></i><span>GATE 5-CLK · CORAL</span></div>
-        <div class="kx-chip kx-chip-red" data-float-node data-amp-x="3" data-amp-y="4" data-depth="0.60" data-rx="2" data-ry="4"><i class="kx-chip-dot" aria-hidden="true"></i><span>RATCHET · 3,631.5</span></div>
-        <div class="kx-chip kx-chip-cu" data-float-node data-amp-x="4" data-amp-y="3" data-depth="0.70" data-rx="-3" data-ry="-3"><i class="kx-chip-dot" aria-hidden="true"></i><span>FURNACE · 3,628 HIT</span></div>
       </div>
     </div>
   </div>
@@ -612,14 +566,14 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
   <div class="hm-in">
     <div class="arch-head">
       <div>
-        <p class="arch-k">Scroll-Choreographed 3D Glass Assembly</p>
-        <h2 class="arch-h2" id="asm-h">Five Layers Locking Onto Live Gold</h2>
+        <p class="arch-k">Scroll-Choreographed Real TradingView Assembly</p>
+        <h2 class="arch-h2" id="asm-h">Five Real Pine v6 Layers Locking Onto Gold</h2>
       </div>
-      <p class="arch-sub">Scroll or click any chapter to watch each orthogonal clock glide into place over Dec 21 Gold through the 15:06 CET Furnace hit.</p>
+      <p class="arch-sub">Scroll or click any chapter to watch the actual TradingView indicator pixels glide through 3D space onto bare TVC:GOLD 6m candles.</p>
     </div>
 
     <div class="kx-asm-grid">
-      <div class="kx-asm-steps" role="list" aria-label="Five cumulative desk layers">
+      <div class="kx-asm-steps" role="list" aria-label="Five cumulative real TradingView layers">
         ${ASSEMBLY_STEPS.map((st, idx) => `<button type="button" class="kx-asm-step" data-asm-step="${idx}" data-active="${idx === 0 ? "true" : "false"}" data-locked="${idx === 0 ? "true" : "false"}">
           <span class="kx-asm-step-k">${st.num} · ${esc(st.tag)}</span>
           <span class="kx-asm-step-h">${esc(st.name)}</span>
@@ -631,17 +585,17 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
         <div class="kx-asm-sticky">
           <div class="kx-asm-frame" data-assembly-stage>
             <div class="kx-asm-bar">
-              <span class="kx-asm-readout" data-asm-readout>01 · THE FAN LOCKED · 3,753.0 FLAT 2H BULLION SPINE</span>
+              <span class="kx-asm-readout" data-asm-readout>01 · THE FAN LOCKED · REAL 3,753.0 2H BULLION SPINE</span>
               <span class="kx-asm-hint">Scroll to assemble</span>
             </div>
             <div class="kx-asm-prog-track" aria-hidden="true"><div class="kx-asm-prog-fill" data-asm-progress></div></div>
-            <div class="kx-asm-canvas-box">
-              <canvas data-asm-base data-chart-role="asm-base" data-bars="120" aria-label="120-bar Dec 21 Gold base candles inside 3D stack assembly"></canvas>
-              <canvas data-asm-layer="fan" aria-hidden="true"></canvas>
-              <canvas data-asm-layer="hinge" aria-hidden="true"></canvas>
-              <canvas data-asm-layer="gate" aria-hidden="true"></canvas>
-              <canvas data-asm-layer="ratchet" aria-hidden="true"></canvas>
-              <canvas data-asm-layer="furnace" aria-hidden="true"></canvas>
+            <div class="kx-asm-stage">
+              <img class="kx-asm-img kx-asm-base" data-real-tv-img="asm-base" src="assets/tv-real/stack-00000.webp" width="2048" height="1226" loading="lazy" decoding="async" alt="Real bare TradingView TVC:GOLD 6m candlestick base plate">
+              <img class="kx-asm-img" data-asm-layer="fan" src="assets/tv-real/delta-fan.webp" width="2048" height="1226" loading="lazy" decoding="async" alt="" aria-hidden="true">
+              <img class="kx-asm-img" data-asm-layer="hinge" src="assets/tv-real/delta-hinge.webp" width="2048" height="1226" loading="lazy" decoding="async" alt="" aria-hidden="true">
+              <img class="kx-asm-img" data-asm-layer="gate" src="assets/tv-real/delta-gate.webp" width="2048" height="1226" loading="lazy" decoding="async" alt="" aria-hidden="true">
+              <img class="kx-asm-img" data-asm-layer="ratchet" src="assets/tv-real/delta-ratchet.webp" width="2048" height="1226" loading="lazy" decoding="async" alt="" aria-hidden="true">
+              <img class="kx-asm-img" data-asm-layer="furnace" src="assets/tv-real/delta-furnace.webp" width="2048" height="1226" loading="lazy" decoding="async" alt="" aria-hidden="true">
             </div>
           </div>
         </div>
@@ -654,15 +608,19 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
   <div class="hm-in">
     <div class="arch-head">
       <div>
-        <p class="arch-k">Four Tactile Bar-Close Engines</p>
+        <p class="arch-k">Four Real Bar-Close Instruments</p>
         <h2 class="arch-h2" id="inst-h">One Structural Job Per Instrument</h2>
       </div>
-      <p class="arch-sub">Every instrument owns one dedicated clock and optical frequency so all four stack cleanly with zero visual collision.</p>
+      <p class="arch-sub">Zoomed real TradingView crops for every engine. Click the eye button on any card to compare active geometry against bare candles.</p>
     </div>
 
     <div class="kx-deck" data-inst-deck>
-      ${INST_CARDS.map(ic => `<article class="kx-inst kx-inst-${ic.tool}" data-tilt-card>
-        <canvas class="kx-inst-canvas" data-micro-tool="${ic.tool}" data-chart-role="micro-${ic.tool}" data-bars="30" aria-label="Live animated mechanical diagram of ${esc(ic.name)}"></canvas>
+      ${INST_CARDS.map(ic => `<article class="kx-inst kx-inst-${ic.tool}" data-tilt-card data-bento-active="true">
+        <div class="kx-bento-media">
+          <img class="kx-bento-img" src="assets/tv-real/bento-${ic.tool}-off.webp" width="880" height="520" loading="lazy" decoding="async" alt="Bare TradingView TVC:GOLD 6m candles without ${esc(ic.name)}">
+          <img class="kx-bento-img kx-bento-on" src="assets/tv-real/bento-${ic.tool}-on.webp" width="880" height="520" loading="lazy" decoding="async" alt="Real TradingView TVC:GOLD 6m capture showing ${esc(ic.name)} active">
+          <button type="button" class="kx-bento-btn" data-bento-toggle aria-pressed="true"><span>Active · Hide</span></button>
+        </div>
         <div class="kx-inst-body">
           <p class="kx-inst-k">${ic.idx} · ${esc(ic.clock)}</p>
           <h3>${esc(ic.name)}</h3>
@@ -678,7 +636,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
   <div class="hm-in">
     <div class="arch-head">
       <div>
-        <p class="arch-k">Optical Comparison · Identical 110 Gold Bars</p>
+        <p class="arch-k">Optical Comparison · Retail Slop vs Real TradingView Glass</p>
         <h2 class="arch-h2" id="set-h">Retail Clutter vs. Clean Bar-Close Glass</h2>
       </div>
       <p class="arch-sub">Built and tested on gold, confirmed strictly on bar close. Default settings run on any liquid symbol.</p>
@@ -691,12 +649,12 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
             <p class="hm-sp-tag">Eliminated · Typical Retail Stack</p>
             <h3>Oscillator Soup &amp; Mid-Bar Whipsaw</h3>
           </div>
-          <span class="hm-sp-note">110 bars · Dec 21 15:06 CET</span>
+          <span class="hm-sp-note">Cluttered retail layout</span>
         </div>
-        <canvas id="hm-split-retail" class="hm-split-canvas" data-chart-role="split-retail" data-bars="110" aria-label="Cluttered retail chart with tangled moving averages, overlapping rectangles, mid-bar markers, and cramped oscillators on 110 Dec 21 Gold bars through 15:06 CET"></canvas>
+        <canvas id="hm-split-retail" class="hm-split-canvas" data-chart-role="split-retail" data-bars="110" aria-label="Cluttered retail chart with tangled moving averages, overlapping rectangles, mid-bar markers, and cramped oscillators"></canvas>
         <ul class="hm-sp-rows">
-          <li><b>Mid-candle arrows</b> trap five dip-buys inside the midday range and breakdown.</li>
-          <li><b>Floating tables &amp; zones</b> bury resting stop structure at 3,691 and 3,626.5.</li>
+          <li><b>Mid-candle arrows</b> trap dip-buys inside the midday range and breakdown.</li>
+          <li><b>Floating tables &amp; zones</b> bury resting stop structure at 3,691 and 3,612.5.</li>
           <li><b>Lagging oscillators</b> fight each other in mid-range chop.</li>
           <li><b>Zero mechanical invalidation</b> leaves stops guessed after entry.</li>
         </ul>
@@ -708,12 +666,12 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <div class="hm-split-pane hm-split-pure ds-navy">
         <div class="hm-sp-top">
           <div>
-            <p class="hm-sp-tag">The 4-Tool Desk Suite</p>
+            <p class="hm-sp-tag">Real TradingView Capture · TVC:GOLD 6m</p>
             <h3>Four Orthogonal Clocks. Zero Chart Text.</h3>
           </div>
-          <a class="hm-sp-note" href="method.html">Specifications</a>
+          <button type="button" class="hm-sp-toggle" data-split-toggle aria-pressed="true">Show Bare Candles</button>
         </div>
-        <canvas id="hm-split-pure" class="hm-split-canvas" data-chart-role="split-pure" data-bars="110" aria-label="Clean 4-tool Desk Suite rendered on the same 110 Dec 21 Gold bars showing flat 3,753.0 Fan spine, 3,691 trap, 3,631.5 Ratchet trail, and 3,628.02 Furnace hit"></canvas>
+        <img id="hm-split-pure-img" class="hm-split-real" data-real-tv-img="split-pure" src="assets/tv-real/stack-11111.webp" width="2048" height="1226" decoding="async" alt="Real TradingView Supercharts capture of the 4-tool Desk Suite over free open-source Furnace stop pools on TVC:GOLD 6m">
         <ul class="hm-sp-rows">
           ${SET.map((x, idx) => `<li><span class="sp-idx">0${idx + 1}</span><b>${esc(x.name)}</b>${esc(x.win)}</li>`).join("\n          ")}
         </ul>
@@ -813,7 +771,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
           <h3>The 4-Tool Desk Suite</h3>
           <ul class="ds-cmp-list">
             <li><b>Full bar-close governance</b> across bias, 5-clock permission, swing shifts, and trailing exits.</li>
-            <li><b>Stops premature dip-buys</b> across the 3-hour 3,642 to 3,650.5 bull trap down to 3,628.02.</li>
+            <li><b>Stops premature dip-buys</b> across the midday trap down into the 3,612.5 floor.</li>
             <li><b>Institutional cost floor:</b> less than $1.00/oz per month on one 100 oz COMEX GC contract.</li>
           </ul>
         </div>
@@ -912,39 +870,49 @@ ${H.signup("home-mid", { last: false })}
       </div>
     </div>
 
-    <div class="kx-orbit-ring" aria-label="Desk Suite proof highlights">
-      <div class="kx-orb kx-orb-gold kx-o1" data-float-node data-amp-x="8" data-amp-y="11" data-depth="0.9" data-rx="5" data-ry="-7">
-        <span class="kx-orb-k">TradingView Native</span>
-        <span class="kx-orb-v">Invite-Only Ready</span>
+    <div class="kx-gallery-ring" aria-label="Desk Suite visual gallery">
+      <div class="kx-gal kx-gal-gold kx-g1" data-float-node data-amp-x="6" data-amp-y="9" data-depth="0.9" data-rx="4" data-ry="-5">
+        <ul class="kx-gal-mini-list" aria-hidden="true">
+          <li><span class="kx-gal-mini-l"><i class="kx-gal-mini-dot" style="background:#F0604A"></i>The Ratchet</span><span class="kx-gal-mini-tag">Invite</span></li>
+          <li><span class="kx-gal-mini-l"><i class="kx-gal-mini-dot" style="background:#E2574C"></i>The Gate</span><span class="kx-gal-mini-tag">Invite</span></li>
+          <li><span class="kx-gal-mini-l"><i class="kx-gal-mini-dot" style="background:#FFCE54"></i>The Fan</span><span class="kx-gal-mini-tag">Invite</span></li>
+          <li><span class="kx-gal-mini-l"><i class="kx-gal-mini-dot" style="background:#8DB0F5"></i>The Hinge</span><span class="kx-gal-mini-tag">Invite</span></li>
+        </ul>
+        <div class="kx-gal-meta">
+          <span class="kx-gal-k">TradingView Native</span>
+          <span class="kx-gal-v">Invite-Only · 1-2 Min Access</span>
+        </div>
       </div>
-      <div class="kx-orb kx-o2" data-float-node data-amp-x="9" data-amp-y="9" data-depth="1.1" data-rx="-4" data-ry="7">
-        <span class="kx-orb-k">Execution Horizon</span>
-        <span class="kx-orb-v">6m &amp; 10m Bar-Close</span>
+
+      <div class="kx-gal kx-gal-photo kx-g2" data-float-node data-amp-x="7" data-amp-y="8" data-depth="1.1" data-rx="-4" data-ry="5">
+        <img src="assets/andalusia-desk-16x9.webp" width="320" height="180" loading="lazy" decoding="async" alt="Andalusia Mediterranean coast view from Bradley van Eden's desk">
+        <div class="kx-gal-meta">
+          <span class="kx-gal-k">Andalusia Desk</span>
+          <span class="kx-gal-v">London &amp; NY Metals</span>
+        </div>
       </div>
-      <div class="kx-orb kx-o3" data-float-node data-amp-x="7" data-amp-y="12" data-depth="0.85" data-rx="4" data-ry="6">
-        <span class="kx-orb-k">Seat Economics</span>
-        <span class="kx-orb-v">&lt; $1.00/oz COMEX GC</span>
+
+      <div class="kx-gal kx-gal-gold kx-g3" data-float-node data-amp-x="6" data-amp-y="10" data-depth="1.0" data-rx="3" data-ry="5">
+        <img src="assets/tv-real/const-furnace.webp" width="320" height="200" loading="lazy" decoding="async" alt="Real TradingView capture of free open-source The Furnace stop pools on Gold">
+        <div class="kx-gal-meta">
+          <span class="kx-gal-k">Open-Source Flagship</span>
+          <span class="kx-gal-v">The Furnace · ${FURNACE.boosts}+ Boosts</span>
+        </div>
       </div>
-      <div class="kx-orb kx-orb-photo kx-o4" data-float-node data-amp-x="8" data-amp-y="10" data-depth="1.2" data-rx="-5" data-ry="-6">
-        <img src="assets/andalusia-desk-16x9.jpg" width="320" height="180" loading="lazy" alt="Andalusia private desk view">
-        <span class="kx-orb-k">Andalusia Desk</span>
-        <span class="kx-orb-v">London &amp; NY Metals</span>
+
+      <div class="kx-gal kx-g4" data-float-node data-amp-x="7" data-amp-y="9" data-depth="1.05" data-rx="-3" data-ry="-5">
+        <img src="assets/tv-real/const-gate-ratchet.webp" width="320" height="200" loading="lazy" decoding="async" alt="Real TradingView capture of The Gate and The Ratchet bar-close trail on Gold">
+        <div class="kx-gal-meta">
+          <span class="kx-gal-k">Bar-Close Governance</span>
+          <span class="kx-gal-v">Gate + Ratchet Trail</span>
+        </div>
       </div>
-      <div class="kx-orb kx-orb-gold kx-o5" data-float-node data-amp-x="10" data-amp-y="8" data-depth="1.0" data-rx="-3" data-ry="5">
-        <span class="kx-orb-k">Open-Source Flagship</span>
-        <span class="kx-orb-v">Furnace ${FURNACE.boosts}+ Boosts</span>
-      </div>
-      <div class="kx-orb kx-orb-gold kx-o6" data-float-node data-amp-x="8" data-amp-y="11" data-depth="0.95" data-rx="5" data-ry="-5">
-        <span class="kx-orb-k">Slowest Anchor</span>
-        <span class="kx-orb-v">Fan 2H Bullion Spine</span>
-      </div>
-      <div class="kx-orb kx-o7" data-float-node data-amp-x="9" data-amp-y="9" data-depth="0.8" data-rx="4" data-ry="-4">
-        <span class="kx-orb-k">Provisioning</span>
-        <span class="kx-orb-v">1-2 Min Auto-Access</span>
-      </div>
-      <div class="kx-orb kx-o8" data-float-node data-amp-x="7" data-amp-y="10" data-depth="0.85" data-rx="-4" data-ry="5">
-        <span class="kx-orb-k">Public Archive</span>
-        <span class="kx-orb-v">${RT.held} Held · ${RT.wrong} Wrong</span>
+
+      <div class="kx-gal kx-gal-gold kx-g5" data-float-node data-amp-x="6" data-amp-y="7" data-depth="0.85" data-rx="3" data-ry="-4">
+        <div class="kx-gal-meta">
+          <span class="kx-gal-k">Founding 50 · \u20ac0 Today</span>
+          <span class="kx-gal-v">\u20ac99/mo Lock Before 1 Feb \u20ac149</span>
+        </div>
       </div>
     </div>
   </div>
@@ -957,11 +925,11 @@ ${H.signup("home-mid", { last: false })}
   </div>
   <div class="ds-walk-video-wrap" data-walk-video-wrap hidden></div>
   <div class="ds-walk-stage" data-walk-stage hidden>
-    <canvas class="ds-walk-canvas" data-walk-canvas aria-label="90-second stepped walkthrough of the Dec 21 Gold sequence through 15:06 CET across all 5 desk layers"></canvas>
+    <img class="ds-walk-video" data-walk-img src="assets/tv-real/stack-11111.webp" width="2048" height="1226" alt="Real TradingView TVC:GOLD 6m walkthrough chapter frame">
     <div class="ds-walk-prog" aria-hidden="true"><div class="ds-walk-fill" data-walk-fill></div></div>
     <div class="ds-walk-cap">
-      <p class="ds-walk-k" data-walk-k>00:00 TO 00:15 · [0] BARE 6M CANDLES</p>
-      <p class="ds-walk-text" data-walk-text>10:00 to 12:45 CET: Gold chops sideways (3,642 to 3,650.5) for three hours, trapping bare-candle dip-buyers before breaking to 3,628.02.</p>
+      <p class="ds-walk-k" data-walk-k>00:00 TO 00:15 · BARE TVC:GOLD 6M</p>
+      <p class="ds-walk-text" data-walk-text>Raw Dec 17 to Dec 21 Gold candles with zero indicators.</p>
     </div>
     <div class="ds-walk-ctrl">
       <div class="ds-walk-steps" role="group" aria-label="Jump to walkthrough chapter">
@@ -1048,7 +1016,7 @@ const html = H.leanHead({
 ${H.band(null, "home")}
 ${MAIN}
 ${H.tail("home")}
-<script src="terminal_optics.js?v=20261221v6" defer></script>
+<script src="terminal_optics.js?v=20261221v7" defer></script>
 </body>
 </html>
 `;
@@ -1062,4 +1030,4 @@ if (/monday/i.test(html.replace(/Monday's open/g, "").split(KUNKAFA.url).join(""
   process.exit(1);
 }
 fs.writeFileSync(path.join(HERE, "index.html"), html);
-console.log("index.html written: kinetic dark obsidian flagship v4 with 120-bar authentic Pine v6 engine; archive " + t.held + " held, " + t.wrong + " wrong.");
+console.log("index.html written: kinetic dark obsidian v4.1 with 32 real TradingView Supercharts plates; archive " + t.held + " held, " + t.wrong + " wrong.");
