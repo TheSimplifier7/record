@@ -72,42 +72,42 @@ const STACK_LAYERS = [
     tag: "0 · Bare",
     name: "Bare 6m",
     label: "0 Bare 6m Candles",
-    rule: "10:05 CET $7.50 bounce off 3,640 to 3,647.5. Without desk structure, dip-buyers guess blind."
+    rule: "10:00 to 12:45 CET: 3-hour trap (3,642 to 3,650.5) catches 4 dip-buys before breaking to 3,637.10."
   },
   {
     idx: 1,
     tag: "1 · Free",
     name: "Furnace",
     label: "1 Free: The Furnace",
-    rule: "Maps resting stop pockets free: 3,691 trap swept, 3,643.5 harvested, 3,628 and 3,611 below."
+    rule: "3,691.0 trap swept (-$47), 3,643.5 harvested at 09:45, untouched 3,626.5 to 3,629.0 pocket below."
   },
   {
     idx: 2,
     tag: "2 · Shift",
     name: "+ Hinge",
     label: "2 + The Hinge",
-    rule: "Frames the multi-session structural chamber and confirms the 09:45 CET downward regime shift."
+    rule: "06:00 rejects 3,666.5 Hinge plane; 12:55 to 13:39 breakdown steps plane down cleanly to 3,655.5."
   },
   {
     idx: 3,
     tag: "3 · 2H Mean",
     name: "+ Fan",
     label: "3 + The Fan",
-    rule: "Adaptive 2-hour gold mean slopes down, confirming downward expansion and keeping bias short."
+    rule: "2-hour bullion mean slopes down overhead from 3,682.0 to 3,650.5, keeping structural bias short."
   },
   {
     idx: 4,
     tag: "4 · 5-Clock",
     name: "+ Gate",
     label: "4 + The Gate",
-    rule: "Coral bar-close permission beam lights up, blocking premature longs on the 3,647.5 bounce."
+    rule: "Coral permission beam and 3+2 LED spine block long entries across all four midday trap bounces."
   },
   {
     idx: 5,
     tag: "5 · Suite",
     name: "+ Ratchet",
     label: "5 + The Ratchet",
-    rule: "Stepped trailing ceiling locks at 3,650.5, governing bar-close risk across the full Desk Suite."
+    rule: "Dashed ceiling holds 3,647.0 across the trap, tightening to 3,641.0 on the 3,637.10 breakdown."
   }
 ];
 
@@ -396,14 +396,14 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
 
     <div class="ds-stack hm-term" data-desk-stack data-stack-default="5" data-chart-showcase aria-label="Interactive 5-layer Dec 21 6m Gold Desk Stack">
       <div class="ds-stack-bar">
-        <span class="ds-stack-hud" id="hm-hero-hud" data-stack-hud>GOLD · 6M · DEC 21 · O 3,646.9 H 3,647.2 L 3,644.1 C 3,644.6</span>
+        <span class="ds-stack-hud" id="hm-hero-hud" data-stack-hud>GOLD · DEC 21 · 13:39 CET · O 3,638.1 H 3,638.6 L 3,636.8 C 3,637.1</span>
         <button type="button" class="ds-stack-cmp" data-stack-compare aria-pressed="false">Compare: Free vs. Full Suite</button>
       </div>
       <div class="ds-stack-pills" role="tablist" aria-label="Select cumulative desk layer">
         ${STACK_LAYERS.map(ly => `<button type="button" class="ds-stack-pill" role="tab" data-stack-state="${ly.idx}" id="hm-st-tab-${ly.idx}" aria-controls="hm-st-pan-${ly.idx}" aria-selected="${ly.idx === 5 ? "true" : "false"}" tabindex="${ly.idx === 5 ? "0" : "-1"}"><span>${esc(ly.tag)}</span>${esc(ly.name)}</button>`).join("\n        ")}
       </div>
       <div class="ds-stack-stage">
-        <canvas id="hm-hero-canvas" class="ds-stack-canvas" data-chart-role="hero" data-bars="96" aria-label="96-bar Dec 21 6m Gold institutional chart from 3,691 trap to 3,650.5 Ratchet ceiling"></canvas>
+        <canvas id="hm-hero-canvas" class="ds-stack-canvas" data-chart-role="hero" data-bars="104" aria-label="104-bar Dec 21 6m Gold institutional chart through 13:39 CET from 3,691 trap and 3-hour midday trap to 3,637.10 breakdown"></canvas>
       </div>
       <div class="ds-stack-foot">
         ${STACK_LAYERS.map(ly => `<div class="ds-stack-panel" role="tabpanel" id="hm-st-pan-${ly.idx}" aria-labelledby="hm-st-tab-${ly.idx}" data-stack-panel="${ly.idx}"${ly.idx === 5 ? "" : " hidden"}><p class="ds-stack-rule"><b>${esc(ly.label)}</b> ${esc(ly.rule)}</p></div>`).join("\n        ")}
@@ -411,7 +411,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       </div>
       <div class="ds-stack-keys">
         <span>Keys 0 to 5 switch layers · Hover candles for OHLC</span>
-        <span>Dec 21 · 6m Gold · 3,691 trap to 3,650.5 ceiling</span>
+        <span>Dec 21 · 02:00 to 13:39 CET · 3,691 trap to 3,637.10</span>
       </div>
     </div>
   </div>
@@ -526,7 +526,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
           <h3>The 4-Tool Desk Suite</h3>
           <ul class="ds-cmp-list">
             <li><b>Full bar-close governance</b> across bias, 5-clock permission, swing shifts, and trailing exits.</li>
-            <li><b>Stops premature dip-buys</b> like the Dec 21 3,647.5 bounce under the 3,650.5 ceiling.</li>
+            <li><b>Stops premature dip-buys</b> across the 3-hour 3,642 to 3,650.5 bull trap before 3,637.10.</li>
             <li><b>Institutional cost floor:</b> less than $1.00/oz per month on one 100 oz COMEX GC contract.</li>
           </ul>
         </div>
@@ -552,12 +552,12 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
             <p class="hm-sp-tag">Eliminated · Typical Retail Stack</p>
             <h3>Oscillator Soup &amp; Mid-Bar Whipsaw</h3>
           </div>
-          <span class="hm-sp-note">84 bars · Dec 21 3,691 raid</span>
+          <span class="hm-sp-note">94 bars · Dec 21 13:39 CET</span>
         </div>
-        <canvas id="hm-split-retail" class="hm-split-canvas" data-chart-role="split-retail" data-bars="84" aria-label="Cluttered retail chart with tangled moving averages, overlapping rectangles, mid-bar markers, and cramped oscillators on 84 Dec 21 Gold bars"></canvas>
+        <canvas id="hm-split-retail" class="hm-split-canvas" data-chart-role="split-retail" data-bars="94" aria-label="Cluttered retail chart with tangled moving averages, overlapping rectangles, mid-bar markers, and cramped oscillators on 94 Dec 21 Gold bars through 13:39 CET"></canvas>
         <ul class="hm-sp-rows">
-          <li><b>Mid-candle arrows</b> flash on wicks and vanish before close.</li>
-          <li><b>Floating tables &amp; zones</b> bury resting stop structure at 3,691.</li>
+          <li><b>Mid-candle arrows</b> trap four dip-buys inside the 3-hour midday range.</li>
+          <li><b>Floating tables &amp; zones</b> bury resting stop structure at 3,691 and 3,626.5.</li>
           <li><b>Lagging oscillators</b> fight each other in mid-range chop.</li>
           <li><b>Zero mechanical invalidation</b> leaves stops guessed after entry.</li>
         </ul>
@@ -574,7 +574,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
           </div>
           <a class="hm-sp-note" href="method.html">Specifications</a>
         </div>
-        <canvas id="hm-split-pure" class="hm-split-canvas" data-chart-role="split-pure" data-bars="84" aria-label="Clean 4-tool Desk Suite rendered on the same 84 Dec 21 Gold bars showing 3,691 stop raid and 3,650.5 trailing ceiling"></canvas>
+        <canvas id="hm-split-pure" class="hm-split-canvas" data-chart-role="split-pure" data-bars="94" aria-label="Clean 4-tool Desk Suite rendered on the same 94 Dec 21 Gold bars showing 3,691 trap, 3-hour midday trap, and 3,641.0 trail above 3,637.10"></canvas>
         <ul class="hm-sp-rows">
           ${SET.map((x, idx) => `<li><span class="sp-idx">0${idx + 1}</span><b>${esc(x.name)}</b>${esc(x.win)}</li>`).join("\n          ")}
         </ul>
@@ -686,16 +686,16 @@ ${H.signup("home-mid", { last: false })}
 
 <dialog id="hm-walk-dialog" class="ds-walk-dlg" data-walkthrough-modal aria-labelledby="hm-walk-title">
   <div class="ds-walk-head">
-    <p class="ds-walk-title" id="hm-walk-title">Dec 21 · 6m Gold · 90-Second Desk Read</p>
+    <p class="ds-walk-title" id="hm-walk-title">Dec 21 · 02:00 to 13:39 CET · 90-Second Desk Read</p>
     <button type="button" class="ds-walk-close" data-walk-close>Close (Esc)</button>
   </div>
   <div data-walk-video-wrap hidden></div>
   <div class="ds-walk-stage" data-walk-stage>
-    <canvas class="ds-walk-canvas" data-walk-canvas aria-label="90-second stepped walkthrough of the Dec 21 6m Gold sequence across all 5 desk layers"></canvas>
+    <canvas class="ds-walk-canvas" data-walk-canvas aria-label="90-second stepped walkthrough of the Dec 21 Gold sequence through 13:39 CET across all 5 desk layers"></canvas>
     <div class="ds-walk-prog" aria-hidden="true"><div class="ds-walk-fill" data-walk-fill></div></div>
     <div class="ds-walk-cap">
       <p class="ds-walk-k" data-walk-k>00:00 TO 00:15 · [0] BARE 6M CANDLES</p>
-      <p class="ds-walk-text" data-walk-text>Dec 21 10:05 CET: Gold bounces $7.50 off the 3,640 sweep to 3,647.5. Without desk structure, dip-buyers guess blind.</p>
+      <p class="ds-walk-text" data-walk-text>10:00 to 12:45 CET: Gold chops sideways (3,642 to 3,650.5) for three hours, trapping bare-candle dip-buyers four times before breaking to 3,637.10.</p>
     </div>
     <div class="ds-walk-ctrl">
       <div class="ds-walk-steps" role="group" aria-label="Jump to walkthrough chapter">
@@ -778,7 +778,7 @@ const html = H.leanHead({
 ${H.band(null, "home")}
 ${MAIN}
 ${H.tail("home")}
-<script src="terminal_optics.js?v=20261221v3" defer></script>
+<script src="terminal_optics.js?v=20261221v4" defer></script>
 </body>
 </html>
 `;

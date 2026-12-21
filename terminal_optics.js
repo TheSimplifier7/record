@@ -1,62 +1,68 @@
-/* terminal_optics.js · 21 Dec 2026 · Dec 21 6m Gold Retina Canvas + 5-Layer Desk Stack + 90s Walkthrough Modal (zero deps) */
+/* terminal_optics.js · 21 Dec 2026 (13:39 CET Update) · Full Dec 21 6m Gold 104-Bar Sequence + 5-Layer Stack + 90s Modal */
 (function () {
   "use strict";
 
-  /* Real Dec 21 2026 6m Gold sequence (96 bars, 00:40 CET through 10:12 CET):
-     02:00 CET Asian trap into 3,691.0 -> -$47 flush into 3,643.5 (04:20 CET) ->
-     09:00 CET London double-tap -> 09:45 CET close-through sweep to 3,640.0 ->
-     10:05 CET $7.50 bounce to 3,647.5 rejected cold under Gate + Ratchet ceiling at 3,650.5. */
+  /* Complete Dec 21 2026 Gold sequence through 13:39 CET (104 bars):
+     - Bar 12 (02:00 CET): Asian squeeze into 3,691.0 upper Furnace buy-stop pocket -> -$47 flush.
+     - Bar 46 (06:00 CET): Failed retest of 3,666.5 Hinge structural plane.
+     - Bar 66-68 (09:45 CET): Close-through harvest of 3,643.5 pocket down to 3,640.0.
+     - Bar 70-92 (10:00-12:45 CET): 3-hour midday sideways bull-trap (3,642 to 3,650.5, 4 trapped bounces)
+       blocked by The Fan, coral Gate permission beam, and dashed red Ratchet ceiling (~3,647.0).
+     - Bar 93-103 (12:55-13:39 CET): Breakdown to 3,637.10, stepping Hinge down to ~3,655.5 and tightening
+       Ratchet dotted trail to ~3,641.0 above Friday's untouched 3,626.5-3,629.0 lower Furnace pocket. */
   function buildTape() {
     var A = [
-      [0, 3668.4], [5, 3672.2], [10, 3679.6], [14, 3687.2], [15, 3684.8],
-      [19, 3676.4], [23, 3678.9], [28, 3666.2], [32, 3668.8], [36, 3654.4],
-      [39, 3644.8], [43, 3652.6], [48, 3648.2], [53, 3653.4], [58, 3647.6],
-      [63, 3651.2], [68, 3646.4], [73, 3650.1], [78, 3644.6], [82, 3648.8],
-      [86, 3644.2], [88, 3642.1], [90, 3640.4], [92, 3643.8], [94, 3646.9], [95, 3644.6]
+      [0, 3669.0], [5, 3674.5], [10, 3684.8], [12, 3684.4],
+      [16, 3675.2], [20, 3668.4], [24, 3659.8], [28, 3651.2], [32, 3644.8],
+      [36, 3651.4], [41, 3658.6], [46, 3663.4], [50, 3656.8], [55, 3652.4],
+      [60, 3647.2], [65, 3644.4], [66, 3641.8], [68, 3640.5],
+      [71, 3643.4], [74, 3646.9], [77, 3642.8], [80, 3648.6],
+      [83, 3643.2], [85, 3649.1], [88, 3643.4], [90, 3647.8], [92, 3643.0],
+      [95, 3640.4], [98, 3639.2], [101, 3638.0], [103, 3637.1]
     ];
-    var cl = new Array(96), ai = 0, i, k;
-    for (i = 0; i < 96; i++) {
+    var N = 104;
+    var cl = new Array(N), ai = 0, i, k;
+    for (i = 0; i < N; i++) {
       while (ai < A.length - 2 && i >= A[ai + 1][0]) ai++;
       var x0 = A[ai][0], y0 = A[ai][1], x1 = A[ai + 1][0], y1 = A[ai + 1][1];
       var t = x1 === x0 ? 0 : (i - x0) / (x1 - x0);
-      cl[i] = +(y0 + (y1 - y0) * t + Math.sin(i * 1.87 + 0.3) * 0.95 + Math.cos(i * 3.11) * 0.55).toFixed(1);
+      cl[i] = +(y0 + (y1 - y0) * t + Math.sin(i * 1.91 + 0.25) * 0.8 + Math.cos(i * 3.13) * 0.45).toFixed(1);
     }
-    cl[14] = 3688.2;
-    cl[15] = 3684.8;
-    cl[16] = 3681.4;
-    cl[39] = 3645.1;
-    cl[78] = 3645.2;
-    cl[86] = 3644.1;
-    cl[88] = 3641.8;
-    cl[89] = 3641.0;
-    cl[90] = 3640.4;
-    cl[91] = 3641.9;
-    cl[92] = 3644.2;
-    cl[93] = 3646.4;
-    cl[94] = 3646.9;
-    cl[95] = 3644.6;
+    cl[11] = 3688.2;
+    cl[12] = 3684.6;
+    cl[32] = 3644.9;
+    cl[46] = 3663.2;
+    cl[66] = 3641.6;
+    cl[68] = 3640.4;
+    cl[74] = 3646.8;
+    cl[80] = 3648.4;
+    cl[85] = 3649.0;
+    cl[90] = 3647.5;
+    cl[92] = 3642.8;
+    cl[94] = 3640.8;
+    cl[102] = 3638.1;
+    cl[103] = 3637.1;
 
     var bars = [];
-    for (k = 0; k < 96; k++) {
-      var o = k === 0 ? 3666.8 : cl[k - 1];
+    for (k = 0; k < N; k++) {
+      var o = k === 0 ? 3667.4 : cl[k - 1];
       var c = cl[k];
       var rng = Math.abs(c - o);
-      var h = +(Math.max(o, c) + 0.6 + ((k * 37) % 17) * 0.11).toFixed(1);
-      var l = +(Math.min(o, c) - 0.6 - ((k * 29) % 15) * 0.11).toFixed(1);
-      var v = 24 + ((k * 41) % 30) + rng * 7.2;
-      if (k >= 46 && k <= 73) v *= 0.62;
-      if (k === 14) { h = 3689.4; v = 86; }
-      if (k === 15) { o = 3688.2; h = 3691.4; l = 3683.9; c = 3684.8; v = 142; }
-      if (k === 16) { o = 3684.8; h = 3685.6; l = 3680.2; c = 3681.4; v = 118; }
-      if (k === 23) { h = 3679.8; v = 74; }
-      if (k === 32) { h = 3669.9; v = 72; }
-      if (k === 39) { o = 3648.6; h = 3649.1; l = 3643.2; c = 3645.1; v = 112; }
-      if (k === 78) { o = 3647.4; h = 3648.0; l = 3643.4; c = 3645.2; v = 98; }
-      if (k === 88) { o = 3643.9; h = 3644.4; l = 3641.2; c = 3641.8; v = 126; }
-      if (k === 90) { o = 3641.0; h = 3641.8; l = 3639.8; c = 3640.4; v = 132; }
-      if (k === 93) { o = 3644.2; h = 3647.1; l = 3643.9; c = 3646.4; v = 82; }
-      if (k === 94) { o = 3646.4; h = 3647.6; l = 3645.6; c = 3646.9; v = 78; }
-      if (k === 95) { o = 3646.9; h = 3647.2; l = 3644.1; c = 3644.6; v = 94; }
+      var h = +(Math.max(o, c) + 0.55 + ((k * 37) % 17) * 0.10).toFixed(1);
+      var l = +(Math.min(o, c) - 0.55 - ((k * 29) % 15) * 0.10).toFixed(1);
+      var v = 24 + ((k * 41) % 28) + rng * 7.0;
+      if (k >= 70 && k <= 92) v *= 0.72;
+      if (k === 12) { o = 3688.2; h = 3691.4; l = 3683.8; c = 3684.6; v = 144; }
+      if (k === 32) { o = 3648.2; h = 3648.8; l = 3643.2; c = 3644.9; v = 114; }
+      if (k === 46) { o = 3664.8; h = 3666.8; l = 3662.4; c = 3663.2; v = 108; }
+      if (k === 66) { o = 3644.1; h = 3644.5; l = 3641.1; c = 3641.6; v = 128; }
+      if (k === 68) { o = 3641.4; h = 3641.9; l = 3640.0; c = 3640.4; v = 134; }
+      if (k === 74) { o = 3645.1; h = 3647.8; l = 3644.6; c = 3646.8; v = 84; }
+      if (k === 80) { o = 3646.4; h = 3649.6; l = 3645.8; c = 3648.4; v = 86; }
+      if (k === 85) { o = 3646.9; h = 3650.5; l = 3646.5; c = 3649.0; v = 92; }
+      if (k === 90) { o = 3645.8; h = 3648.9; l = 3645.4; c = 3647.5; v = 80; }
+      if (k === 94) { o = 3642.4; h = 3642.8; l = 3640.2; c = 3640.8; v = 118; }
+      if (k === 103) { o = 3638.1; h = 3638.6; l = 3636.8; c = 3637.1; v = 124; }
       bars.push({ i: k, o: o, h: h, l: l, c: c, v: Math.round(v) });
     }
     return bars;
@@ -88,28 +94,30 @@
     var e9 = ema(cl, 9), e21 = ema(cl, 21);
     var fan = new Array(n), gate = new Array(n), gs = new Array(n), rat = new Array(n), i;
     for (i = 0; i < n; i++) {
-      /* 2-hour bullion gold mean stepping cleanly down as regime expands */
-      fan[i] = i < 16 ? 3682.0 : i < 31 ? 3675.0 : i < 46 ? 3664.0 : i < 74 ? 3658.5 : 3653.5;
-      /* 5-clock bar-close permission beam: slate in mid-range compression, coral on expansion & rejection */
+      /* 2-hour bullion gold mean stepping cleanly down overhead throughout the entire sequence */
+      fan[i] = i < 14 ? 3682.0 : i < 28 ? 3674.0 : i < 52 ? 3668.5 : i < 72 ? 3659.0 : i < 94 ? 3654.5 : 3650.5;
+      /* 5-clock coral permission beam blocking longs through the entire 3-hour midday trap and breakdown */
       gate[i] = 0.55 * e9[i] + 0.45 * e21[i];
-      gs[i] = i < 15 ? 0 : i <= 40 ? -1 : i < 76 ? 0 : -1;
-      /* 4.5-hour stepped trailing invalidation ceiling locking at 3,650.5 on the 10:05 bounce */
-      rat[i] = i < 16 ? 3692.5 : i < 26 ? 3686.0 : i < 36 ? 3674.5 : i < 52 ? 3661.0 : i < 76 ? 3656.0 : i < 88 ? 3651.5 : 3650.5;
+      gs[i] = i < 12 ? 0 : i <= 34 ? -1 : i < 46 ? 0 : -1;
+      /* 4.5-hour stepped Ratchet ceiling holding ~3,647.0 across the 3-hour trap then tightening to ~3,641.0 at 13:39 */
+      rat[i] = i < 13 ? 3692.5 : i < 24 ? 3682.0 : i < 48 ? 3669.5 : i < 66 ? 3656.5 : i < 94 ? 3647.0 : 3641.0;
     }
     return {
       fan: fan,
       gate: gate,
       gs: gs,
       rat: rat,
-      /* Hinge 2h structural swing chamber + MSS fracture plane */
-      hc: { s: 44, e: 86, hi: 3654.2, lo: 3643.5 },
-      mss: { s: 44, p: 3643.5, b: 88 },
-      /* Furnace resting stop pockets: upper 3,691 trap, harvested 3,643.5 floor, lower untouched 3,628 & 3,611 */
-      fnTop: { s: 4, p: 3691.0, hi: 3693.0, lo: 3689.2, r: 15 },
-      fnMid: { s: 32, e: 88, p: 3643.5, hi: 3644.8, lo: 3642.0, b: 88 },
-      fnLow1: { s: 12, p: 3628.0, hi: 3629.4, lo: 3626.6 },
-      fnLow2: { s: 24, p: 3611.0, hi: 3612.4, lo: 3609.6 },
-      def: [23, 32, 82, 94],
+      /* Hinge structural planes: 06:00 failed retest at 3,666.5 -> stepped down to 3,655.5 at 12:55-13:39 breakdown */
+      hc1: { s: 34, e: 50, hi: 3666.5, lo: 3654.0 },
+      mss1: { s: 30, e: 93, p: 3666.5, b: 46 },
+      mss2: { s: 93, p: 3655.5, b: 94 },
+      /* Furnace resting stop pockets: 3,691 upper trap, 3,643.5 harvested at 09:45, 3,626.5-3,629.0 Friday untouched pocket */
+      fnTop: { s: 2, p: 3691.0, hi: 3692.8, lo: 3689.2, r: 12 },
+      fnMid: { s: 28, e: 66, p: 3643.5, hi: 3644.8, lo: 3642.0, b: 66 },
+      fnLow1: { s: 10, p: 3627.8, hi: 3629.0, lo: 3626.5 },
+      /* 4 trapped midday bull-trap highs + defended shelf glints */
+      traps: [74, 80, 85, 90],
+      def: [46, 74, 80, 85, 90, 95],
       e5: ema(cl, 5),
       e13: ema(cl, 13),
       e26: ema(cl, 26),
@@ -154,7 +162,7 @@
       ra: "#F0604A",
       slc: "#7A8CA3",
       cu: "#D97724",
-      cuDim: "rgba(217,119,36,0.42)",
+      cuDim: "rgba(217,119,36,0.44)",
       cr: "rgba(243,237,226,0.34)"
     },
     tv: {
@@ -179,7 +187,7 @@
       ra: "#F0604A",
       slc: "#787B86",
       cu: "#D97724",
-      cuDim: "rgba(217,119,36,0.42)",
+      cuDim: "rgba(217,119,36,0.44)",
       cr: "rgba(209,212,220,0.35)"
     }
   };
@@ -239,20 +247,19 @@
     var pr = pl + pw, pBot = pt + ph;
     var ly = opts.layers || {};
     var showDeep = !!ly.furnace;
-    var minP = showDeep ? 3606.0 : 3634.0;
-    var maxP = s0 === 0 ? 3698.0 : 3696.0;
+    var minP = showDeep ? 3621.0 : 3632.0;
+    var maxP = 3697.0;
     var yOf = function (v) { return pt + ((maxP - v) / (maxP - minP)) * ph; };
     var step = pw / n, xOf = function (i) { return pl + (i + 0.5) * step; };
     var last = bars[n - 1];
 
-    var pills = [{ y: yOf(last.c), l: fmt(last.c), bg: p.rf, fg: "#FFFFFF" }];
-    if (ly.ratchet) pills.push({ y: yOf(GEOM.rat[95]), l: fmt(GEOM.rat[95]), bg: p.ra, fg: "#FFFFFF" });
-    else if (ly.fan) pills.push({ y: yOf(GEOM.fan[95]), l: fmt(GEOM.fan[95]), bg: p.gd, fg: "#0B1A2F" });
-    else if (ly.hinge) pills.push({ y: yOf(GEOM.mss.p), l: fmt(GEOM.mss.p), bg: p.sp, fg: "#0B1A2F" });
+    var pills = [{ y: yOf(last.c), l: "3,637.1", bg: p.rf, fg: "#FFFFFF" }];
+    if (ly.ratchet) pills.push({ y: yOf(GEOM.rat[TAPE.length - 1]), l: "3,641.0", bg: p.ra, fg: "#FFFFFF" });
+    if (ly.hinge && (!ly.fan || h >= 260)) pills.push({ y: yOf(GEOM.mss2.p), l: "3,655.5", bg: p.sp, fg: "#0B1A2F" });
+    if (ly.fan && !ly.ratchet) pills.push({ y: yOf(GEOM.fan[TAPE.length - 1]), l: fmt(GEOM.fan[TAPE.length - 1]), bg: p.gd, fg: "#0B1A2F" });
     if (ly.furnace) {
       pills.push({ y: yOf(GEOM.fnTop.p), l: "3,691.0", bg: p.cu, fg: "#FFFFFF" });
-      pills.push({ y: yOf(GEOM.fnLow1.p), l: "3,628.0", bg: "#9A5218", fg: "#FFFFFF" });
-      if (h >= 245) pills.push({ y: yOf(GEOM.fnLow2.p), l: "3,611.0", bg: "#7C4214", fg: "#FFFFFF" });
+      pills.push({ y: yOf(GEOM.fnLow1.p), l: "3,627.8", bg: "#9A5218", fg: "#FFFFFF" });
     }
     if (typeof opts.hoverIdx === "number" && opts.hoverIdx >= 0 && opts.hoverIdx < n) {
       pills.push({ y: yOf(bars[opts.hoverIdx].c), l: fmt(bars[opts.hoverIdx].c), bg: "#F3EDE2", fg: "#0B1A2F" });
@@ -263,7 +270,7 @@
     ctx.fillStyle = p.bg;
     ctx.fillRect(0, 0, w, h);
 
-    var ts = showDeep ? 15 : 10, ft = Math.ceil(minP / ts) * ts, tp;
+    var ts = 10, ft = Math.ceil(minP / ts) * ts, tp;
     ctx.strokeStyle = p.gr;
     ctx.lineWidth = 1;
     ctx.font = '500 10px "IBM Plex Mono",monospace';
@@ -282,7 +289,9 @@
       if (!coll) ctx.fillText(fmt(tp), pr + 6, ty);
     }
 
-    var ss = pw < 360 ? [[15, "02:00"], [39, "04:20"], [76, "09:00 LDN"]] : [[15, "02:00 ASIA"], [39, "04:20"], [76, "09:00 LDN"], [88, "09:45"]];
+    var ss = pw < 360
+      ? [[12, "02:00"], [46, "06:00"], [66, "09:45"], [93, "13:00"]]
+      : [[12, "02:00 ASIA"], [46, "06:00"], [66, "09:45"], [71, "10:00-12:45 TRAP"], [93, "13:00"]];
     ctx.font = '600 9px "IBM Plex Mono",monospace';
     ctx.textBaseline = "top";
     for (var si = 0; si < ss.length; si++) {
@@ -304,14 +313,14 @@
     var bw = Math.max(2, Math.floor(step * 0.66)), vh = ph * 0.10, vi;
     if (bw % 2 === 0 && bw > 2) bw--;
     for (vi = 0; vi < n; vi++) {
-      var vb = bars[vi], bh = Math.max(2, Math.round((vb.v / 145) * vh));
+      var vb = bars[vi], bh = Math.max(2, Math.round((vb.v / 146) * vh));
       ctx.fillStyle = vb.c >= vb.o ? p.vb : p.vr;
       ctx.fillRect(Math.round(xOf(vi) - bw / 2), pBot - bh, bw, bh);
     }
 
     /* LAYER 1: Free Furnace Stop Pockets */
     if (ly.furnace) {
-      /* Upper 3,691.0 Asian squeeze trap + vertical copper-gold reclaim flare */
+      /* Upper 3,691.0 Asian squeeze buy-stop pocket + vertical copper-gold reclaim flare */
       var ft0 = Math.max(0, GEOM.fnTop.s - s0);
       var ftr = GEOM.fnTop.r - s0;
       var fx0 = xOf(ft0), yHi = yOf(GEOM.fnTop.hi), yLo = yOf(GEOM.fnTop.lo), yP = yOf(GEOM.fnTop.p);
@@ -329,15 +338,15 @@
       ctx.stroke();
       if (ftr >= 0 && ftr < n) {
         var rx = sn(xOf(ftr));
-        var fg = ctx.createLinearGradient(0, yHi - 4, 0, yOf(3678.0));
+        var fg = ctx.createLinearGradient(0, yHi - 4, 0, yOf(3677.0));
         fg.addColorStop(0, "rgba(232,184,79,0.72)");
         fg.addColorStop(0.45, "rgba(217,119,36,0.34)");
         fg.addColorStop(1, "rgba(217,119,36,0)");
         ctx.fillStyle = fg;
-        ctx.fillRect(rx - 3, yHi - 2, 6, yOf(3678.0) - yHi);
+        ctx.fillRect(rx - 3, yHi - 2, 6, yOf(3677.0) - yHi);
       }
 
-      /* Harvested 3,643.5 incubated pocket (terminated cleanly at 09:45 close-through bar 88) */
+      /* Harvested 3,643.5 pocket terminated cleanly at 09:45 close-through bar 66 */
       var fm0 = Math.max(0, GEOM.fnMid.s - s0);
       var fm1 = Math.min(n - 1, GEOM.fnMid.e - s0);
       if (fm1 > fm0) {
@@ -355,60 +364,74 @@
         ctx.restore();
       }
 
-      /* Active lower resting stop pockets at 3,628.0 and 3,611.0 */
-      [GEOM.fnLow1, GEOM.fnLow2].forEach(function (pk, idx) {
-        var ps = Math.max(0, pk.s - s0), px = xOf(ps), pHi = yOf(pk.hi), pLo = yOf(pk.lo), pMid = yOf(pk.p);
-        var gl = ctx.createLinearGradient(0, pHi, 0, pLo);
-        gl.addColorStop(0, idx === 0 ? "rgba(217,119,36,0.22)" : "rgba(217,119,36,0.15)");
-        gl.addColorStop(1, "rgba(217,119,36,0.05)");
-        ctx.fillStyle = gl;
-        ctx.fillRect(px, pHi, pr - px - 6, pLo - pHi);
-        ctx.strokeStyle = idx === 0 ? p.cu : "rgba(217,119,36,0.72)";
-        ctx.lineWidth = 1.1;
-        ctx.beginPath();
-        ctx.moveTo(px, sn(pMid));
-        ctx.lineTo(pr - 6, sn(pMid));
-        ctx.stroke();
-      });
+      /* Untouched Friday lower Furnace pocket: 3,626.5 - 3,629.0 */
+      var ps = Math.max(0, GEOM.fnLow1.s - s0), px = xOf(ps);
+      var pHi = yOf(GEOM.fnLow1.hi), pLo = yOf(GEOM.fnLow1.lo), pMid = yOf(GEOM.fnLow1.p);
+      var gl = ctx.createLinearGradient(0, pHi, 0, pLo);
+      gl.addColorStop(0, "rgba(217,119,36,0.26)");
+      gl.addColorStop(1, "rgba(217,119,36,0.08)");
+      ctx.fillStyle = gl;
+      ctx.fillRect(px, pHi, pr - px - 6, pLo - pHi);
+      ctx.strokeStyle = p.cu;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(px, sn(pMid));
+      ctx.lineTo(pr - 6, sn(pMid));
+      ctx.stroke();
     }
 
-    /* LAYER 2: + The Hinge (stepped multi-session chamber + MSS fracture plane) */
+    /* LAYER 2: + The Hinge (06:00 3,666.5 failed retest plane -> stepped down to 3,655.5 at 12:55 breakdown) */
     if (ly.hinge) {
-      var h0 = Math.max(0, GEOM.hc.s - s0), h1 = Math.min(n - 1, GEOM.hc.e - s0);
+      var h0 = Math.max(0, GEOM.hc1.s - s0), h1 = Math.min(n - 1, GEOM.hc1.e - s0);
       if (h1 > h0) {
         var cx0 = xOf(h0) - step * 0.4, cx1 = xOf(h1) + step * 0.4;
-        var cy0 = yOf(GEOM.hc.hi), cy1 = yOf(GEOM.hc.lo);
+        var cy0 = yOf(GEOM.hc1.hi), cy1 = yOf(GEOM.hc1.lo);
         ctx.fillStyle = p.sps;
         ctx.fillRect(cx0, cy0, cx1 - cx0, cy1 - cy0);
         ctx.save();
         ctx.setLineDash([3, 3]);
-        ctx.strokeStyle = "rgba(141,176,245,0.48)";
+        ctx.strokeStyle = "rgba(141,176,245,0.44)";
         ctx.lineWidth = 1;
         ctx.strokeRect(sn(cx0), sn(cy0), Math.round(cx1 - cx0), Math.round(cy1 - cy0));
         ctx.restore();
       }
-      var ms = Math.max(0, GEOM.mss.s - s0), my = sn(yOf(GEOM.mss.p)), bi = GEOM.mss.b - s0;
-      ctx.fillStyle = "rgba(141,176,245,0.10)";
-      ctx.fillRect(xOf(ms), my - 4, pr - xOf(ms) - 6, 8);
-      ctx.save();
-      ctx.setLineDash([5, 4]);
-      ctx.strokeStyle = p.sp;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(xOf(ms), my);
-      ctx.lineTo(pr - 6, my);
-      ctx.stroke();
-      ctx.restore();
-      if (bi >= 0 && bi < n) {
+      /* 3,666.5 plane up to bar 93, then stepped down to 3,655.5 */
+      var m1s = Math.max(0, GEOM.mss1.s - s0), m1e = Math.min(n - 1, GEOM.mss1.e - s0);
+      var m1y = sn(yOf(GEOM.mss1.p)), b1 = GEOM.mss1.b - s0;
+      if (m1e > m1s) {
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = "rgba(141,176,245,0.72)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(xOf(m1s), m1y);
+        ctx.lineTo(xOf(m1e), m1y);
+        ctx.stroke();
+        ctx.restore();
+      }
+      if (b1 >= 0 && b1 < n) {
         ctx.fillStyle = "rgba(141,176,245,0.34)";
         ctx.beginPath();
-        ctx.arc(xOf(bi), my, 5.5, 0, 6.283);
+        ctx.arc(xOf(b1), m1y, 5, 0, 6.283);
         ctx.fill();
         ctx.fillStyle = "#F3EDE2";
         ctx.beginPath();
-        ctx.arc(xOf(bi), my, 2.2, 0, 6.283);
+        ctx.arc(xOf(b1), m1y, 2, 0, 6.283);
         ctx.fill();
       }
+      var m2s = Math.max(0, GEOM.mss2.s - s0), m2y = sn(yOf(GEOM.mss2.p));
+      ctx.fillStyle = "rgba(141,176,245,0.12)";
+      ctx.fillRect(xOf(m2s), m2y - 4, pr - xOf(m2s) - 6, 8);
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = p.sp;
+      ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      ctx.moveTo(xOf(m2s), m1y);
+      ctx.lineTo(xOf(m2s), m2y);
+      ctx.lineTo(pr - 6, m2y);
+      ctx.stroke();
+      ctx.restore();
     }
 
     /* LAYER 3: + The Fan (2h bullion gold step-hysteresis mean + status fin) */
@@ -423,10 +446,10 @@
       ctx.stroke();
       ctx.restore();
       ctx.fillStyle = p.gd;
-      ctx.fillRect(pr - 6, Math.round(yOf(GEOM.fan[95]) - 12), 4, 24);
+      ctx.fillRect(pr - 6, Math.round(yOf(GEOM.fan[TAPE.length - 1]) - 12), 4, 24);
     }
 
-    /* LAYER 4: + The Gate (coral 5-clock permission ribbon + 3+2 right-edge LED spine) */
+    /* LAYER 4: + The Gate (coral 5-clock permission beam blocking longs across 3H trap + 3+2 LED spine) */
     if (ly.gate) {
       for (var gi = 1; gi < n; gi++) {
         var gst = GEOM.gs[s0 + gi];
@@ -453,9 +476,9 @@
       });
     }
 
-    /* LAYER 5: + The Ratchet (stepped trailing invalidation ceiling locked at 3,650.5) */
+    /* LAYER 5: + The Ratchet (dashed red ~3,647.0 trap ceiling tightening to dotted ~3,641.0 at 13:39) */
     if (ly.ratchet) {
-      var rs = Math.max(s0, 15);
+      var rs = Math.max(s0, 12);
       ctx.save();
       stepPath(ctx, GEOM.rat, rs, s0, xOf, yOf, 0, pr - 6);
       ctx.lineTo(pr - 6, pt);
@@ -463,14 +486,15 @@
       ctx.closePath();
       ctx.fillStyle = "rgba(240,96,74,0.06)";
       ctx.fill();
+      ctx.setLineDash([5, 3]);
       stepPath(ctx, GEOM.rat, rs, s0, xOf, yOf, 0, pr - 6);
       ctx.strokeStyle = p.ra;
       ctx.lineWidth = 2.0;
       ctx.stroke();
-      ctx.setLineDash([4, 4]);
-      stepPath(ctx, GEOM.rat, rs, s0, xOf, yOf, 5, pr - 6);
-      ctx.strokeStyle = "rgba(243,237,226,0.38)";
-      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 3]);
+      stepPath(ctx, GEOM.rat, Math.max(s0, 93), s0, xOf, yOf, 4, pr - 6);
+      ctx.strokeStyle = "rgba(243,237,226,0.52)";
+      ctx.lineWidth = 1.1;
       ctx.stroke();
       ctx.restore();
       GEOM.def.forEach(function (idx) {
@@ -479,11 +503,11 @@
         var dx = xOf(dl), dy = yOf(GEOM.rat[idx]);
         ctx.fillStyle = "rgba(232,184,79,0.36)";
         ctx.beginPath();
-        ctx.arc(dx, dy, 5, 0, 6.283);
+        ctx.arc(dx, dy, 4.5, 0, 6.283);
         ctx.fill();
         ctx.fillStyle = "#F3EDE2";
         ctx.beginPath();
-        ctx.arc(dx, dy, 2.1, 0, 6.283);
+        ctx.arc(dx, dy, 1.9, 0, 6.283);
         ctx.fill();
       });
     }
@@ -511,18 +535,17 @@
       }
     }
 
-    /* Bare State [0] highlight ring on the 10:05 CET $7.50 post-sweep bounce (3,640 -> 3,647.5) */
+    /* Bare State [0]: subtle dashed gold callout frame around the 3-hour midday bull-trap (3,642-3,650.5, 4 bounces) */
     if (ly.bareFocus) {
-      var bIdx = 94 - s0;
-      if (bIdx >= 0 && bIdx < n) {
-        var bxF = xOf(bIdx), byF = yOf(3647.5);
+      var t0 = Math.max(0, 70 - s0), t1 = Math.min(n - 1, 92 - s0);
+      if (t1 > t0) {
+        var tx0 = xOf(t0) - step * 0.5, tx1 = xOf(t1) + step * 0.5;
+        var ty0 = yOf(3651.2), ty1 = yOf(3641.8);
         ctx.save();
-        ctx.strokeStyle = "rgba(232,184,79,0.85)";
-        ctx.lineWidth = 1.25;
-        ctx.setLineDash([2, 2]);
-        ctx.beginPath();
-        ctx.arc(bxF, byF, 12, 0, 6.283);
-        ctx.stroke();
+        ctx.strokeStyle = "rgba(232,184,79,0.78)";
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([3, 3]);
+        ctx.strokeRect(sn(tx0), sn(ty0), Math.round(tx1 - tx0), Math.round(ty1 - ty0));
         ctx.restore();
       }
     }
@@ -568,10 +591,10 @@
   }
 
   function drawRetail(cv) {
-    var st = prep(cv), ctx = st.ctx, w = st.w, h = st.h, s0 = 12, bars = TAPE.slice(s0), n = bars.length;
+    var st = prep(cv), ctx = st.ctx, w = st.w, h = st.h, s0 = 10, bars = TAPE.slice(s0), n = bars.length;
     var aw = 62, pt = 18, pl = 8, oh = Math.round(h * 0.24), pw = w - pl - aw, ph = h - pt - oh - 18;
     var pr = pl + pw, pBot = pt + ph;
-    var yOf = function (v) { return pt + ((3696.0 - v) / 62.0) * ph; };
+    var yOf = function (v) { return pt + ((3696.0 - v) / 64.0) * ph; };
     var step = pw / n, xOf = function (i) { return pl + (i + 0.5) * step; };
 
     ctx.fillStyle = "#131722";
@@ -591,10 +614,10 @@
     }
 
     [
-      [2, 26, 3692, 3678, "rgba(255,64,129,0.20)", "rgba(255,64,129,0.60)"],
-      [22, 54, 3672, 3655, "rgba(171,71,188,0.18)", "rgba(171,71,188,0.55)"],
-      [34, 72, 3656, 3643, "rgba(0,230,118,0.17)", "rgba(0,230,118,0.55)"],
-      [60, 82, 3652, 3639, "rgba(41,182,246,0.16)", "rgba(41,182,246,0.50)"]
+      [2, 24, 3692, 3674, "rgba(255,64,129,0.20)", "rgba(255,64,129,0.60)"],
+      [24, 52, 3668, 3650, "rgba(171,71,188,0.18)", "rgba(171,71,188,0.55)"],
+      [54, 86, 3652, 3640, "rgba(0,230,118,0.17)", "rgba(0,230,118,0.55)"],
+      [62, 92, 3649, 3637, "rgba(41,182,246,0.16)", "rgba(41,182,246,0.50)"]
     ].forEach(function (z) {
       ctx.fillStyle = z[4];
       ctx.fillRect(xOf(z[0]), yOf(z[2]), xOf(z[1]) - xOf(z[0]), yOf(z[3]) - yOf(z[2]));
@@ -626,7 +649,7 @@
       ctx.fillRect(Math.round(xOf(ci) - bw / 2), Math.round(Math.min(yOf(b.o), yOf(b.c))), bw, Math.max(1, Math.round(Math.abs(yOf(b.c) - yOf(b.o)))));
     }
 
-    [[3, 1], [11, 1], [27, 1], [41, -1], [58, 1], [66, 1], [81, 1]].forEach(function (f) {
+    [[2, 1], [36, 1], [64, 1], [70, 1], [75, 1], [80, 1], [84, -1]].forEach(function (f) {
       var fb = bars[f[0]], fx = xOf(f[0]), fy = f[1] > 0 ? yOf(fb.l) + 9 : yOf(fb.h) - 9;
       ctx.fillStyle = f[1] > 0 ? "#00E676" : "#FF5252";
       ctx.beginPath();
@@ -642,7 +665,7 @@
     ctx.strokeStyle = "rgba(255,255,255,0.22)";
     ctx.strokeRect(sn(bx), sn(by), 108, 56);
     ctx.font = '600 8.5px "IBM Plex Mono",monospace';
-    [["TREND", "MIXED", "#FFEA00"], ["RSI", "OVERSOLD", "#00E676"], ["SIGNAL", "BUY DIP", "#00E676"], ["SCORE", "7/10", "#00B0FF"]].forEach(function (r, idx) {
+    [["TREND", "MIXED", "#FFEA00"], ["RSI", "OVERSOLD", "#00E676"], ["SIGNAL", "BUY DIP", "#00E676"], ["TRAPS", "4/4 HIT", "#FF5252"]].forEach(function (r, idx) {
       ctx.fillStyle = "#9598A1";
       ctx.fillText(r[0], bx + 7, by + 11 + idx * 12);
       ctx.fillStyle = r[2];
@@ -680,8 +703,8 @@
       if (!hud || !b) return;
       var narrow = (cv.getBoundingClientRect().width || 600) < 430;
       hud.textContent = narrow
-        ? ("GOLD · 6M · DEC 21 · " + fmt(b.c))
-        : ("GOLD · 6M · DEC 21 · O " + fmt(b.o) + " H " + fmt(b.h) + " L " + fmt(b.l) + " C " + fmt(b.c));
+        ? ("GOLD · DEC 21 · " + fmt(b.c))
+        : ("GOLD · DEC 21 · 13:39 CET · O " + fmt(b.o) + " H " + fmt(b.h) + " L " + fmt(b.l) + " C " + fmt(b.c));
     };
     var ren = function (hi) {
       var o = getOpts();
@@ -704,7 +727,6 @@
     return ren;
   }
 
-  /* Reusable [data-desk-stack] controller mounted on index.html, method.html, and playbook.html */
   function initStacks() {
     var roots = [].slice.call(document.querySelectorAll("[data-desk-stack]"));
     if (!roots.length) return;
@@ -771,7 +793,6 @@
       controllers.push({ root: root, sync: sync });
     });
 
-    /* Keyboard 0-5 shortcut for active stack when not typing or inside an open dialog */
     document.addEventListener("keydown", function (e) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (!/^[0-5]$/.test(e.key)) return;
@@ -788,7 +809,7 @@
     });
   }
 
-  /* 90-Second Hero Walkthrough <dialog> Modal (auto-detects optional MP4 or runs 6-chapter Retina canvas read) */
+  /* 90-Second Hero Walkthrough <dialog> Modal (auto-plays assets/hero-walkthrough-90s.mp4 with poster fallback) */
   function initWalkthrough() {
     var dlg = document.querySelector("[data-walkthrough-modal]");
     var openBtn = document.getElementById("hm-watch-open");
@@ -806,12 +827,12 @@
     var chBtns = [].slice.call(dlg.querySelectorAll("[data-walk-step]"));
 
     var CHAPTERS = [
-      { k: "00:00 TO 00:15 · [0] BARE 6M CANDLES", t: "Dec 21 10:05 CET: Gold bounces $7.50 off the 3,640 sweep to 3,647.5. Without desk structure, dip-buyers guess blind." },
-      { k: "00:15 TO 00:30 · [1] FREE: THE FURNACE", t: "The Furnace maps resting stop pockets free: 3,691 Asian trap swept, 3,643.5 harvested, 3,628 and 3,611 exposed below." },
-      { k: "00:30 TO 00:45 · [2] + THE HINGE", t: "The Hinge locks the multi-session structural chamber and confirms the 09:45 CET close-through break at 3,643.5." },
-      { k: "00:45 TO 01:00 · [3] + THE FAN", t: "The Fan slopes downward from 3,682 to 3,653.5, keeping primary bias strictly short below the 2-hour gold mean." },
-      { k: "01:00 TO 01:15 · [4] + THE GATE", t: "The Gate lights up its coral 5-clock permission beam and LED spine, blocking counter-trend longs on the 3,647.5 bounce." },
-      { k: "01:15 TO 01:30 · [5] + THE RATCHET", t: "The Ratchet locks the stepped trailing invalidation ceiling at 3,650.5, rejecting the bounce cold on confirmed bar close." }
+      { k: "00:00 TO 00:15 · [0] BARE 6M CANDLES", t: "10:00 to 12:45 CET: Gold chops sideways (3,642 to 3,650.5) for three hours, trapping bare-candle dip-buyers four times before breaking to 3,637.10." },
+      { k: "00:15 TO 00:30 · [1] FREE: THE FURNACE", t: "02:00 CET Asian squeeze sweeps 3,691.0 (-$47 flush). 09:45 harvests 3,643.5 down to 3,640.0, exposing Friday's untouched 3,626.5 to 3,629.0 pocket below." },
+      { k: "00:30 TO 00:45 · [2] + THE HINGE", t: "06:00 CET fails its retest of the 3,666.5 Hinge plane. At 12:55 to 13:39 CET breakdown, The Hinge steps down cleanly to 3,655.5." },
+      { k: "00:45 TO 01:00 · [3] + THE FAN", t: "The Fan's 2-hour bullion mean slopes down overhead from 3,682.0 to 3,650.5, keeping primary structural bias strictly short." },
+      { k: "01:00 TO 01:15 · [4] + THE GATE", t: "Across all four 3-hour midday bounces (3,642 to 3,650.5), The Gate stays locked coral with its 3+2 LED spine blocking long permission." },
+      { k: "01:15 TO 01:30 · [5] + THE RATCHET", t: "Dashed red Ratchet ceiling caps the trap at 3,647.0, then tightens its dotted trail to 3,641.0 on the 13:39 breakdown to 3,637.10." }
     ];
 
     var mp4Checked = false, mp4Ready = false;
@@ -883,7 +904,7 @@
             stopLoop();
             stageWrap.hidden = true;
             vidWrap.hidden = false;
-            vidWrap.innerHTML = '<video class="ds-walk-video" controls autoplay playsinline src="assets/hero-walkthrough-90s.mp4"></video>';
+            vidWrap.innerHTML = '<video class="ds-walk-video" controls autoplay playsinline poster="assets/x-card-20261221.png" src="assets/hero-walkthrough-90s.mp4"></video>';
           }
         }).catch(function () {});
       }
@@ -939,19 +960,17 @@
     initStacks();
     initWalkthrough();
 
-    /* Band 4 Dual-Canvas Split on index.html */
     var sr = document.getElementById("hm-split-retail");
     var sp = document.getElementById("hm-split-pure");
     if (sr && sp) {
       var dS = function () {
         drawRetail(sr);
-        drawPure(sp, { startIdx: 12, theme: "navy", layers: STACK_LAYERS[5] });
+        drawPure(sp, { startIdx: 10, theme: "navy", layers: STACK_LAYERS[5] });
       };
       dS();
       window.addEventListener("resize", dS);
     }
 
-    /* Full-width 96-bar Pure-Light Glass on start.html */
     var scv = document.getElementById("st-optics-canvas");
     if (scv) {
       var th = "navy";
