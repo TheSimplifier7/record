@@ -26,10 +26,10 @@ html body .nf h1{margin:0;font:700 clamp(44px,6vw,72px)/.95 "Barlow Condensed","
 @media (max-width:900px){.nf{padding-top:56px}}
 `;
 
-/* 20 Dec 2026, his word: omit <link rel="canonical" href=".../404.html"> so GoatCounter records the actual missing
-   URL pathname rather than collapsing every 404 hit into /404.html, and auto-recover known alias slugs while
-   preserving incoming ?ref= query strings and hash fragments. */
-const REDIRECT_LEGACY_JS = `<script>(function(){var p=(window.location.pathname||"").toLowerCase(),q=(window.location.search||"")+(window.location.hash||""),t="";if(/^\\/(?:start|trial|suite)/i.test(p))t="/start.html";else if(/^\\/(?:playbook|manual|lab|bin)/i.test(p))t="/playbook.html";else if(/^\\/(?:tv|furnace|assay)/i.test(p))t="/tv.html";else if(/^\\/(?:mentor|apply)/i.test(p))t="/mentorship.html";else if(/^\\/tool/i.test(p))t="/tools.html";else if(/^\\/welcome/i.test(p))t="/welcome.html";if(t&&p!==t)window.location.replace(t+q);})();</script>`;
+/* 21 Dec 2026, his word: omit <link rel="canonical" href=".../404.html">, expand alias auto-recovery preserving ?ref=
+   query params and hash fragments, report exact unrecovered slug via GoatCounter (/404-miss<pathname>), and emit clean
+   HTTP 200 directory redirect stubs for extensionless slugs so Bing/X/typed URLs never hit GitHub Pages 404. */
+const REDIRECT_LEGACY_JS = `<script>(function(){var p=(window.location.pathname||"").toLowerCase().replace(/\\/+$/,"")||"/",q=(window.location.search||"")+(window.location.hash||""),t="";if(/^\\/(?:start|trial|suite|pricing|desk-suite|subscribe|checkout)(?:\\.html)?$/i.test(p))t="/start.html";else if(/^\\/(?:playbook|manual|guide|rules)(?:\\.html)?$/i.test(p))t="/playbook.html";else if(/^\\/(?:method|desk|fan|hinge|gate|ratchet|indicators|lab)(?:\\.html)?$/i.test(p))t="/method.html";else if(/^\\/(?:tv|furnace|assay|crucible|tradingview)(?:\\.html)?$/i.test(p))t="/tv.html";else if(/^\\/(?:mentor|mentorship|apply|coaching|1on1)(?:\\.html)?$/i.test(p))t="/mentorship.html";else if(/^\\/(?:tool|tools|free|scripts)(?:\\.html)?$/i.test(p))t="/tools.html";else if(/^\\/(?:record|archive|grades)(?:\\.html)?$/i.test(p))t="/record.html";else if(/^\\/(?:misses|wrong)(?:\\.html)?$/i.test(p))t="/misses.html";else if(/^\\/(?:levels|daily)(?:\\.html)?$/i.test(p))t="/levels.html";else if(/^\\/(?:caliper|bin|size|calculator)(?:\\.html)?$/i.test(p))t="/caliper.html";else if(/^\\/(?:welcome|onboard)(?:\\.html)?$/i.test(p))t="/welcome.html";else if(/^\\/(?:terms)(?:\\.html)?$/i.test(p))t="/terms.html";else if(/^\\/(?:privacy)(?:\\.html)?$/i.test(p))t="/privacy.html";else if(/^\\/(?:disclaimer)(?:\\.html)?$/i.test(p))t="/disclaimer.html";else if(/^\\/(?:aviso|aviso-legal|legal)(?:\\.html)?$/i.test(p))t="/aviso-legal.html";else if(/^\\/(?:adviser|advisers)(?:\\.html)?$/i.test(p))t="/advisers.html";else if(/^\\/(?:target|targets|bank)(?:\\.html)?$/i.test(p))t="/targets.html";if(t&&p!==t){window.location.replace(t+q);return;}window.goatcounter={path:function(){return "/404-miss"+(p==="/404.html"?"/direct":p);}};})();</script>`;
 const head = H.leanHead({
   title: "Not here · The Simplifier",
   description: "This address does not exist. The Desk Suite, Mechanical Playbook, free tools and mentorship are one tap away.",
@@ -54,4 +54,43 @@ ${H.tail(null)}
 `;
 if (!head.includes('<base href="/">')) throw new Error("the head did not take the base tag");
 fs.writeFileSync(path.join(__dirname, "404.html"), html);
-console.log("404.html written.");
+
+const CLEAN_STUBS = [
+  ["start", "start.html", "Start 7-day free trial"],
+  ["trial", "start.html", "Start 7-day free trial"],
+  ["pricing", "start.html", "Desk Suite pricing"],
+  ["playbook", "playbook.html", "The one-page Mechanical Playbook"],
+  ["method", "method.html", "The Desk Suite"],
+  ["mentorship", "mentorship.html", "1:1 Desk Mentorship"],
+  ["tools", "tools.html", "Free TradingView tools"],
+  ["tv", "tv.html", "TradingView scripts and Desk Suite"],
+  ["furnace", "tv.html", "The Furnace on TradingView"],
+  ["crucible", "tv.html", "The Crucible on TradingView"],
+  ["assay", "tv.html", "The Assay on TradingView"],
+  ["record", "record.html", "The public graded record"],
+  ["caliper", "caliper.html", "The Caliper position sizer"],
+  ["levels", "levels.html", "Daily levels archive"],
+  ["misses", "misses.html", "Every public miss online"],
+  ["welcome", "welcome.html", "Desk Suite welcome"],
+];
+for (const [slug, target, label] of CLEAN_STUBS) {
+  const dir = path.join(__dirname, slug);
+  fs.mkdirSync(dir, { recursive: true });
+  const stubHtml = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>${label} · The Simplifier</title>
+<link rel="canonical" href="https://thesimplifier7.com/${target}">
+<script>(function(){window.location.replace("/${target}"+(window.location.search||"")+(window.location.hash||""));})();</script>
+<noscript><meta http-equiv="refresh" content="0; url=/${target}"></noscript>
+</head>
+<body>
+<p>Redirecting to <a href="/${target}">${label}</a>.</p>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(dir, "index.html"), stubHtml);
+}
+console.log("404.html written + " + CLEAN_STUBS.length + " extensionless HTTP 200 redirect stubs synced.");
