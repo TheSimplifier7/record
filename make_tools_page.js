@@ -119,9 +119,11 @@ const BLURB = {
 const furnaceTool = live.find(t => t.key === "furnace") || live[0];
 const indexTools = live.filter(t => t.key !== furnaceTool.key);
 const names = live.map(t => t.name);
-const title = "Free tools for your TradingView chart · The Simplifier";
-const description = "Separate free tools on TradingView. Each adds one view of price. They do not place trades or make decisions for you.";
-const img = { url: H.OG_DESK(), w: 1200, h: 630 };
+const title = "10 Open-Source TradingView Scripts · The Simplifier";
+const description = "Ten open-source TradingView scripts, The Furnace the latest. Free stop-pool mapping paired with four invite-only Desk Suite tools (The Fan, The Hinge, The Gate, The Ratchet).";
+const socialTitle = "10 Open-Source TradingView Scripts · The Simplifier";
+const socialDescription = "Ten open-source Pine v6 scripts, The Furnace the latest. Pair with the 4-tool Desk Suite.";
+const img = { url: H.OG_X_CARD(), w: 1200, h: 630 };
 
 const FLAGSHIP = `<section aria-labelledby="tl-flag-h">
     <p class="tl-sec-k">Flagship Utilities</p>
@@ -182,7 +184,7 @@ const DESK_SUITE = `<section class="tools-suite" aria-labelledby="tools-suite-h"
 const BRIDGE = `<section class="tl-bridge" aria-labelledby="tools-bridge-h">
     <div>
       <p class="tl-bridge-k" id="tools-bridge-h">Free Open-Source Layer vs. The Desk Suite</p>
-      <p>Each script below isolates one verifiable market mechanic in open Pine v6. The paid Desk Suite combines four orthogonal bar-close clocks into one clean execution stack.</p>
+      <p>Ten open-source TradingView scripts, The Furnace the latest. The Furnace maps resting stop pools free; the four invite-only Desk Suite tools govern directional permission and trailing bar-close invalidation.</p>
     </div>
     <div class="tl-bridge-acts">
       <a class="hs-btn hs-gold" href="${H.SET_CHECKOUT}" data-tv="tools-top-trial">${H.BUY}</a>
@@ -203,7 +205,7 @@ const HERO_HTML = `<div class="hs-hero"><div class="hs-hero-in">
   </div>
 </div></div>`;
 
-const html = P.head({ title, description, canonical: SITE + "tools.html", image: img.url, imageW: img.w, imageH: img.h, extraCss: CSS, arch: true }) + `
+const html = P.head({ title, description, socialTitle, socialDescription, canonical: SITE + "tools.html", image: img.url, imageW: img.w, imageH: img.h, extraCss: CSS, arch: true }) + `
 ${P.band("tools-page", "tools")}
 ${HERO_HTML}
 <main><div class="wrap">

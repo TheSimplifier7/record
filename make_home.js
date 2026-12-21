@@ -27,9 +27,11 @@ if (dprobs.length) {
   process.exit(1);
 }
 
-const CARD = H.OG_DESK();
-const TITLE = "Your chart, the desk\u2019s read \u00b7 Gold, silver and platinum \u00b7 The Simplifier";
-const DESC = "Gold, silver and platinum from a former London metals derivatives desk: open-source Pine Script v6 tools, the 4-tool Pure-Light Desk Suite on TradingView, 7 days free then \u20ac99 a month, and 1:1 desk mentorship by application.";
+const CARD = H.OG_X_CARD();
+const TITLE = "Your Chart, The Desk's Read \u00b7 The Simplifier";
+const DESC = "Ten years on a London metals derivatives desk (2003 to 2013) and over two decades in metals. Bar-close liquidity and structural execution tools for 6m and 10m Gold, Silver and Platinum on TradingView, plus 1:1 desk mentorship.";
+const SOCIAL_TITLE = "Your Chart, The Desk's Read \u00b7 The Simplifier";
+const SOCIAL_DESC = "6m/10m Gold bar-close tools on TradingView: free Furnace stops + 4-tool Desk Suite (\u20ac0 trial).";
 
 const SET = H.SET_TOOLS;
 const FREE = JSON.parse(fs.readFileSync(path.join(HERE, "tools.json"), "utf8")).tools.filter(x => x.live === true);
@@ -433,7 +435,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
         <p class="hm-tier-tag">Lane 00 · Open Source</p>
         <p class="hm-tp"><b>\u20ac0</b> no card · Pine v6</p>
         <ul class="hm-list">
-          <li><b>${FREE.length} public TradingView scripts</b> including <i>The Furnace</i> (${FURNACE.date}) and <i>The Assay</i>.</li>
+          <li><b>Ten open-source TradingView scripts,</b> <i>The Furnace</i> the latest. Maps where resting stop pools sit free.</li>
           <li><b>The Caliper</b> CME futures, CFD, and spot metals sizing in your browser.</li>
           <li><b>Free Sunday Substack Article</b> on COMEX and LBMA clearing plumbing.</li>
         </ul>
@@ -449,8 +451,8 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
         <p class="hm-tp"><b>\u20ac99</b> / mo VAT included · <b>\u20ac0</b> for 7 days</p>${H.FOUNDING.open ? `
         <p class="hm-found">${H.foundingHtml()}</p>` : ""}
         <ul class="hm-list">
-          <li><b>All 4 bar-close instruments</b> (The Fan, The Hinge, The Gate, The Ratchet) automated on signup.</li>
-          <li><b>Default settings out of the box</b> across Gold, Silver, FX, Indices, and Crypto.</li>
+          <li><b>Four invite-only TradingView tools</b> (The Fan, The Hinge, The Gate, The Ratchet) for permission and trailing bar-close invalidation.</li>
+          <li><b>Default settings out of the box</b> for 6m and 10m Gold, Silver, Platinum, FX, and Indices.</li>
           <li><b>Standalone charting.</b> Includes the free <a href="playbook.html" data-tv="home-tier-playbook">1-Page Mechanical Playbook</a>.</li>
         </ul>
         <div class="hm-ql" data-quick-launch>
@@ -671,9 +673,11 @@ const KEEP = "{" + IDS.map(id => JSON.stringify("#" + id) + ":1").join(",") + "}
 const html = H.leanHead({
   title: TITLE,
   description: DESC,
+  socialTitle: SOCIAL_TITLE,
+  socialDescription: SOCIAL_DESC,
   canonical: "https://thesimplifier7.com/",
   image: CARD,
-  alt: "The Simplifier: Your chart. The desk\u2019s read. The 4-tool Pure-Light Desk Suite on TradingView, open-source Pine v6 tools and 1:1 desk mentorship.",
+  alt: "The Simplifier: The Furnace stop pools and the 4-tool Pure-Light Desk Suite on TradingView.",
   css: CSS,
   arch: true,
   pre: '<script>(function(){var h=location.hash;var keep=' + KEEP + ';if(h==="#mentorship"){location.replace("mentorship.html"+location.search);return}if(h&&!keep[h])location.replace("record.html"+location.search+h);})();</script>'

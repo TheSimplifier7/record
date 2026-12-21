@@ -110,7 +110,9 @@ var s=document.querySelector("script[data-goatcounter]");if(s)s.addEventListener
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[data-tv]"):null;if(a)ev("door-tradingview/"+(a.getAttribute("data-tv")||""),"A door used: TradingView")},true);
 }catch(e){}})();</script>`;
 
-function head({ title, description, canonical, image, imageW, imageH, extraCss, arch = false }) {
+function head({ title, description, canonical, image, imageW, imageH, socialTitle = "", socialDescription = "", extraCss, arch = false }) {
+  const sTitle = socialTitle || title;
+  const sDesc = socialDescription || description;
   return `<!DOCTYPE html>
 <html lang="en" data-theme="${arch ? "light" : "dark"}"${arch ? ' class="ds-arch"' : ""}>
 <head>
@@ -123,14 +125,17 @@ function head({ title, description, canonical, image, imageW, imageH, extraCss, 
 <meta name="color-scheme" content="${arch ? "light" : "dark"}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Simplifier">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:title" content="${esc(sTitle)}">
+<meta property="og:description" content="${esc(sDesc)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:image" content="${esc(image)}">
 <meta property="og:image:width" content="${imageW}">
 <meta property="og:image:height" content="${imageH}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TheSimplifier7">
+<meta name="twitter:title" content="${esc(sTitle)}">
+<meta name="twitter:description" content="${esc(sDesc)}">
+<meta name="twitter:image" content="${esc(image)}">
 ${H.FONTS}
 <style>${CSS}${extraCss || ""}</style>
 ${H.headTags({ fonts: false })}

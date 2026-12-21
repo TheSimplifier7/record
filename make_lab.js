@@ -27,9 +27,23 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>The Desk Suite · The Simplifier</title>
-<meta name="description" content="Four pure-light invite-only TradingView instruments confirmed strictly on bar close.">
+<title>The 4-Tool Pure-Light Desk Suite · The Simplifier</title>
+<meta name="description" content="Ten years on a London metals derivatives desk (2003 to 2013) and over two decades in metals. Bar-close liquidity and structural execution tools for 6m and 10m Gold, Silver and Platinum on TradingView, plus 1:1 desk mentorship.">
 <link rel="canonical" href="https://thesimplifier7.com/method.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Simplifier">
+<meta property="og:url" content="https://thesimplifier7.com/lab.html">
+<meta property="og:title" content="The 4-Tool Pure-Light Desk Suite · The Simplifier">
+<meta property="og:description" content="Four invite-only TradingView tools (Fan, Hinge, Gate, Ratchet) for 6m/10m Gold bar-close exits.">
+<meta property="og:image" content="https://thesimplifier7.com/assets/x-card-20261221.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Simplifier: The Furnace stop pools and the 4-tool Pure-Light Desk Suite on TradingView.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TheSimplifier7">
+<meta name="twitter:title" content="The 4-Tool Pure-Light Desk Suite · The Simplifier">
+<meta name="twitter:description" content="Four invite-only TradingView tools (Fan, Hinge, Gate, Ratchet) for 6m/10m Gold bar-close exits.">
+<meta name="twitter:image" content="https://thesimplifier7.com/assets/x-card-20261221.png">
 <meta name="theme-color" content="#0B1A2F">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">

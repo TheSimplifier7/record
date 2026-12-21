@@ -48,6 +48,8 @@ const vOf = file => crypto.createHash("sha256").update(fs.readFileSync(path.join
 /* 28 Nov 2026, his word of 09:00: the link card under every page is the site's own (make_og_cards.js), under new names. */
 const OG_DESK = () => "https://thesimplifier7.com/og-desk-v2.png?v=" + vOf("og-desk-v2.png");
 const OG_LAB = () => "https://thesimplifier7.com/og-lab-v2.png?v=" + vOf("og-lab-v2.png");
+/* 21 Dec 2026: dedicated zero-C2PA 1200x630 X/OG card for Furnace + 4-tool Desk Suite conversion. */
+const OG_X_CARD = () => "https://thesimplifier7.com/assets/x-card-20261221.png";
 
 const FONTS = '<link rel="preload" href="barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n' +
   '<link rel="preload" href="barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>\n' +  /* 12 Nov 2026, note 70: titles are Barlow at 500. It read: barlow-condensed-latin-700-normal.woff2 */
@@ -65,7 +67,9 @@ function headTags({ fonts = true, lean = false } = {}) {
   return ICONS + "\n" + (fonts ? FONTS + "\n" : "") + `<link rel="stylesheet" href="house.css?v=${vOf("house.css")}">\n<link rel="stylesheet" href="assay-site.css?v=${vOf("assay-site.css")}">\n<link rel="stylesheet" href="floor.css?v=${vOf("floor.css")}">\n<link rel="stylesheet" href="sharp.css?v=${vOf("sharp.css")}">\n<link rel="stylesheet" href="brand.css?v=${vOf("brand.css")}">`; /* 31 Oct 2026, note 64: sharp.css; 7 Nov 2026: brand.css, the flow in ASSAY, loaded last */
 }
 /* 12 Nov 2026, note 70: the head of a page drawn whole in the calm layer. pre is a script that must run before anything is drawn. */
-function leanHead({ title, description, canonical, image, alt, css = "", pre = "", noindex = false, arch = false }) {
+function leanHead({ title, description, canonical, image, alt, socialTitle = "", socialDescription = "", css = "", pre = "", noindex = false, arch = false }) {
+  const sTitle = socialTitle || title;
+  const sDesc = socialDescription || description;
   return `<!DOCTYPE html>
 <html lang="en" data-theme="${arch ? "light" : "dark"}"${arch ? ' class="ds-arch"' : ""}>
 <head>
@@ -77,16 +81,16 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta name="descript
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Simplifier">
 <meta property="og:url" content="${esc(canonical)}">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:title" content="${esc(sTitle)}">
+<meta property="og:description" content="${esc(sDesc)}">
 <meta property="og:image" content="${esc(image)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TheSimplifier7">
-<meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:title" content="${esc(sTitle)}">
+<meta name="twitter:description" content="${esc(sDesc)}">
 <meta name="twitter:image" content="${esc(image)}">
 <meta name="theme-color" content="#0B1A2E">
 ${arch ? '<meta name="color-scheme" content="light">' : earlyTags()}
@@ -461,4 +465,4 @@ ol.house li.here{background:linear-gradient(90deg,var(--hs-here),transparent)}
 `;
 const stoneStyle = () => `<style id="hs-stone">${STONE_CSS}</style>`;
 
-module.exports = { FOUNDING, FOUNDING_LINE, foundingHtml, OG_DESK, OG_LAB, ANNUAL, VOICES, VOICE_FINE, voices, menu, LESSONS, BUY, RISK, SET_TOOLS, aff, AFF, SET_CHECKOUT, MAIL_ENDPOINT, signup, PARTNER_LINE, PARTNER, SPACE, SPACE_LIVE, OUT, BOTH, SET_TERMS, proof, partner, plans, BILLING, recordSeal, leanHead, fanFoot, TV, esc, vOf, FONTS, THEME_JS, headTags, earlyTags, strip, band, hero, bot, tail, top, STONE_CSS, stoneStyle, NAV };
+module.exports = { FOUNDING, FOUNDING_LINE, foundingHtml, OG_DESK, OG_LAB, OG_X_CARD, ANNUAL, VOICES, VOICE_FINE, voices, menu, LESSONS, BUY, RISK, SET_TOOLS, aff, AFF, SET_CHECKOUT, MAIL_ENDPOINT, signup, PARTNER_LINE, PARTNER, SPACE, SPACE_LIVE, OUT, BOTH, SET_TERMS, proof, partner, plans, BILLING, recordSeal, leanHead, fanFoot, TV, esc, vOf, FONTS, THEME_JS, headTags, earlyTags, strip, band, hero, bot, tail, top, STONE_CSS, stoneStyle, NAV };
