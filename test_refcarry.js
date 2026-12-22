@@ -157,9 +157,9 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
   check(resolveTag("?ref=test-grok", t0, ls2, ss2) === "test-grok" && !ls2.getItem(REF_KEY), "test-grok stays ephemeral and never writes sticky storage");
 }
 {
-  const existingTags = ["test-grok", "x-bio", "x-pin", "x-post", "x-reply", "x-0800", "tv-sig", "tv-status", "tv-profile", "caliper", "start", "site"];
+  const existingTags = ["test-grok", "x-bio", "x-pin", "x-post", "x-reply", "x-0800", "tv-sig", "tv-status", "tv-profile", "caliper", "start", "playbook-audit", "site"];
   const omniTags = ["yt-bio", "yt-video", "yt-short", "ig-bio", "ig-reel", "substack", "substack-note", "ss-note", "sunday-read", "tv-furnace", "tv-idea"];
-  check(Object.keys(CAMPAIGNS).length === existingTags.length + omniTags.length, "CAMPAIGNS holds all 12 existing tags and all 11 omnichannel tags");
+  check(Object.keys(CAMPAIGNS).length === existingTags.length + omniTags.length, "CAMPAIGNS holds all 13 existing/internal tags and all 11 omnichannel tags");
   for (const t of existingTags) check(CAMPAIGNS[t] === 1, "existing campaign tag stays on allowlist: " + t);
   for (const t of omniTags) {
     check(CAMPAIGNS[t] === 1, "omnichannel tag is on allowlist: " + t);
@@ -211,6 +211,16 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
     const { resolveTag } = require("./refcarry.js");
     check(resolveTag("?ref=tv-profile`", 1797900000000, mk(lsP), mk(ssP)) === "tv-profile", "resolveTag persists cleaned tv-profile into sticky 30-day storage");
     check(ssP.tsv_ref === "tv-profile", "sticky sessionStorage stores clean tv-profile without backtick");
+  }
+  /* 22 Dec 2026: playbook-audit promotes on untagged /playbook.html audit completions without overwriting external ?ref= tags. */
+  check(tagFrom("?ref=playbook-audit") === "playbook-audit" && pick("site", "playbook-audit") === "playbook-audit", "playbook-audit promotes when visitor is untagged");
+  check(pick("tv-sig", "playbook-audit") === "tv-sig" && pick("x-reply", "playbook-audit") === "x-reply", "playbook-audit never overwrites external tv-sig or x-reply attribution");
+  check(rewrite("start.html", "https://thesimplifier7.com/playbook.html", pick("site", "playbook-audit")) === "/start.html?ref=playbook-audit", "untagged playbook audit CTA routes to start.html?ref=playbook-audit");
+  {
+    const { resolveTag, REF_KEY } = require("./refcarry.js");
+    const lsA = {}, ssA = {};
+    const mkA = o => ({ getItem: k => (Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: k => { delete o[k]; } });
+    check(resolveTag("?ref=playbook-audit", 1797900000000, mkA(lsA), mkA(ssA)) === "playbook-audit" && !lsA[REF_KEY], "internal playbook-audit tag never pollutes sticky external localStorage");
   }
   check(
     !rcSrc.includes("Continue and type it") && !stSrc.includes("Continue and type it"),
