@@ -27,8 +27,9 @@
   /* 15 Dec 2026: omnichannel tags for YouTube (yt-bio, yt-video, yt-short), Instagram (ig-bio, ig-reel),
      Substack and Sunday Desk Note (substack, sunday-read), and The Furnace on TradingView (tv-furnace).
      20 Dec 2026: add substack-note and tv-idea alongside existing x-reply for full 30-day sticky attribution.
-     21 Dec 2026: add ss-note alias alongside substack-note for Substack Note attribution links. */
-  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "tv-sig": 1, "tv-status": 1, "tv-profile": 1, "tv-idea": 1, "caliper": 1, "start": 1, "site": 1, "yt-bio": 1, "yt-video": 1, "yt-short": 1, "ig-bio": 1, "ig-reel": 1, "substack": 1, "substack-note": 1, "ss-note": 1, "sunday-read": 1, "tv-furnace": 1 };
+     21 Dec 2026: add ss-note alias alongside substack-note for Substack Note attribution links.
+     22 Dec 2026: add internal playbook-audit tag for untagged /playbook.html 3-bar replay audit trial clicks. */
+  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "tv-sig": 1, "tv-status": 1, "tv-profile": 1, "tv-idea": 1, "caliper": 1, "start": 1, "playbook-audit": 1, "site": 1, "yt-bio": 1, "yt-video": 1, "yt-short": 1, "ig-bio": 1, "ig-reel": 1, "substack": 1, "substack-note": 1, "ss-note": 1, "sunday-read": 1, "tv-furnace": 1 };
   function normTag(r) {
     if (typeof r !== "string") return "";
     return r.trim().replace(/^[`'".,;:!?()[\]{}<>/\\]+|[`'".,;:!?()[\]{}<>/\\]+$/g, "");
@@ -49,7 +50,7 @@
      with site, start or caliper, updating stored attribution only when a new valid external ?ref= arrives. */
   var REF_KEY = "tsv_ref";
   var REF_TTL_MS = 30 * 24 * 60 * 60 * 1000;
-  var INTERNAL_TAGS = { "site": 1, "start": 1, "caliper": 1, "test-grok": 1 };
+  var INTERNAL_TAGS = { "site": 1, "start": 1, "caliper": 1, "playbook-audit": 1, "test-grok": 1 };
   function isExternalTag(t) { return Boolean(campaign(t) && !Object.prototype.hasOwnProperty.call(INTERNAL_TAGS, t)); }
   function readStoredTag(nowMs, ls, ss) {
     var now = typeof nowMs === "number" ? nowMs : Date.now();

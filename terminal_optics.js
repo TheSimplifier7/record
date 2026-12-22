@@ -715,8 +715,161 @@
     });
   }
 
+  /* =========================================================================
+     22 Dec 2026: 20s 3-BAR REAL-GOLD INTERACTIVE REPLAY AUDIT ([data-pb-audit])
+     Reuses locked 2048x1226 real TradingView plates (0 cartoons, 0 CLS) inside
+     playbook.html, switching cleanly with the Free 5-Layer Eye-Toggle view.
+     ========================================================================= */
+  function initPlaybookAudit() {
+    var root = document.querySelector("[data-pb-audit]");
+    if (!root) return;
+    startBackgroundWarmup();
+
+    var STEPS = [
+      {
+        clock: "BAR 1 OF 3 · 02:00 CET · 3,691.0 CEILING",
+        promptMask: 1,
+        revealMask: 15,
+        question: "Gold spikes into the 3,691.0 stop pocket during thin Asia flow. What opens permission?",
+        a: "Chase breakout long mid-candle",
+        b: "Wait for 6m bar close and Gate alignment",
+        correct: "b",
+        verdictRight: "Aligned. The Fan stayed flat overhead at 3,753.0 and the coral Gate blocked longs before the $47 unwind.",
+        verdictWrong: "Trapped. Chasing mid-candle ignored the flat 3,753.0 Fan overhead and coral Gate blocking longs before a $47 unwind."
+      },
+      {
+        clock: "BAR 2 OF 3 · 10:00 TO 12:45 CET · 3,642 BASE",
+        promptMask: 1,
+        revealMask: 31,
+        question: "Price bounces off 3,642 four times over three hours. Buy the fourth support test?",
+        a: "Buy the fourth support bounce",
+        b: "Stay flat under coral Gate and Ratchet ceiling",
+        correct: "b",
+        verdictRight: "Aligned. Four intraday bounces failed to flip permission; price broke straight through 3,640 into 3,612.5.",
+        verdictWrong: "Trapped. Buying the fourth touch stepped beneath a coral Gate and Ratchet ceiling right before the 3,612.5 flush."
+      },
+      {
+        clock: "BAR 3 OF 3 · 13:39 CET · TRAILING EXIT",
+        promptMask: 31,
+        revealMask: 31,
+        question: "Price drops $15 in your favor. Where does the protective exit move?",
+        a: "Move stop to literal break-even",
+        b: "Trail behind the stepped 4.5H Ratchet seam",
+        correct: "b",
+        verdictRight: "Aligned. Literal break-even clips on noise; the stepped 4.5H Ratchet carries the wave until confirmed close-through.",
+        verdictWrong: "Clipped early. Literal break-even exits on ordinary noise while the stepped 4.5H Ratchet carries until bar close."
+      }
+    ];
+
+    var modeBtns = [].slice.call(root.querySelectorAll("[data-pb-mode]"));
+    var auditPane = root.querySelector("[data-pb-pane='audit']");
+    var sandboxPane = root.querySelector("[data-pb-pane='sandbox']");
+    var imgA = root.querySelector("[data-pba-img-a]");
+    var imgB = root.querySelector("[data-pba-img-b]");
+    var clockEl = root.querySelector("[data-pba-clock]");
+    var qEl = root.querySelector("[data-pba-q]");
+    var btnA = root.querySelector("[data-pba-choice='a']");
+    var btnB = root.querySelector("[data-pba-choice='b']");
+    var choicesWrap = root.querySelector("[data-pba-choices]");
+    var revealWrap = root.querySelector("[data-pba-reveal]");
+    var verdictEl = root.querySelector("[data-pba-verdict]");
+    var nextBtn = root.querySelector("[data-pba-next]");
+    var doneWrap = root.querySelector("[data-pba-done]");
+    var scoreEl = root.querySelector("[data-pba-score]");
+    var replayBtn = root.querySelector("[data-pba-replay]");
+    if (!imgA || !imgB || !btnA || !btnB) return;
+
+    var idx = 0;
+    var aligned = 0;
+    var frontA = true;
+    var curMask = -1;
+
+    function swapPlate(mask) {
+      if (mask === curMask) return;
+      curMask = mask;
+      var url = plateUrl(mask);
+      var inc = frontA ? imgB : imgA;
+      var out = frontA ? imgA : imgB;
+      function done() {
+        inc.classList.add("is-front");
+        out.classList.remove("is-front");
+        frontA = !frontA;
+      }
+      if (inc.getAttribute("src") === url && inc.complete && inc.naturalWidth > 0) { done(); return; }
+      inc.onload = done;
+      inc.src = url;
+      if (inc.complete && inc.naturalWidth > 0) done();
+    }
+
+    function renderStep() {
+      var st = STEPS[idx];
+      if (clockEl) clockEl.textContent = st.clock;
+      if (qEl) qEl.textContent = st.question;
+      btnA.textContent = st.a;
+      btnB.textContent = st.b;
+      btnA.disabled = false;
+      btnB.disabled = false;
+      if (choicesWrap) choicesWrap.hidden = false;
+      if (revealWrap) revealWrap.hidden = true;
+      if (doneWrap) doneWrap.hidden = true;
+      swapPlate(st.promptMask);
+    }
+
+    function handleChoice(pickKey) {
+      var st = STEPS[idx];
+      var isOk = pickKey === st.correct;
+      if (isOk) aligned++;
+      btnA.disabled = true;
+      btnB.disabled = true;
+      swapPlate(st.revealMask);
+      if (choicesWrap) choicesWrap.hidden = true;
+      if (verdictEl) verdictEl.textContent = isOk ? st.verdictRight : st.verdictWrong;
+      if (nextBtn) nextBtn.textContent = idx < STEPS.length - 1 ? "Next bar decision" : "See audit result";
+      if (revealWrap) revealWrap.hidden = false;
+    }
+
+    function showDone() {
+      if (clockEl) clockEl.textContent = "AUDIT COMPLETE · TVC:GOLD 6M BAR-CLOSE DISCIPLINE";
+      if (revealWrap) revealWrap.hidden = true;
+      if (choicesWrap) choicesWrap.hidden = true;
+      if (scoreEl) scoreEl.textContent = aligned + "/3 Bar-Close Decisions Aligned";
+      if (doneWrap) doneWrap.hidden = false;
+      swapPlate(31);
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({ path: "event/playbook-3bar-audit-complete", title: "Playbook 3-Bar Audit Complete", event: true });
+        }
+      } catch (e) {}
+    }
+
+    btnA.addEventListener("click", function () { handleChoice("a"); });
+    btnB.addEventListener("click", function () { handleChoice("b"); });
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        if (idx < STEPS.length - 1) { idx++; renderStep(); }
+        else showDone();
+      });
+    }
+    if (replayBtn) {
+      replayBtn.addEventListener("click", function () {
+        idx = 0; aligned = 0; renderStep();
+      });
+    }
+    modeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var m = b.getAttribute("data-pb-mode");
+        modeBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        if (auditPane) auditPane.hidden = m !== "audit";
+        if (sandboxPane) sandboxPane.hidden = m !== "sandbox";
+      });
+    });
+
+    renderStep();
+  }
+
   function init() {
     initRealTVStages();
+    initPlaybookAudit();
     initScrollAssembly();
     initRealBentoDeck();
     initKineticFields();
