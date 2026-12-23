@@ -240,6 +240,13 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
     check(gcReferrer("", "https://thesimplifier7.com/playbook.html", tG + 3600000, mkG(lsG), mkG(ssG)) === "tv-sig", "gcReferrer forwards 30-day sticky external tag across internal navigation");
     check(gcReferrer("", "", tG + 3600000, mkG({}), mkG({})) === "", "gcReferrer stays empty for truly direct untagged visitor");
   }
+  /* 23 Dec 2026: Tally mentorship application links carry sticky ?ref= attribution, and /tick.html promotes internal tick tag cleanly. */
+  check(
+    rewrite("https://tally.so/r/EkVxJA", "https://thesimplifier7.com/mentorship.html?ref=tv-sig", "tv-sig") === "https://tally.so/r/EkVxJA?ref=tv-sig&utm_source=tv-sig&utm_medium=site",
+    "Tally mentorship intake URL carries sticky ?ref= and utm_source"
+  );
+  check(tagFrom("?ref=tick") === "tick" && pick("site", "tick") === "tick" && pick("x-reply", "tick") === "x-reply", "internal tick tag promotes when untagged and never overwrites external attribution");
+  check(sourceRef("playbook", "tv-sig") === "playbook-tv-sig" && sourceRef("playbook", "site") === "playbook", "playbook off-desk kit email form carries sticky ref in source_ref");
 }
 
 if (fails.length) {

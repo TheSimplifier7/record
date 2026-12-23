@@ -820,10 +820,10 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     /* 27 Nov 2026, 10:18, his word: the box for The Monday Level sits on the front page (mid-page), on the lab above the last
        call, and on levels.html. It read: const want = f === "levels.html"; (18 Nov 2026: the front page no longer carried it)
        15 Dec 2026: lab.html streamlined to 3 Pure-Light architectural sections and bin.html converted to a canonical redirect stub to lab.html#rejected. */
-    const want = f === "levels.html" || f === "index.html" || f === "tools.html" || f === "caliper.html";
+    const want = f === "levels.html" || f === "index.html" || f === "tools.html" || f === "caliper.html" || f === "playbook.html";
     if (want !== (forms.length === 1) || posts !== (want ? 1 : 0)) { probs.push(f + (want ? ": does not carry the one email box" : ": carries an email box or the script's address")); continue; }
     if (!want) continue;
-    const m = forms[0], base = { "levels.html": "levels", "index.html": "home-mid", "tools.html": "tools", "caliper.html": "caliper" }[f];
+    const m = forms[0], base = { "levels.html": "levels", "index.html": "home-mid", "tools.html": "tools", "caliper.html": "caliper", "playbook.html": "playbook" }[f];
     if (!m.includes(`action="${HP.MAIL_ENDPOINT}"`) || !/method="POST"/.test(m)) probs.push(f + ": the box does not post to the list's own script");
     if (!m.includes('<input type="hidden" name="action" value="signup">')) probs.push(f + ": the box does not ask the script to sign up");
     if (!m.includes(`name="source_ref" value="${base}" data-ref-base="${base}"`)) probs.push(f + ": the box does not say where it sits");
