@@ -195,8 +195,23 @@
       return url.toString();
     } catch (e) { return null; }
   }
+  /* 23 Dec 2026: clean GoatCounter referrer resolver so normalized ?ref= / ?utm_source= tags and unexpired 30-day
+     sticky external tags reach GoatCounter toprefs cleanly without stripping location.search or overriding external
+     organic referrers. */
+  function isInternalReferrer(ref) {
+    if (!ref || typeof ref !== "string") return true;
+    return /^https?:\/\/(?:www\.)?thesimplifier7\.com(?:\/|$|\?|#)/i.test(ref.trim());
+  }
+  function gcReferrer(search, docRef, nowMs, ls, ss) {
+    var incoming = tagFrom(search || "");
+    if (incoming && incoming !== DEFAULT_TAG) return incoming;
+    if (docRef && !isInternalReferrer(docRef)) return docRef;
+    var kept = readStoredTag(nowMs, ls, ss);
+    if (kept) return kept;
+    return docRef || "";
+  }
   function isSet(href) { return typeof href === "string" && href.indexOf(SET) === 0; }
-  var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, resolveTag: resolveTag, readStoredTag: readStoredTag, saveStoredTag: saveStoredTag, isExternalTag: isExternalTag, REF_KEY: REF_KEY, REF_TTL_MS: REF_TTL_MS, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, normUser: normUser, checkUser: checkUser, MSG: MSG, withUser: withUser, isSet: isSet, SET: SET, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
+  var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, resolveTag: resolveTag, readStoredTag: readStoredTag, saveStoredTag: saveStoredTag, isExternalTag: isExternalTag, gcReferrer: gcReferrer, isInternalReferrer: isInternalReferrer, REF_KEY: REF_KEY, REF_TTL_MS: REF_TTL_MS, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, normUser: normUser, checkUser: checkUser, MSG: MSG, withUser: withUser, isSet: isSet, SET: SET, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
   var tag = resolveTag(window.location.search);

@@ -182,7 +182,14 @@ ${HS.earlyTags()}
   .row-link{font-family:var(--mono);font-size:11px;margin-top:18px;color:var(--ink-5)}
   .row-link a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold)}
   .after{margin-top:60px;padding-top:22px;border-top:1px solid var(--rule);max-width:60ch;font-size:16.5px}
-  .law{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-5);margin-top:44px;padding-top:16px;border-top:1px solid var(--rule)}
+  .miss-bridge{margin-top:44px;padding:24px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .miss-bridge-k{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  html body .miss-bridge-h{font-family:'Barlow Condensed','Arial Narrow',sans-serif!important;font-weight:700!important;font-size:clamp(28px,4vw,36px)!important;line-height:1.06!important;letter-spacing:.01em!important;text-transform:none!important;color:var(--ink)!important;margin:0 0 12px!important}
+  .miss-bridge-p{font-size:17px;line-height:1.55;color:var(--ink-2);max-width:60ch;margin-bottom:20px}
+  .miss-bridge-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .miss-bridge-row a{border-bottom:0;text-decoration:none}
+  .miss-bridge-fine{margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink-5)}
+  .law{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-5);margin-top:28px}
   .law a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold)}
   @media(max-width:760px){
     .nav{position:relative;flex-wrap:nowrap;gap:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-top:4px;font-size:11px;letter-spacing:.13em}
@@ -200,6 +207,7 @@ ${HS.earlyTags()}
 ${HS.FONTS}
 ${HS.stoneStyle()}
 ${HS.headTags({ fonts: false })}
+${HS.GC_REF_HOOK}
 <script data-goatcounter="https://thesimplifier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -210,6 +218,16 @@ ${CLOSED ? `  <p class="archived">The weekly series closed on ${fmt(CLOSED)}. Ev
 ` : ""}  <p class="tally"><b>${misses.length}</b> wrong · <b>${pass}</b> held · <b>${notest}</b> never reached${open ? ` · <b>${open}</b> open` : ""} · ${CALLS.length} levels on the record. The wrong ones are ${resolved ? Math.round(misses.length / resolved * 100) : 0} percent of the ${resolved} graded. That is a small sample, so read the percentage with care.</p>
 ${misses.map(section).join("\n")}
   <p class="after">${afterText}</p>
+  <section class="miss-bridge" aria-labelledby="miss-bridge-h">
+    <p class="miss-bridge-k">Confirmed bar-close execution · The Desk Suite</p>
+    <h2 id="miss-bridge-h" class="miss-bridge-h">Audit the bar-close rule yourself.</h2>
+    <p class="miss-bridge-p">Run the 20-second 3-bar real-Gold audit on the 1-page Playbook, or run all four Desk Suite tools on your own TradingView chart for 7 days at €0 (€99/mo Founding 50 rate, €3.30/day, ahead of the 1 Feb 2027 €149/mo step).</p>
+    <div class="miss-bridge-row">
+      <a class="hs-btn hs-gold" href="${HS.SET_CHECKOUT}" data-tv="buy-misses-bridge">${HS.BUY}</a>
+      <a class="hs-btn hs-ghost" href="playbook.html">3-Bar Playbook Audit</a>
+    </div>
+    <p class="miss-bridge-fine">€0 today · €3.30/day Founding 50 · Cancel before day 8 and pay nothing</p>
+  </section>
   <p class="law"><a href="record.html">Every row, including these</a> · Named before · Graded after · Nothing deleted</p>
 </div>
 ${HS.tail(null)}
