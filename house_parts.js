@@ -98,6 +98,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta name="descript
 ${isLight ? '<meta name="color-scheme" content="light">' : earlyTags()}
 ${pre ? pre + "\n" : ""}${headTags({ lean: true })}
 <style>${css}</style>
+${GC_REF_HOOK}
 <script data-goatcounter="https://thesimplifier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="cp hs-has-bot${archCls ? " " + archCls : ""}">
@@ -111,6 +112,9 @@ function recordSeal(R) {
   rows.forEach((r, i) => { r.no = i + 1; });
   return A.sha256(A.rowKey(rows));
 }
+/* 23 Dec 2026: inline pre-count.js GoatCounter referrer bridge forwarding normalized allowlisted ?ref= / ?utm_source=
+   and unexpired 30-day sticky external tsv_ref tags cleanly to GoatCounter without stripping location.search. */
+const GC_REF_HOOK = '<script data-gc-ref>(function(){try{var W=window,G=W.goatcounter=W.goatcounter||{},A={"x-bio":1,"x-pin":1,"x-post":1,"x-reply":1,"x-0800":1,"tv-sig":1,"tv-status":1,"tv-profile":1,"tv-idea":1,"yt-bio":1,"yt-video":1,"yt-short":1,"ig-bio":1,"ig-reel":1,"substack":1,"substack-note":1,"ss-note":1,"sunday-read":1,"tv-furnace":1,"caliper":1,"start":1,"playbook-audit":1,"test-grok":1},I={"start":1,"caliper":1,"playbook-audit":1,"test-grok":1},cl=function(s){return typeof s==="string"?s.trim().replace(/^[`\'".,;:!?()[\\]{}<>\\/\\\\]+|[`\'".,;:!?()[\\]{}<>\\/\\\\]+$/g,""):""},ok=function(s){var k=cl(s);return k&&Object.prototype.hasOwnProperty.call(A,k)?k:""},ext=function(s){return ok(s)&&!Object.prototype.hasOwnProperty.call(I,s)},prev=G.referrer;G.referrer=function(r){var base=typeof prev==="function"?prev(r):(prev||r||"");try{var q=new URLSearchParams(location.search||""),inc=ok(q.get("ref")||q.get("utm_source"));if(inc)return inc;}catch(e){}if(base&&!/^https?:\\/\\/(?:www\\.)?thesimplifier7\\.com(?:\\/|$|\\?|#)/i.test(String(base).trim()))return base;try{var raw=localStorage.getItem("tsv_ref");if(raw){var p=JSON.parse(raw);if(p&&ext(p.tag)&&typeof p.exp==="number"&&p.exp>Date.now())return p.tag;}}catch(e2){}try{var sv=sessionStorage.getItem("tsv_ref");if(ext(sv))return sv;}catch(e3){}return base;};}catch(x){}})();</script>';
 const earlyTags = () => '<meta name="color-scheme" content="dark">';
 
 /* The band's places, as on the record. */
@@ -467,4 +471,4 @@ ol.house li.here{background:linear-gradient(90deg,var(--hs-here),transparent)}
 `;
 const stoneStyle = () => `<style id="hs-stone">${STONE_CSS}</style>`;
 
-module.exports = { FOUNDING, FOUNDING_LINE, foundingHtml, OG_DESK, OG_LAB, OG_X_CARD, ANNUAL, VOICES, VOICE_FINE, voices, menu, LESSONS, BUY, RISK, SET_TOOLS, aff, AFF, SET_CHECKOUT, MAIL_ENDPOINT, signup, PARTNER_LINE, PARTNER, SPACE, SPACE_LIVE, OUT, BOTH, SET_TERMS, proof, partner, plans, BILLING, recordSeal, leanHead, fanFoot, TV, esc, vOf, FONTS, THEME_JS, headTags, earlyTags, strip, band, hero, bot, tail, top, STONE_CSS, stoneStyle, NAV };
+module.exports = { GC_REF_HOOK, FOUNDING, FOUNDING_LINE, foundingHtml, OG_DESK, OG_LAB, OG_X_CARD, ANNUAL, VOICES, VOICE_FINE, voices, menu, LESSONS, BUY, RISK, SET_TOOLS, aff, AFF, SET_CHECKOUT, MAIL_ENDPOINT, signup, PARTNER_LINE, PARTNER, SPACE, SPACE_LIVE, OUT, BOTH, SET_TERMS, proof, partner, plans, BILLING, recordSeal, leanHead, fanFoot, TV, esc, vOf, FONTS, THEME_JS, headTags, earlyTags, strip, band, hero, bot, tail, top, STONE_CSS, stoneStyle, NAV };

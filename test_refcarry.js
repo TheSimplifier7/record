@@ -226,6 +226,20 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
     !rcSrc.includes("Continue and type it") && !stSrc.includes("Continue and type it"),
     "start.html and refcarry.js hard-gate TradingView username entry before opening Stripe Checkout"
   );
+  /* 23 Dec 2026: GoatCounter referrer hook forwards normalized ?ref= and unexpired 30-day sticky external tags cleanly. */
+  {
+    const { gcReferrer, resolveTag } = require("./refcarry.js");
+    const lsG = {}, ssG = {};
+    const mkG = o => ({ getItem: k => (Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: k => { delete o[k]; } });
+    const tG = 1798000000000;
+    check(gcReferrer("?ref=x-reply", "", tG, mkG(lsG), mkG(ssG)) === "x-reply", "gcReferrer forwards explicit allowlisted ?ref=x-reply");
+    check(gcReferrer("?ref=x-post`", "", tG, mkG(lsG), mkG(ssG)) === "x-post", "gcReferrer strips stray backtick punctuation on ?ref=x-post");
+    check(gcReferrer("", "https://t.co/abc123", tG, mkG(lsG), mkG(ssG)) === "https://t.co/abc123", "gcReferrer preserves organic external document.referrer when URL has no ?ref=");
+    resolveTag("?ref=tv-sig", tG, mkG(lsG), mkG(ssG));
+    check(gcReferrer("", "", tG + 3600000, mkG(lsG), mkG(ssG)) === "tv-sig", "gcReferrer forwards 30-day sticky external tag on direct return visit");
+    check(gcReferrer("", "https://thesimplifier7.com/playbook.html", tG + 3600000, mkG(lsG), mkG(ssG)) === "tv-sig", "gcReferrer forwards 30-day sticky external tag across internal navigation");
+    check(gcReferrer("", "", tG + 3600000, mkG({}), mkG({})) === "", "gcReferrer stays empty for truly direct untagged visitor");
+  }
 }
 
 if (fails.length) {
