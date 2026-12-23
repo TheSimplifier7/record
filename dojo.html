@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="ds-arch">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Execution Dojo · 56-Setup Progressive Curriculum · The Simplifier</title>
+<meta name="description" content="Private 6-phase, 56-setup progressive execution curriculum on real locked-scale TradingView charts for Desk Suite trialists, members, and 1:1 mentees.">
+<meta name="theme-color" content="#0B1220">
+<link rel="canonical" href="https://thesimplifier7.com/dojo.html">
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preload" href="barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style id="fonts">@font-face{font-family:"Barlow Fallback";font-weight:100 500;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Helvetica"),local("Roboto");size-adjust:96%;ascent-override:103%;descent-override:20.6%;line-gap-override:0%}
+@font-face{font-family:"Barlow Fallback";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold"),local("Roboto Bold");size-adjust:92%;ascent-override:108.8%;descent-override:21.8%;line-gap-override:0%}
+@font-face{font-family:"Barlow Condensed Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold"),local("Roboto Bold");size-adjust:75.3%;ascent-override:132.8%;descent-override:26.6%;line-gap-override:0%}
+@font-face{font-family:"IBM Plex Mono Fallback";src:local("Courier New"),local("CourierNewPSMT"),local("Liberation Mono"),local("Menlo");size-adjust:100%;ascent-override:102.5%;descent-override:27.5%;line-gap-override:0%}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(barlow-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(barlow-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(barlow-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(barlow-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(barlow-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(ibm-plex-mono-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF}</style>
+<link rel="stylesheet" href="brand.css?v=63c59c4eb1">
+<script data-gc-ref>(function(){try{var W=window,G=W.goatcounter=W.goatcounter||{},A={"x-bio":1,"x-pin":1,"x-post":1,"x-reply":1,"x-0800":1,"tv-sig":1,"tv-status":1,"tv-profile":1,"tv-idea":1,"yt-bio":1,"yt-video":1,"yt-short":1,"ig-bio":1,"ig-reel":1,"substack":1,"substack-note":1,"ss-note":1,"sunday-read":1,"tv-furnace":1,"caliper":1,"start":1,"playbook-audit":1,"tick":1,"test-grok":1},I={"start":1,"caliper":1,"playbook-audit":1,"tick":1,"test-grok":1},cl=function(s){return typeof s==="string"?s.trim().replace(/^[`'".,;:!?()[\]{}<>\/\\]+|[`'".,;:!?()[\]{}<>\/\\]+$/g,""):""},ok=function(s){var k=cl(s);return k&&Object.prototype.hasOwnProperty.call(A,k)?k:""},ext=function(s){return ok(s)&&!Object.prototype.hasOwnProperty.call(I,s)},prev=G.referrer;G.referrer=function(r){var base=typeof prev==="function"?prev(r):(prev||r||"");try{var q=new URLSearchParams(location.search||""),inc=ok(q.get("ref")||q.get("utm_source"));if(inc)return inc;}catch(e){}if(base&&!/^https?:\/\/(?:www\.)?thesimplifier7\.com(?:\/|$|\?|#)/i.test(String(base).trim()))return base;try{var raw=localStorage.getItem("tsv_ref");if(raw){var p=JSON.parse(raw);if(p&&ext(p.tag)&&typeof p.exp==="number"&&p.exp>Date.now())return p.tag;}}catch(e2){}try{var sv=sessionStorage.getItem("tsv_ref");if(ext(sv))return sv;}catch(e3){}return base;};}catch(x){}})();</script>
+<script data-goatcounter="https://thesimplifier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style id="dj-css">
+  [hidden]{display:none!important}
+  .skip{position:absolute;left:-9999px;top:0;z-index:80;background:#E8B84F;color:#0B1220;padding:10px 14px;font-weight:700;text-decoration:none}
+  .skip:focus{left:8px;top:8px}
+  html.ds-arch,html.ds-arch body{background:#FAF8F4!important;color:#0B1220!important}
+  .dj-head{background:#0B1220;border-bottom:3px solid #E8B84F;color:#F3EDE2}
+  .dj-wrap{box-sizing:border-box;max-width:72rem;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+  .dj-head .dj-wrap{padding-block:clamp(22px,3.2vw,36px);display:grid;gap:8px}
+  .dj-crumb{margin:0;max-width:none!important;font:600 11.5px/1.3 "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:#E8B84F}
+  html.ds-arch body main .dj-head .dj-crumb a{color:#CBD5E1!important;text-decoration:underline;text-underline-offset:3px;border-bottom:0!important}
+  html.ds-arch body main .dj-head .dj-crumb a:hover{color:#E8B84F!important}
+  html.ds-arch .dj-head h1{margin:0;font:700 clamp(2rem,4.6vw,3.3rem)/.95 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;letter-spacing:.015em!important;text-transform:uppercase!important;color:#F3EDE2!important}
+  .dj-lede{margin:0;max-width:46rem!important;font:400 16px/1.5 "Barlow",system-ui,sans-serif;color:#CBD5E1}
+  .dj-main{padding-block:26px 54px}
+
+  .dj-gate-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 32px;align-items:start}
+  .dj-login-card{padding:26px 28px;border:1px solid #D8D2C5;border-top:3px solid #0B1220;border-radius:10px;background:#FFFFFF;box-shadow:0 1px 2px rgba(11,18,32,.04),0 14px 30px -18px rgba(11,18,32,.10);display:grid;gap:14px}
+  .dj-k{margin:0;max-width:none!important;font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:#754E04}
+  html.ds-arch body main .dj-preview a.dj-preview-link{color:#F3EDE2!important;border-bottom:0!important}
+  html.ds-arch body main .dj-preview a.dj-preview-link:hover{color:#E8B84F!important}
+  html.ds-arch body .dj-login-card h2,html.ds-arch body .dj-preview h2{margin:0;font:700 24px/1.06 "Barlow Condensed","Arial Narrow",sans-serif!important;text-transform:uppercase!important;letter-spacing:.015em!important;color:#0B1220!important}
+  .dj-form{display:grid;gap:12px}
+  .dj-field{display:grid;gap:6px}
+  .dj-field label{font:600 12.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:#0B1220}
+  .dj-field input{box-sizing:border-box;width:100%;min-height:46px;padding:0 13px;border:1px solid #B8B0A0;border-radius:6px;background:#FAF8F4;color:#0B1220;font:500 15.5px/1.2 "IBM Plex Mono",monospace}
+  .dj-field input:focus{outline:2px solid #0B1220;outline-offset:1px;border-color:#0B1220;background:#FFFFFF}
+  .dj-submit{min-height:48px;padding:0 20px;border:0;border-radius:6px;background:#0B1220;color:#E8B84F;font:700 15px/1 "Barlow",system-ui,sans-serif;cursor:pointer;transition:background-color .15s ease}
+  .dj-submit:hover:not(:disabled){background:#162542}
+  .dj-submit:disabled{opacity:.6;cursor:wait}
+  .dj-err{margin:0;padding:10px 12px;border-left:3px solid #B91C1C;border-radius:4px;background:#FEF2F2;color:#991B1B;font:500 14px/1.45 "Barlow",system-ui,sans-serif}
+  .dj-note{margin:0;font:400 14px/1.5 "Barlow",system-ui,sans-serif;color:#2D3E56}
+  .dj-links-row{display:flex;flex-wrap:wrap;gap:10px 16px;padding-top:4px;border-top:1px solid #E6E1D6;font:600 14px/1.3 "Barlow",system-ui,sans-serif}
+  .dj-links-row a{color:#0B1220!important;text-decoration:underline;text-underline-offset:3px}
+
+  .dj-preview{padding:24px 26px;border-top:3px solid #E8B84F;border-radius:10px;background:#0B1220;color:#F3EDE2;display:grid;gap:14px}
+  .dj-preview .dj-k{color:#E8B84F}
+  html.ds-arch body .dj-preview h2{color:#F3EDE2!important}
+  .dj-syl-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .dj-syl-list li{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:8px 12px;padding:10px 0;border-bottom:1px solid rgba(203,213,225,.14);align-items:baseline;font:400 14px/1.4 "Barlow",system-ui,sans-serif;color:#CBD5E1}
+  .dj-syl-list li:last-child{border-bottom:0}
+  .dj-syl-p{font:600 11.5px/1.2 "IBM Plex Mono",monospace;color:#E8B84F;text-transform:uppercase}
+  .dj-syl-t b{color:#F3EDE2;font-weight:600;display:block}
+  .dj-syl-tag{font:600 10.5px/1.2 "IBM Plex Mono",monospace;padding:3px 7px;border-radius:4px;text-transform:uppercase;white-space:nowrap}
+  .dj-syl-tag[data-tier="trial"]{background:#047857;color:#FFFFFF}
+  .dj-syl-tag[data-tier="full"]{background:rgba(232,184,79,.16);color:#E8B84F}
+  .dj-preview-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:4px}
+  html.ds-arch body .dj-preview a.hs-btn.hs-gold,html.ds-arch body .dj-app a.hs-btn.hs-gold{background:#E8B84F!important;border-color:#E8B84F!important;color:#07111F!important;text-decoration:none!important}
+  html.ds-arch body .dj-preview a.hs-btn.hs-gold:hover,html.ds-arch body .dj-app a.hs-btn.hs-gold:hover{background:#F2C96B!important;color:#07111F!important}
+  .dj-preview-link{font:600 14px/1.3 "Barlow",system-ui,sans-serif;color:#F3EDE2!important;text-decoration:underline;text-underline-offset:3px}
+
+  .dj-app{display:grid;gap:16px}
+  .dj-session-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 16px;border-radius:8px;background:#0B1220;color:#F3EDE2}
+  .dj-sess-l{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .dj-tier-pill{display:inline-flex;align-items:center;padding:4px 9px;border-radius:4px;font:700 11px/1.2 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase}
+  .dj-tier-pill[data-tier="full"]{background:#E8B84F;color:#07111F}
+  .dj-tier-pill[data-tier="trial"]{background:#047857;color:#FFFFFF}
+  .dj-stat{font:600 12.5px/1.3 "IBM Plex Mono",monospace;color:#CBD5E1}
+  .dj-stat b{color:#F3EDE2}
+  .dj-sess-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .dj-btn-sm{min-height:38px;padding:0 13px;border:1px solid rgba(203,213,225,.35);border-radius:6px;background:transparent;color:#F3EDE2;font:600 12.5px/1 "IBM Plex Mono",monospace;letter-spacing:.03em;text-transform:uppercase;cursor:pointer}
+  .dj-btn-sm:hover{border-color:#E8B84F;color:#E8B84F}
+  .dj-btn-sm.is-gold{border-color:#E8B84F;background:rgba(232,184,79,.16);color:#E8B84F}
+
+  .dj-phases{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .dj-ph-btn{display:grid;gap:3px;padding:10px 11px;border:1px solid #D8D2C5;border-radius:7px;background:#FFFFFF;color:#0B1220;text-align:left;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+  .dj-ph-btn:hover{border-color:#0B1220}
+  .dj-ph-btn[data-st="active"]{background:#0B1220;border-color:#0B1220;color:#F3EDE2}
+  .dj-ph-btn[data-st="passed"]{border-color:#047857;background:#ECFDF5;color:#064E3B}
+  .dj-ph-btn[data-st="locked"]{background:#F3EFE6;border-color:#DDD7CA;color:#475569}
+  .dj-ph-k{font:700 10.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:#754E04}
+  .dj-ph-btn[data-st="active"] .dj-ph-k{color:#E8B84F}
+  .dj-ph-btn[data-st="passed"] .dj-ph-k{color:#047857}
+  .dj-ph-n{font:600 13.5px/1.2 "Barlow",system-ui,sans-serif}
+  .dj-ph-m{font:500 11px/1.2 "IBM Plex Mono",monospace;opacity:.88}
+
+  .dj-brief{padding:20px 22px;border:1px solid #D8D2C5;border-top:3px solid #E8B84F;border-radius:10px;background:#FFFFFF;display:grid;gap:12px}
+  html.ds-arch body .dj-brief h2{margin:0;font:700 24px/1.06 "Barlow Condensed","Arial Narrow",sans-serif!important;text-transform:uppercase!important;color:#0B1220!important}
+  .dj-brief-list{margin:0;padding-left:18px;display:grid;gap:6px;font:400 15px/1.5 "Barlow",system-ui,sans-serif;color:#2D3E56}
+  .dj-brief-list b{color:#0B1220}
+  .dj-brief-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+  .dj-start-ph{min-height:46px;padding:0 20px;border:0;border-radius:6px;background:#0B1220;color:#E8B84F;font:700 14.5px/1 "Barlow",system-ui,sans-serif;cursor:pointer}
+  .dj-start-ph:hover{background:#162542}
+  .dj-brief-meta{font:600 12px/1.3 "IBM Plex Mono",monospace;color:#754E04;text-transform:uppercase}
+
+  .dj-lock-box{padding:24px 26px;border-top:3px solid #E8B84F;border-radius:10px;background:#0B1220;color:#F3EDE2;display:grid;gap:12px}
+  html.ds-arch body .dj-lock-box h2{margin:0;font:700 26px/1.05 "Barlow Condensed","Arial Narrow",sans-serif!important;text-transform:uppercase!important;color:#E8B84F!important}
+  .dj-lock-box p{margin:0;font:400 15px/1.55 "Barlow",system-ui,sans-serif;color:#CBD5E1;max-width:46rem}
+
+  .tv-bar-badge{font:500 10.5px/1.3 "IBM Plex Mono",monospace;letter-spacing:.03em;color:#CBD5E1;text-transform:uppercase}
+  .pbs-hud{padding:14px 18px 16px;background:#0B172B;border-bottom:1px solid rgba(214,218,223,.14);display:grid;gap:10px}
+  .pbs-head-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+  .pbs-setup-tag{margin:0!important;max-width:none!important;font:600 11px/1.25 "IBM Plex Mono",monospace!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#E8B84F!important}
+  .pbs-dots{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px}
+  .pbs-dot{width:18px;height:5px;border-radius:3px;background:rgba(203,213,225,.24)}
+  .pbs-dot[data-st="cur"]{background:#E8B84F}
+  .pbs-dot[data-st="win"]{background:#10B981}
+  .pbs-dot[data-st="loss"]{background:#EF4444}
+  .pba-q{margin:0!important;font:600 16.5px/1.38 "Barlow",system-ui,sans-serif!important;color:#F3EDE2!important;max-width:none!important}
+  .pbs-ctrl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+  .pbs-tool{min-height:44px;padding:0 15px;border-radius:6px;font:700 13px/1 "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+  .pbs-long{border:1px solid #10B981;background:#09261E;color:#6EE7B7}
+  .pbs-long:hover,.pbs-long[aria-pressed="true"]{background:#047857;border-color:#34D399;color:#FFFFFF}
+  .pbs-short{border:1px solid #EF4444;background:#2A1116;color:#FCA5A5}
+  .pbs-short:hover,.pbs-short[aria-pressed="true"]{background:#B91C1C;border-color:#F87171;color:#FFFFFF}
+  .pbs-flat{border:1px solid #94A3B8;background:#162236;color:#E2E8F0}
+  .pbs-flat:hover,.pbs-flat[aria-pressed="true"]{background:#334155;border-color:#E8B84F;color:#FFFFFF}
+  .pbs-run{min-height:44px;padding:0 18px;border:0;border-radius:6px;background:#E8B84F;color:#07111F;font:700 14px/1 "Barlow",system-ui,sans-serif;cursor:pointer}
+  .pbs-run:hover:not(:disabled){background:#F2C96B}
+  .pbs-run:disabled{opacity:.42;cursor:not-allowed}
+  .pbs-proj{margin:0!important;font:400 13.5px/1.45 "IBM Plex Mono",monospace!important;color:#CBD5E1!important;max-width:none!important}
+  .pbs-reveal{display:grid;gap:10px}
+  .pbs-res-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+  .pbs-res-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:4px;font:700 11.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase}
+  .pbs-res-pill[data-out="win"]{background:#047857;color:#FFFFFF}
+  .pbs-res-pill[data-out="flat"]{background:#B45309;color:#FFFFFF}
+  .pbs-res-pill[data-out="loss"]{background:#B91C1C;color:#FFFFFF}
+  .pbs-res-title{font:600 15.5px/1.35 "Barlow",system-ui,sans-serif;color:#F3EDE2}
+  .pbs-coach-list{margin:0;padding-left:18px;display:grid;gap:4px;font:400 14.5px/1.45 "Barlow",system-ui,sans-serif;color:#CBD5E1}
+  .pbs-coach-list b{color:#F3EDE2;font-weight:600}
+  .pbs-rev-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .pbs-flip{min-height:44px;padding:0 14px;border:1px solid rgba(110,231,183,.55);border-radius:6px;background:#09261E;color:#6EE7B7;font:600 13.5px/1 "Barlow",system-ui,sans-serif;cursor:pointer}
+  .pbs-flip:hover,.pbs-flip[aria-pressed="true"]{background:#047857;color:#FFFFFF}
+  .pba-next,.pba-replay{min-height:44px;padding:0 16px;border-radius:6px;font:600 14px/1 "Barlow",system-ui,sans-serif;cursor:pointer}
+  .pba-next{border:0;background:#E8B84F;color:#07111F}
+  .pba-next:hover{background:#F2C96B}
+  .pba-replay{border:1px solid rgba(243,237,226,.35);background:transparent;color:#F3EDE2}
+  .dj-gatecheck{display:grid;gap:12px}
+  .dj-gc-score{margin:0!important;font:700 26px/1.05 "Barlow Condensed","Arial Narrow",sans-serif!important;text-transform:uppercase;letter-spacing:.02em;color:#E8B84F!important}
+  .dj-gc-sub{margin:0!important;font:400 15px/1.5 "Barlow",system-ui,sans-serif!important;color:#CBD5E1!important;max-width:46rem!important}
+  .dj-gc-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+
+  .pbs-glass{aspect-ratio:1600/928!important}
+  .pbs-glass .tv-plate-img{object-fit:fill!important}
+  .pbs-overlay{position:absolute;inset:0;z-index:3;pointer-events:none}
+  .pbs-zone{position:absolute;box-sizing:border-box}
+  .pbs-zone-reward{background:rgba(16,185,129,.17);border-top:1.5px solid #10B981;border-bottom:1.5px solid #10B981;border-left:1px solid rgba(16,185,129,.45);border-right:1px solid rgba(16,185,129,.45)}
+  .pbs-zone-risk{background:rgba(239,68,68,.18);border-top:1.5px solid #EF4444;border-bottom:1.5px solid #EF4444;border-left:1px solid rgba(239,68,68,.45);border-right:1px solid rgba(239,68,68,.45)}
+  .pbs-entry-line{position:absolute;height:0;border-top:1.5px solid #E8B84F}
+  .pbs-tag{position:absolute;display:inline-flex;align-items:center;gap:5px;padding:2px 6px;border-radius:3px;font:600 10.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.03em;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+  .pbs-tag-reward{background:#047857;color:#FFFFFF}
+  .pbs-tag-risk{background:#B91C1C;color:#FFFFFF}
+  .pbs-tag-entry{background:#E8B84F;color:#07111F;transform:translateY(-50%)}
+  .pbs-veil-tag{position:absolute;top:12px;z-index:2;padding:4px 8px;border-radius:4px;background:rgba(11,23,43,.88);color:#CBD5E1;font:600 10px/1.2 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;pointer-events:none}
+
+  .dj-disc{margin:16px 0 0;font:400 13px/1.5 "Barlow",system-ui,sans-serif;color:#475569}
+
+  @media (max-width:960px){
+    .dj-gate-grid{grid-template-columns:1fr}
+    .dj-phases{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (max-width:640px){
+    .dj-phases{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dj-login-card,.dj-preview,.dj-brief,.dj-lock-box{padding:18px 16px}
+    .dj-syl-list li{grid-template-columns:1fr;gap:3px}
+    .dj-stage .tv-bar-id{white-space:normal;line-height:1.3}
+    .pbs-hud{padding:12px 12px 14px}
+    .pbs-tool{flex:1 1 130px;padding:0 10px;font-size:12px}
+    .pbs-run{width:100%}
+    .pbs-tag{font-size:8px;padding:1px 4px;letter-spacing:.01em}
+    .pbs-veil-tag{font-size:7.5px;top:5px;padding:2px 5px}
+  }
+</style>
+</head>
+<body class="hs-has-bot ds-arch">
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="hs-band">
+  <div class="hs-wrap hs-band-in">
+    <a class="hs-brand" href="./" aria-label="The Simplifier, home">THE SIMPLIFIER</a>
+    <nav class="hs-nav" aria-label="The site">
+      <span class="hs-clock" hidden title="Gold's sessions on New York hours, as in Gold's Sessions: Asia 18:00 to 03:00, London 03:00 to 08:00, New York 08:00 to 17:00."><i aria-hidden="true"></i><span class="hs-clock-s"></span><span class="hs-clock-t"></span></span>
+      <a href="./#set">Desk Suite</a>
+      <a href="playbook.html">Playbook</a>
+      <a href="tools.html">Free tools</a>
+      <a href="mentorship.html">Mentorship</a>
+    </nav>
+    <details class="hs-menu">
+      <summary>Menu</summary>
+      <nav class="hs-menu-p" aria-label="The site, menu">
+        <a href="./#set">Desk Suite</a>
+        <a href="playbook.html">Playbook</a>
+        <a href="tools.html">Free tools</a>
+        <a href="mentorship.html">Mentorship</a>
+      </nav>
+    </details>
+    <div class="hs-tools">
+      <a class="hs-btn hs-ghost" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="band-dojo">Start 7-day free trial</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="dj-head ds-navy">
+    <div class="dj-wrap">
+      <p class="dj-crumb"><a href="playbook.html">Mechanical Playbook</a> · Execution Dojo</p>
+      <h1>The 56-Setup Execution Dojo</h1>
+      <p class="dj-lede">Six progressive mastery phases built on 112 real locked-scale TradingView Supercharts plates. Add one tool at a time until default-settings multi-asset execution becomes automatic.</p>
+    </div>
+  </div>
+
+  <div class="dj-wrap dj-main">
+    <section class="dj-gate" data-dojo-gate aria-label="Execution Dojo sign-in">
+      <div class="dj-gate-grid">
+        <div class="dj-login-card">
+          <p class="dj-k">Client-Side WebCrypto Access · AES-256-GCM</p>
+          <h2>Sign in to the Execution Dojo</h2>
+          <form class="dj-form" id="dj-login-form" novalidate>
+            <div class="dj-field">
+              <label for="dj-email">Member email</label>
+              <input id="dj-email" name="email" type="email" autocomplete="username" placeholder="you@domain.com" required>
+            </div>
+            <div class="dj-field">
+              <label for="dj-pass">Dojo password</label>
+              <input id="dj-pass" name="password" type="password" autocomplete="current-password" placeholder="Enter your desk password" required>
+            </div>
+            <button type="submit" class="dj-submit" id="dj-submit">Unlock Execution Dojo</button>
+            <p class="dj-err" id="dj-err" role="alert" hidden></p>
+          </form>
+          <p class="dj-note">Phase 1 unlocks inside your 7-day trial. Phases 2 to 6 unlock on active Desk Suite membership or 1:1 Mentorship.</p>
+          <div class="dj-links-row">
+            <a href="playbook.html">Try free 5-setup preview</a>
+            <a href="start.html">Start 7-day free trial</a>
+          </div>
+        </div>
+
+        <aside class="dj-preview ds-navy" aria-label="6-phase syllabus overview">
+          <p class="dj-k">6 Progressive Phases · 56 Real Setups · 8 Markets</p>
+          <h2>From Macro Gravity to Multi-Asset Certification</h2>
+          <ol class="dj-syl-list">
+            <li><span class="dj-syl-p">Phase 1 · 8</span><span class="dj-syl-t"><b>The Fan Only</b>Gold 6m/10m and Silver 15m macro gravity drills (Pass 6/8)</span><span class="dj-syl-tag" data-tier="trial">Trial + Full</span></li>
+            <li><span class="dj-syl-p">Phase 2 · 8</span><span class="dj-syl-t"><b>Fan + The Hinge</b>Gold and WTI Oil structural swing stops (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Full Desk</span></li>
+            <li><span class="dj-syl-p">Phase 3 · 10</span><span class="dj-syl-t"><b>Fan + Hinge + The Gate</b>Gold, Nasdaq, EURUSD ignitions plus 3 Stand-Down chop traps (Pass 7/10)</span><span class="dj-syl-tag" data-tier="full">Full Desk</span></li>
+            <li><span class="dj-syl-p">Phase 4 · 8</span><span class="dj-syl-t"><b>Full 4-Tool Desk Suite</b>Gold 10m, Silver, Bitcoin Ratchet pullback defense (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Full Desk</span></li>
+            <li><span class="dj-syl-p">Phase 5 · 10</span><span class="dj-syl-t"><b>Bullion 5-Tool Stack</b>Desk Suite stacked over Furnace pools on Gold and Silver (Pass 7/10)</span><span class="dj-syl-tag" data-tier="full">Full Desk</span></li>
+            <li><span class="dj-syl-p">Phase 6 · 12</span><span class="dj-syl-t"><b>Multi-Asset Certification</b>Oil, Nasdaq, S&amp;P 500, EURUSD, GBPUSD, Bitcoin, Gold, Silver (Pass 9/12)</span><span class="dj-syl-tag" data-tier="full">Full Desk</span></li>
+          </ol>
+          <div class="dj-preview-acts">
+            <a class="hs-btn hs-gold" href="start.html">Start 7-day free trial</a>
+            <a class="dj-preview-link" href="playbook.html">Run free 5-setup preview first</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="dj-app" data-dojo-app hidden aria-label="Execution Dojo workspace">
+      <div class="dj-session-bar">
+        <div class="dj-sess-l">
+          <span class="dj-tier-pill" data-dj-tier-pill data-tier="trial">TIER 1 · TRIAL</span>
+          <span class="dj-stat">RANK: <b data-dj-rank>Rank 0 · Candidate</b></span>
+          <span class="dj-stat">NET R: <b data-dj-netr>+0.0R</b></span>
+          <span class="dj-stat">CLEARED: <b data-dj-cleared>0/6 Phases</b></span>
+        </div>
+        <div class="dj-sess-r">
+          <button type="button" class="dj-btn-sm is-gold" data-dj-copy>Copy Mentee Scorecard</button>
+          <button type="button" class="dj-btn-sm" data-dj-brief-toggle>Phase Briefing</button>
+          <button type="button" class="dj-btn-sm" data-dj-logout>Sign out</button>
+        </div>
+      </div>
+
+      <div class="dj-phases" data-dj-phases role="tablist" aria-label="Dojo training phases"></div>
+
+      <div class="dj-brief" data-dj-brief hidden>
+        <p class="dj-k" data-dj-brief-k>Phase 1 Briefing</p>
+        <h2 data-dj-brief-h>Phase 1: The Fan</h2>
+        <ul class="dj-brief-list" data-dj-brief-list></ul>
+        <div class="dj-brief-acts">
+          <button type="button" class="dj-start-ph" data-dj-start-ph>Begin Phase 1 Drills &#8594;</button>
+          <span class="dj-brief-meta" data-dj-brief-meta></span>
+        </div>
+      </div>
+
+      <div class="dj-lock-box ds-navy" data-dj-locked-panel hidden>
+        <p class="dj-k" data-dj-lock-k>Locked Tier · Phases 2 to 6 (48 Multi-Market Setups)</p>
+        <h2 data-dj-lock-h>Unlock All 56 Setups Across 8 Markets</h2>
+        <p data-dj-lock-p>Phases 2 to 6 unlock automatically with your same login once full membership settles, or message hello@thesimplifier7.com for instant upgrade.</p>
+        <div class="dj-gc-acts">
+          <button type="button" class="pba-next" data-dj-back-p1>Return to Phase 1</button>
+          <a class="hs-btn hs-gold" href="start.html">Start 7-day free trial</a>
+        </div>
+      </div>
+
+      <div class="tv-stage dj-stage" data-dj-stage hidden aria-label="Interactive locked-scale TradingView training drill">
+        <div class="tv-bar">
+          <span class="tv-bar-id"><span class="tv-bar-dot" aria-hidden="true"></span><span data-dj-clock>PHASE 1 · SETUP 1 OF 8</span></span>
+          <span class="tv-bar-badge" data-dj-studies>Active Studies: The Fan Only (1/5)</span>
+        </div>
+        <div class="pbs-hud">
+          <div class="pbs-head-row">
+            <p class="pbs-setup-tag" data-dj-arch>Setup 1 of 8</p>
+            <div class="pbs-dots" data-dj-dots aria-label="Phase setup progress"></div>
+          </div>
+          <p class="pba-q" data-dj-q></p>
+          <div data-dj-step-a>
+            <div class="pbs-ctrl-row">
+              <button type="button" class="pbs-tool pbs-long" data-dj-pick="long" aria-pressed="false">Long Tool (3R)</button>
+              <button type="button" class="pbs-tool pbs-short" data-dj-pick="short" aria-pressed="false">Short Tool (3R)</button>
+              <button type="button" class="pbs-tool pbs-flat" data-dj-pick="flat" aria-pressed="false" hidden>Stand Down (0R)</button>
+              <button type="button" class="pbs-run" data-dj-run disabled>Run Next 30 Bars &#8594;</button>
+            </div>
+            <p class="pbs-proj" data-dj-proj>Tap Long or Short to project Entry, structural -1R Stop, and +3R Target onto the real price scale.</p>
+          </div>
+          <div class="pbs-reveal" data-dj-step-b hidden>
+            <div class="pbs-res-head">
+              <span class="pbs-res-pill" data-dj-pill data-out="win">+3.0R TARGET HIT</span>
+              <span class="pbs-res-title" data-dj-res-title></span>
+            </div>
+            <ul class="pbs-coach-list" data-dj-coach></ul>
+            <div class="pbs-rev-acts">
+              <button type="button" class="pbs-flip" data-dj-flip aria-pressed="false" hidden>View Winning +3R Side</button>
+              <button type="button" class="pba-next" data-dj-next>Next Setup &#8594;</button>
+            </div>
+          </div>
+          <div class="dj-gatecheck" data-dj-gatecheck hidden>
+            <p class="dj-gc-score" data-dj-gc-score></p>
+            <p class="dj-gc-sub" data-dj-gc-sub></p>
+            <div class="dj-gc-acts" data-dj-gc-acts></div>
+          </div>
+        </div>
+        <div class="tv-glass pbs-glass">
+          <img class="tv-plate-img is-front" data-dj-img-a width="1600" height="928" decoding="async" alt="Encrypted real TradingView Supercharts drill frame">
+          <img class="tv-plate-img" data-dj-img-b width="1600" height="928" decoding="async" alt="" aria-hidden="true">
+          <span class="pbs-veil-tag" data-dj-veil style="left:62%">Future Bars Hidden · Bar Close t=0</span>
+          <div class="pbs-overlay" data-dj-pos hidden aria-hidden="true">
+            <div class="pbs-zone pbs-zone-reward" data-dj-reward></div>
+            <div class="pbs-zone pbs-zone-risk" data-dj-risk></div>
+            <div class="pbs-entry-line" data-dj-entry></div>
+            <span class="pbs-tag pbs-tag-reward" data-dj-tag-reward></span>
+            <span class="pbs-tag pbs-tag-risk" data-dj-tag-risk></span>
+            <span class="pbs-tag pbs-tag-entry" data-dj-tag-entry></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="dj-disc">Education and charting practice only. Historical locked-scale TradingView charts do not guarantee future performance. Nothing on the chart tells you when to buy or sell.</p>
+  </div>
+</main>
+
+<footer class="hs-foot">
+  <div class="hs-wrap hs-foot-in">
+  <div class="hs-foot-id">
+    <a class="hs-brand" href="./" aria-label="The Simplifier, home">THE SIMPLIFIER</a>
+    <p>Education and charting tools only. Not investment advice. Trading involves risk and you can lose money. Past charts do not predict future prices.</p>
+    <p>TradingView links on this site are partner links. If you sign up through one and later buy a TradingView plan, TradingView pays me a commission. It costs you nothing extra.</p>
+  </div>
+  <nav aria-label="The site"><p class="hs-foot-h">The site</p><a href="method.html">Desk Suite</a><a href="playbook.html">1-Page Playbook</a><a href="caliper.html">The Caliper</a><a href="tools.html">Free tools</a><a href="https://thesimplifier.substack.com" rel="noopener">Sunday Substack Article</a><a href="https://x.com/TheSimplifier7" rel="noopener">Lessons on X</a><a href="mentorship.html">1:1 Desk Mentorship</a></nav>
+  <nav aria-label="The small print"><p class="hs-foot-h">The small print</p><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a><a href="aviso-legal.html">Aviso legal</a><a href="mailto:hello@thesimplifier7.com">hello@thesimplifier7.com</a><a href="https://billing.stripe.com/p/login/4gMbJ3gw91552dx4cm5kk00">Manage subscription</a></nav>
+</div></footer>
+
+<nav class="hs-bot" aria-label="The site, on a phone">
+  <p class="hs-buy-t">€99 a month, 7 days free</p><a class="hs-btn hs-gold hs-buy-b" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="bar-page">Start 7-day free trial</a>
+</nav>
+
+<script src="house.js?v=1a0638a537" defer></script>
+<script src="refcarry.js?v=30c8494955" defer></script>
+<script src="dojo_engine.js?v=055bff900f" defer></script>
+</body>
+</html>
