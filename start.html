@@ -70,9 +70,23 @@ html body main.st :is(p,li,dd){max-width:none!important}
 /* Part 1: Balanced 2-Column Open Stone + Obsidian Activation Terminal (zero vertical void) */
 .st-hero{padding:clamp(32px,4.5vw,56px) 0 0}
 .st-grid-hero{display:grid;grid-template-columns:minmax(0,6.2fr) minmax(0,5.8fr);gap:clamp(28px,3.8vw,52px);align-items:start}
-.st-left{display:grid;gap:24px;min-width:0}
+.st-left{display:grid;gap:20px;min-width:0}
+.st-right{display:grid;gap:14px;min-width:0}
 html.ds-arch body .st-left h1{margin:12px 0 0!important;font:700 clamp(2.75rem,4.8vw,4.25rem)/.91 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;letter-spacing:-.03em!important;text-transform:uppercase!important;color:#0B1A2E!important;text-wrap:balance}
 .st-sub{margin:14px 0 0;font:400 17px/1.54 "Barlow",system-ui,sans-serif;color:#243347;max-width:34rem!important}
+
+/* Open Hairline 3-Step 45s Instant Access Proof Strip + Real @2x TradingView Invite-Only Specimen (zero nested cards) */
+.st-fast{display:grid;gap:10px}
+.st-steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #0B1A2E;border-bottom:1px solid #D8D2C5}
+.st-steps li{padding:10px 10px 10px 0;border-right:1px solid #D8D2C5;display:grid;gap:2px}
+.st-steps li:not(:first-child){padding-left:10px}
+.st-steps li:last-child{border-right:0;padding-right:0}
+.st-steps b{font:600 10.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#754E04}
+.st-steps span{font:600 12px/1.25 "IBM Plex Mono",monospace;color:#0B1A2E}
+.st-inv-fig{margin:0;border:1px solid #0B1A2E;border-radius:6px;overflow:hidden;background:#131722}
+.st-inv-fig img{display:block;width:100%;height:auto}
+.st-inv-cap{padding:6px 10px;background:#0B1A2E;color:#CBD5E1;font:500 10.5px/1.3 "IBM Plex Mono",monospace;letter-spacing:.04em;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.st-inv-cap b{color:#E8B84F;font-weight:600}
 
 /* Open Hairline 3-Row Local-Clock Trial Timeline (zero nested cards) */
 .st-tl{margin:0;padding:0;list-style:none;border-top:1px solid #D8D2C5}
@@ -154,15 +168,20 @@ html:not(.st-js) .st-form{display:none!important}
 
 @media (max-width:980px){
   .st-grid-hero,.st-op-body,.st-proof-grid{grid-template-columns:minmax(0,1fr)}
-  .st-left{display:contents}
+  .st-left,.st-right{display:contents}
   .st-intro{order:1}
   .st-card{order:2}
-  .st-tl{order:3}
+  .st-fast{order:3}
+  .st-inv-fig{order:4}
+  .st-tl{order:5}
   .st-op-legend{border-left:0;border-top:1px solid rgba(148,163,184,.16)}
   .st-proof-col{padding:18px 0!important;border-right:0;border-bottom:1px solid #D8D2C5}
   .st-proof-col:last-child{border-bottom:0}
 }
 @media (max-width:600px){
+  .st-steps{grid-template-columns:minmax(0,1fr)}
+  .st-steps li{padding:8px 0!important;border-right:0;border-bottom:1px solid #D8D2C5}
+  .st-steps li:last-child{border-bottom:0}
   .st-tl li{grid-template-columns:minmax(0,1fr);gap:4px}
   .st-op-canvas{height:270px}
   .st-card{padding:20px 16px}
@@ -210,15 +229,23 @@ html:not(.st-js) .st-form{display:none!important}
       <div class="st-grid-hero">
         <div class="st-left">
           <div class="st-intro">
-            <p class="ds-eyebrow"><span class="ds-eyebrow-dot" aria-hidden="true"></span>AUTOMATED PROVISIONING · 1 TO 2 MIN</p>
+            <p class="ds-eyebrow"><span class="ds-eyebrow-dot" aria-hidden="true"></span>AUTOMATED PROVISIONING · ~45 SECONDS</p>
             <h1 id="st-h1">Four Bar-Close Instruments. Zero Chart Text.</h1>
-            <p class="st-sub">Ten years on a London metals derivatives desk. Built on gold, confirmed strictly on bar close.</p>
+            <p class="st-sub">Ten years on a London metals derivatives desk. Built on gold, confirmed strictly on 6m and 10m bar close.</p>
+          </div>
+
+          <div class="st-fast" aria-label="45-second invite-only access sequence">
+            <ol class="st-steps">
+              <li><b>01 · TV Handle</b><span>Enter username</span></li>
+              <li><b>02 · Stripe €0</b><span>7-day trial lock</span></li>
+              <li><b>03 · ~45s Unlock</b><span>Invite-Only tab</span></li>
+            </ol>
           </div>
 
           <ol class="st-tl" aria-label="7-day trial timeline">
             <li>
               <div class="st-tl-meta"><span class="st-tl-day">Day 0 · Today</span><span class="st-tl-date" id="st-tl-d1">Today</span></div>
-              <div class="st-tl-body"><p class="st-tl-title">€0.00 Charged Today</p><p class="st-tl-desc">Typical provisioning within 1 to 2 minutes of Stripe checkout under Invite-Only Scripts.</p></div>
+              <div class="st-tl-body"><p class="st-tl-title">€0.00 Charged Today</p><p class="st-tl-desc">Automated provisioning within ~45 seconds of Stripe checkout under Invite-Only Scripts.</p></div>
             </li>
             <li>
               <div class="st-tl-meta"><span class="st-tl-day">Day 5 · Reminder</span><span class="st-tl-date" id="st-tl-d5">In 5 days</span></div>
@@ -231,6 +258,7 @@ html:not(.st-js) .st-form{display:none!important}
           </ol>
         </div>
 
+        <div class="st-right">
         <aside class="st-card" data-start-inline aria-labelledby="st-card-h">
           <div class="st-card-top">
             <p class="st-card-k" id="st-card-h">Activate 7-Day Free Trial</p>
@@ -252,9 +280,15 @@ html:not(.st-js) .st-form{display:none!important}
 
           <p class="st-nojs"><a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-ref="start" data-tb-auto data-tv="start-page">Start 7-day free trial</a></p>
           <p class="st-wallets">Stripe checkout · Apple Pay, Google Pay, Link, or <span class="nw">card.</span></p>
+          <p class="st-cutoff"><b>€0 for 7 days</b> · Locks €99/mo Founding 50 rate (€3.30/day) ahead of the <span class="nw">1 Feb 2027</span> €149/mo step. Built to replace mid-bar clicks with confirmed 6m and 10m closes.</p>
 
           <p class="st-fine" id="st-cutoff-box">Standalone charting, VAT included. <a class="nw" href="terms.html">Terms of sale</a> · <a class="nw" href="playbook.html">1-Page Playbook</a> · <a class="nw" href="mentorship.html">1:1 Mentorship</a>.</p>
         </aside>
+        <figure class="st-inv-fig">
+          <img src="assets/tv-invite-only-4tools.webp" width="1200" height="398" decoding="async" alt="Real TradingView Invite-Only Scripts dropdown showing The Fan, The Hinge, The Gate, and The Ratchet unlocked by TheSimplifier7">
+          <figcaption class="st-inv-cap"><span><b>REAL TRADINGVIEW</b> · INVITE-ONLY SCRIPTS (~45s AFTER CHECKOUT)</span><span>4-TOOL DESK SUITE</span></figcaption>
+        </figure>
+        </div>
       </div>
     </div>
   </section>
