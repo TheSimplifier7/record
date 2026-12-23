@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
-<title>Execution Dojo · 56-Setup Progressive Curriculum · The Simplifier</title>
-<meta name="description" content="Private 6-phase, 56-setup progressive execution curriculum on real locked-scale TradingView charts for Desk Suite trialists, members, and 1:1 mentees.">
+<title>Execution Dojo · 106-Setup Progressive Curriculum · The Simplifier</title>
+<meta name="description" content="Private 10-phase, 106-setup progressive execution curriculum on real locked-scale TradingView charts for Desk Suite trialists, members, and 1:1 mentees.">
 <meta name="theme-color" content="#0B1220">
 <link rel="canonical" href="https://thesimplifier7.com/dojo.html">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
@@ -76,6 +76,8 @@
   .dj-syl-tag{font:600 10.5px/1.2 "IBM Plex Mono",monospace;padding:3px 7px;border-radius:4px;text-transform:uppercase;white-space:nowrap}
   .dj-syl-tag[data-tier="trial"]{background:#047857;color:#FFFFFF}
   .dj-syl-tag[data-tier="full"]{background:rgba(232,184,79,.16);color:#E8B84F}
+  .dj-syl-tag[data-tier="mentee"]{background:#334155;color:#F8FAFC;border:1px solid rgba(232,184,79,.55)}
+  .dj-syl-subh{margin:12px 0 4px;max-width:none!important;padding-top:10px;border-top:1px solid rgba(232,184,79,.32);font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:#E8B84F}
   .dj-preview-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:4px}
   html.ds-arch body .dj-preview a.hs-btn.hs-gold,html.ds-arch body .dj-app a.hs-btn.hs-gold{background:#E8B84F!important;border-color:#E8B84F!important;color:#07111F!important;text-decoration:none!important}
   html.ds-arch body .dj-preview a.hs-btn.hs-gold:hover,html.ds-arch body .dj-app a.hs-btn.hs-gold:hover{background:#F2C96B!important;color:#07111F!important}
@@ -85,6 +87,7 @@
   .dj-session-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 16px;border-radius:8px;background:#0B1220;color:#F3EDE2}
   .dj-sess-l{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
   .dj-tier-pill{display:inline-flex;align-items:center;padding:4px 9px;border-radius:4px;font:700 11px/1.2 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase}
+  .dj-tier-pill[data-tier="mentee"]{background:#E8B84F;color:#07111F}
   .dj-tier-pill[data-tier="full"]{background:#E8B84F;color:#07111F}
   .dj-tier-pill[data-tier="trial"]{background:#047857;color:#FFFFFF}
   .dj-stat{font:600 12.5px/1.3 "IBM Plex Mono",monospace;color:#CBD5E1}
@@ -94,12 +97,18 @@
   .dj-btn-sm:hover{border-color:#E8B84F;color:#E8B84F}
   .dj-btn-sm.is-gold{border-color:#E8B84F;background:rgba(232,184,79,.16);color:#E8B84F}
 
+  .dj-syl-block{display:grid;gap:7px}
+  .dj-syl-cap{margin:0;max-width:none!important;font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:#754E04}
   .dj-phases{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .dj-phases-mentee{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .dj-ph-btn{display:grid;gap:3px;padding:10px 11px;border:1px solid #D8D2C5;border-radius:7px;background:#FFFFFF;color:#0B1220;text-align:left;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
   .dj-ph-btn:hover{border-color:#0B1220}
   .dj-ph-btn[data-st="active"]{background:#0B1220;border-color:#0B1220;color:#F3EDE2}
   .dj-ph-btn[data-st="passed"]{border-color:#047857;background:#ECFDF5;color:#064E3B}
   .dj-ph-btn[data-st="locked"]{background:#F3EFE6;border-color:#DDD7CA;color:#475569}
+  .dj-ph-btn[data-st="mentee-locked"]{background:#0F172A;border-color:#334155;color:#CBD5E1}
+  .dj-ph-btn[data-st="mentee-locked"] .dj-ph-k{color:#E8B84F}
+  .dj-ph-btn[data-st="mentee-locked"] .dj-ph-n{color:#F8FAFC}
   .dj-ph-k{font:700 10.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:#754E04}
   .dj-ph-btn[data-st="active"] .dj-ph-k{color:#E8B84F}
   .dj-ph-btn[data-st="passed"] .dj-ph-k{color:#047857}
@@ -180,9 +189,10 @@
   @media (max-width:960px){
     .dj-gate-grid{grid-template-columns:1fr}
     .dj-phases{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .dj-phases-mentee{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:640px){
-    .dj-phases{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dj-phases,.dj-phases-mentee{grid-template-columns:repeat(2,minmax(0,1fr))}
     .dj-login-card,.dj-preview,.dj-brief,.dj-lock-box{padding:18px 16px}
     .dj-syl-list li{grid-template-columns:1fr;gap:3px}
     .dj-stage .tv-bar-id{white-space:normal;line-height:1.3}
@@ -226,8 +236,8 @@
   <div class="dj-head ds-navy">
     <div class="dj-wrap">
       <p class="dj-crumb"><a href="playbook.html">Mechanical Playbook</a> · Execution Dojo</p>
-      <h1>The 56-Setup Execution Dojo</h1>
-      <p class="dj-lede">Six progressive mastery phases built on 112 real locked-scale TradingView Supercharts plates. Add one tool at a time until default-settings multi-asset execution becomes automatic.</p>
+      <h1>The 106-Setup Execution Dojo</h1>
+      <p class="dj-lede">Ten progressive mastery phases built on 212 real locked-scale TradingView Supercharts plates. Master the 56-setup Core Curriculum, then face the 50-setup unhinted Senior Mentee Exam.</p>
     </div>
   </div>
 
@@ -249,16 +259,17 @@
             <button type="submit" class="dj-submit" id="dj-submit">Unlock Execution Dojo</button>
             <p class="dj-err" id="dj-err" role="alert" hidden></p>
           </form>
-          <p class="dj-note">Phase 1 unlocks inside your 7-day trial. Phases 2 to 6 unlock on active Desk Suite membership or 1:1 Mentorship.</p>
+          <p class="dj-note">Phase 1 unlocks inside your 7-day trial. Phases 2 to 6 unlock on active Desk Suite membership. Phases 7 to 10 unlock exclusively inside 1:1 Private Desk Mentorship.</p>
           <div class="dj-links-row">
             <a href="playbook.html">Try free 5-setup preview</a>
             <a href="start.html">Start 7-day free trial</a>
+            <a href="mentorship.html">1:1 Mentorship</a>
           </div>
         </div>
 
-        <aside class="dj-preview ds-navy" aria-label="6-phase syllabus overview">
-          <p class="dj-k">6 Progressive Phases · 56 Real Setups · 8 Markets</p>
-          <h2>From Macro Gravity to Multi-Asset Certification</h2>
+        <aside class="dj-preview ds-navy" aria-label="10-phase syllabus overview">
+          <p class="dj-k">10 Progressive Phases · 106 Real Setups · 8 Markets</p>
+          <h2>From Macro Gravity to Blind Senior Desk Certification</h2>
           <ol class="dj-syl-list">
             <li><span class="dj-syl-p">Phase 1 · 8</span><span class="dj-syl-t"><b>The Fan Only</b>Gold 6m/10m and Silver 15m macro gravity drills (Pass 6/8)</span><span class="dj-syl-tag" data-tier="trial">Trial + Full</span></li>
             <li><span class="dj-syl-p">Phase 2 · 8</span><span class="dj-syl-t"><b>Fan + The Hinge</b>Gold and WTI Oil structural swing stops (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Full Desk</span></li>
@@ -266,6 +277,13 @@
             <li><span class="dj-syl-p">Phase 4 · 8</span><span class="dj-syl-t"><b>Full 4-Tool Desk Suite</b>Gold 10m, Silver, Bitcoin Ratchet pullback defense (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Full Desk</span></li>
             <li><span class="dj-syl-p">Phase 5 · 10</span><span class="dj-syl-t"><b>Bullion 5-Tool Stack</b>Desk Suite stacked over Furnace pools on Gold and Silver (Pass 7/10)</span><span class="dj-syl-tag" data-tier="full">Full Desk</span></li>
             <li><span class="dj-syl-p">Phase 6 · 12</span><span class="dj-syl-t"><b>Multi-Asset Certification</b>Oil, Nasdaq, S&amp;P 500, EURUSD, GBPUSD, Bitcoin, Gold, Silver (Pass 9/12)</span><span class="dj-syl-tag" data-tier="full">Full Desk</span></li>
+          </ol>
+          <p class="dj-syl-subh">Senior Mentee Exam · Phases 7 to 10 · 50 Unhinted Setups</p>
+          <ol class="dj-syl-list" start="7">
+            <li><span class="dj-syl-p">Phase 7 · 12</span><span class="dj-syl-t"><b>Session Fix &amp; Open Fakeouts</b>Gold 6m, Silver, Nasdaq wick traps vs A+ releases (Pass 9/12)</span><span class="dj-syl-tag" data-tier="mentee">1:1 Mentorship</span></li>
+            <li><span class="dj-syl-p">Phase 8 · 12</span><span class="dj-syl-t"><b>Counter-Fan Lures &amp; Exhaustion</b>Gold, WTI Oil, Bitcoin spine lures vs fresh cycles (Pass 9/12)</span><span class="dj-syl-tag" data-tier="mentee">1:1 Mentorship</span></li>
+            <li><span class="dj-syl-p">Phase 9 · 12</span><span class="dj-syl-t"><b>Partial-Stack vs 5/5 Coaxial</b>Gold, EURUSD, S&amp;P 500, GBPUSD single-tool vetoes (Pass 9/12 + 0 chop)</span><span class="dj-syl-tag" data-tier="mentee">1:1 Mentorship</span></li>
+            <li><span class="dj-syl-p">Phase 10 · 14</span><span class="dj-syl-t"><b>Blind Senior Desk Final Exam</b>All 8 markets shuffled with minimal header (Pass 11/14 &amp; +18R)</span><span class="dj-syl-tag" data-tier="mentee">1:1 Mentorship</span></li>
           </ol>
           <div class="dj-preview-acts">
             <a class="hs-btn hs-gold" href="start.html">Start 7-day free trial</a>
@@ -290,7 +308,15 @@
         </div>
       </div>
 
-      <div class="dj-phases" data-dj-phases role="tablist" aria-label="Dojo training phases"></div>
+      <div class="dj-syl-block">
+        <p class="dj-syl-cap">Core Desk Suite Curriculum · Phases 1 to 6 (56 Setups)</p>
+        <div class="dj-phases" data-dj-phases role="tablist" aria-label="Core Dojo training phases 1 to 6"></div>
+      </div>
+
+      <div class="dj-syl-block">
+        <p class="dj-syl-cap">Senior Mentee Exam · Phases 7 to 10 · 50 Setups · 1:1 Mentorship</p>
+        <div class="dj-phases-mentee" data-dj-phases-mentee role="tablist" aria-label="Senior Mentee Exam phases 7 to 10"></div>
+      </div>
 
       <div class="dj-brief" data-dj-brief hidden>
         <p class="dj-k" data-dj-brief-k>Phase 1 Briefing</p>
@@ -307,8 +333,8 @@
         <h2 data-dj-lock-h>Unlock All 56 Setups Across 8 Markets</h2>
         <p data-dj-lock-p>Phases 2 to 6 unlock automatically with your same login once full membership settles, or message hello@thesimplifier7.com for instant upgrade.</p>
         <div class="dj-gc-acts">
-          <button type="button" class="pba-next" data-dj-back-p1>Return to Phase 1</button>
-          <a class="hs-btn hs-gold" href="start.html">Start 7-day free trial</a>
+          <a class="hs-btn hs-gold" data-dj-lock-cta href="start.html">Start 7-day free trial</a>
+          <button type="button" class="pba-replay" data-dj-back-p1>Return to Active Phase</button>
         </div>
       </div>
 
@@ -386,6 +412,6 @@
 
 <script src="house.js?v=1a0638a537" defer></script>
 <script src="refcarry.js?v=30c8494955" defer></script>
-<script src="dojo_engine.js?v=055bff900f" defer></script>
+<script src="dojo_engine.js?v=024cd32a3b" defer></script>
 </body>
 </html>
