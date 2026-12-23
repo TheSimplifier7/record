@@ -716,48 +716,206 @@
   }
 
   /* =========================================================================
-     22 Dec 2026: 20s 3-BAR REAL-GOLD INTERACTIVE REPLAY AUDIT ([data-pb-audit])
-     Reuses locked 2048x1226 real TradingView plates (0 cartoons, 0 CLS) inside
-     playbook.html, switching cleanly with the Free 5-Layer Eye-Toggle view.
+     23 Dec 2026: 5-SETUP FULL-STACK (4 DESK SUITE + FURNACE) 1R -> 3R POSITION
+     SIMULATOR ([data-pb-audit])
+     Uses 5 real locked-scale TradingView Supercharts before/after pairs
+     (1600x928, zero cartoons, zero C2PA, pixel-calibrated to the real right Y-axis).
      ========================================================================= */
   function initPlaybookAudit() {
     var root = document.querySelector("[data-pb-audit]");
     if (!root) return;
     startBackgroundWarmup();
 
-    var STEPS = [
+    var SETUPS = [
       {
-        clock: "BAR 1 OF 3 · 02:00 CET · 3,691.0 CEILING",
-        promptMask: 1,
-        revealMask: 15,
-        question: "Gold spikes into the 3,691.0 stop pocket during thin Asia flow. What opens permission?",
-        a: "Chase breakout long mid-candle",
-        b: "Wait for 6m bar close and Gate alignment",
-        correct: "b",
-        verdictRight: "Aligned. The Fan stayed flat overhead at 3,753.0 and the coral Gate blocked longs before the $47 unwind.",
-        verdictWrong: "Trapped. Chasing mid-candle ignored the flat 3,753.0 Fan overhead and coral Gate blocking longs before a $47 unwind."
+        id: 1,
+        clock: "SETUP 1 OF 5 · TVC:GOLD (6M) · 22 DEC 11:30 UTC",
+        archetype: "Setup 1 of 5 · Counter-Flow Support Trap",
+        question: "Gold bounces back toward 3,592 beneath a coral Gate and stepped crimson Ratchet. Project your 1R:3R position at bar close.",
+        beforeImg: "assets/playbook-sim/setup1_before.webp",
+        afterImg: "assets/playbook-sim/setup1_after.webp",
+        winningSide: "short",
+        winBars: 15,
+        loseBars: 1,
+        fmtDec: 2,
+        entry: 3589.46,
+        longStop: 3587.21,
+        longTarget: 3596.21,
+        shortStop: 3595.54,
+        shortTarget: 3571.21,
+        decX: 59.769,
+        maskX: 60.421,
+        endX: 88.748,
+        entryY: 42.846,
+        longStopY: 46.999,
+        longTargetY: 30.385,
+        shortStopY: 31.607,
+        shortTargetY: 76.562,
+        blindSpot: "counter-flow dip buying under a coral Gate",
+        winTitle: "SHORT hit +3.0R (3,571.21) in 15 bars directly into the 3,567.50 Furnace stop pool.",
+        lossTitle: "LONG stopped out -1.0R (3,587.21) on the very next bar before a $22 drop.",
+        winBullets: [
+          "<b>The Gate &amp; Ratchet:</b> Solid coral permission beam at 3,592.3 and stepped crimson ceiling at 3,596.5 kept bearish flow intact.",
+          "<b>The Hinge &amp; Fan:</b> Upper crimson Hinge chamber capped 3,612.5 with macro gravity leaning short below The Fan.",
+          "<b>The Furnace:</b> Resting lower stop pool at 3,567.50 acted as the clean institutional liquidity magnet below."
+        ],
+        lossBullets: [
+          "<b>Why LONG looked tempting:</b> A three-bar bounce off 3,583 looked like an intraday double-bottom support hold.",
+          "<b>Which tools vetoed it:</b> The Gate stayed bright coral overhead at 3,592.3 and The Ratchet locked a crimson ceiling at 3,596.5.",
+          "<b>The mechanical fix:</b> Never buy bounce candles beneath a coral Gate and crimson Ratchet; align with the 3,567.50 Furnace draw."
+        ]
       },
       {
-        clock: "BAR 2 OF 3 · 10:00 TO 12:45 CET · 3,642 BASE",
-        promptMask: 1,
-        revealMask: 31,
-        question: "Price bounces off 3,642 four times over three hours. Buy the fourth support test?",
-        a: "Buy the fourth support bounce",
-        b: "Stay flat under coral Gate and Ratchet ceiling",
-        correct: "b",
-        verdictRight: "Aligned. Four intraday bounces failed to flip permission; price broke straight through 3,640 into 3,612.5.",
-        verdictWrong: "Trapped. Buying the fourth touch stepped beneath a coral Gate and Ratchet ceiling right before the 3,612.5 flush."
+        id: 2,
+        clock: "SETUP 2 OF 5 · TVC:GOLD (6M) · 17 DEC 16:18 UTC",
+        archetype: "Setup 2 of 5 · Stop-Raid Sweep & Bar-Close Reclaim",
+        question: "Gold sweeps below the 3,667 Hinge floor with defended glints, then closes back above the Ratchet. Which side aligns?",
+        beforeImg: "assets/playbook-sim/setup2_before.webp",
+        afterImg: "assets/playbook-sim/setup2_after.webp",
+        winningSide: "long",
+        winBars: 13,
+        loseBars: 6,
+        fmtDec: 2,
+        entry: 3677.86,
+        longStop: 3669.27,
+        longTarget: 3703.63,
+        shortStop: 3681.01,
+        shortTarget: 3668.41,
+        decX: 59.769,
+        maskX: 60.421,
+        endX: 88.748,
+        entryY: 63.340,
+        longStopY: 73.354,
+        longTargetY: 33.298,
+        shortStopY: 59.668,
+        shortTargetY: 74.356,
+        blindSpot: "chasing downside sweeps after a Ratchet reclaim",
+        winTitle: "LONG hit +3.0R (3,703.63) in 13 bars and ran all the way to 3,720.00.",
+        lossTitle: "SHORT stopped out -1.0R (3,681.01) within 6 bars as Gold squeezed $42 higher.",
+        winBullets: [
+          "<b>The Hinge:</b> Three white defended-shelf glints rejected the 3,667 lower chamber sweep without bearish acceptance.",
+          "<b>The Ratchet:</b> Confirmed 16:18 close at 3,677.86 broke back above the crimson ceiling and flipped The Ratchet sapphire.",
+          "<b>The Gate &amp; Carry:</b> Coral bearish permission cleared into neutral transition while stepped sapphire rails trailed to 3,701."
+        ],
+        lossBullets: [
+          "<b>Why SHORT looked tempting:</b> Price had just flushed from 3,698 down to 3,661 and sat beneath recent intraday highs.",
+          "<b>Which tools vetoed it:</b> The Hinge printed three defended-floor glints at 3,667 and The Ratchet flipped bullish on the 16:18 bar close.",
+          "<b>The mechanical fix:</b> Wait for bar close after a stop raid; once The Ratchet flips sapphire above a defended Hinge floor, shorts are over."
+        ]
       },
       {
-        clock: "BAR 3 OF 3 · 13:39 CET · TRAILING EXIT",
-        promptMask: 31,
-        revealMask: 31,
-        question: "Price drops $15 in your favor. Where does the protective exit move?",
-        a: "Move stop to literal break-even",
-        b: "Trail behind the stepped 4.5H Ratchet seam",
-        correct: "b",
-        verdictRight: "Aligned. Literal break-even clips on noise; the stepped 4.5H Ratchet carries the wave until confirmed close-through.",
-        verdictWrong: "Clipped early. Literal break-even exits on ordinary noise while the stepped 4.5H Ratchet carries until bar close."
+        id: 3,
+        clock: "SETUP 3 OF 5 · TVC:GOLD (6M) · 18 DEC 07:00 UTC",
+        archetype: "Setup 3 of 5 · 4-Hour Muted Chop Into Gate Ignition",
+        question: "After 4 hours of flat chop under muted slate deadband, a fresh coral Gate ignition glint fires at 07:00 UTC. Project your 3R box.",
+        beforeImg: "assets/playbook-sim/setup3_before.webp",
+        afterImg: "assets/playbook-sim/setup3_after.webp",
+        winningSide: "short",
+        winBars: 20,
+        loseBars: 3,
+        fmtDec: 2,
+        entry: 3671.50,
+        longStop: 3668.13,
+        longTarget: 3681.61,
+        shortStop: 3675.85,
+        shortTarget: 3658.45,
+        decX: 59.013,
+        maskX: 59.656,
+        endX: 88.817,
+        entryY: 57.313,
+        longStopY: 60.975,
+        longTargetY: 46.326,
+        shortStopY: 52.586,
+        shortTargetY: 71.494,
+        blindSpot: "fading fresh Gate permission ignitions out of sideways chop",
+        winTitle: "SHORT hit +3.0R (3,658.45) in 20 bars as Gold flushed cleanly down to 3,648.00.",
+        lossTitle: "LONG stopped out -1.0R (3,668.13) in 3 bars before the 4-hour box broke lower.",
+        winBullets: [
+          "<b>The Gate:</b> Stayed muted thin slate from 03:00 to 06:54, then fired a white specular ignition glint turning bright coral at 07:00 UTC.",
+          "<b>The Ratchet &amp; Hinge:</b> Crimson Ratchet ceiling (3,684) and red Hinge fracture plane (3,681) capped every sideways rally.",
+          "<b>The Furnace:</b> Upper resting stop pool remained far overhead at 3,720 with zero floor support beneath 3,670."
+        ],
+        lossBullets: [
+          "<b>Why LONG looked tempting:</b> Range-bound traders tried to buy the bottom edge of a four-hour 3,671 support floor.",
+          "<b>Which tools vetoed it:</b> The Gate broke out of deadband chop into bright coral bearish permission right on the 07:00 candle close.",
+          "<b>The mechanical fix:</b> Stay flat while The Gate is muted slate, then trade WITH the first confirmed directional ignition instead of fading it."
+        ]
+      },
+      {
+        id: 4,
+        clock: "SETUP 4 OF 5 · TVC:GOLD (10M) · 16 DEC 19:30 UTC",
+        archetype: "Setup 4 of 5 · Pullback Defended by The Ratchet (10m Gold)",
+        question: "Gold reclaims above the crimson ceiling, pulls back, and holds the new sapphire Ratchet floor on bar close. Project your 3R box.",
+        beforeImg: "assets/playbook-sim/setup4_before.webp",
+        afterImg: "assets/playbook-sim/setup4_after.webp",
+        winningSide: "long",
+        winBars: 17,
+        loseBars: 2,
+        fmtDec: 2,
+        entry: 3641.69,
+        longStop: 3630.14,
+        longTarget: 3676.33,
+        shortStop: 3646.32,
+        shortTarget: 3627.81,
+        decX: 59.769,
+        maskX: 60.421,
+        endX: 88.748,
+        entryY: 53.111,
+        longStopY: 65.393,
+        longTargetY: 16.265,
+        shortStopY: 48.191,
+        shortTargetY: 67.873,
+        blindSpot: "shorting pullbacks defended by a sapphire Ratchet floor",
+        winTitle: "LONG hit +3.0R (3,676.33) in 17 bars while stepped sapphire Ratchet shelves carried the trend.",
+        lossTitle: "SHORT stopped out -1.0R (3,646.32) in 2 bars as buyers broke through the 3,643 shelf.",
+        winBullets: [
+          "<b>The Ratchet:</b> Confirmed bar closes held cleanly above the newly flipped sapphire trailing floor at 3,635.5 without breaking.",
+          "<b>The Gate:</b> Bearish coral beam terminated at 3,633 as price cleared above intermediate resistance on 10m close.",
+          "<b>The Hinge:</b> Breakout above 3,642.5 flipped the crimson ceiling into a fresh sapphire floor chamber at 20:10 UTC."
+        ],
+        lossBullets: [
+          "<b>Why SHORT looked tempting:</b> Price paused right beneath the old red Hinge horizontal line at 3,642.5 after an earlier selloff.",
+          "<b>Which tools vetoed it:</b> The Ratchet had already flipped sapphire at 3,635.5 and defended the pullback on every 10m bar close.",
+          "<b>The mechanical fix:</b> Respect a defended sapphire Ratchet floor; wait for a confirmed close back beneath the rail before shorting."
+        ]
+      },
+      {
+        id: 5,
+        clock: "SETUP 5 OF 5 · CME_MINI:NQ1 (15M) · 18 DEC 15:00 UTC",
+        archetype: "Setup 5 of 5 · Cross-Market Default Settings (Nasdaq Futures)",
+        question: "Same default settings on Nasdaq futures: sapphire Gate, sapphire Ratchet, sapphire Hinge, and Furnace floor below. Project your 3R box.",
+        beforeImg: "assets/playbook-sim/setup5_before.webp",
+        afterImg: "assets/playbook-sim/setup5_after.webp",
+        winningSide: "long",
+        winBars: 19,
+        loseBars: 1,
+        fmtDec: 2,
+        entry: 27656.25,
+        longStop: 27510.47,
+        longTarget: 28093.59,
+        shortStop: 27769.03,
+        shortTarget: 27317.91,
+        decX: 59.769,
+        maskX: 60.421,
+        endX: 88.748,
+        entryY: 55.613,
+        longStopY: 67.497,
+        longTargetY: 19.960,
+        shortStopY: 46.419,
+        shortTargetY: 83.195,
+        blindSpot: "picking tops against full sapphire Gate and Ratchet alignment",
+        winTitle: "LONG hit +3.0R (28,093.59) in 19 bars as Nasdaq futures trended to 28,170 on default settings.",
+        lossTitle: "SHORT stopped out -1.0R (27,769.03) on the very next 15m bar as momentum expanded higher.",
+        winBullets: [
+          "<b>Full Stack Alignment:</b> Sapphire Gate (27,530), stepped sapphire Ratchet floor, sapphire Hinge chamber (27,450), and rising bullion Fan.",
+          "<b>The Furnace:</b> Asian resting stop pool at 27,360 held cleanly underneath the entire morning base.",
+          "<b>Cross-Market Proof:</b> Zero parameter tuning required; the same Gold default settings govern Nasdaq index futures cleanly."
+        ],
+        lossBullets: [
+          "<b>Why SHORT looked tempting:</b> The 14:45 red pullback candle after a sharp NY-open spike looked overextended to top-pickers.",
+          "<b>Which tools vetoed it:</b> Every Desk Suite instrument (Gate, Ratchet, Hinge, and Fan) was aligned bullish with the 14:45 low defended above 27,530.",
+          "<b>The mechanical fix:</b> Never fade an aligned sapphire Gate and Ratchet wave until a confirmed bar closes back through the trailing seam."
+        ]
       }
     ];
 
@@ -767,29 +925,65 @@
     var imgA = root.querySelector("[data-pba-img-a]");
     var imgB = root.querySelector("[data-pba-img-b]");
     var clockEl = root.querySelector("[data-pba-clock]");
+    var archEl = root.querySelector("[data-pbs-archetype]");
+    var dotsWrap = root.querySelector("[data-pbs-dots]");
     var qEl = root.querySelector("[data-pba-q]");
-    var btnA = root.querySelector("[data-pba-choice='a']");
-    var btnB = root.querySelector("[data-pba-choice='b']");
-    var choicesWrap = root.querySelector("[data-pba-choices]");
-    var revealWrap = root.querySelector("[data-pba-reveal]");
-    var verdictEl = root.querySelector("[data-pba-verdict]");
-    var nextBtn = root.querySelector("[data-pba-next]");
-    var doneWrap = root.querySelector("[data-pba-done]");
+    var stepA = root.querySelector("[data-pbs-step-a]");
+    var stepB = root.querySelector("[data-pbs-step-b]");
+    var stepC = root.querySelector("[data-pbs-step-c]");
+    var btnLong = root.querySelector("[data-pbs-pick='long']");
+    var btnShort = root.querySelector("[data-pbs-pick='short']");
+    var runBtn = root.querySelector("[data-pbs-run]");
+    var projEl = root.querySelector("[data-pbs-proj]");
+    var pillEl = root.querySelector("[data-pbs-pill]");
+    var resTitleEl = root.querySelector("[data-pbs-res-title]");
+    var coachEl = root.querySelector("[data-pbs-coach]");
+    var flipBtn = root.querySelector("[data-pbs-flip]");
+    var nextBtn = root.querySelector("[data-pbs-next]");
     var scoreEl = root.querySelector("[data-pba-score]");
-    var replayBtn = root.querySelector("[data-pba-replay]");
-    if (!imgA || !imgB || !btnA || !btnB) return;
+    var finalNoteEl = root.querySelector("[data-pbs-final-note]");
+    var ctaLink = root.querySelector("[data-pbs-cta]");
+    var replayBtn = root.querySelector("[data-pbs-replay]");
+    var veilEl = root.querySelector("[data-pbs-veil]");
+    var posWrap = root.querySelector("[data-pbs-pos]");
+    var rewardEl = root.querySelector("[data-pbs-reward]");
+    var riskEl = root.querySelector("[data-pbs-risk]");
+    var entryEl = root.querySelector("[data-pbs-entry]");
+    var tagReward = root.querySelector("[data-pbs-tag-reward]");
+    var tagRisk = root.querySelector("[data-pbs-tag-risk]");
+    var tagEntry = root.querySelector("[data-pbs-tag-entry]");
+    if (!imgA || !imgB || !btnLong || !btnShort || !runBtn) return;
 
     var idx = 0;
-    var aligned = 0;
+    var selectedSide = "";
+    var displaySide = "";
+    var revealed = false;
+    var startedTracked = false;
     var frontA = true;
-    var curMask = -1;
+    var curSrc = imgA.getAttribute("src") || "";
+    var outcomes = [null, null, null, null, null];
 
-    function swapPlate(mask) {
-      if (mask === curMask) return;
-      curMask = mask;
-      var url = plateUrl(mask);
+    /* Warm setup1..5 WebP plates quietly */
+    SETUPS.forEach(function (s) { warmUrl(s.beforeImg); warmUrl(s.afterImg); });
+
+    function fireGC(path, title) {
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({ path: path, title: title, event: true });
+        }
+      } catch (e) {}
+    }
+
+    function fmtPx(val) {
+      return Number(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function swapImage(url, altText) {
+      if (url === curSrc) return;
+      curSrc = url;
       var inc = frontA ? imgB : imgA;
       var out = frontA ? imgA : imgB;
+      if (altText) inc.setAttribute("alt", altText);
       function done() {
         inc.classList.add("is-front");
         out.classList.remove("is-front");
@@ -801,58 +995,205 @@
       if (inc.complete && inc.naturalWidth > 0) done();
     }
 
-    function renderStep() {
-      var st = STEPS[idx];
+    function updateDots() {
+      if (!dotsWrap) return;
+      var ds = [].slice.call(dotsWrap.querySelectorAll(".pbs-dot"));
+      ds.forEach(function (d, i) {
+        if (outcomes[i] === "win") d.setAttribute("data-st", "win");
+        else if (outcomes[i] === "loss") d.setAttribute("data-st", "loss");
+        else if (i === idx && stepC && stepC.hidden) d.setAttribute("data-st", "cur");
+        else d.setAttribute("data-st", "todo");
+      });
+    }
+
+    function renderPositionBox(st, side) {
+      if (!posWrap || !rewardEl || !riskEl || !entryEl) return;
+      if (!side) { posWrap.hidden = true; return; }
+      var isLong = side === "long";
+      var leftPct = st.decX;
+      var widthPct = Math.max(16, st.endX - st.decX);
+      var entryY = st.entryY;
+      var stopY = isLong ? st.longStopY : st.shortStopY;
+      var tgtY = isLong ? st.longTargetY : st.shortTargetY;
+      var stopPx = isLong ? st.longStop : st.shortStop;
+      var tgtPx = isLong ? st.longTarget : st.shortTarget;
+
+      var rewTop = Math.min(entryY, tgtY);
+      var rewH = Math.max(2, Math.abs(entryY - tgtY));
+      var rskTop = Math.min(entryY, stopY);
+      var rskH = Math.max(1.8, Math.abs(entryY - stopY));
+
+      rewardEl.style.left = leftPct.toFixed(3) + "%";
+      rewardEl.style.width = widthPct.toFixed(3) + "%";
+      rewardEl.style.top = rewTop.toFixed(3) + "%";
+      rewardEl.style.height = rewH.toFixed(3) + "%";
+
+      riskEl.style.left = leftPct.toFixed(3) + "%";
+      riskEl.style.width = widthPct.toFixed(3) + "%";
+      riskEl.style.top = rskTop.toFixed(3) + "%";
+      riskEl.style.height = rskH.toFixed(3) + "%";
+
+      entryEl.style.left = leftPct.toFixed(3) + "%";
+      entryEl.style.width = widthPct.toFixed(3) + "%";
+      entryEl.style.top = entryY.toFixed(3) + "%";
+
+      var compact = window.innerWidth < 600;
+      var tagLeft = (leftPct + 0.6).toFixed(3) + "%";
+      if (tagReward) {
+        tagReward.textContent = compact
+          ? ("+3R " + fmtPx(tgtPx))
+          : ((isLong ? "LONG" : "SHORT") + " +3.0R · " + fmtPx(tgtPx) + " (3.00 R:R)");
+        tagReward.style.left = tagLeft;
+        tagReward.style.top = Math.max(2.5, Math.min(88, isLong ? (rewTop + 1.2) : (rewTop + rewH - (compact ? 6.8 : 5.2)))).toFixed(3) + "%";
+      }
+      if (tagRisk) {
+        tagRisk.textContent = compact
+          ? ("-1R " + fmtPx(stopPx))
+          : ("STOP -1.0R · " + fmtPx(stopPx));
+        tagRisk.style.left = tagLeft;
+        tagRisk.style.top = Math.max(2.5, Math.min(90, isLong ? (rskTop + rskH + 0.8) : (rskTop - (compact ? 6.4 : 4.8)))).toFixed(3) + "%";
+      }
+      if (tagEntry) {
+        tagEntry.textContent = compact ? fmtPx(st.entry) : ("ENTRY · " + fmtPx(st.entry));
+        tagEntry.style.left = (Math.max(4, leftPct - (compact ? 17.5 : 15.5))).toFixed(3) + "%";
+        tagEntry.style.top = entryY.toFixed(3) + "%";
+      }
+      posWrap.hidden = false;
+    }
+
+    function renderSetup() {
+      var st = SETUPS[idx];
+      selectedSide = "";
+      displaySide = "";
+      revealed = false;
       if (clockEl) clockEl.textContent = st.clock;
-      if (qEl) qEl.textContent = st.question;
-      btnA.textContent = st.a;
-      btnB.textContent = st.b;
-      btnA.disabled = false;
-      btnB.disabled = false;
-      if (choicesWrap) choicesWrap.hidden = false;
-      if (revealWrap) revealWrap.hidden = true;
-      if (doneWrap) doneWrap.hidden = true;
-      swapPlate(st.promptMask);
+      if (archEl) archEl.textContent = st.archetype;
+      if (qEl) { qEl.textContent = st.question; qEl.hidden = false; }
+      btnLong.setAttribute("aria-pressed", "false");
+      btnShort.setAttribute("aria-pressed", "false");
+      runBtn.disabled = true;
+      if (projEl) projEl.textContent = "Tap Long or Short to project Entry, structural -1R Stop, and +3R Target onto the real price scale.";
+      if (stepA) stepA.hidden = false;
+      if (stepB) stepB.hidden = true;
+      if (stepC) stepC.hidden = true;
+      if (veilEl) {
+        veilEl.style.left = (st.maskX + 1.4).toFixed(2) + "%";
+        veilEl.hidden = false;
+      }
+      renderPositionBox(st, "");
+      swapImage(st.beforeImg, "Real TradingView Supercharts capture of " + st.clock + " before resolution");
+      updateDots();
     }
 
-    function handleChoice(pickKey) {
-      var st = STEPS[idx];
-      var isOk = pickKey === st.correct;
-      if (isOk) aligned++;
-      btnA.disabled = true;
-      btnB.disabled = true;
-      swapPlate(st.revealMask);
-      if (choicesWrap) choicesWrap.hidden = true;
-      if (verdictEl) verdictEl.textContent = isOk ? st.verdictRight : st.verdictWrong;
-      if (nextBtn) nextBtn.textContent = idx < STEPS.length - 1 ? "Next bar decision" : "See audit result";
-      if (revealWrap) revealWrap.hidden = false;
+    function pickSide(side) {
+      if (revealed) return;
+      var st = SETUPS[idx];
+      selectedSide = side;
+      displaySide = side;
+      if (!startedTracked) {
+        startedTracked = true;
+        fireGC("playbook-sim/start", "Playbook 5-Setup 3R Simulator Started");
+      }
+      btnLong.setAttribute("aria-pressed", side === "long" ? "true" : "false");
+      btnShort.setAttribute("aria-pressed", side === "short" ? "true" : "false");
+      runBtn.disabled = false;
+      var stopPx = side === "long" ? st.longStop : st.shortStop;
+      var tgtPx = side === "long" ? st.longTarget : st.shortTarget;
+      var riskPts = Math.abs(st.entry - stopPx);
+      if (projEl) {
+        projEl.textContent = (side === "long" ? "LONG" : "SHORT") + " projected: Entry " + fmtPx(st.entry) +
+          " · -1R Stop " + fmtPx(stopPx) + " (" + fmtPx(riskPts) + " risk) · +3R Target " + fmtPx(tgtPx) + ".";
+      }
+      renderPositionBox(st, side);
     }
 
-    function showDone() {
-      if (clockEl) clockEl.textContent = "AUDIT COMPLETE · TVC:GOLD 6M BAR-CLOSE DISCIPLINE";
-      if (revealWrap) revealWrap.hidden = true;
-      if (choicesWrap) choicesWrap.hidden = true;
-      if (scoreEl) scoreEl.textContent = aligned + "/3 Bar-Close Decisions Aligned";
-      if (doneWrap) doneWrap.hidden = false;
-      swapPlate(31);
-      try {
-        if (window.goatcounter && typeof window.goatcounter.count === "function") {
-          window.goatcounter.count({ path: "event/playbook-3bar-audit-complete", title: "Playbook 3-Bar Audit Complete", event: true });
+    function revealSetup() {
+      if (!selectedSide || revealed) return;
+      var st = SETUPS[idx];
+      revealed = true;
+      var isWin = selectedSide === st.winningSide;
+      outcomes[idx] = isWin ? "win" : "loss";
+      if (veilEl) veilEl.hidden = true;
+      swapImage(st.afterImg, "Real TradingView Supercharts capture of " + st.clock + " after 30-bar resolution");
+      renderPositionBox(st, selectedSide);
+      if (stepA) stepA.hidden = true;
+      if (pillEl) {
+        pillEl.setAttribute("data-out", isWin ? "win" : "loss");
+        pillEl.textContent = isWin ? "+3.0R TARGET HIT" : "-1.0R STOPPED OUT";
+      }
+      if (resTitleEl) resTitleEl.textContent = isWin ? st.winTitle : st.lossTitle;
+      if (coachEl) {
+        var bullets = isWin ? st.winBullets : st.lossBullets;
+        coachEl.innerHTML = bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("");
+      }
+      if (flipBtn) {
+        flipBtn.hidden = isWin;
+        flipBtn.setAttribute("aria-pressed", "false");
+        flipBtn.textContent = "View Winning +3R Side (" + st.winningSide.toUpperCase() + ")";
+      }
+      if (nextBtn) nextBtn.textContent = idx < SETUPS.length - 1 ? "Next Setup \u2192" : "View 5-Setup Scorecard \u2192";
+      if (stepB) stepB.hidden = false;
+      updateDots();
+    }
+
+    function showScorecard() {
+      var wins = 0, losses = 0, missed = [];
+      for (var i = 0; i < SETUPS.length; i++) {
+        if (outcomes[i] === "win") wins++;
+        else { losses++; missed.push(SETUPS[i].blindSpot); }
+      }
+      var netR = wins * 3 - losses * 1;
+      var sign = netR > 0 ? "+" : "";
+      if (clockEl) clockEl.textContent = "SCORECARD · 5 REAL FULL-STACK SETUPS COMPLETE";
+      if (archEl) archEl.textContent = "5 of 5 Setups Audited · 1:3 R:R Execution Summary";
+      if (qEl) qEl.hidden = true;
+      if (stepA) stepA.hidden = true;
+      if (stepB) stepB.hidden = true;
+      if (scoreEl) scoreEl.textContent = wins + "/5 Hit · " + sign + netR.toFixed(1) + "R Net at 1:3 R:R";
+      if (finalNoteEl) {
+        if (missed.length === 0) {
+          finalNoteEl.textContent = "Clean 5/5 bar-close sweep (+15.0R simulated). You read every Gate, Ratchet, Hinge, and Furnace signal without forcing counter-flow trades. Put the live 4-tool Desk Suite on TradingView.";
+        } else {
+          finalNoteEl.textContent = "Recurring blind spot spotted: " + missed.slice(0, 2).join(" and ") +
+            ". Put all four Desk Suite tools directly on your live TradingView chart so bar-close structure vetoes those clicks automatically.";
         }
-      } catch (e) {}
+      }
+      if (stepC) stepC.hidden = false;
+      updateDots();
+      fireGC("playbook-sim/complete", "Playbook 5-Setup 3R Scorecard Complete");
     }
 
-    btnA.addEventListener("click", function () { handleChoice("a"); });
-    btnB.addEventListener("click", function () { handleChoice("b"); });
+    btnLong.addEventListener("click", function () { pickSide("long"); });
+    btnShort.addEventListener("click", function () { pickSide("short"); });
+    runBtn.addEventListener("click", revealSetup);
+    if (flipBtn) {
+      flipBtn.addEventListener("click", function () {
+        var st = SETUPS[idx];
+        var showingWin = displaySide === st.winningSide;
+        displaySide = showingWin ? selectedSide : st.winningSide;
+        renderPositionBox(st, displaySide);
+        flipBtn.setAttribute("aria-pressed", showingWin ? "false" : "true");
+        flipBtn.textContent = showingWin
+          ? "View Winning +3R Side (" + st.winningSide.toUpperCase() + ")"
+          : "Back to Your -1R Position (" + selectedSide.toUpperCase() + ")";
+      });
+    }
     if (nextBtn) {
       nextBtn.addEventListener("click", function () {
-        if (idx < STEPS.length - 1) { idx++; renderStep(); }
-        else showDone();
+        if (idx < SETUPS.length - 1) { idx++; renderSetup(); }
+        else showScorecard();
       });
     }
     if (replayBtn) {
       replayBtn.addEventListener("click", function () {
-        idx = 0; aligned = 0; renderStep();
+        idx = 0;
+        outcomes = [null, null, null, null, null];
+        renderSetup();
+      });
+    }
+    if (ctaLink) {
+      ctaLink.addEventListener("click", function () {
+        fireGC("playbook-sim/cta-click", "Playbook 5-Setup Scorecard Trial CTA Click");
       });
     }
     modeBtns.forEach(function (b) {
@@ -864,7 +1205,7 @@
       });
     });
 
-    renderStep();
+    renderSetup();
   }
 
   function init() {

@@ -336,7 +336,7 @@
     ol.appendChild(step("tb-now", "Today", dayOut(0), "<b>\u20AC0</b> charged. Stripe checks your card and emails you your trial end date."));
     ol.appendChild(step("", "Within 60 seconds", "", "The Desk Suite activates automatically on your username."));
     ol.appendChild(step("", "Until", dayOut(6), "Cancel any time from the billing link at the foot of every page, or with one message to me on X, and pay nothing."));
-    ol.appendChild(step("", "Day 8", dayOut(7), "<b>\u20AC99</b> a month, VAT included, until you cancel." + (FOUNDING_OPEN ? " The Founding 50 rate, locked while your subscription stays active." : "") + " The full terms are in the <a href=\"terms.html\">Terms of sale</a>."));
+    ol.appendChild(step("", "Day 8", dayOut(7), "<b>\u20AC99</b> a month, VAT included, until you cancel." + (FOUNDING_OPEN ? " Locks the \u20AC99/mo Founding rate (\u20AC3.30/day, first 15 desks) before the \u20AC149/mo step." : "") + " The full terms are in the <a href=\"terms.html\">Terms of sale</a>."));
     var go = el("button", "tb-go", "Continue, \u20AC0 today"); go.type = "submit";
     var trust = el("p", "tb-trust", "Card details go to Stripe, never to this site. Your username goes to Stripe with the order.");
     f.appendChild(lab); f.appendChild(inp); f.appendChild(help); f.appendChild(err); f.appendChild(go);

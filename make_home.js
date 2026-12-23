@@ -521,10 +521,10 @@ html.ds-obsidian body .kx-const-core h2{
 
 const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
 
-<div class="ds-cohort-bar" role="region" aria-label="Founding 50 cohort rate lock">
+<div class="ds-cohort-bar" role="region" aria-label="Founding cohort rate lock">
   <div class="ds-cohort-in">
     <span class="ds-cohort-dot" aria-hidden="true"></span>
-    <span><b>FOUNDING 50 COHORT</b> · \u20ac99/MO LOCKED WHILE SUBSCRIBED · STEPS UP TO \u20ac149/MO ON <span class="nw">1 FEB 2027</span> (OR SEAT 50)</span>
+    <span><b>FOUNDING COHORT</b> · \u20ac0 FOR 7 DAYS · LOCKS \u20ac99/MO FOUNDING RATE (\u20ac3.30/DAY, FIRST 15 DESKS) BEFORE THE \u20ac149/MO STEP</span>
   </div>
 </div>
 
@@ -536,7 +536,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <h1 class="hm-h1" id="hm-h1">Your chart. <span class="hm-gold">The desk&rsquo;s read.</span></h1>
       <p class="hm-say">Ten years on a London metals derivatives desk, distilled into four bar-close TradingView instruments. Toggle each real indicator on or off directly on live gold.</p>
       <p class="hm-acts">${BTN("hero")}<button type="button" class="hs-btn hs-ghost hm-watch-btn" id="hm-watch-open"><svg viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1.5 1.2L9 6 1.5 10.8V1.2z" fill="currentColor"/></svg>Watch 90s Desk Read</button></p>
-      <p class="hm-micro-line"><span class="nw">\u20ac0 today</span> · <span class="nw">1 to 2 min provisioning</span> · <span class="nw">\u20ac99/mo Founding 50</span></p>
+      <p class="hm-micro-line"><span class="nw">\u20ac0 today</span> · <span class="nw">~45s provisioning</span> · <span class="nw">\u20ac99/mo Founding (first 15 desks)</span></p>
     </div>
 
     <div class="kx-stage-wrap">
@@ -749,7 +749,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
 
       <article class="hm-tier hm-tier-main">
         <h3>The Desk Suite</h3>
-        <p class="hm-tier-tag">Lane 01 · Founding 50 · Standalone</p>
+        <p class="hm-tier-tag">Lane 01 · Founding Cohort · Standalone</p>
         <p class="hm-tp"><b>\u20ac99</b> / mo VAT included · <b>\u20ac0</b> for 7 days</p>${H.FOUNDING.open ? `
         <p class="hm-found">${H.foundingHtml()}</p>` : ""}
         <ul class="hm-list">
@@ -892,9 +892,9 @@ ${H.signup("home-mid", { last: false })}
 <section class="kx-const" id="start" data-float-field aria-labelledby="final-h">
   <div class="kx-const-in">
     <div class="kx-const-core">
-      <p class="ds-eyebrow"><span class="ds-eyebrow-dot" aria-hidden="true"></span><span>FOUNDING 50 RATE LOCK · \u20ac0 TODAY</span></p>
+      <p class="ds-eyebrow"><span class="ds-eyebrow-dot" aria-hidden="true"></span><span>FOUNDING RATE LOCK · \u20ac0 TODAY</span></p>
       <h2 id="final-h">Four instruments.<span>Zero words on the glass.</span></h2>
-      <p class="kx-const-sub">Seven days free on TradingView, then \u20ac99 a month VAT included (before 1 Feb \u20ac149/mo).</p>
+      <p class="kx-const-sub">\u20ac0 for 7 days · Locks \u20ac99/mo Founding rate (\u20ac3.30/day, first 15 desks) before the \u20ac149/mo step.</p>
       <div class="kx-const-acts">
         ${BTN("final")}
         <a class="hs-btn hs-ghost" href="playbook.html" data-tv="home-final-playbook">1-Page Playbook</a>
@@ -941,8 +941,8 @@ ${H.signup("home-mid", { last: false })}
 
       <div class="kx-gal kx-gal-gold kx-g5" data-float-node data-amp-x="6" data-amp-y="7" data-depth="0.85" data-rx="3" data-ry="-4">
         <div class="kx-gal-meta">
-          <span class="kx-gal-k">Founding 50 · \u20ac0 Today</span>
-          <span class="kx-gal-v">\u20ac99/mo Lock Before 1 Feb \u20ac149</span>
+          <span class="kx-gal-k">Founding · \u20ac0 Today</span>
+          <span class="kx-gal-v">\u20ac99/mo Lock (First 15 Desks)</span>
         </div>
       </div>
     </div>

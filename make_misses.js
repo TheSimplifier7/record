@@ -221,12 +221,12 @@ ${misses.map(section).join("\n")}
   <section class="miss-bridge" aria-labelledby="miss-bridge-h">
     <p class="miss-bridge-k">Confirmed bar-close execution · The Desk Suite</p>
     <h2 id="miss-bridge-h" class="miss-bridge-h">Audit the bar-close rule yourself.</h2>
-    <p class="miss-bridge-p">Run the 20-second 3-bar real-Gold audit on the 1-page Playbook, or run all four Desk Suite tools on your own TradingView chart for 7 days at €0 (€99/mo Founding 50 rate, €3.30/day, ahead of the 1 Feb 2027 €149/mo step).</p>
+    <p class="miss-bridge-p">Run the 5-setup 3R real-tape simulator on the 1-page Playbook, or run all four Desk Suite tools on your own TradingView chart: €0 for 7 days · Locks €99/mo Founding rate (€3.30/day, first 15 desks) before the €149/mo step.</p>
     <div class="miss-bridge-row">
       <a class="hs-btn hs-gold" href="${HS.SET_CHECKOUT}" data-tv="buy-misses-bridge">${HS.BUY}</a>
       <a class="hs-btn hs-ghost" href="playbook.html">3-Bar Playbook Audit</a>
     </div>
-    <p class="miss-bridge-fine">€0 today · €3.30/day Founding 50 · Cancel before day 8 and pay nothing</p>
+    <p class="miss-bridge-fine">€0 for 7 days · €3.30/day Founding rate (first 15 desks) · Cancel before day 8 and pay nothing</p>
   </section>
   <p class="law"><a href="record.html">Every row, including these</a> · Named before · Graded after · Nothing deleted</p>
 </div>
