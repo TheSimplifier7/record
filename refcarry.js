@@ -146,6 +146,7 @@
      Stripe never needs to ask for the username a second time. */
   var SET = "https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04";   /* the Desk Suite checkout, as house_parts SET_CHECKOUT */
   var SEP = "__tv__";
+  var PENDING_MOBILE = "PENDING_MOBILE";
   function cleanUser(s) { return String(s == null ? "" : s).replace(/\s+/g, "").replace(/^@+/, ""); }
   function validUser(u) { return /^[A-Za-z0-9_-]{1,60}$/.test(u); }
   /* 4 Dec 2026, P0-1 of his storefront brief: the username is checked in this order before it travels.
@@ -217,13 +218,23 @@
     if (kept) return kept;
     return docRef || "";
   }
+  function mobileSkipUrl(href, pageHref, tag) {
+    var base = rewrite(href || SET, pageHref, tag) || SET;
+    return withUser(base, PENDING_MOBILE);
+  }
   function isSet(href) { return typeof href === "string" && href.indexOf(SET) === 0; }
-  var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, resolveTag: resolveTag, readStoredTag: readStoredTag, saveStoredTag: saveStoredTag, isExternalTag: isExternalTag, gcReferrer: gcReferrer, isInternalReferrer: isInternalReferrer, REF_KEY: REF_KEY, REF_TTL_MS: REF_TTL_MS, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, normUser: normUser, checkUser: checkUser, MSG: MSG, withUser: withUser, isSet: isSet, SET: SET, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
+  var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, resolveTag: resolveTag, readStoredTag: readStoredTag, saveStoredTag: saveStoredTag, isExternalTag: isExternalTag, gcReferrer: gcReferrer, isInternalReferrer: isInternalReferrer, REF_KEY: REF_KEY, REF_TTL_MS: REF_TTL_MS, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, normUser: normUser, checkUser: checkUser, MSG: MSG, withUser: withUser, mobileSkipUrl: mobileSkipUrl, PENDING_MOBILE: PENDING_MOBILE, isSet: isSet, SET: SET, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
   var tag = resolveTag(window.location.search);
   function stamp(a) {
-    var next = rewrite(a.getAttribute("href") || "", window.location.href, pick(tag, a.getAttribute("data-ref")));
+    var rawHref = a.getAttribute("href") || "";
+    if (a.hasAttribute("data-mobile-skip") && isSet(rawHref)) {
+      var skipNext = mobileSkipUrl(SET, window.location.href, pick(tag, a.getAttribute("data-ref")));
+      if (skipNext) a.href = skipNext;
+      return;
+    }
+    var next = rewrite(rawHref, window.location.href, pick(tag, a.getAttribute("data-ref")));
     if (next) a.href = next;
   }
   function stampAll() {
@@ -407,7 +418,7 @@
   document.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.shiftKey || e.altKey) return;
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-    if (!a || !isSet(a.href)) return;
+    if (!a || !isSet(a.href) || a.hasAttribute("data-mobile-skip")) return;
     e.preventDefault();
     /* 15 Dec 2026: all Desk Suite trial buttons route to start.html carrying the allowlisted campaign tag
        (or page-level data-ref such as caliper when untagged), unless the anchor explicitly carries data-tb-modal;

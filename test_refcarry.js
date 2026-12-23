@@ -247,6 +247,27 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
   );
   check(tagFrom("?ref=tick") === "tick" && pick("site", "tick") === "tick" && pick("x-reply", "tick") === "x-reply", "internal tick tag promotes when untagged and never overwrites external attribution");
   check(sourceRef("playbook", "tv-sig") === "playbook-tv-sig" && sourceRef("playbook", "site") === "playbook", "playbook off-desk kit email form carries sticky ref in source_ref");
+  /* 23 Dec 2026: /start.html mobile Apple Pay fast-lane passes <tag>__tv__PENDING_MOBILE cleanly and fires funnel micro-events. */
+  {
+    const { mobileSkipUrl, PENDING_MOBILE } = require("./refcarry.js");
+    check(
+      mobileSkipUrl(SET, "https://thesimplifier7.com/start.html?ref=x-reply", "x-reply") === SET + "?client_reference_id=x-reply__tv__" + PENDING_MOBILE + "&utm_source=x-reply&utm_medium=site",
+      "mobileSkipUrl routes x-reply to Stripe with client_reference_id=x-reply__tv__PENDING_MOBILE"
+    );
+    check(
+      mobileSkipUrl(SET, "https://thesimplifier7.com/start.html", "start") === SET + "?client_reference_id=start__tv__" + PENDING_MOBILE + "&utm_source=start&utm_medium=site",
+      "mobileSkipUrl routes untagged start visits with client_reference_id=start__tv__PENDING_MOBILE"
+    );
+    check(
+      stSrc.includes('id="st-mobile-skip"') &&
+      stSrc.includes('data-mobile-skip="1"') &&
+      stSrc.includes("plan-focus/start-handle") &&
+      stSrc.includes("plan-invalid/start-handle") &&
+      stSrc.includes("plan-click/start-card") &&
+      stSrc.includes("plan-click/start-mobile-skip"),
+      "start.html mounts #st-mobile-skip fast-lane and all 4 GoatCounter handle/checkout micro-events"
+    );
+  }
 }
 
 if (fails.length) {

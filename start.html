@@ -125,8 +125,10 @@ html body button.st-cta:hover{background:#F4CA68!important;transform:translateY(
 html:not(.st-js) .st-form{display:none!important}
 .st-nojs{margin:14px 0 0}
 .st-nojs .hs-btn{width:100%}
-.st-wallets{margin:10px 0 0;font:400 13px/1.45 "Barlow",system-ui,sans-serif;color:#CBD5E1;text-align:center}
-.st-cutoff{margin:16px 0 0;padding:12px 0 0;border-top:1px solid rgba(148,163,184,.18);font:400 13.5px/1.52 "Barlow",system-ui,sans-serif;color:#CBD5E1}
+.st-mobile-skip{display:block;width:100%;min-height:44px;margin:12px 0 0;padding:10px 4px 2px;border:0;border-top:1px solid rgba(148,163,184,.18);background:transparent;font:500 13.5px/1.45 "Barlow",system-ui,sans-serif;color:#E8B84F;text-decoration:underline;text-decoration-color:rgba(232,184,79,.48);text-underline-offset:3px;text-align:center;cursor:pointer}
+.st-mobile-skip:hover{color:#F4CA68;text-decoration-color:#F4CA68}
+.st-reassure{margin:10px 0 0;padding:10px 0 0;border-top:1px solid rgba(148,163,184,.16);font:500 12.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.01em;color:#CBD5E1;text-align:center}
+.st-cutoff{margin:14px 0 0;padding:12px 0 0;border-top:1px solid rgba(148,163,184,.18);font:400 13.5px/1.52 "Barlow",system-ui,sans-serif;color:#CBD5E1}
 .st-cutoff b{font-weight:600;color:#E8B84F;font-family:"IBM Plex Mono",monospace}
 .st-fine{margin:12px 0 0;font:400 12.5px/1.55 "Barlow",system-ui,sans-serif;color:#CBD5E1}
 
@@ -246,7 +248,7 @@ html:not(.st-js) .st-form{display:none!important}
           <ol class="st-tl" aria-label="7-day trial timeline">
             <li>
               <div class="st-tl-meta"><span class="st-tl-day">Day 0 · Today</span><span class="st-tl-date" id="st-tl-d1">Today</span></div>
-              <div class="st-tl-body"><p class="st-tl-title">€0.00 Charged Today</p><p class="st-tl-desc">Automated provisioning within ~45 seconds of Stripe checkout under Invite-Only Scripts.</p></div>
+              <div class="st-tl-body"><p class="st-tl-title">€0.00 Charged Today</p><p class="st-tl-desc">Unlocked in ~45s under Invite-Only Scripts.</p></div>
             </li>
             <li>
               <div class="st-tl-meta"><span class="st-tl-day">Day 5 · Reminder</span><span class="st-tl-date" id="st-tl-d5">In 5 days</span></div>
@@ -280,8 +282,9 @@ html:not(.st-js) .st-form{display:none!important}
           </form>
 
           <p class="st-nojs"><a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-ref="start" data-tb-auto data-tv="start-page">Start 7-day free trial</a></p>
-          <p class="st-wallets">Stripe checkout · Apple Pay, Google Pay, Link, or <span class="nw">card.</span></p>
-          <p class="st-cutoff"><b>€0 for 7 days</b> · Locks €99/mo Founding 50 rate (€3.30/day) ahead of the <span class="nw">1 Feb 2027</span> €149/mo step. Built to replace mid-bar clicks with confirmed 6m and 10m closes.</p>
+          <button type="button" id="st-mobile-skip" class="st-mobile-skip" data-ref="start" data-mobile-skip="1">On mobile or checking your handle later? Start €0 trial with Apple Pay / Card now and confirm handle by email</button>
+          <p class="st-reassure">€0.00 due today · Apple Pay &amp; Card · Cancel in 1 click</p>
+          <p class="st-cutoff"><b>€0 for 7 days</b> · Locks €99/mo Founding 50 (€3.30/day) before <span class="nw">1 Feb 2027</span> €149/mo step.</p>
 
           <p class="st-fine" id="st-cutoff-box">Standalone charting, VAT included. <a class="nw" href="terms.html">Terms of sale</a> · <a class="nw" href="playbook.html">1-Page Playbook</a> · <a class="nw" href="mentorship.html">1:1 Mentorship</a>.</p>
         </aside>
@@ -345,7 +348,7 @@ html:not(.st-js) .st-form{display:none!important}
         <div class="st-proof-col">
           <p class="st-proof-k">01 · Furnace + Suite Bridge</p>
           <b>Stop Pools + Execution</b>
-          <p>The Furnace (free) maps resting stops; the 4-tool Desk Suite governs directional permission and trailing bar-close invalidation.</p>
+          <p>Free Furnace maps resting stops; the 4-tool Suite governs directional permission and trailing bar-close stops.</p>
         </div>
         <div class="st-proof-col">
           <p class="st-proof-k">02 · Mechanical Rules</p>
@@ -413,6 +416,32 @@ html:not(.st-js) .st-form{display:none!important}
 
     var effTag = RC.pick((RC.resolveTag ? RC.resolveTag(window.location.search) : RC.tagFrom(window.location.search)), "start");
     var baseCheckout = RC.rewrite(RC.SET, window.location.href, effTag) || RC.SET;
+    var mobileSkip = document.getElementById("st-mobile-skip");
+    var focusTracked = false;
+
+    function trackGC(path, title) {
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({ path: path, title: title, event: true });
+        }
+      } catch (eGC) {}
+    }
+
+    if (mobileSkip) {
+      var skipUrl = (RC.mobileSkipUrl ? RC.mobileSkipUrl(RC.SET, window.location.href, effTag) : RC.withUser(baseCheckout, "PENDING_MOBILE"));
+      if (skipUrl) mobileSkip.setAttribute("data-checkout-url", skipUrl);
+      mobileSkip.addEventListener("click", function () {
+        var dest = mobileSkip.getAttribute("data-checkout-url") || skipUrl;
+        trackGC("plan-click/start-mobile-skip", "Mobile Apple Pay fast-lane checkout opened");
+        if (dest) window.location.href = dest;
+      });
+    }
+
+    inp.addEventListener("focus", function () {
+      if (focusTracked) return;
+      focusTracked = true;
+      trackGC("plan-focus/start-handle", "Visitor focused TradingView handle input");
+    });
 
     function showBlock(msg) {
       prev.hidden = true;
@@ -420,6 +449,7 @@ html:not(.st-js) .st-form{display:none!important}
       err.textContent = msg;
       err.hidden = false;
       inp.setAttribute("aria-invalid", "true");
+      trackGC("plan-invalid/start-handle", "TradingView handle validation blocked submit");
     }
 
     function refresh(liveOnly) {
@@ -499,11 +529,7 @@ html:not(.st-js) .st-form{display:none!important}
       var nextUrl = RC.withUser(baseCheckout, c.name);
       if (!nextUrl) { showBlock(RC.MSG.chars); inp.focus(); return; }
       try { sessionStorage.setItem("tsv_tvu", c.name); } catch (e2) {}
-      try {
-        if (window.goatcounter && typeof window.goatcounter.count === "function") {
-          window.goatcounter.count({ path: "plan-click/start-card", title: "Checkout opened. Not a completed trial.", event: true });
-        }
-      } catch (e3) {}
+      trackGC("plan-click/start-card", "Checkout opened. Not a completed trial.");
       window.location.href = nextUrl;
     });
   });
@@ -511,7 +537,7 @@ html:not(.st-js) .st-form{display:none!important}
 </script>
 <script src="house.js?v=1a0638a537" defer></script>
 <script src="svgfloor.js?v=ddba5e2fe2" defer></script>
-<script src="refcarry.js?v=6233e46222" defer></script>
+<script src="refcarry.js?v=1f68b6858e" defer></script>
 <script src="terminal_optics.js?v=04b5118911" defer></script>
 </body>
 </html>
