@@ -392,8 +392,10 @@ const SET_CHECKOUT = "https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04";
    To close it: set open to false (every page and the trial box drop the line, verify_record checks), swap
    SET_CHECKOUT to the €149 payment link, and change the prices the site shows. verify_record fails from
    FOUNDING.until while it is still open, so the date cannot slip by unnoticed. */
-const FOUNDING = { open: true, rate: 99, next: 149, seats: 50, until: "2027-02-01" };
-const FOUNDING_LINE = "Founding 50 rate: €99 a month, locked while your subscription stays active. Once 50 founding seats fill, or on 1 February 2027 if sooner, new members pay €149 a month.";
+/* 23 Dec 2026, D-032 Option A 15-Seat Founding Rule: €99/mo (€3.30/day, first 15 settled paid desks) with zero
+   countdown while paid seats < 15; once 15 settled paid desks fill, a 7-day closing window precedes the €149/mo step. */
+const FOUNDING = { open: true, rate: 99, next: 149, seats: 15, until: "2027-12-31" };
+const FOUNDING_LINE = "Founding rate: €0 for 7 days · Locks €99/mo Founding rate (€3.30/day, first 15 desks) before the €149/mo step.";
 const foundingHtml = () => FOUNDING_LINE.replace(/^([^:]+:)(.*)$/, (m, a, b) => `<b>${esc(a)}</b>${esc(b)}`);
 /* 27 Nov 2026, 10:18, his word: the yearly Desk Suite is built and stays hidden until he gives its Stripe link, has checked
    TradingView's vendor wording, and the Terms cover the 14-day withdrawal on a yearly payment. Turn on: live true, url set. */

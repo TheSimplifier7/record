@@ -36,7 +36,7 @@ const lines = [
   "",
   "- [Home](https://thesimplifier7.com/): Ten open-source TradingView scripts (The Furnace the latest) mapping resting stop pools, paired with four invite-only Desk Suite tools (The Fan, The Hinge, The Gate, The Ratchet) for directional permission and trailing bar-close invalidation, plus 1:1 desk mentorship.",
   "- [1-Page Mechanical Playbook](https://thesimplifier7.com/playbook.html): Ungated operational rules explaining how The Fan, The Hinge, The Gate, and The Ratchet work together on confirmed bar closes.",
-  "- [Start 7-Day Free Trial](https://thesimplifier7.com/start.html): Activate the 4-tool Pure-Light Desk Suite on TradingView with automated 60-second invite-only access (EUR 0 due today, then EUR 99/mo VAT included Founding 50 rate, stepping to EUR 149/mo after Seat 50 or 1 February 2027).",
+  "- [Start 7-Day Free Trial](https://thesimplifier7.com/start.html): Activate the 4-tool Pure-Light Desk Suite on TradingView with automated ~45s invite-only access (EUR 0 for 7 days, locks EUR 99/mo Founding rate at EUR 3.30/day for the first 15 desks before the EUR 149/mo step).",
   "- [From TradingView Bridge](https://thesimplifier7.com/tv.html): How the 10 free open-source TradingView scripts connect to the 4-tool Desk Suite, Mechanical Playbook, and 1:1 mentorship.",
   "- [1:1 Desk Mentorship](https://thesimplifier7.com/mentorship.html): Twelve weeks of private desk instruction (24 private 60-minute sessions, EUR 6,000 plus VAT where applicable, strictly capped at 4 seats per year by application).",
   "- [Free Open-Source Tools](https://thesimplifier7.com/tools.html): Full index of live open-source Pine Script v6 indicators on TradingView.",

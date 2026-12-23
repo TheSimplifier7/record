@@ -157,9 +157,9 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
   check(resolveTag("?ref=test-grok", t0, ls2, ss2) === "test-grok" && !ls2.getItem(REF_KEY), "test-grok stays ephemeral and never writes sticky storage");
 }
 {
-  const existingTags = ["test-grok", "x-bio", "x-pin", "x-post", "x-reply", "x-0800", "tv-sig", "tv-status", "tv-profile", "caliper", "start", "playbook-audit", "site"];
+  const existingTags = ["test-grok", "x-bio", "x-pin", "x-post", "x-reply", "x-0800", "tv-sig", "tv-status", "tv-profile", "caliper", "start", "playbook-audit", "tick", "site"];
   const omniTags = ["yt-bio", "yt-video", "yt-short", "ig-bio", "ig-reel", "substack", "substack-note", "ss-note", "sunday-read", "tv-furnace", "tv-idea"];
-  check(Object.keys(CAMPAIGNS).length === existingTags.length + omniTags.length, "CAMPAIGNS holds all 13 existing/internal tags and all 11 omnichannel tags");
+  check(Object.keys(CAMPAIGNS).length === existingTags.length + omniTags.length, "CAMPAIGNS holds all 14 existing/internal tags and all 11 omnichannel tags");
   for (const t of existingTags) check(CAMPAIGNS[t] === 1, "existing campaign tag stays on allowlist: " + t);
   for (const t of omniTags) {
     check(CAMPAIGNS[t] === 1, "omnichannel tag is on allowlist: " + t);
