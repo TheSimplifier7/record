@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "kdf": {
+    "algo": "PBKDF2-SHA256",
+    "iter": 210000
+  },
+  "key_epoch": 1,
+  "bundles": {
+    "trial": "assets/dojo/tier_trial.json.enc",
+    "full": "assets/dojo/tier_full.json.enc"
+  },
+  "users": {
+    "8feb7f6535099bcca58a": {
+      "s": "4b117c2d49065da23f8d8298d66489e8",
+      "t": "FyDF8fE02W8AaZDwTXeLtEURfHO18XuMpg7aP3XOsKPAD6j+X3PNIc3C727k8TEj8+qpjhzFvriydEii"
+    },
+    "f0b711a8b5be252adcef": {
+      "s": "7c22ca6c7bf7cf72a22987e6284a0588",
+      "t": "DPiQm9QwOpg+SGi8rHAyRaN8FG6caNbFpVgZz9McSYuf7NCiaH5mwsjiOBD5wiVzErFwsShaYPWOHpS6",
+      "f": "pO4dt8yH15OCGEsd/2QwszG8iFFEjylC0sKflExX0TVBd9HMCBr03Q2Gi1pd8of58qM2D+UjPLRuM5ar"
+    }
+  }
+}
