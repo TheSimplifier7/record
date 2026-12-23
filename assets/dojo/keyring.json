@@ -1,5 +1,5 @@
 {
-  "v": 1,
+  "v": 2,
   "kdf": {
     "algo": "PBKDF2-SHA256",
     "iter": 210000
@@ -7,17 +7,24 @@
   "key_epoch": 1,
   "bundles": {
     "trial": "assets/dojo/tier_trial.json.enc",
-    "full": "assets/dojo/tier_full.json.enc"
+    "full": "assets/dojo/tier_full.json.enc",
+    "mentee": "assets/dojo/tier_mentee.json.enc"
   },
   "users": {
+    "093c988c95dd4c031480": {
+      "s": "aeb03503f4ae85b3086303b30117e200",
+      "t": "r5+EBVFvVMFtn40c1XkrcA8CP2cbBtQx6Jn/TCciyGwqCapbQN4CLlX3DYl7y197sNeX9kLDHTzlq3dp",
+      "f": "YEUXZPjnZsWIHOTScxNGVxo/L7ByIMtyZaUaAIYgioFe1iBQSoXNhEJ5SFIzFOxe1QbwoiXCTVoldemA"
+    },
     "8feb7f6535099bcca58a": {
       "s": "4b117c2d49065da23f8d8298d66489e8",
-      "t": "FyDF8fE02W8AaZDwTXeLtEURfHO18XuMpg7aP3XOsKPAD6j+X3PNIc3C727k8TEj8+qpjhzFvriydEii"
+      "t": "WYLYKQukQxL51R/0WaOg/sK0+dMoMkL+c+AgZ85/56O6j9WSqyW/O7lzNHhMz7IKoa5tUJ4dd44/l3w4"
     },
     "f0b711a8b5be252adcef": {
       "s": "7c22ca6c7bf7cf72a22987e6284a0588",
-      "t": "DPiQm9QwOpg+SGi8rHAyRaN8FG6caNbFpVgZz9McSYuf7NCiaH5mwsjiOBD5wiVzErFwsShaYPWOHpS6",
-      "f": "pO4dt8yH15OCGEsd/2QwszG8iFFEjylC0sKflExX0TVBd9HMCBr03Q2Gi1pd8of58qM2D+UjPLRuM5ar"
+      "t": "FSLKNc6fCBbimHFF6ivhbLVR6NQfA/C/Ano/3HFMVVvNlmQ9w5L4XYohKs8pXc1BUD2B5GRROW+eRkPV",
+      "f": "8Q9aJNpjaz1fea3CmmfRB3cRTr61i5ghbgqD2BLij4oS3YOl9dR8VerwlIoQOOE8aoN09EGzyRNN++fq",
+      "m": "3g3US0qLLEuDGHhunfUdOyafu3h77xVKU5s7aKCytmC0MR9yWUGreiIta7IWZJEFJuWd8afLmKAv7D2P"
     }
   }
 }
