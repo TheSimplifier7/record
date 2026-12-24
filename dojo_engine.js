@@ -1,9 +1,7 @@
-/* dojo_engine.js · 24 Dec 2026 (D-036 Dojo V2 Sensei Edition)
+/* dojo_engine.js · 24 Dec 2026 (D-037 Dojo V2.1 Crown 1:5 R:R 4.5H Ratchet State-Flip Doctrine)
    Client-side WebCrypto PBKDF2-HMAC-SHA256 (210,000 iter) + AES-256-GCM keyring & plate decryptor.
-   Six Sensei training systems: (1) Annotated 4-Step Sensei Kata Room, (2) 5-Pillar Pre-Flight Scan Chips,
-   (3) Two-Step A+ / A / Below-A Pre-Strike Grading with outcome-independent B-Mirage Process Faults,
-   (4) Interactive On-Chart Sensei X-Ray Pins (1/2/3), (5) Persistent Desk Dossier with SVG Net-R Equity Curve
-   and 6-Rank Belt Ladder (ts7_dojo_dossier_<uid>, zero PII), and (6) 4-Minute Morning 5-Chart Kata + 20s Shot Clock. */
+   Six Sensei training systems + Crown A+ 1:5 R:R Ratchet Flip projection (1.0R -> +5.0R) vs Grade A 1:3 R:R
+   (0.75R -> +2.25R) vs Below-A Early Knife-Catch / C-Chop Refusal (0.00R) with outcome-independent Process Faults. */
 (function () {
   "use strict";
 
@@ -290,6 +288,9 @@
     var scanOptBtn = appSec.querySelector("[data-dj-scan-opt-btn]");
 
     var gradeBtns = [].slice.call(appSec.querySelectorAll("[data-dj-grade]"));
+    var btnGradeAP = appSec.querySelector("[data-dj-grade='A_PLUS']");
+    var btnGradeA = appSec.querySelector("[data-dj-grade='A']");
+    var btnGradeBA = appSec.querySelector("[data-dj-grade='BELOW_A']");
     var btnLong = appSec.querySelector("[data-dj-pick='long']");
     var btnShort = appSec.querySelector("[data-dj-pick='short']");
     var runBtn = appSec.querySelector("[data-dj-run]");
@@ -655,7 +656,7 @@
         b.className = "dj-kata-step-btn";
         b.setAttribute("data-dj-kata-step", String(stObj.step));
         b.setAttribute("aria-pressed", i === state.kataStepIdx ? "true" : "false");
-        b.textContent = stObj.step + " · " + stObj.phaseLabel.replace(/^STEP \d+\s*·\s*/i, "");
+        b.textContent = stObj.step + " · " + stObj.phaseLabel.replace(/^(?:STEP|PIN)\s+\d+\s*·\s*/i, "");
         b.addEventListener("click", function () { renderKataStep(pNum, i); });
         kataStepsWrap.appendChild(b);
       });
@@ -743,22 +744,68 @@
       }
     }
 
+    function hasRatchetActive(st) {
+      if (!st) return false;
+      return st.phase === 0 || st.phase >= 4;
+    }
+
+    function clampPct(v, lo, hi) {
+      return Math.max(lo, Math.min(hi, v));
+    }
+
+    function updateGradeButtonLabels(st) {
+      var r5 = hasRatchetActive(st);
+      if (btnGradeAP) {
+        btnGradeAP.textContent = r5
+          ? "Grade A+ · 1:5 R:R Runner (1.0R -> +5.0R)"
+          : "Grade A+ · 1:3 R:R Foundation (1.0R -> +3.0R)";
+      }
+      if (btnGradeA) {
+        btnGradeA.textContent = "Grade A · 1:3 R:R Structure (0.75R -> +2.25R)";
+      }
+      if (btnGradeBA) {
+        btnGradeBA.textContent = "Below-A · Refuse (0.0R)";
+      }
+    }
+
     /* =======================================================================
-       SYSTEM 3 + 4: POSITION BOX (SCALED 1.0R / 0.75R) & ON-CHART X-RAY PINS
+       SYSTEM 3 + 4: POSITION BOX (DYNAMIC 1:5 R:R A+ vs 1:3 R:R A) & X-RAY PINS
        ======================================================================= */
-    function renderPositionBox(st, side) {
+    function renderPositionBox(st, side, forceWinRR) {
       if (!posWrap || !rewardEl || !riskEl || !entryEl) return;
       if (!side || side === "flat") { posWrap.hidden = true; return; }
       var isLong = side === "long";
-      var riskMult = state.selectedGrade === "A" ? 0.75 : 1.0;
-      var rewardMult = 3.0 * riskMult;
+      var r5Phase = hasRatchetActive(st);
+      var boxRR = 3.0;
+      var riskMult = 1.0;
+      if (forceWinRR) {
+        boxRR = (st.targetRR === 5 && st.setupGrade === "A_PLUS") ? 5.0 : 3.0;
+        riskMult = st.setupGrade === "A" ? 0.75 : 1.0;
+      } else if (state.selectedGrade === "A_PLUS") {
+        boxRR = r5Phase ? 5.0 : 3.0;
+        riskMult = 1.0;
+      } else if (state.selectedGrade === "A") {
+        boxRR = 3.0;
+        riskMult = 0.75;
+      }
+      var rewardMult = boxRR * riskMult;
       var leftPct = st.decX;
       var widthPct = Math.max(14, st.endX - st.decX);
       var entryY = st.entryY;
       var stopY = isLong ? st.lStopY : st.sStopY;
-      var tgtY = isLong ? st.lTgtY : st.sTgtY;
       var stopPx = isLong ? st.lStop : st.sStop;
-      var tgtPx = isLong ? st.lTgt : st.sTgt;
+      var tgtPx, tgtY;
+      if (boxRR >= 5.0) {
+        tgtPx = isLong
+          ? (typeof st.lTgt5 === "number" ? st.lTgt5 : (st.entry + 5.0 * (st.entry - st.lStop)))
+          : (typeof st.sTgt5 === "number" ? st.sTgt5 : (st.entry - 5.0 * (st.sStop - st.entry)));
+        tgtY = isLong
+          ? (typeof st.lTgt5Y === "number" ? st.lTgt5Y : clampPct(st.entryY + (st.lTgtY - st.entryY) * (5.0 / 3.0), 2.5, 97.5))
+          : (typeof st.sTgt5Y === "number" ? st.sTgt5Y : clampPct(st.entryY + (st.sTgtY - st.entryY) * (5.0 / 3.0), 2.5, 97.5));
+      } else {
+        tgtPx = isLong ? st.lTgt : st.sTgt;
+        tgtY = isLong ? st.lTgtY : st.sTgtY;
+      }
 
       var rewTop = Math.min(entryY, tgtY);
       var rewH = Math.max(2, Math.abs(entryY - tgtY));
@@ -803,10 +850,11 @@
 
       var compact = window.innerWidth < 600;
       var tagLeft = (leftPct + 0.6).toFixed(3) + "%";
+      var rrStr = boxRR >= 5.0 ? "1:5.00 R:R" : "1:3.00 R:R";
       if (tagReward) {
         tagReward.textContent = compact
           ? ("+" + rewardMult.toFixed(2) + "R " + fmtPx(tgtPx, st.dec))
-          : ((isLong ? "LONG" : "SHORT") + " +" + rewardMult.toFixed(2) + "R · " + fmtPx(tgtPx, st.dec) + " (3.00 R:R)");
+          : ((isLong ? "LONG" : "SHORT") + " +" + rewardMult.toFixed(2) + "R · " + fmtPx(tgtPx, st.dec) + " (" + rrStr + ")");
         tagReward.style.left = tagLeft;
         tagReward.style.top = Math.max(2.5, Math.min(88, isLong ? (rewTop + 1.2) : (rewTop + rewH - (compact ? 6.8 : 5.2)))).toFixed(3) + "%";
       }
@@ -1030,17 +1078,20 @@
       qEl.hidden = false;
 
       renderScanChips(st, pm);
+      updateGradeButtonLabels(st);
 
       gradeBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
       btnLong.setAttribute("aria-pressed", "false");
       btnShort.setAttribute("aria-pressed", "false");
       btnLong.disabled = true;
       btnShort.disabled = true;
-      btnLong.textContent = "Long Tool (3R)";
-      btnShort.textContent = "Short Tool (3R)";
+      btnLong.textContent = hasRatchetActive(st) ? "Long Tool (Locked)" : "Long Tool (3R)";
+      btnShort.textContent = hasRatchetActive(st) ? "Short Tool (Locked)" : "Short Tool (3R)";
       runBtn.disabled = true;
       runBtn.textContent = "Execute Bar Close \u2192";
-      projEl.textContent = "Step 1: Grade this bar-close setup (A+, A, or Below-A Refuse) before touching directional triggers.";
+      projEl.textContent = hasRatchetActive(st)
+        ? "Step 1: Grade A+ (1:5 R:R 4.5H Ratchet flip), A (1:3 R:R structure), or Below-A Refuse before touching directional triggers."
+        : "Step 1: Grade this bar-close setup (A+, A, or Below-A Refuse) before touching directional triggers.";
 
       stepA.hidden = false;
       stepB.hidden = true;
@@ -1085,17 +1136,18 @@
         btnLong.textContent = "Long Locked (Refuse)";
         btnShort.textContent = "Short Locked (Refuse)";
         runBtn.disabled = false;
-        runBtn.textContent = "Stand Down & Reveal 35 Bars \u2192";
-        projEl.textContent = "BELOW-A REFUSE (0.00R) armed: trade triggers locked out. Reveal next 35 bars to verify restraint.";
+        runBtn.textContent = "Stand Down & Reveal Bars \u2192";
+        projEl.textContent = "BELOW-A REFUSE (0.00R) armed: trade triggers locked out. Reveal next bars to verify restraint.";
         renderPositionBox(st, "");
         return;
       }
 
-      var rSz = grade === "A" ? "0.75R -> +2.25R" : "1.00R -> +3.00R";
+      var r5 = hasRatchetActive(st);
+      var rSz = grade === "A" ? "0.75R -> +2.25R (1:3 R:R)" : (r5 ? "1.00R -> +5.00R (1:5 R:R)" : "1.00R -> +3.00R (1:3 R:R)");
       btnLong.disabled = false;
       btnShort.disabled = false;
-      btnLong.textContent = grade === "A" ? "Long Tool (0.75R / +2.25R)" : "Long Tool (1.0R / +3.0R)";
-      btnShort.textContent = grade === "A" ? "Short Tool (0.75R / +2.25R)" : "Short Tool (1.0R / +3.0R)";
+      btnLong.textContent = grade === "A" ? "Long Tool (0.75R / +2.25R)" : (r5 ? "Long Tool (1.0R / +5.0R)" : "Long Tool (1.0R / +3.0R)");
+      btnShort.textContent = grade === "A" ? "Short Tool (0.75R / +2.25R)" : (r5 ? "Short Tool (1.0R / +5.0R)" : "Short Tool (1.0R / +3.0R)");
       runBtn.textContent = "Execute Bar Close \u2192";
       if (state.selectedSide === "flat") state.selectedSide = "";
       if (state.selectedSide === "long" || state.selectedSide === "short") {
@@ -1116,14 +1168,18 @@
       runBtn.disabled = false;
 
       var isLong = side === "long";
+      var r5 = (state.selectedGrade === "A_PLUS") && hasRatchetActive(st);
       var stopPx = isLong ? st.lStop : st.sStop;
-      var tgtPx = isLong ? st.lTgt : st.sTgt;
+      var tgtPx = r5
+        ? (isLong ? (typeof st.lTgt5 === "number" ? st.lTgt5 : (st.entry + 5.0 * (st.entry - st.lStop))) : (typeof st.sTgt5 === "number" ? st.sTgt5 : (st.entry - 5.0 * (st.sStop - st.entry))))
+        : (isLong ? st.lTgt : st.sTgt);
       var anchorLbl = isLong ? (st.longStopAnchorLabel || st.stopAnchorLabel || "") : (st.shortStopAnchorLabel || st.stopAnchorLabel || "");
       var riskAtr = isLong ? st.longRiskAtr : st.shortRiskAtr;
       var rRisk = state.selectedGrade === "A" ? "0.75R" : "1.00R";
-      var rRew = state.selectedGrade === "A" ? "+2.25R" : "+3.00R";
+      var rRew = state.selectedGrade === "A" ? "+2.25R" : (r5 ? "+5.00R" : "+3.00R");
+      var rrTag = r5 ? "1:5.00 R:R" : "1:3.00 R:R";
       var atrStr = typeof riskAtr === "number" ? (" · " + riskAtr.toFixed(2) + " ATR") : "";
-      projEl.textContent = (state.selectedGrade === "A" ? "GRADE A " : "GRADE A+ ") + side.toUpperCase() +
+      projEl.textContent = (state.selectedGrade === "A" ? "GRADE A " : "GRADE A+ ") + "(" + rrTag + ") " + side.toUpperCase() +
         ": Entry " + fmtPx(st.entry, st.dec) + " · Stop (-" + rRisk + ") " + fmtPx(stopPx, st.dec) +
         " (" + anchorLbl + atrStr + ") · Target (" + rRew + ") " + fmtPx(tgtPx, st.dec) + ".";
       renderPositionBox(st, side);
@@ -1138,6 +1194,8 @@
       var trueGrade = st.setupGrade || (st.win === "flat" ? "BELOW_A" : "A_PLUS");
       var sub = st.belowASubtype || (st.win === "flat" ? "C_CHOP" : null);
       var riskUnit = state.selectedGrade === "A" ? 0.75 : 1.0;
+      var trueRR = (st.targetRR === 5 && trueGrade === "A_PLUS") ? 5.0 : 3.0;
+      var r5Phase = hasRatchetActive(st);
 
       var isOk = false;
       var exactGrade = (state.selectedGrade === trueGrade);
@@ -1153,16 +1211,24 @@
           exactGrade = true;
           rDelta = 0.0;
           pillOut = "flat";
-          pillTxt = sub === "B_MIRAGE" ? "0.00R CAPITAL SAVED · B-MIRAGE REFUSED" : "0.00R CAPITAL SAVED · C-CHOP REFUSED";
+          pillTxt = st.isEarlyRatchetMirage
+            ? "0.00R CAPITAL SAVED · EARLY KNIFE-CATCH REFUSED"
+            : (sub === "B_MIRAGE" ? "0.00R CAPITAL SAVED · B-MIRAGE REFUSED" : "0.00R CAPITAL SAVED · C-CHOP REFUSED");
           titleTxt = st.winTitle;
         } else {
           isOk = false;
           exactGrade = false;
           if (sub === "B_MIRAGE") {
             processFault = true;
-            rDelta = state.selectedSide === st.win ? 0.0 : -riskUnit;
-            pillOut = "fault";
-            pillTxt = "SENSEI PROCESS FAULT · B-MIRAGE TAKEN";
+            if (st.isEarlyRatchetMirage) {
+              rDelta = -riskUnit;
+              pillOut = "fault";
+              pillTxt = "SENSEI PROCESS FAULT · EARLY KNIFE-CATCH STOPPED (" + fmtR(-riskUnit) + ")";
+            } else {
+              rDelta = state.selectedSide === st.win ? 0.0 : -riskUnit;
+              pillOut = "fault";
+              pillTxt = "SENSEI PROCESS FAULT · B-MIRAGE TAKEN (0.00R)";
+            }
             titleTxt = st.lossTitle;
           } else {
             rDelta = -riskUnit;
@@ -1177,16 +1243,34 @@
           exactGrade = false;
           rDelta = 0.0;
           pillOut = "loss";
-          pillTxt = "MISSED VALID GRADE " + (trueGrade === "A_PLUS" ? "A+" : "A") + " SETUP (0.00R)";
+          pillTxt = "MISSED VALID GRADE " + (trueGrade === "A_PLUS" ? (trueRR === 5 ? "A+ 1:5 R:R" : "A+") : "A") + " SETUP (0.00R)";
           titleTxt = "Refused a valid bar-close setup: " + st.winTitle;
         } else if (state.selectedSide === st.win) {
           isOk = true;
-          rDelta = 3.0 * riskUnit;
           pillOut = "win";
-          var tLbl = trueGrade === "A_PLUS" ? "A+" : "A";
-          pillTxt = exactGrade
-            ? (fmtR(rDelta) + " TARGET HIT · GRADE " + tLbl + " CALIBRATED")
-            : (fmtR(rDelta) + " HIT · SENSEI GRADED " + tLbl + " (PASSED)");
+          if (trueGrade === "A_PLUS") {
+            if (state.selectedGrade === "A_PLUS") {
+              rDelta = trueRR * 1.0;
+              pillTxt = trueRR === 5
+                ? "+5.00R APEX 5R TARGET HIT · GRADE A+ CALIBRATED"
+                : "+3.00R TARGET HIT · GRADE A+ CALIBRATED";
+            } else {
+              rDelta = 2.25;
+              pillTxt = trueRR === 5
+                ? "+2.25R HIT (1:3) · SENSEI GRADED A+ 1:5 RUNNER (PASSED)"
+                : "+2.25R HIT · SENSEI GRADED A+ (PASSED)";
+            }
+          } else {
+            if (state.selectedGrade === "A") {
+              rDelta = 2.25;
+              pillTxt = "+2.25R TARGET HIT · GRADE A (1:3) CALIBRATED";
+            } else {
+              rDelta = r5Phase ? 2.25 : 3.0;
+              pillTxt = r5Phase
+                ? "+2.25R HIT 3R MEAT · SENSEI GRADED A (MID-WAVE)"
+                : "+3.00R HIT · SENSEI GRADED A (PASSED)";
+            }
+          }
           titleTxt = st.winTitle;
         } else {
           isOk = false;
@@ -1271,7 +1355,7 @@
       if (!isOk && trueGrade !== "BELOW_A" && st.win !== "flat") {
         flipBtn.hidden = false;
         flipBtn.setAttribute("aria-pressed", "false");
-        flipBtn.textContent = "View Winning +3R Side (" + st.win.toUpperCase() + ")";
+        flipBtn.textContent = "View Winning +" + (trueRR === 5 ? "5R" : "3R") + " Side (" + st.win.toUpperCase() + ")";
       } else {
         flipBtn.hidden = true;
       }
@@ -1550,10 +1634,11 @@
       var st = state.queue[state.qIdx];
       var showingWin = state.displaySide === st.win;
       state.displaySide = showingWin ? state.selectedSide : st.win;
-      renderPositionBox(st, state.displaySide);
+      renderPositionBox(st, state.displaySide, !showingWin);
       flipBtn.setAttribute("aria-pressed", showingWin ? "false" : "true");
+      var winTag = (st.targetRR === 5 && st.setupGrade === "A_PLUS") ? "+5R" : "+3R";
       flipBtn.textContent = showingWin
-        ? ("View Winning +3R Side (" + st.win.toUpperCase() + ")")
+        ? ("View Winning " + winTag + " Side (" + st.win.toUpperCase() + ")")
         : ("Back to Your Position (" + state.selectedSide.toUpperCase() + ")");
     });
 
