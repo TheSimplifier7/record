@@ -83,26 +83,26 @@ const ASSEMBLY_STEPS = [
   {
     num: "01",
     name: "The Fan",
-    tag: "Slowest 2H Macro Bullion Spine",
-    body: "999-bar 2-hour step-hysteresis stands dead-flat overhead at 3,753.0 with its right-edge luminous status fin."
+    tag: "2H Spine, Knuckles & 12h/23h Walls",
+    body: "2-hour bullion spine stands overhead at 3,753.0 alongside unmitigated step Knuckles and 12h/23h regime pips."
   },
   {
     num: "02",
     name: "The Hinge",
-    tag: "2H Swing Chamber & MSS Plane",
-    body: "Smoked-glass swing chamber counts down confirmed closes and locks the upper 3,690 structural resistance shelf."
+    tag: "Perimeter Rails, 3-Bar MSS & Next-MSS",
+    body: "Maps dotted single-pivot vs solid multi-test fortress rails, origin-of-move 3-bar MSS bridges, and live Next-MSS."
   },
   {
     num: "03",
     name: "The Gate",
-    tag: "5-Clock Coral Permission + 3+2 Spine",
-    body: "Stays muted slate inside 0.03 ATR chop and lights coral across five aligned clocks to block premature dip-buys."
+    tag: "MTF Sloping Beam vs Muted Grey Wire",
+    body: "Collapses into a thin muted grey wire during counter-trend chop and lights a bold sloping beam on aligned flow."
   },
   {
     num: "04",
     name: "The Ratchet",
-    tag: "4.5H Shelf & Pawl-and-Stride Trail",
-    body: "Steps down monotonically across Dec 18 and Dec 21 with crisp white defended-shelf glints on failed probes."
+    tag: "Dual-Line Band vs 4.5H Structural Line",
+    body: "Two-speed engine: Dual-Line Band crossing 4.5h fires major ignition; confirmed 4.5h shelf holds govern reloads."
   },
   {
     num: "05",
@@ -117,33 +117,33 @@ const INST_CARDS = [
     idx: "01",
     tool: "fan",
     name: "The Fan",
-    clock: "2H Macro Gravity · Sole Bullion Gold",
-    body: "Slowest anchor on the chart. Dead-flat 999-bar bullion beam at 3,753.0 with its right-edge 4-state status fin.",
-    spec: "PER 999 · 7.5x Stride · Real 6m TV Capture"
+    clock: "2H Spine · Knuckles · 12h/23h Walls",
+    body: "2-hour bullion spine, unmitigated step-corner Knuckles, and zero-squash 12h/23h macro walls with right-edge pips.",
+    spec: "2H Spine + Knuckles · Real 6m TV Capture"
   },
   {
     idx: "02",
     tool: "hinge",
     name: "The Hinge",
-    clock: "2H Early Swing & MSS Fracture",
-    body: "Cocked smoked-glass chamber burns its proportional white fuse to lock wick-snapped swings and 3,690 shelves.",
-    spec: "Keel 20 River · Real 6m TV Capture"
+    clock: "Dotted/Solid Fortress Rails & Next-MSS",
+    body: "Perimeter radar upgrades single-pivot dotted rails to solid x2+ fortresses and marks 3-bar MSS bridges plus Next-MSS.",
+    spec: "Sole-Suite MSS · Real 6m TV Capture"
   },
   {
     idx: "03",
     tool: "gate",
     name: "The Gate",
-    clock: "5-Clock Permission · 3+2 LED Spine",
-    body: "40-bar EMA with 0.03 ATR deadband separates flat slate chop from aligned 30m through Daily coral flow.",
-    spec: "SHUT Slate · FULL OPEN Coral · Real TV Capture"
+    clock: "Lit Slope Beam vs Muted Grey Wire",
+    body: "Bold lit sloping beam grants MTF directional permission; thin muted grey wire enforces stand-down in counter-trend chop.",
+    spec: "Grey-Wire Filter · Real 6m TV Capture"
   },
   {
     idx: "04",
     tool: "ratchet",
     name: "The Ratchet",
-    clock: "Dual-E5 & 4.5H Pawl-and-Stride",
-    body: "Asymmetric bar-close trailing seam clicks lower step by step with ivory defended-shelf glints on failed probes.",
-    spec: "Monotonic Trail · Real 6m TV Capture"
+    clock: "Two-Speed Dual-Line x 4.5H Engine",
+    body: "Fast Dual-Line Band crossing the 4.5h Structural Line signals ignition; wave exits and 4.5h shelf reloads lock carry.",
+    spec: "Dual-Line x 4.5H · Real 6m TV Capture"
   }
 ];
 
