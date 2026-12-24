@@ -729,242 +729,267 @@
     var SETUPS = [
       {
         "id": 1,
-        "clock": "SETUP 1 OF 5 · TVC:GOLD (15M) · 25 Nov 11:30 UTC",
-        "archetype": "Setup 1 of 5 · Dual-Line Band x 4.5H Structural Crossover (-2)",
-        "question": "Gold 15m closed at 3,510.61 (25 Nov 11:30 UTC) as the fast Dual-Line Band crossed the 4.5H line (3,540.41) with aligned Fan (3,607.52) and bold Gate slope. Project your 1R:3R box.",
+        "clock": "SETUP 1 OF 5 · TVC:GOLD (30M) · 19 Nov 15:00 UTC",
+        "archetype": "Setup 1 of 5 · With-Trend Dual-Line x 4.5H Cross (-2 · Wave Ride)",
+        "question": "Gold 30m closed at 3,687.10 (19 Nov 15:00 UTC) on the exact t=0 bar where the Dual-Line Band crossed 4.5H (3,728.96) WITH 2H Fan (3,797.35) and bold Gate slope. Project your Dual-Line stop.",
         "beforeImg": "assets/playbook-sim/setup1_before.webp",
         "afterImg": "assets/playbook-sim/setup1_after.webp",
         "winningSide": "short",
-        "winBars": 15,
+        "realizedWaveR": 3.86,
+        "exitBars": 29,
+        "exitPrice": 3560.68,
+        "winBars": 29,
         "loseBars": 1,
         "fmtDec": 2,
-        "entry": 3510.61,
-        "longStop": 3499.25,
-        "longTarget": 3544.69,
-        "shortStop": 3533.36,
-        "shortTarget": 3442.36,
-        "longSwingX": 68.874,
-        "longSwingY": 57.76,
-        "longSwingPrice": 3508.64,
-        "longStopAnchorLabel": "Prior 15m low - structural ATR buffer",
-        "longRiskAtr": 1.25,
-        "shortSwingX": 59.264,
-        "shortSwingY": 50.543,
-        "shortSwingPrice": 3532.0,
-        "shortStopAnchorLabel": "Prior 15m swing high + 0.15 ATR",
-        "shortRiskAtr": 2.5,
-        "decX": 68.874,
-        "maskX": 69.22,
-        "endX": 91.299,
-        "entryY": 57.151,
-        "longStopY": 60.661,
-        "longTargetY": 46.62,
-        "shortStopY": 50.122,
-        "shortTargetY": 78.239,
-        "blindSpot": "fading a confirmed Dual-Line x 4.5H crossover backed by bold Gate slope",
-        "winTitle": "SHORT hit +3.0R (3,442.36) in 15 bars with -1R anchored outside 3,532.00 (3,533.36).",
-        "lossTitle": "LONG stopped out -1.0R in 1 bar fighting confirmed SHORT structure.",
+        "entry": 3687.1,
+        "longStop": 3682.44,
+        "longSeam": 3715.68,
+        "longTarget": 3701.07,
+        "longTarget5": 3710.39,
+        "shortStop": 3719.87,
+        "shortSeam": 3718.54,
+        "shortTarget": 3588.79,
+        "shortTarget5": 3523.25,
+        "longRiskAtr": 0.35,
+        "shortRiskAtr": 2.46,
+        "decX": 64.488,
+        "maskX": 64.811,
+        "exitX": 81.884,
+        "endX": 91.482,
+        "entryY": 55.673,
+        "exitY": 75.929,
+        "longStopY": 56.419,
+        "longSeamY": 51.093,
+        "longTargetY": 53.434,
+        "longTarget5Y": 51.941,
+        "shortStopY": 50.422,
+        "shortSeamY": 50.635,
+        "shortTargetY": 71.425,
+        "shortTarget5Y": 81.927,
+        "blindSpot": "fading or missing an exact t=0 with-trend Dual-Line x 4.5H crossover",
+        "winTitle": "SHORT rode +3.86R to confirmed Dual-Line close exit (3,560.68) in 29 bars.",
+        "lossTitle": "Missed or fought confirmed SHORT with-trend cross (+3.86R wave to 3,560.68).",
         "winBullets": [
-          "<b>The Ratchet Two-Speed Crossover (-2):</b> Fast Dual-Line Band crossed the 4.5H Structural Line (3,540.41) on confirmed bar close at 3,510.61.",
-          "<b>The Fan &amp; Gate:</b> 2H bullion spine (3,607.52) and bold lit sloping Gate beam aligned cleanly with zero grey-wire hesitation.",
-          "<b>True Prior-Swing Stop (2.50 ATR):</b> Anchoring -1R behind 3,532.00 (3,533.36) cleared +3.0R (3,442.36) in 15 bars and ran through +5.0R in 15 bars."
+          "<b>Exact t=0 With-Trend Cross (-2):</b> Fast Dual-Line Band crossed 4.5H (3,728.96) on confirmed close at 3,687.10 WITH prevailing 2H Fan (3,797.35) and bold Gate slope.",
+          "<b>Dual-Line Protective Stop (2.46 ATR):</b> Initial -1.0R tucked directly above upper Dual-Line seam (3,718.54 -> 3,719.87), zero wide guesswork.",
+          "<b>Wave-Ride Exit on Dual-Line Close:</b> Held bar by bar with zero arbitrary cap until confirmed Dual-Line close exit at 3,560.68 (+3.86R in 29 bars)."
         ],
         "lossBullets": [
-          "<b>Why LONG looked tempting:</b> Counter-trend candles before the crossover tempted early fading against structure.",
-          "<b>Which tools vetoed it:</b> The fast Dual-Line Band crossed 4.5H (3,540.41) in alignment with The Fan (3,607.52) and a bold lit Gate beam.",
-          "<b>The mechanical fix:</b> Wait for the Dual-Line Band to cross 4.5H on bar close and anchor -1R outside swing 3,532.00."
+          "<b>Why LONG looked tempting:</b> Prior pullback bars tempted fading instead of waiting for with-trend ignition.",
+          "<b>Which tools aligned SHORT:</b> Prevailing 2H Fan (3,797.35), bold lit Gate slope, and exact t=0 Dual-Line x 4.5H crossover (3,728.96).",
+          "<b>The Sniper rule:</b> Strike strictly at t=0 with the Fan trend, tuck -1R outside the Dual-Line Band, and ride to Dual-Line close exit."
         ]
       },
       {
         "id": 2,
-        "clock": "SETUP 2 OF 5 · TVC:SILVER (15M) · 04 Dec 11:00 UTC",
-        "archetype": "Setup 2 of 5 · Dual-Line Band x 4.5H Structural Crossover (+2)",
-        "question": "Silver 15m closed at 43.585 (04 Dec 11:00 UTC) as the fast Dual-Line Band crossed the 4.5H line (43.567) with aligned Fan (44.094) and bold Gate slope. Project your 1R:3R box.",
+        "clock": "SETUP 2 OF 5 · COMEX:GC1 (30M) · 21 Aug 04:00 UTC",
+        "archetype": "Setup 2 of 5 · With-Trend Dual-Line x 4.5H Cross (+2 · Wave Ride)",
+        "question": "Gold Fut 30m closed at 4,603.20 (21 Aug 04:00 UTC) on the exact t=0 bar where the Dual-Line Band crossed 4.5H (4,565.40) WITH 2H Fan (4,490.29) and bold Gate slope. Project your Dual-Line stop.",
         "beforeImg": "assets/playbook-sim/setup2_before.webp",
         "afterImg": "assets/playbook-sim/setup2_after.webp",
         "winningSide": "long",
-        "winBars": 10,
-        "loseBars": 4,
-        "fmtDec": 3,
-        "entry": 43.585,
-        "longStop": 43.184,
-        "longTarget": 44.787,
-        "shortStop": 43.803,
-        "shortTarget": 42.93,
-        "longSwingX": 66.926,
-        "longSwingY": 78.309,
-        "longSwingPrice": 43.21,
-        "longStopAnchorLabel": "Prior 15m swing low - 0.15 ATR",
-        "longRiskAtr": 2.3,
-        "shortSwingX": 69.513,
-        "shortSwingY": 71.324,
-        "shortSwingPrice": 43.61,
-        "shortStopAnchorLabel": "Prior 15m high + structural ATR buffer",
-        "shortRiskAtr": 1.25,
-        "decX": 69.513,
-        "maskX": 69.862,
-        "endX": 92.145,
-        "entryY": 71.766,
-        "longStopY": 78.766,
-        "longTargetY": 50.765,
-        "shortStopY": 67.956,
-        "shortTargetY": 83.195,
-        "blindSpot": "fading a confirmed Dual-Line x 4.5H crossover backed by bold Gate slope",
-        "winTitle": "LONG hit +3.0R (44.787) in 10 bars with -1R anchored outside 43.210 (43.184).",
-        "lossTitle": "SHORT stopped out -1.0R in 4 bars fighting confirmed LONG structure.",
+        "realizedWaveR": 2.66,
+        "exitBars": 72,
+        "exitPrice": 4695.0,
+        "winBars": 72,
+        "loseBars": 2,
+        "fmtDec": 2,
+        "entry": 4603.2,
+        "longStop": 4568.63,
+        "longSeam": 4569.78,
+        "longTarget": 4706.9,
+        "longTarget5": 4776.03,
+        "shortStop": 4607.2,
+        "shortSeam": 4572.82,
+        "shortTarget": 4591.18,
+        "shortTarget5": 4583.17,
+        "longRiskAtr": 3.02,
+        "shortRiskAtr": 0.35,
+        "decX": 53.945,
+        "maskX": 54.216,
+        "exitX": 90.076,
+        "endX": 93.087,
+        "entryY": 40.731,
+        "exitY": 23.357,
+        "longStopY": 47.273,
+        "longSeamY": 47.056,
+        "longTargetY": 21.106,
+        "longTarget5Y": 8.022,
+        "shortStopY": 39.973,
+        "shortSeamY": 46.481,
+        "shortTargetY": 43.005,
+        "shortTarget5Y": 44.521,
+        "blindSpot": "fading or missing an exact t=0 with-trend Dual-Line x 4.5H crossover",
+        "winTitle": "LONG rode +2.66R to confirmed Dual-Line close exit (4,695.00) in 72 bars.",
+        "lossTitle": "Missed or fought confirmed LONG with-trend cross (+2.66R wave to 4,695.00).",
         "winBullets": [
-          "<b>The Ratchet Two-Speed Crossover (+2):</b> Fast Dual-Line Band crossed the 4.5H Structural Line (43.567) on confirmed bar close at 43.585.",
-          "<b>The Fan &amp; Gate:</b> 2H bullion spine (44.094) and bold lit sloping Gate beam aligned cleanly with zero grey-wire hesitation.",
-          "<b>True Prior-Swing Stop (2.30 ATR):</b> Anchoring -1R behind 43.210 (43.184) cleared +3.0R (44.787) in 10 bars and ran through +5.0R in 10 bars."
+          "<b>Exact t=0 With-Trend Cross (+2):</b> Fast Dual-Line Band crossed 4.5H (4,565.40) on confirmed close at 4,603.20 WITH prevailing 2H Fan (4,490.29) and bold Gate slope.",
+          "<b>Dual-Line Protective Stop (3.02 ATR):</b> Initial -1.0R tucked directly under lower Dual-Line seam (4,569.78 -> 4,568.63), zero wide guesswork.",
+          "<b>Wave-Ride Exit on Dual-Line Close:</b> Held bar by bar with zero arbitrary cap until confirmed Dual-Line close exit at 4,695.00 (+2.66R in 72 bars)."
         ],
         "lossBullets": [
-          "<b>Why SHORT looked tempting:</b> Counter-trend candles before the crossover tempted early fading against structure.",
-          "<b>Which tools vetoed it:</b> The fast Dual-Line Band crossed 4.5H (43.567) in alignment with The Fan (44.094) and a bold lit Gate beam.",
-          "<b>The mechanical fix:</b> Wait for the Dual-Line Band to cross 4.5H on bar close and anchor -1R outside swing 43.210."
+          "<b>Why SHORT looked tempting:</b> Prior pullback bars tempted fading instead of waiting for with-trend ignition.",
+          "<b>Which tools aligned LONG:</b> Prevailing 2H Fan (4,490.29), bold lit Gate slope, and exact t=0 Dual-Line x 4.5H crossover (4,565.40).",
+          "<b>The Sniper rule:</b> Strike strictly at t=0 with the Fan trend, tuck -1R outside the Dual-Line Band, and ride to Dual-Line close exit."
         ]
       },
       {
         "id": 3,
-        "clock": "SETUP 3 OF 5 · COMEX:GC1 (15M) · 17 Nov 18:00 UTC",
-        "archetype": "Setup 3 of 5 · 4.5H Structural Shelf Reload (-1)",
-        "question": "Gold Fut 15m pulled back across the Dual-Line Band, held the 4.5H Structural Line (3,871.68), and closed back across the band at 3,864.10. Project your 3R box.",
+        "clock": "SETUP 3 OF 5 · TVC:GOLD (15M) · 25 Nov 13:00 UTC",
+        "archetype": "Setup 3 of 5 · 4.5H Structural Shelf Reload (-1 · Wave Ride)",
+        "question": "Gold 15m pulled back, physically defended the 4.5H line (3,539.74, 0.00 ATR), and closed back across the Dual-Line Band at 3,511.63 WITH 2H Fan (3,607.52). Project your Dual-Line stop.",
         "beforeImg": "assets/playbook-sim/setup3_before.webp",
         "afterImg": "assets/playbook-sim/setup3_after.webp",
         "winningSide": "short",
-        "winBars": 26,
-        "loseBars": 21,
+        "realizedWaveR": 5.58,
+        "exitBars": 15,
+        "exitPrice": 3467.63,
+        "winBars": 15,
+        "loseBars": 1,
         "fmtDec": 2,
-        "entry": 3864.1,
-        "longStop": 3837.63,
-        "longTarget": 3943.52,
-        "shortStop": 3882.07,
-        "shortTarget": 3810.18,
-        "longSwingX": 58.05,
-        "longSwingY": 60.55,
-        "longSwingPrice": 3839.2,
-        "longStopAnchorLabel": "Prior 15m swing low - 0.15 ATR",
-        "longRiskAtr": 2.53,
-        "shortSwingX": 61.294,
-        "shortSwingY": 42.737,
-        "shortSwingPrice": 3880.5,
-        "shortStopAnchorLabel": "Prior 15m swing high + 0.15 ATR",
-        "shortRiskAtr": 1.72,
-        "decX": 69.725,
-        "maskX": 70.076,
-        "endX": 92.427,
-        "entryY": 49.81,
-        "longStopY": 61.228,
-        "longTargetY": 15.557,
-        "shortStopY": 42.059,
-        "shortTargetY": 73.065,
-        "blindSpot": "fading a confirmed 4.5H Structural Shelf Reload after 4.5H held",
-        "winTitle": "SHORT hit +3.0R (3,810.18) in 26 bars with -1R anchored outside 3,880.50 (3,882.07).",
-        "lossTitle": "LONG stopped out -1.0R in 21 bars fighting confirmed SHORT structure.",
+        "entry": 3511.63,
+        "longStop": 3507.15,
+        "longSeam": 3515.69,
+        "longTarget": 3525.06,
+        "longTarget5": 3534.02,
+        "shortStop": 3519.52,
+        "shortSeam": 3518.24,
+        "shortTarget": 3487.97,
+        "shortTarget5": 3472.19,
+        "longRiskAtr": 0.35,
+        "shortRiskAtr": 0.62,
+        "decX": 64.488,
+        "maskX": 64.811,
+        "exitX": 73.486,
+        "endX": 91.482,
+        "entryY": 56.943,
+        "exitY": 70.564,
+        "longStopY": 58.329,
+        "longSeamY": 55.687,
+        "longTargetY": 52.785,
+        "longTarget5Y": 50.013,
+        "shortStopY": 54.502,
+        "shortSeamY": 54.898,
+        "shortTargetY": 64.269,
+        "shortTarget5Y": 69.152,
+        "blindSpot": "fading or missing a confirmed 4.5H shelf-defense reload",
+        "winTitle": "SHORT rode +5.58R to confirmed Dual-Line close exit (3,467.63) in 15 bars.",
+        "lossTitle": "Missed or fought confirmed SHORT 4.5H shelf reload (+5.58R wave to 3,467.63).",
         "winBullets": [
-          "<b>4.5H Structural Shelf Reload (-1):</b> Price defended the 4.5H line (3,871.68) and resumed momentum with a confirmed close back across the Dual-Line Band.",
-          "<b>Fan, Hinge &amp; Gate:</b> 2H spine (3,944.11), solid Hinge footing (3,880.50), and bold sloping Gate stayed aligned through the pullback.",
-          "<b>True Prior-Swing Stop (1.72 ATR):</b> Tight -1R behind 3,880.50 (3,882.07) cleared +3.0R (3,810.18) in 26 bars."
+          "<b>4.5H Shelf Defense (-1):</b> Pullback tested within 0.00 ATR of 4.5H (3,539.74), held without close-through, and closed back across the Dual-Line Band at 3,511.63.",
+          "<b>Dual-Line Stop (0.62 ATR):</b> Initial -1.0R tucked above upper Dual-Line seam (3,518.24 -> 3,519.52) with aligned Fan (3,607.52) and bold Gate slope.",
+          "<b>Dynamic Wave-Ride Exit:</b> Held cleanly until the first confirmed bar closed back across the outer Dual-Line Band at 3,467.63 (+5.58R in 15 bars)."
         ],
         "lossBullets": [
-          "<b>Why LONG looked tempting:</b> The initial break of the fast Dual-Line Band looked like a full trend reversal.",
-          "<b>Which tools vetoed it:</b> Price never broke the 4.5H Structural Line (3,871.68) and closed decisively back across the Dual-Line Band.",
-          "<b>The mechanical fix:</b> Exit on the Dual-Line break, refuse mid-air guesses, and reload only once 4.5H holds and the band reclaims."
+          "<b>Why LONG or hesitation tempted traders:</b> The initial dip below the fast band looked like a reversal.",
+          "<b>Which tools confirmed SHORT:</b> 4.5H (3,539.74) held cleanly inside the prevailing 2H Fan (3,607.52) and bold Gate slope.",
+          "<b>The Sniper rule:</b> Never reload in mid-air; reload strictly once 4.5H holds and the Dual-Line Band reclaims."
         ]
       },
       {
         "id": 4,
-        "clock": "SETUP 4 OF 5 · COMEX:GC1 (15M) · 03 Dec 01:45 UTC",
-        "archetype": "Setup 4 of 5 · 4.5H Structural Shelf Reload (+1)",
-        "question": "Gold Fut 15m pulled back across the Dual-Line Band, held the 4.5H Structural Line (3,668.56), and closed back across the band at 3,688.00. Project your 3R box.",
+        "clock": "SETUP 4 OF 5 · TVC:GOLD (10M) · 10 Dec 01:10 UTC",
+        "archetype": "Setup 4 of 5 · Counter-Fan Crossover Trap (Stand Down 0.00R)",
+        "question": "Gold 10m closed at 3,780.93 (10 Dec 01:10 UTC) as the Dual-Line Band crossed 4.5H (3,816.18) AGAINST the prevailing 2H Fan spine (3,752.89). Long, Short, or Stand Down?",
         "beforeImg": "assets/playbook-sim/setup4_before.webp",
         "afterImg": "assets/playbook-sim/setup4_after.webp",
-        "winningSide": "long",
-        "winBars": 37,
-        "loseBars": 19,
+        "winningSide": "flat",
+        "realizedWaveR": -0.35,
+        "exitBars": 13,
+        "exitPrice": 3789.77,
+        "winBars": 13,
+        "loseBars": 13,
         "fmtDec": 2,
-        "entry": 3688.0,
-        "longStop": 3661.47,
-        "longTarget": 3767.59,
-        "shortStop": 3707.43,
-        "shortTarget": 3629.71,
-        "longSwingX": 62.222,
-        "longSwingY": 58.58,
-        "longSwingPrice": 3662.9,
-        "longStopAnchorLabel": "Prior 15m swing low - 0.15 ATR",
-        "longRiskAtr": 2.78,
-        "shortSwingX": 39.315,
-        "shortSwingY": 43.001,
-        "shortSwingPrice": 3706.0,
-        "shortStopAnchorLabel": "Prior 15m swing high + 0.15 ATR",
-        "shortRiskAtr": 2.04,
-        "decX": 66.556,
-        "maskX": 66.89,
-        "endX": 92.559,
-        "entryY": 49.507,
-        "longStopY": 59.097,
-        "longTargetY": 20.737,
-        "shortStopY": 42.483,
-        "shortTargetY": 70.578,
-        "blindSpot": "fading a confirmed 4.5H Structural Shelf Reload after 4.5H held",
-        "winTitle": "LONG hit +3.0R (3,767.59) in 37 bars with -1R anchored outside 3,662.90 (3,661.47).",
-        "lossTitle": "SHORT stopped out -1.0R in 19 bars fighting confirmed LONG structure.",
+        "entry": 3780.93,
+        "longStop": 3776.52,
+        "longSeam": 3803.06,
+        "longTarget": 3794.17,
+        "longTarget5": 3803.0,
+        "shortStop": 3806.53,
+        "shortSeam": 3805.27,
+        "shortTarget": 3704.13,
+        "shortTarget5": 3652.93,
+        "longRiskAtr": 0.35,
+        "shortRiskAtr": 2.03,
+        "decX": 65.744,
+        "maskX": 66.074,
+        "exitX": 73.694,
+        "endX": 91.43,
+        "entryY": 46.98,
+        "exitY": 43.14,
+        "longStopY": 48.897,
+        "longSeamY": 37.369,
+        "longTargetY": 41.229,
+        "longTarget5Y": 37.395,
+        "shortStopY": 35.86,
+        "shortSeamY": 36.408,
+        "shortTargetY": 80.339,
+        "shortTarget5Y": 102.578,
+        "blindSpot": "taking counter-Fan crossovers against the prevailing 2H trend",
+        "winTitle": "STAND DOWN (0.00R SAVED): Refused counter-Fan SHORT crossover fighting 2H Fan (3,752.89).",
+        "lossTitle": "COUNTER-FAN PROCESS FAULT (-1.00R): Fighting the prevailing 2H Fan spine (3,752.89) failed.",
         "winBullets": [
-          "<b>4.5H Structural Shelf Reload (+1):</b> Price defended the 4.5H line (3,668.56) and resumed momentum with a confirmed close back across the Dual-Line Band.",
-          "<b>Fan, Hinge &amp; Gate:</b> 2H spine (3,622.46), solid Hinge footing (3,662.90), and bold sloping Gate stayed aligned through the pullback.",
-          "<b>True Prior-Swing Stop (2.78 ATR):</b> Tight -1R behind 3,662.90 (3,661.47) cleared +3.0R (3,767.59) in 37 bars."
+          "<b>Snipers Only Trade With The Fan:</b> The 2H Fan spine (3,752.89) firmly opposed this SHORT crossover at 3,780.93.",
+          "<b>Counter-Trend Impatience Veto:</b> A Dual-Line x 4.5H cross (3,816.18) fighting macro gravity is a trap, never an A+ setup.",
+          "<b>Capital Preserved (0.00R):</b> Standing flat avoided a counter-trend stop sweep and kept dry powder for with-trend ignition."
         ],
         "lossBullets": [
-          "<b>Why SHORT looked tempting:</b> The initial break of the fast Dual-Line Band looked like a full trend reversal.",
-          "<b>Which tools vetoed it:</b> Price never broke the 4.5H Structural Line (3,668.56) and closed decisively back across the Dual-Line Band.",
-          "<b>The mechanical fix:</b> Exit on the Dual-Line break, refuse mid-air guesses, and reload only once 4.5H holds and the band reclaims."
+          "<b>Why SHORT looked tempting:</b> The Dual-Line Band crossed 4.5H (3,816.18), making the counter-trend bounce look loud.",
+          "<b>Which tool vetoed it:</b> The prevailing 2H Fan spine (3,752.89) stood squarely against the move.",
+          "<b>The Sniper rule:</b> Only strike Dual-Line x 4.5H crossovers aligned WITH the prevailing 2H Fan regime."
         ]
       },
       {
         "id": 5,
-        "clock": "SETUP 5 OF 5 · CME_MINI:NQ1 (15M) · 21 Dec 01:45 UTC",
-        "archetype": "Setup 5 of 5 · Cross-Market Default Settings (Nasdaq 15m)",
-        "question": "Same default settings on Nasdaq 15m: aligned 2H Fan (27,417.68), solid Hinge footing, bold sloping Gate, Ratchet (27,981.35), and copper Furnace pools. Project your 3R box.",
+        "clock": "SETUP 5 OF 5 · CME_MINI:NQ1 (30M) · 16 Oct 13:00 UTC",
+        "archetype": "Setup 5 of 5 · Cross-Market Default Settings (Nasdaq 30m · -2)",
+        "question": "Same Gold default settings on Nasdaq 30m: exact t=0 Dual-Line x 4.5H cross (30,065.76) at 30,024.50 WITH 2H Fan (30,182.33) and bold Gate slope. Strike or Stand Down?",
         "beforeImg": "assets/playbook-sim/setup5_before.webp",
         "afterImg": "assets/playbook-sim/setup5_after.webp",
-        "winningSide": "long",
-        "winBars": 21,
-        "loseBars": 2,
+        "winningSide": "short",
+        "realizedWaveR": 16.63,
+        "exitBars": 16,
+        "exitPrice": 29555.75,
+        "winBars": 16,
+        "loseBars": 1,
         "fmtDec": 2,
-        "entry": 28059.75,
-        "longStop": 27980.58,
-        "longTarget": 28297.26,
-        "shortStop": 28161.42,
-        "shortTarget": 27754.74,
-        "longSwingX": 68.234,
-        "longSwingY": 31.699,
-        "longSwingPrice": 27988.75,
-        "longStopAnchorLabel": "Prior 15m swing low - 0.15 ATR",
-        "longRiskAtr": 1.45,
-        "shortSwingX": 59.264,
-        "shortSwingY": 23.973,
-        "shortSwingPrice": 28153.25,
-        "shortStopAnchorLabel": "Prior 15m swing high + 0.15 ATR",
-        "shortRiskAtr": 1.87,
-        "decX": 68.874,
-        "maskX": 69.22,
-        "endX": 91.299,
-        "entryY": 28.365,
-        "longStopY": 32.083,
-        "longTargetY": 17.21,
-        "shortStopY": 23.59,
-        "shortTargetY": 42.69,
-        "blindSpot": "fading full bold-slope Gate, Fan, Hinge, and Ratchet alignment",
-        "winTitle": "LONG hit +3.0R (28,297.26) in 21 bars with -1R anchored outside 27,988.75 (27,980.58).",
-        "lossTitle": "SHORT stopped out -1.0R in 2 bars fighting confirmed LONG structure.",
+        "entry": 30024.5,
+        "longStop": 30004.88,
+        "longSeam": 30031.54,
+        "longTarget": 30083.38,
+        "longTarget5": 30122.62,
+        "shortStop": 30052.68,
+        "shortSeam": 30047.08,
+        "shortTarget": 29939.95,
+        "shortTarget5": 29883.58,
+        "longRiskAtr": 0.35,
+        "shortRiskAtr": 0.5,
+        "decX": 64.488,
+        "maskX": 64.811,
+        "exitX": 74.086,
+        "endX": 91.482,
+        "entryY": 53.664,
+        "exitY": 71.092,
+        "longStopY": 54.393,
+        "longSeamY": 53.402,
+        "longTargetY": 51.475,
+        "longTarget5Y": 50.015,
+        "shortStopY": 52.616,
+        "shortSeamY": 52.824,
+        "shortTargetY": 56.807,
+        "shortTarget5Y": 58.903,
+        "blindSpot": "fading or missing an exact t=0 with-trend Dual-Line x 4.5H crossover",
+        "winTitle": "SHORT rode +16.63R to confirmed Dual-Line close exit (29,555.75) in 16 bars.",
+        "lossTitle": "Missed or fought confirmed SHORT with-trend cross (+16.63R wave to 29,555.75).",
         "winBullets": [
-          "<b>Full 5-Tool v2027.2 Alignment:</b> 2H Fan (27,417.68), Hinge perimeter footing (27,988.75), bold lit sloping Gate, and Ratchet (27,981.35) aligned cleanly.",
-          "<b>True Prior-Swing Stop (1.45 ATR):</b> Anchoring -1R behind 27,988.75 (27,980.58) cleared +3.0R (28,297.26) in 21 bars.",
-          "<b>Cross-Market Proof:</b> Zero parameter tuning; the exact same Gold default settings govern Nasdaq index futures cleanly."
+          "<b>Exact t=0 With-Trend Cross (-2):</b> Fast Dual-Line Band crossed 4.5H (30,065.76) on confirmed close at 30,024.50 WITH prevailing 2H Fan (30,182.33) and bold Gate slope.",
+          "<b>Dual-Line Protective Stop (0.50 ATR):</b> Initial -1.0R tucked directly above upper Dual-Line seam (30,047.08 -> 30,052.68), zero wide guesswork.",
+          "<b>Wave-Ride Exit on Dual-Line Close:</b> Held bar by bar with zero arbitrary cap until confirmed Dual-Line close exit at 29,555.75 (+16.63R in 16 bars)."
         ],
         "lossBullets": [
-          "<b>Why SHORT looked tempting:</b> Local consolidation tempted top/bottom picking against an aligned trend.",
-          "<b>Which tools vetoed it:</b> Bold sloping Gate and Ratchet 4.5H shelf (27,981.35) stayed aligned with every bar close defended.",
-          "<b>The mechanical fix:</b> Never fade an aligned 4-tool stack until a confirmed bar closes cleanly across the Dual-Line Band."
+          "<b>Why LONG looked tempting:</b> Prior pullback bars tempted fading instead of waiting for with-trend ignition.",
+          "<b>Which tools aligned SHORT:</b> Prevailing 2H Fan (30,182.33), bold lit Gate slope, and exact t=0 Dual-Line x 4.5H crossover (30,065.76).",
+          "<b>The Sniper rule:</b> Strike strictly at t=0 with the Fan trend, tuck -1R outside the Dual-Line Band, and ride to Dual-Line close exit."
         ]
       }
     ];
@@ -983,6 +1008,7 @@
     var stepC = root.querySelector("[data-pbs-step-c]");
     var btnLong = root.querySelector("[data-pbs-pick='long']");
     var btnShort = root.querySelector("[data-pbs-pick='short']");
+    var btnFlat = root.querySelector("[data-pbs-pick='flat']");
     var runBtn = root.querySelector("[data-pbs-run]");
     var projEl = root.querySelector("[data-pbs-proj]");
     var pillEl = root.querySelector("[data-pbs-pill]");
@@ -1002,6 +1028,9 @@
     var rewardEl = root.querySelector("[data-pbs-reward]");
     var riskEl = root.querySelector("[data-pbs-risk]");
     var entryEl = root.querySelector("[data-pbs-entry]");
+    var exitLine = root.querySelector("[data-pbs-exit-line]");
+    var tick3r = root.querySelector("[data-pbs-tick-3r]");
+    var tick5r = root.querySelector("[data-pbs-tick-5r]");
     var tagReward = root.querySelector("[data-pbs-tag-reward]");
     var tagRisk = root.querySelector("[data-pbs-tag-risk]");
     var tagEntry = root.querySelector("[data-pbs-tag-entry]");
@@ -1015,6 +1044,7 @@
     var frontA = true;
     var curSrc = imgA.getAttribute("src") || "";
     var outcomes = [null, null, null, null, null];
+    var rHistory = [0, 0, 0, 0, 0];
 
     /* Warm setup1..5 WebP plates quietly */
     SETUPS.forEach(function (s) { warmUrl(s.beforeImg); warmUrl(s.afterImg); });
@@ -1027,8 +1057,13 @@
       } catch (e) {}
     }
 
-    function fmtPx(val) {
-      return Number(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function fmtPx(val, dec) {
+      var d = typeof dec === "number" ? dec : 2;
+      return Number(val).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+
+    function clampPct(v, lo, hi) {
+      return Math.max(lo, Math.min(hi, v));
     }
 
     function swapImage(url, altText) {
@@ -1059,51 +1094,51 @@
       });
     }
 
-    function renderPositionBox(st, side) {
+    function renderPositionBox(st, side, forceWin) {
       if (!posWrap || !rewardEl || !riskEl || !entryEl) return;
-      if (!side) { posWrap.hidden = true; return; }
+      if (!side || side === "flat") {
+        posWrap.hidden = true;
+        if (exitLine) exitLine.hidden = true;
+        if (tick3r) tick3r.hidden = true;
+        if (tick5r) tick5r.hidden = true;
+        return;
+      }
       var isLong = side === "long";
       var leftPct = st.decX;
-      var widthPct = Math.max(16, st.endX - st.decX);
+      var fullW = Math.max(14, st.endX - st.decX);
       var entryY = st.entryY;
       var stopY = isLong ? st.longStopY : st.shortStopY;
-      var tgtY = isLong ? st.longTargetY : st.shortTargetY;
+      var seamY = isLong ? (typeof st.longSeamY === "number" ? st.longSeamY : stopY) : (typeof st.shortSeamY === "number" ? st.shortSeamY : stopY);
       var stopPx = isLong ? st.longStop : st.shortStop;
-      var tgtPx = isLong ? st.longTarget : st.shortTarget;
-      var swX = isLong ? st.longSwingX : st.shortSwingX;
-      var swY = isLong ? st.longSwingY : st.shortSwingY;
+      var isPostWave = (revealed || forceWin) && (side === st.winningSide) && (st.winningSide !== "flat") && (typeof st.exitX === "number") && (typeof st.exitY === "number");
+      var widthPct = isPostWave ? Math.max(5.5, Math.min(fullW, st.exitX - leftPct)) : fullW;
+      var waveEndY = isPostWave
+        ? st.exitY
+        : clampPct(isLong ? (typeof st.longTarget5Y === "number" ? st.longTarget5Y : st.longTargetY) : (typeof st.shortTarget5Y === "number" ? st.shortTarget5Y : st.shortTargetY), 3.5, 95.5);
 
-      var rewTop = Math.min(entryY, tgtY);
-      var rewH = Math.max(2, Math.abs(entryY - tgtY));
+      var rewTop = Math.min(entryY, waveEndY);
+      var rewH = Math.max(2.4, Math.abs(entryY - waveEndY));
       var rskTop = Math.min(entryY, stopY);
       var rskH = Math.max(1.8, Math.abs(entryY - stopY));
 
-      if (swingLine && swingRing && typeof swX === "number" && swX > 1 && swX < leftPct - 0.3) {
-        swingLine.style.left = swX.toFixed(3) + "%";
-        swingLine.style.width = Math.max(0.8, leftPct - swX).toFixed(3) + "%";
+      var dlX = Math.max(4.0, leftPct - 2.8);
+      if (swingLine && swingRing) {
+        swingLine.style.left = dlX.toFixed(3) + "%";
+        swingLine.style.width = Math.max(0.8, leftPct - dlX).toFixed(3) + "%";
         swingLine.style.top = stopY.toFixed(3) + "%";
         swingLine.hidden = false;
-        swingRing.style.left = swX.toFixed(3) + "%";
-        swingRing.style.top = (typeof swY === "number" ? swY : stopY).toFixed(3) + "%";
+        swingRing.style.left = dlX.toFixed(3) + "%";
+        swingRing.style.top = seamY.toFixed(3) + "%";
         swingRing.hidden = false;
         if (swingTick) {
-          var tTop = Math.min(stopY, typeof swY === "number" ? swY : stopY);
-          var tH = Math.abs(stopY - (typeof swY === "number" ? swY : stopY));
-          if (tH > 0.25) {
-            swingTick.style.left = swX.toFixed(3) + "%";
-            swingTick.style.top = tTop.toFixed(3) + "%";
-            swingTick.style.height = tH.toFixed(3) + "%";
-            swingTick.hidden = false;
-          } else {
-            swingTick.hidden = true;
-          }
+          swingTick.style.left = dlX.toFixed(3) + "%";
+          swingTick.style.top = Math.min(stopY, seamY).toFixed(3) + "%";
+          swingTick.style.height = Math.max(0.4, Math.abs(stopY - seamY)).toFixed(3) + "%";
+          swingTick.hidden = false;
         }
-      } else {
-        if (swingLine) swingLine.hidden = true;
-        if (swingTick) swingTick.hidden = true;
-        if (swingRing) swingRing.hidden = true;
       }
 
+      rewardEl.classList.toggle("is-open-wave", !isPostWave);
       rewardEl.style.left = leftPct.toFixed(3) + "%";
       rewardEl.style.width = widthPct.toFixed(3) + "%";
       rewardEl.style.top = rewTop.toFixed(3) + "%";
@@ -1118,24 +1153,65 @@
       entryEl.style.width = widthPct.toFixed(3) + "%";
       entryEl.style.top = entryY.toFixed(3) + "%";
 
+      if (exitLine) {
+        if (isPostWave) {
+          var exTop = Math.min(entryY, waveEndY, stopY);
+          var exBot = Math.max(entryY, waveEndY, stopY);
+          exitLine.style.left = st.exitX.toFixed(3) + "%";
+          exitLine.style.top = Math.max(2, exTop - 1.5).toFixed(3) + "%";
+          exitLine.style.height = Math.min(96, Math.max(10, exBot - exTop + 3.0)).toFixed(3) + "%";
+          exitLine.hidden = false;
+        } else {
+          exitLine.hidden = true;
+        }
+      }
+
+      var t3Y = isLong ? st.longTargetY : st.shortTargetY;
+      var t5Y = isLong ? st.longTarget5Y : st.shortTarget5Y;
+      if (tick3r) {
+        if (typeof t3Y === "number" && t3Y > 3.5 && t3Y < 94.5) {
+          tick3r.style.left = leftPct.toFixed(3) + "%";
+          tick3r.style.width = widthPct.toFixed(3) + "%";
+          tick3r.style.top = t3Y.toFixed(3) + "%";
+          tick3r.hidden = false;
+        } else tick3r.hidden = true;
+      }
+      if (tick5r) {
+        if (typeof t5Y === "number" && t5Y > 3.5 && t5Y < 94.5) {
+          tick5r.style.left = leftPct.toFixed(3) + "%";
+          tick5r.style.width = widthPct.toFixed(3) + "%";
+          tick5r.style.top = t5Y.toFixed(3) + "%";
+          tick5r.hidden = false;
+        } else tick5r.hidden = true;
+      }
+
       var compact = window.innerWidth < 600;
       var tagLeft = (leftPct + 0.6).toFixed(3) + "%";
       if (tagReward) {
-        tagReward.textContent = compact
-          ? ("+3R " + fmtPx(tgtPx))
-          : ((isLong ? "LONG" : "SHORT") + " +3.0R · " + fmtPx(tgtPx) + " (3.00 R:R)");
+        if (isPostWave) {
+          var wR = Number(st.realizedWaveR || 3.0);
+          var eb = Number(st.exitBars || st.winBars || 0);
+          tagReward.textContent = compact
+            ? ("DL EXIT +" + wR.toFixed(2) + "R")
+            : ("DUAL-LINE EXIT · +" + wR.toFixed(2) + "R (" + eb + " BARS · " + fmtPx(st.exitPrice, st.fmtDec) + ")");
+        } else {
+          tagReward.textContent = compact
+            ? "WAVE RIDE (DL EXIT)"
+            : "WAVE RIDE (3R / 5R+ · EXIT ON DUAL-LINE CLOSE)";
+        }
         tagReward.style.left = tagLeft;
         tagReward.style.top = Math.max(2.5, Math.min(88, isLong ? (rewTop + 1.2) : (rewTop + rewH - (compact ? 6.8 : 5.2)))).toFixed(3) + "%";
       }
       if (tagRisk) {
+        var dlW = isLong ? "UNDER DUAL-LINE" : "ABOVE DUAL-LINE";
         tagRisk.textContent = compact
-          ? ("-1R " + fmtPx(stopPx))
-          : ("STOP -1.0R · " + fmtPx(stopPx));
+          ? ("-1R DL " + fmtPx(stopPx, st.fmtDec))
+          : ("STOP -1.0R · " + dlW + " (" + fmtPx(stopPx, st.fmtDec) + ")");
         tagRisk.style.left = tagLeft;
         tagRisk.style.top = Math.max(2.5, Math.min(90, isLong ? (rskTop + rskH + 0.8) : (rskTop - (compact ? 6.4 : 4.8)))).toFixed(3) + "%";
       }
       if (tagEntry) {
-        tagEntry.textContent = compact ? fmtPx(st.entry) : ("ENTRY · " + fmtPx(st.entry));
+        tagEntry.textContent = compact ? fmtPx(st.entry, st.fmtDec) : ("ENTRY · " + fmtPx(st.entry, st.fmtDec));
         tagEntry.style.left = (Math.max(4, leftPct - (compact ? 17.5 : 15.5))).toFixed(3) + "%";
         tagEntry.style.top = entryY.toFixed(3) + "%";
       }
@@ -1152,8 +1228,10 @@
       if (qEl) { qEl.textContent = st.question; qEl.hidden = false; }
       btnLong.setAttribute("aria-pressed", "false");
       btnShort.setAttribute("aria-pressed", "false");
+      if (btnFlat) btnFlat.setAttribute("aria-pressed", "false");
       runBtn.disabled = true;
-      if (projEl) projEl.textContent = "Tap Long or Short to project Entry, structural -1R Stop, and +3R Target onto the real price scale.";
+      runBtn.textContent = "Run Dual-Line Wave Reveal \u2192";
+      if (projEl) projEl.textContent = "Tap Long Sniper, Short Sniper, or Stand Down (0R) to project your Dual-Line Band -1R stop and open wave-ride zone onto the real price scale.";
       if (stepA) stepA.hidden = false;
       if (stepB) stepB.hidden = true;
       if (stepC) stepC.hidden = true;
@@ -1161,7 +1239,7 @@
         veilEl.style.left = (st.maskX + 1.4).toFixed(2) + "%";
         veilEl.hidden = false;
       }
-      renderPositionBox(st, "");
+      renderPositionBox(st, "", false);
       swapImage(st.beforeImg, "Real TradingView Supercharts capture of " + st.clock + " before resolution");
       updateDots();
     }
@@ -1173,22 +1251,31 @@
       displaySide = side;
       if (!startedTracked) {
         startedTracked = true;
-        fireGC("playbook-sim/start", "Playbook 5-Setup 3R Simulator Started");
+        fireGC("playbook-sim/start", "Playbook 5-Setup Sniper Simulator Started");
       }
       btnLong.setAttribute("aria-pressed", side === "long" ? "true" : "false");
       btnShort.setAttribute("aria-pressed", side === "short" ? "true" : "false");
+      if (btnFlat) btnFlat.setAttribute("aria-pressed", side === "flat" ? "true" : "false");
       runBtn.disabled = false;
+
+      if (side === "flat") {
+        runBtn.textContent = "Stand Down & Reveal Bars \u2192";
+        if (projEl) projEl.textContent = "STAND DOWN (0.00R) armed: refusing risk against prevailing Fan structure. Reveal subsequent bars to verify.";
+        renderPositionBox(st, "", false);
+        return;
+      }
+
+      runBtn.textContent = "Run Dual-Line Wave Reveal \u2192";
       var stopPx = side === "long" ? st.longStop : st.shortStop;
-      var tgtPx = side === "long" ? st.longTarget : st.shortTarget;
       var riskPts = Math.abs(st.entry - stopPx);
       var riskAtr = side === "long" ? st.longRiskAtr : st.shortRiskAtr;
-      var ancLbl = side === "long" ? st.longStopAnchorLabel : st.shortStopAnchorLabel;
+      var dlLbl = side === "long" ? "under lower Dual-Line seam" : "above upper Dual-Line seam";
       if (projEl) {
-        projEl.textContent = (side === "long" ? "LONG" : "SHORT") + " projected: Entry " + fmtPx(st.entry) +
-          " · -1R Stop " + fmtPx(stopPx) + " (" + ancLbl + ", " + Number(riskAtr).toFixed(2) + " ATR / " + fmtPx(riskPts) +
-          " risk) · +3R Target " + fmtPx(tgtPx) + ".";
+        projEl.textContent = (side === "long" ? "LONG SNIPER" : "SHORT SNIPER") + " projected: Entry " + fmtPx(st.entry, st.fmtDec) +
+          " · -1R Stop " + fmtPx(stopPx, st.fmtDec) + " (" + dlLbl + ", " + Number(riskAtr).toFixed(2) + " ATR / " + fmtPx(riskPts, st.fmtDec) +
+          " risk) · Wave Ride until confirmed close across Dual-Line Band.";
       }
-      renderPositionBox(st, side);
+      renderPositionBox(st, side, false);
     }
 
     function revealSetup() {
@@ -1196,14 +1283,33 @@
       var st = SETUPS[idx];
       revealed = true;
       var isWin = selectedSide === st.winningSide;
+      var wR = Number(st.realizedWaveR || 0);
+      var rGain = 0;
+      if (st.winningSide === "flat") {
+        rGain = isWin ? 0.0 : -1.0;
+      } else {
+        rGain = isWin ? wR : (selectedSide === "flat" ? 0.0 : -1.0);
+      }
       outcomes[idx] = isWin ? "win" : "loss";
+      rHistory[idx] = rGain;
       if (veilEl) veilEl.hidden = true;
-      swapImage(st.afterImg, "Real TradingView Supercharts capture of " + st.clock + " after 30-bar resolution");
-      renderPositionBox(st, selectedSide);
+      swapImage(st.afterImg, "Real TradingView Supercharts capture of " + st.clock + " after wave-ride resolution");
+      renderPositionBox(st, selectedSide, false);
       if (stepA) stepA.hidden = true;
       if (pillEl) {
-        pillEl.setAttribute("data-out", isWin ? "win" : "loss");
-        pillEl.textContent = isWin ? "+3.0R TARGET HIT" : "-1.0R STOPPED OUT";
+        if (st.winningSide === "flat" && isWin) {
+          pillEl.setAttribute("data-out", "flat");
+          pillEl.textContent = "0.00R CAPITAL SAVED · COUNTER-FAN TRAP REFUSED";
+        } else if (isWin) {
+          pillEl.setAttribute("data-out", "win");
+          pillEl.textContent = "+" + wR.toFixed(2) + "R DUAL-LINE WAVE EXIT (" + st.exitBars + " BARS)";
+        } else if (selectedSide === "flat") {
+          pillEl.setAttribute("data-out", "loss");
+          pillEl.textContent = "MISSED +" + wR.toFixed(2) + "R WITH-TREND WAVE (0.00R)";
+        } else {
+          pillEl.setAttribute("data-out", "loss");
+          pillEl.textContent = st.winningSide === "flat" ? "COUNTER-FAN PROCESS FAULT (-1.00R)" : "-1.00R STOPPED OUT AT DUAL-LINE";
+        }
       }
       if (resTitleEl) resTitleEl.textContent = isWin ? st.winTitle : st.lossTitle;
       if (coachEl) {
@@ -1211,9 +1317,11 @@
         coachEl.innerHTML = bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("");
       }
       if (flipBtn) {
-        flipBtn.hidden = isWin;
+        flipBtn.hidden = isWin || st.winningSide === "flat";
         flipBtn.setAttribute("aria-pressed", "false");
-        flipBtn.textContent = "View Winning +3R Side (" + st.winningSide.toUpperCase() + ")";
+        if (st.winningSide !== "flat") {
+          flipBtn.textContent = "View Winning +" + wR.toFixed(1) + "R Wave (" + st.winningSide.toUpperCase() + ")";
+        }
       }
       if (nextBtn) nextBtn.textContent = idx < SETUPS.length - 1 ? "Next Setup \u2192" : "View 5-Setup Scorecard \u2192";
       if (stepB) stepB.hidden = false;
@@ -1221,45 +1329,47 @@
     }
 
     function showScorecard() {
-      var wins = 0, losses = 0, missed = [];
+      var wins = 0, netR = 0, missed = [];
       for (var i = 0; i < SETUPS.length; i++) {
+        netR += Number(rHistory[i] || 0);
         if (outcomes[i] === "win") wins++;
-        else { losses++; missed.push(SETUPS[i].blindSpot); }
+        else missed.push(SETUPS[i].blindSpot);
       }
-      var netR = wins * 3 - losses * 1;
-      var sign = netR > 0 ? "+" : "";
-      if (clockEl) clockEl.textContent = "SCORECARD · 5 REAL FULL-STACK SETUPS COMPLETE";
-      if (archEl) archEl.textContent = "5 of 5 Setups Audited · 1:3 R:R Execution Summary";
+      var sign = netR >= 0 ? "+" : "";
+      if (clockEl) clockEl.textContent = "SCORECARD · 5 REAL SNIPER WAVE-RIDE SETUPS COMPLETE";
+      if (archEl) archEl.textContent = "5 of 5 Setups Audited · Dual-Line Band Stop & Wave-Ride Summary";
       if (qEl) qEl.hidden = true;
       if (stepA) stepA.hidden = true;
       if (stepB) stepB.hidden = true;
-      if (scoreEl) scoreEl.textContent = wins + "/5 Hit · " + sign + netR.toFixed(1) + "R Net at 1:3 R:R";
+      if (scoreEl) scoreEl.textContent = wins + "/5 Hit · " + sign + netR.toFixed(2) + "R Net (Realized Dual-Line Exits)";
       if (finalNoteEl) {
         if (missed.length === 0) {
-          finalNoteEl.textContent = "Clean 5/5 bar-close sweep (+15.0R simulated). You read every Gate, Ratchet, Hinge, and Furnace signal without forcing counter-flow trades. Put the live 4-tool Desk Suite on TradingView.";
+          finalNoteEl.textContent = "Clean 5/5 Sniper sweep (" + sign + netR.toFixed(2) + "R realized). You struck strictly at exact t=0 with-trend Dual-Line ignitions, refused the counter-Fan crossover trap, and rode every wave cleanly to Dual-Line close exit.";
         } else {
           finalNoteEl.textContent = "Recurring blind spot spotted: " + missed.slice(0, 2).join(" and ") +
-            ". Put all four Desk Suite tools directly on your live TradingView chart so bar-close structure vetoes those clicks automatically.";
+            ". Put all four Desk Suite tools directly on your live TradingView chart so with-trend bar-close structure governs every entry and Dual-Line exit.";
         }
       }
       if (stepC) stepC.hidden = false;
       updateDots();
-      fireGC("playbook-sim/complete", "Playbook 5-Setup 3R Scorecard Complete");
+      fireGC("playbook-sim/complete", "Playbook 5-Setup Sniper Scorecard Complete");
     }
 
     btnLong.addEventListener("click", function () { pickSide("long"); });
     btnShort.addEventListener("click", function () { pickSide("short"); });
+    if (btnFlat) btnFlat.addEventListener("click", function () { pickSide("flat"); });
     runBtn.addEventListener("click", revealSetup);
     if (flipBtn) {
       flipBtn.addEventListener("click", function () {
         var st = SETUPS[idx];
         var showingWin = displaySide === st.winningSide;
         displaySide = showingWin ? selectedSide : st.winningSide;
-        renderPositionBox(st, displaySide);
+        renderPositionBox(st, displaySide, !showingWin);
         flipBtn.setAttribute("aria-pressed", showingWin ? "false" : "true");
+        var wR = Number(st.realizedWaveR || 3).toFixed(1);
         flipBtn.textContent = showingWin
-          ? "View Winning +3R Side (" + st.winningSide.toUpperCase() + ")"
-          : "Back to Your -1R Position (" + selectedSide.toUpperCase() + ")";
+          ? ("View Winning +" + wR + "R Wave (" + st.winningSide.toUpperCase() + ")")
+          : ("Back to Your Position (" + selectedSide.toUpperCase() + ")");
       });
     }
     if (nextBtn) {
@@ -1272,6 +1382,7 @@
       replayBtn.addEventListener("click", function () {
         idx = 0;
         outcomes = [null, null, null, null, null];
+        rHistory = [0, 0, 0, 0, 0];
         renderSetup();
       });
     }

@@ -102,7 +102,7 @@ const ASSEMBLY_STEPS = [
     num: "04",
     name: "The Ratchet",
     tag: "Dual-Line Band vs 4.5H Structural Line",
-    body: "Two-speed engine: Dual-Line Band crossing 4.5h fires major ignition; confirmed 4.5h shelf holds govern reloads."
+    body: "With-trend Dual-Line x 4.5h ignition, stops tucked directly outside the Dual-Line Band, and wave exits on band close."
   },
   {
     num: "05",
@@ -142,7 +142,7 @@ const INST_CARDS = [
     tool: "ratchet",
     name: "The Ratchet",
     clock: "Two-Speed Dual-Line x 4.5H Engine",
-    body: "Fast Dual-Line Band crossing the 4.5h Structural Line signals ignition; wave exits and 4.5h shelf reloads lock carry.",
+    body: "With-trend Dual-Line x 4.5h crosses trigger ignition; stops hug the Dual-Line Band while waves ride to band-close exit.",
     spec: "Dual-Line x 4.5H · Real 6m TV Capture"
   }
 ];

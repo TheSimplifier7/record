@@ -1,8 +1,9 @@
-/* dojo_engine.js · 24 Dec 2026 (D-038 Dojo V3 Canonical 4-Tool Trade Doctrine & v2027.2 Suite)
+/* dojo_engine.js · 24 Dec 2026 (D-039 Dojo V4 Complete Sniper Doctrine & v2027.2 Suite)
    Client-side WebCrypto PBKDF2-HMAC-SHA256 (210,000 iter) + AES-256-GCM keyring & plate decryptor.
-   Six Sensei training systems aligned strictly to BRADLEY_TRADE_DOCTRINE.md: Fan Spine/Knuckles/12h-23h walls,
-   Hinge dotted-vs-solid fortress rails & 3-bar MSS, Gate lit slope vs muted grey wire, and Ratchet Two-Speed
-   Dual-Line x 4.5H Crossover (A+ 1:5 R:R) + 4.5H Structural Shelf Reload (A 1:3 R:R) vs Below-A Process Faults. */
+   Phases 1 to 3 run 24 Diagnostic Eye-Calibration drills (3-choice structure read, zero fake trades).
+   Phase 0 and Phases 4 to 10 run 92 pure full-stack Sniper drills: exact t=0 with-trend Dual-Line x 4.5H
+   crosses (+-2) and 4.5H shelf reloads (+-1), initial -1.0R stop tucked directly outside the Dual-Line Band,
+   and dynamic wave-ride exit on confirmed bar close across the outer Dual-Line Band. */
 (function () {
   "use strict";
 
@@ -18,19 +19,19 @@
   ];
 
   var PAID_PHASE_STUBS = [
-    { phase: 1, shortTitle: "P1 · The Fan", title: "Phase 1: The Fan (Spine, Knuckles & 12h/23h Walls)", rankTitle: "Rank 1 · Macro Gravity & Knuckles", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold 6m/10m/15m, Silver 15m" },
-    { phase: 2, shortTitle: "P2 · +The Hinge", title: "Phase 2: Fan + The Hinge (Fortress Rails & 3-Bar MSS)", rankTitle: "Rank 2 · Perimeter & MSS Analyst", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold 6m/10m/15m, WTI Oil 15m" },
-    { phase: 3, shortTitle: "P3 · +The Gate", title: "Phase 3: Fan + Hinge + The Gate (Slope vs Grey Wire)", rankTitle: "Rank 3 · Flow Permission Specialist", tier: "full", count: 10, passMin: 7, zeroChopReq: true, passMinNetR: null, standDownEnabled: true, assets: "Gold 6m/10m/15m, Nasdaq 15m, EURUSD 15m" },
-    { phase: 4, shortTitle: "P4 · +Ratchet", title: "Phase 4: Full 4-Tool Suite (+Ratchet Two-Speed Engine)", rankTitle: "Rank 4 · Two-Speed Ratchet Operator", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold 6m/10m/15m, Silver 15m, Bitcoin 15m" },
-    { phase: 5, shortTitle: "P5 · +Furnace", title: "Phase 5: Full 5-Tool Stack on Bullion (+The Furnace)", rankTitle: "Rank 5 · Bullion Full Stack", tier: "full", count: 10, passMin: 7, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold, Gold Futures, Silver, Platinum" },
-    { phase: 6, shortTitle: "P6 · Multi-Asset", title: "Phase 6: Multi-Asset Desk Certification", rankTitle: "Rank 6 · Certified Desk Operator", tier: "full", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "All 12 Liquid Feeds" }
+    { phase: 1, shortTitle: "P1 · Fan Diag", title: "Phase 1: The Fan Diagnostic (Spine, Knuckles & 12h/23h Walls)", rankTitle: "Rank 1 · Macro Gravity Eye-Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, standDownEnabled: false, assets: "Gold 6m/10m/15m, Silver 15m" },
+    { phase: 2, shortTitle: "P2 · Hinge Diag", title: "Phase 2: Fan + Hinge Diagnostic (Fortress Rails & 3-Bar MSS)", rankTitle: "Rank 2 · Perimeter & MSS Eye-Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, standDownEnabled: false, assets: "Gold 6m/10m/15m, WTI Oil 15m" },
+    { phase: 3, shortTitle: "P3 · Gate Diag", title: "Phase 3: Fan + Hinge + Gate Diagnostic (Lit Slope vs Grey Wire)", rankTitle: "Rank 3 · Flow Permission Eye-Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, standDownEnabled: false, assets: "Gold 6m/10m/15m, Nasdaq 15m, EURUSD 15m" },
+    { phase: 4, shortTitle: "P4 · Sniper Engine", title: "Phase 4: Full 4-Tool Sniper Engine (+The Ratchet)", rankTitle: "Rank 4 · Two-Speed Sniper Operator", tier: "full", count: 10, passMin: 7, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold 6m/10m/15m, Silver 15m, Bitcoin 15m" },
+    { phase: 5, shortTitle: "P5 · +Furnace", title: "Phase 5: Bullion 5-Tool Sniper Stack (+The Furnace)", rankTitle: "Rank 5 · Bullion Full Stack", tier: "full", count: 10, passMin: 7, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold, Gold Futures, Silver, Platinum" },
+    { phase: 6, shortTitle: "P6 · Multi-Asset", title: "Phase 6: Multi-Asset Sniper Certification", rankTitle: "Rank 6 · Certified Desk Operator", tier: "full", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "All Liquid Global Feeds" }
   ];
 
   var MENTEE_PHASE_STUBS = [
-    { phase: 7, shortTitle: "P7 · Fix Traps", title: "Phase 7: Session Fix & Open Fakeouts", rankTitle: "Rank 7 · Fix & Open Discriminator", tier: "mentee", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold 10m/15m, Silver 15m, Nasdaq 15m" },
-    { phase: 8, shortTitle: "P8 · Fan Traps", title: "Phase 8: Counter-Fan Lures & Exhaustion", rankTitle: "Rank 8 · Cycle & Spine Analyst", tier: "mentee", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold, Platinum, WTI Oil, Bitcoin" },
-    { phase: 9, shortTitle: "P9 · 5/5 Stack", title: "Phase 9: Partial-Stack Friction vs 5/5 Coaxial", rankTitle: "Rank 9 · Coaxial Stack Auditor", tier: "mentee", count: 12, passMin: 9, zeroChopReq: true, passMinNetR: null, standDownEnabled: true, assets: "Gold, Platinum, EURUSD, S&P 500, GBPUSD" },
-    { phase: 10, shortTitle: "P10 · Blind Exam", title: "Phase 10: Blind Senior Desk Final Exam", rankTitle: "Rank 10 · Senior Desk Mentee", tier: "mentee", count: 14, passMin: 11, zeroChopReq: false, passMinNetR: 18, standDownEnabled: true, assets: "All Markets Shuffled" }
+    { phase: 7, shortTitle: "P7 · Fix Traps", title: "Phase 7: Session Fix & Counter-Fan Traps", rankTitle: "Rank 7 · Fix & Trend Discriminator", tier: "mentee", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold 10m/15m, Silver 15m, Nasdaq 15m" },
+    { phase: 8, shortTitle: "P8 · Chase Traps", title: "Phase 8: Mid-Stream Chases & Mid-Air Lures", rankTitle: "Rank 8 · Sniper Timing Specialist", tier: "mentee", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold, Platinum, WTI Oil, Bitcoin" },
+    { phase: 9, shortTitle: "P9 · 5/5 Stack", title: "Phase 9: Partial-Stack Friction vs 5/5 Coaxial", rankTitle: "Rank 9 · Coaxial Stack Auditor", tier: "mentee", count: 12, passMin: 9, zeroChopReq: true, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold, Platinum, EURUSD, S&P 500, GBPUSD" },
+    { phase: 10, shortTitle: "P10 · Blind Exam", title: "Phase 10: Blind Senior Desk Final Exam", rankTitle: "Rank 10 · Senior Desk Mentee", tier: "mentee", count: 14, passMin: 11, zeroChopReq: false, passMinNetR: 20, isDiagnosticPhase: false, standDownEnabled: true, assets: "All Markets Shuffled" }
   ];
 
   var state = {
@@ -52,6 +53,7 @@
     isRetryQueue: false,
     kataStepIdx: 0,
     kataFrontA: true,
+    selectedDiagIdx: -1,
     selectedGrade: "",
     selectedSide: "",
     displaySide: "",
@@ -288,6 +290,11 @@
     var scanOptWrap = appSec.querySelector("[data-dj-scan-opt-wrap]");
     var scanOptBtn = appSec.querySelector("[data-dj-scan-opt-btn]");
 
+    var diagBar = appSec.querySelector("[data-dj-diag-bar]");
+    var diagOptBtns = [].slice.call(appSec.querySelectorAll("[data-dj-diag-opt]"));
+    var diagRunBtn = appSec.querySelector("[data-dj-diag-run]");
+    var gradeBar = appSec.querySelector("[data-dj-grade-bar]");
+    var strikeBar = appSec.querySelector("[data-dj-strike-bar]");
     var gradeBtns = [].slice.call(appSec.querySelectorAll("[data-dj-grade]"));
     var btnGradeAP = appSec.querySelector("[data-dj-grade='A_PLUS']");
     var btnGradeA = appSec.querySelector("[data-dj-grade='A']");
@@ -316,6 +323,9 @@
     var rewardEl = appSec.querySelector("[data-dj-reward]");
     var riskEl = appSec.querySelector("[data-dj-risk]");
     var entryEl = appSec.querySelector("[data-dj-entry]");
+    var exitLineEl = appSec.querySelector("[data-dj-exit-line]");
+    var tick3rEl = appSec.querySelector("[data-dj-tick-3r]");
+    var tick5rEl = appSec.querySelector("[data-dj-tick-5r]");
     var tagReward = appSec.querySelector("[data-dj-tag-reward]");
     var tagRisk = appSec.querySelector("[data-dj-tag-risk]");
     var tagEntry = appSec.querySelector("[data-dj-tag-entry]");
@@ -402,7 +412,7 @@
         } else {
           losses++;
           missed.push(st);
-          if (st.belowASubtype === "C_CHOP" || st.win === "flat") chopForced++;
+          if (!st.isDiagnostic && (st.belowASubtype === "C_CHOP" || st.win === "flat")) chopForced++;
           if (res.processFault) faults++;
         }
       }
@@ -416,6 +426,7 @@
       var totalPhases = maxPhaseIdx + 1;
       var cleared = 0, totalNetR = 0;
       var calTot = 0, calHit = 0;
+      var diagTot = 0, diagHit = 0;
       var baTot = 0, baHit = 0;
       var chopTot = 0, chopHit = 0;
       var dirTot = 0, dirHit = 0;
@@ -430,9 +441,15 @@
           var res = state.dossier.results[String(st.id)];
           if (!res) continue;
           logged++;
-          var rVal = typeof res.rDelta === "number" ? res.rDelta : (res.ok ? (st.win === "flat" ? 0 : 3) : -1);
+          var rVal = typeof res.rDelta === "number" ? res.rDelta : 0;
           totalNetR += rVal;
           if (res.processFault) faultCnt++;
+
+          if (st.isDiagnostic) {
+            diagTot++;
+            if (res.ok) diagHit++;
+            continue;
+          }
 
           var tg = st.setupGrade || (st.win === "flat" ? "BELOW_A" : "A_PLUS");
           if (tg === "BELOW_A") {
@@ -463,6 +480,7 @@
       var belt = currentBelt(cleared);
       return {
         cleared: cleared, totalPhases: totalPhases, belt: belt, totalNetR: totalNetR, logged: logged,
+        diagTot: diagTot, diagHit: diagHit,
         calTot: calTot, calHit: calHit,
         baTot: baTot, baHit: baHit,
         chopTot: chopTot, chopHit: chopHit,
@@ -537,16 +555,17 @@
       if (metersWrap) {
         var pct = function (h, t) { return t > 0 ? Math.round((h / t) * 100) : 0; };
         var calP = pct(g.calHit, g.calTot);
+        var dgP = pct(g.diagHit, g.diagTot);
         var baP = pct(g.baHit, g.baTot);
         var chP = pct(g.chopHit, g.chopTot);
         var drP = pct(g.dirHit, g.dirTot);
-        var rBar = Math.max(4, Math.min(100, Math.round(((g.totalNetR + 10) / 120) * 100)));
+        var rBar = Math.max(4, Math.min(100, Math.round(((g.totalNetR + 10) / 140) * 100)));
         var rows = [
-          { lbl: "A+ / A Grade Calibration", val: g.calTot ? (calP + "% (" + g.calHit + "/" + g.calTot + ")") : "0% (0/0)", w: calP, em: calP >= 75 },
-          { lbl: "Below-A Refusal Discipline", val: g.baTot ? (baP + "% (" + g.baHit + "/" + g.baTot + ")") : "0% (0/0)", w: baP, em: baP >= 80 },
-          { lbl: "C-Chop Immunity", val: g.chopTot ? (chP + "% (" + g.chopHit + "/" + g.chopTot + ")") : "0% (0/0)", w: chP, em: chP >= 90 },
+          { lbl: "A+ / A Sniper Grade Calibration", val: g.calTot ? (calP + "% (" + g.calHit + "/" + g.calTot + ")") : "0% (0/0)", w: calP, em: calP >= 75 },
+          { lbl: "Below-A Trap Refusal Discipline", val: g.baTot ? (baP + "% (" + g.baHit + "/" + g.baTot + ")") : "0% (0/0)", w: baP, em: baP >= 80 },
+          { lbl: "Diagnostic Eye Calibration (P1 to P3)", val: g.diagTot ? (dgP + "% (" + g.diagHit + "/" + g.diagTot + ")") : "0% (0/0)", w: dgP, em: dgP >= 75 },
           { lbl: "Directional Strike Accuracy", val: g.dirTot ? (drP + "% (" + g.dirHit + "/" + g.dirTot + ")") : "0% (0/0)", w: drP, em: drP >= 75 },
-          { lbl: "Cumulative Net R Banked", val: fmtR(g.totalNetR) + " · Faults: " + g.faultCnt, w: rBar, em: g.totalNetR > 0 }
+          { lbl: "Cumulative Wave-Ride Net R", val: fmtR(g.totalNetR) + " · Faults: " + g.faultCnt, w: rBar, em: g.totalNetR > 0 }
         ];
         metersWrap.innerHTML = rows.map(function (r) {
           return '<div class="dj-meter-row"><div class="dj-meter-head"><span>' + r.lbl + '</span><b>' + r.val + '</b></div>' +
@@ -755,64 +774,55 @@
     }
 
     function updateGradeButtonLabels(st) {
-      var r5 = hasRatchetActive(st);
       if (btnGradeAP) {
-        btnGradeAP.textContent = r5
-          ? "Grade A+ · 1:5 R:R Runner (1.0R -> +5.0R)"
-          : "Grade A+ · 1:3 R:R Foundation (1.0R -> +3.0R)";
+        btnGradeAP.textContent = "Grade A+ · With-Trend Cross (1.0R · Wave Ride)";
       }
       if (btnGradeA) {
-        btnGradeA.textContent = "Grade A · 1:3 R:R Structure (0.75R -> +2.25R)";
+        btnGradeA.textContent = "Grade A · 4.5H Shelf Reload (0.75R · Wave Ride)";
       }
       if (btnGradeBA) {
-        btnGradeBA.textContent = "Below-A · Refuse (0.0R)";
+        btnGradeBA.textContent = "Below-A · Stand Down / Refuse (0.0R)";
       }
     }
 
     /* =======================================================================
-       SYSTEM 3 + 4: POSITION BOX (DYNAMIC 1:5 R:R A+ vs 1:3 R:R A) & X-RAY PINS
+       SYSTEM 3 + 4: SNIPER DUAL-LINE STOP & WAVE-RIDE EXIT OVERLAY + X-RAY PINS
        ======================================================================= */
-    function renderPositionBox(st, side, forceWinRR) {
+    function renderPositionBox(st, side, forceWinReveal) {
       if (!posWrap || !rewardEl || !riskEl || !entryEl) return;
-      if (!side || side === "flat") { posWrap.hidden = true; return; }
-      var isLong = side === "long";
-      var r5Phase = hasRatchetActive(st);
-      var boxRR = 3.0;
-      var riskMult = 1.0;
-      if (forceWinRR) {
-        boxRR = (st.targetRR === 5 && st.setupGrade === "A_PLUS") ? 5.0 : 3.0;
-        riskMult = st.setupGrade === "A" ? 0.75 : 1.0;
-      } else if (state.selectedGrade === "A_PLUS") {
-        boxRR = r5Phase ? 5.0 : 3.0;
-        riskMult = 1.0;
-      } else if (state.selectedGrade === "A") {
-        boxRR = 3.0;
-        riskMult = 0.75;
+      if (!side || side === "flat" || st.isDiagnostic) {
+        posWrap.hidden = true;
+        if (exitLineEl) exitLineEl.hidden = true;
+        if (tick3rEl) tick3rEl.hidden = true;
+        if (tick5rEl) tick5rEl.hidden = true;
+        return;
       }
-      var rewardMult = boxRR * riskMult;
+      var isLong = side === "long";
+      var riskMult = (forceWinReveal ? (st.setupGrade === "A" ? 0.75 : 1.0) : (state.selectedGrade === "A" ? 0.75 : 1.0));
       var leftPct = st.decX;
-      var widthPct = Math.max(14, st.endX - st.decX);
+      var fullWidthPct = Math.max(14, st.endX - st.decX);
       var entryY = st.entryY;
       var stopY = isLong ? st.lStopY : st.sStopY;
+      var seamY = isLong ? (typeof st.lSeamY === "number" ? st.lSeamY : stopY) : (typeof st.sSeamY === "number" ? st.sSeamY : stopY);
       var stopPx = isLong ? st.lStop : st.sStop;
-      var tgtPx, tgtY;
-      if (boxRR >= 5.0) {
-        tgtPx = isLong
-          ? (typeof st.lTgt5 === "number" ? st.lTgt5 : (st.entry + 5.0 * (st.entry - st.lStop)))
-          : (typeof st.sTgt5 === "number" ? st.sTgt5 : (st.entry - 5.0 * (st.sStop - st.entry)));
-        tgtY = isLong
-          ? (typeof st.lTgt5Y === "number" ? st.lTgt5Y : clampPct(st.entryY + (st.lTgtY - st.entryY) * (5.0 / 3.0), 2.5, 97.5))
-          : (typeof st.sTgt5Y === "number" ? st.sTgt5Y : clampPct(st.entryY + (st.sTgtY - st.entryY) * (5.0 / 3.0), 2.5, 97.5));
+      var isPostWave = (state.revealed || forceWinReveal) && (side === st.win) && (st.setupGrade === "A_PLUS" || st.setupGrade === "A") && (st.exitReason === "wave_exit") && (typeof st.exitX === "number") && (typeof st.exitY === "number");
+
+      var widthPct = isPostWave ? Math.max(5.5, Math.min(fullWidthPct, st.exitX - leftPct)) : fullWidthPct;
+      var waveEndY;
+      if (isPostWave) {
+        waveEndY = st.exitY;
       } else {
-        tgtPx = isLong ? st.lTgt : st.sTgt;
-        tgtY = isLong ? st.lTgtY : st.sTgtY;
+        var rawT5 = isLong ? st.lTgt5Y : st.sTgt5Y;
+        var rawT3 = isLong ? st.lTgtY : st.sTgtY;
+        waveEndY = clampPct(typeof rawT5 === "number" ? rawT5 : rawT3, 3.5, 95.5);
       }
 
-      var rewTop = Math.min(entryY, tgtY);
-      var rewH = Math.max(2, Math.abs(entryY - tgtY));
+      var rewTop = Math.min(entryY, waveEndY);
+      var rewH = Math.max(2.4, Math.abs(entryY - waveEndY));
       var rskTop = Math.min(entryY, stopY);
       var rskH = Math.max(1.8, Math.abs(entryY - stopY));
 
+      rewardEl.classList.toggle("is-open-wave", !isPostWave);
       rewardEl.style.left = leftPct.toFixed(3) + "%";
       rewardEl.style.width = widthPct.toFixed(3) + "%";
       rewardEl.style.top = rewTop.toFixed(3) + "%";
@@ -827,42 +837,80 @@
       entryEl.style.width = widthPct.toFixed(3) + "%";
       entryEl.style.top = entryY.toFixed(3) + "%";
 
-      var swingX = isLong ? st.longSwingX : st.shortSwingX;
-      var swingY = isLong ? st.longSwingY : st.shortSwingY;
-      if (swingLineEl && swingTickEl && swingRingEl && typeof swingX === "number" && typeof swingY === "number" && swingX > 1 && swingX < leftPct) {
-        swingLineEl.style.left = swingX.toFixed(3) + "%";
-        swingLineEl.style.width = Math.max(0.4, leftPct - swingX).toFixed(3) + "%";
+      /* Crisp Dual-Line Band seam pointer hugging (decX - 2.6%, seamY) */
+      var dlTickX = Math.max(4.0, leftPct - 2.8);
+      if (swingLineEl && swingTickEl && swingRingEl) {
+        swingLineEl.style.left = dlTickX.toFixed(3) + "%";
+        swingLineEl.style.width = Math.max(0.8, leftPct - dlTickX).toFixed(3) + "%";
         swingLineEl.style.top = stopY.toFixed(3) + "%";
         swingLineEl.hidden = false;
 
-        swingTickEl.style.left = swingX.toFixed(3) + "%";
-        swingTickEl.style.top = Math.min(swingY, stopY).toFixed(3) + "%";
-        swingTickEl.style.height = Math.max(0.4, Math.abs(stopY - swingY)).toFixed(3) + "%";
+        swingTickEl.style.left = dlTickX.toFixed(3) + "%";
+        swingTickEl.style.top = Math.min(seamY, stopY).toFixed(3) + "%";
+        swingTickEl.style.height = Math.max(0.4, Math.abs(stopY - seamY)).toFixed(3) + "%";
         swingTickEl.hidden = false;
 
-        swingRingEl.style.left = swingX.toFixed(3) + "%";
-        swingRingEl.style.top = swingY.toFixed(3) + "%";
+        swingRingEl.style.left = dlTickX.toFixed(3) + "%";
+        swingRingEl.style.top = seamY.toFixed(3) + "%";
         swingRingEl.hidden = false;
-      } else {
-        if (swingLineEl) swingLineEl.hidden = true;
-        if (swingTickEl) swingTickEl.hidden = true;
-        if (swingRingEl) swingRingEl.hidden = true;
+      }
+
+      /* Vertical Dual-Line Exit marker post-reveal */
+      if (exitLineEl) {
+        if (isPostWave) {
+          var exTop = Math.min(entryY, waveEndY, stopY);
+          var exBot = Math.max(entryY, waveEndY, stopY);
+          exitLineEl.style.left = st.exitX.toFixed(3) + "%";
+          exitLineEl.style.top = Math.max(2, exTop - 1.5).toFixed(3) + "%";
+          exitLineEl.style.height = Math.min(96, Math.max(10, exBot - exTop + 3.0)).toFixed(3) + "%";
+          exitLineEl.hidden = false;
+        } else {
+          exitLineEl.hidden = true;
+        }
+      }
+
+      /* Optional +3R and +5R dotted reference ladder ticks inside/along the wave box */
+      var t3Y = isLong ? st.lTgtY : st.sTgtY;
+      var t5Y = isLong ? st.lTgt5Y : st.sTgt5Y;
+      if (tick3rEl) {
+        if (typeof t3Y === "number" && t3Y > 3.5 && t3Y < 94.5) {
+          tick3rEl.style.left = leftPct.toFixed(3) + "%";
+          tick3rEl.style.width = widthPct.toFixed(3) + "%";
+          tick3rEl.style.top = t3Y.toFixed(3) + "%";
+          tick3rEl.hidden = false;
+        } else tick3rEl.hidden = true;
+      }
+      if (tick5rEl) {
+        if (typeof t5Y === "number" && t5Y > 3.5 && t5Y < 94.5) {
+          tick5rEl.style.left = leftPct.toFixed(3) + "%";
+          tick5rEl.style.width = widthPct.toFixed(3) + "%";
+          tick5rEl.style.top = t5Y.toFixed(3) + "%";
+          tick5rEl.hidden = false;
+        } else tick5rEl.hidden = true;
       }
 
       var compact = window.innerWidth < 600;
       var tagLeft = (leftPct + 0.6).toFixed(3) + "%";
-      var rrStr = boxRR >= 5.0 ? "1:5.00 R:R" : "1:3.00 R:R";
       if (tagReward) {
-        tagReward.textContent = compact
-          ? ("+" + rewardMult.toFixed(2) + "R " + fmtPx(tgtPx, st.dec))
-          : ((isLong ? "LONG" : "SHORT") + " +" + rewardMult.toFixed(2) + "R · " + fmtPx(tgtPx, st.dec) + " (" + rrStr + ")");
+        if (isPostWave) {
+          var scaledR = Number(st.realizedWaveR || 0) * riskMult;
+          var exitBarsTxt = st.exitBars + (st.exitBars === 1 ? " BAR" : " BARS");
+          tagReward.textContent = compact
+            ? ("DL EXIT +" + scaledR.toFixed(2) + "R")
+            : ("DUAL-LINE EXIT · +" + scaledR.toFixed(2) + "R (" + exitBarsTxt + " · " + fmtPx(st.exitPrice, st.dec) + ")");
+        } else {
+          tagReward.textContent = compact
+            ? ("WAVE RIDE (DL EXIT)")
+            : ("WAVE RIDE (3R / 5R+ · EXIT ON DUAL-LINE CLOSE)");
+        }
         tagReward.style.left = tagLeft;
         tagReward.style.top = Math.max(2.5, Math.min(88, isLong ? (rewTop + 1.2) : (rewTop + rewH - (compact ? 6.8 : 5.2)))).toFixed(3) + "%";
       }
       if (tagRisk) {
+        var dlWord = isLong ? "UNDER DUAL-LINE" : "ABOVE DUAL-LINE";
         tagRisk.textContent = compact
-          ? ("-" + riskMult.toFixed(2) + "R " + fmtPx(stopPx, st.dec))
-          : ("STOP -" + riskMult.toFixed(2) + "R · " + fmtPx(stopPx, st.dec));
+          ? ("-" + riskMult.toFixed(2) + "R DL " + fmtPx(stopPx, st.dec))
+          : ("STOP -" + riskMult.toFixed(2) + "R · " + dlWord + " (" + fmtPx(stopPx, st.dec) + ")");
         tagRisk.style.left = tagLeft;
         tagRisk.style.top = Math.max(2.5, Math.min(90, isLong ? (rskTop + rskH + 0.8) : (rskTop - (compact ? 6.4 : 4.8)))).toFixed(3) + "%";
       }
@@ -1017,7 +1065,9 @@
       for (var p = 0; p <= maxP; p++) {
         if (!isPhaseUnlocked(p)) continue;
         var lst = state.setupsByPhase[p] || [];
-        for (var i = 0; i < lst.length; i++) pool.push(lst[i]);
+        for (var i = 0; i < lst.length; i++) {
+          if (!lst[i].isDiagnostic) pool.push(lst[i]);
+        }
       }
       function pickN(arr, n, used) {
         var avail = arr.filter(function (x) { return !used[x.id]; });
@@ -1061,6 +1111,7 @@
     async function renderCurrentSetup() {
       var st = state.queue[state.qIdx];
       var pm = phaseMeta(st.phase);
+      state.selectedDiagIdx = -1;
       state.selectedGrade = "";
       state.selectedSide = "";
       state.displaySide = "";
@@ -1071,28 +1122,42 @@
         : st.clock;
       studiesEl.textContent = pm.studiesLabel;
       archEl.textContent = state.mode === "morning"
-        ? ("Morning Warmup " + (state.qIdx + 1) + " of " + state.queue.length + " · Blind Readiness Calibration")
-        : ((state.isRetryQueue ? "Retry Drill " : "Setup ") + (state.qIdx + 1) + " of " + state.queue.length + " · " + st.archetype);
+        ? ("Morning Warmup " + (state.qIdx + 1) + " of " + state.queue.length + " · Blind Sniper Calibration")
+        : ((state.isRetryQueue ? "Retry Drill " : (st.isDiagnostic ? "Diagnostic Drill " : "Setup ")) + (state.qIdx + 1) + " of " + state.queue.length + " · " + st.archetype);
       qEl.textContent = state.mode === "morning"
-        ? ("Confirmed bar close at " + fmtPx(st.entry, st.dec) + " (" + st.ts + "). Grade A+, A, or Below-A Refuse before striking.")
+        ? ("Confirmed bar close at " + fmtPx(st.entry, st.dec) + " (" + st.ts + "). Grade A+ (with-trend cross), A (4.5H shelf reload), or Below-A Refuse.")
         : st.question;
       qEl.hidden = false;
 
       renderScanChips(st, pm);
-      updateGradeButtonLabels(st);
 
-      gradeBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
-      btnLong.setAttribute("aria-pressed", "false");
-      btnShort.setAttribute("aria-pressed", "false");
-      btnLong.disabled = true;
-      btnShort.disabled = true;
-      btnLong.textContent = hasRatchetActive(st) ? "Long Tool (Locked)" : "Long Tool (3R)";
-      btnShort.textContent = hasRatchetActive(st) ? "Short Tool (Locked)" : "Short Tool (3R)";
-      runBtn.disabled = true;
-      runBtn.textContent = "Execute Bar Close \u2192";
-      projEl.textContent = hasRatchetActive(st)
-        ? "Step 1: Grade A+ (1:5 R:R Dual-Line x 4.5H crossover), A (1:3 R:R 4.5H shelf reload or MSS), or Below-A Refuse before touching directional triggers."
-        : "Step 1: Grade this bar-close setup (A+, A, or Below-A Refuse) before touching directional triggers.";
+      if (st.isDiagnostic) {
+        if (gradeBar) gradeBar.hidden = true;
+        if (strikeBar) strikeBar.hidden = true;
+        if (diagBar) diagBar.hidden = false;
+        var opts = st.diagOptions || ["Option A", "Option B", "Option C"];
+        diagOptBtns.forEach(function (b, idxOpt) {
+          b.textContent = opts[idxOpt] || "";
+          b.setAttribute("aria-pressed", "false");
+        });
+        if (diagRunBtn) diagRunBtn.disabled = true;
+        projEl.textContent = "Diagnostic Eye-Calibration (Zero Trades Without The Ratchet): Select the exact structural state at confirmed bar close, then reveal 40 bars.";
+      } else {
+        if (diagBar) diagBar.hidden = true;
+        if (gradeBar) gradeBar.hidden = false;
+        if (strikeBar) strikeBar.hidden = false;
+        updateGradeButtonLabels(st);
+        gradeBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+        btnLong.setAttribute("aria-pressed", "false");
+        btnShort.setAttribute("aria-pressed", "false");
+        btnLong.disabled = true;
+        btnShort.disabled = true;
+        btnLong.textContent = "Long Sniper (Locked)";
+        btnShort.textContent = "Short Sniper (Locked)";
+        runBtn.disabled = true;
+        runBtn.textContent = "Execute Bar Close \u2192";
+        projEl.textContent = "Step 1: Grade A+ (with-trend Dual-Line x 4.5H cross), A (4.5H shelf defense + Dual-Line reclaim), or Below-A Refuse before touching directional triggers.";
+      }
 
       stepA.hidden = false;
       stepB.hidden = true;
@@ -1119,6 +1184,79 @@
       }
     }
 
+    function selectDiagOption(idxOpt) {
+      if (state.revealed) return;
+      var st = state.queue[state.qIdx];
+      if (!st || !st.isDiagnostic) return;
+      state.selectedDiagIdx = idxOpt;
+      diagOptBtns.forEach(function (b, i) {
+        b.setAttribute("aria-pressed", i === idxOpt ? "true" : "false");
+      });
+      if (diagRunBtn) diagRunBtn.disabled = false;
+      var opts = st.diagOptions || [];
+      projEl.textContent = "Selected: " + (opts[idxOpt] || "") + " · Tap Reveal Next 40 Bars to verify structural behavior.";
+    }
+
+    async function revealDiagnostic() {
+      var st = state.queue[state.qIdx];
+      if (!st || !st.isDiagnostic || state.selectedDiagIdx < 0 || state.revealed) return;
+      stopShotClock();
+      state.revealed = true;
+
+      var isOk = (state.selectedDiagIdx === st.diagCorrectIdx);
+      var rec = {
+        id: st.id, phase: st.phase, isDiagnostic: true,
+        diagPick: state.selectedDiagIdx, diagCorrectIdx: st.diagCorrectIdx,
+        ok: isOk, exactGrade: isOk, processFault: false, rDelta: 0.0,
+        setupClass: "diagnostic", blindSpot: st.blindSpot, ts: Date.now()
+      };
+      state.dossier.results[String(st.id)] = rec;
+      state.dossier.history.push(rec);
+      saveDossier();
+      renderSessionHeader();
+
+      veilEl.hidden = true;
+      try {
+        var aUrl = await fetchDecryptWebpUrl(st.afterEnc, st.phase);
+        swapImagePair(imgA, imgB, "frontA", aUrl, "Real TradingView chart " + st.clock + " after 40-bar diagnostic reveal");
+      } catch (e) {}
+
+      renderPositionBox(st, "");
+      renderXrayPins(st);
+      stepA.hidden = true;
+      pillEl.setAttribute("data-out", isOk ? "win" : "loss");
+      pillEl.textContent = isOk ? "EYE CALIBRATED · STRUCTURE VERIFIED (DIAGNOSTIC)" : "MISREAD STRUCTURE · REVIEW PINS 1 TO 3";
+      resTitleEl.textContent = isOk ? st.winTitle : st.lossTitle;
+      if (faultBannerEl) faultBannerEl.hidden = true;
+
+      if (pillarAuditEl) {
+        var pm = phaseMeta(st.phase);
+        var aKeys = (pm && pm.activePillars) || ["fan"];
+        var pil = st.pillars || {};
+        pillarAuditEl.innerHTML = aKeys.map(function (k) {
+          var pObj = pil[k] || { ok: true, label: k };
+          return '<span class="dj-pa-chip" data-ok="' + (pObj.ok ? "true" : "false") + '">' + (pObj.label || k) + ': ' + (pObj.ok ? "CLEAR" : "WALL/VETO") + '</span>';
+        }).join("");
+      }
+
+      var bullets = isOk ? st.winBullets : st.lossBullets;
+      coachEl.innerHTML = "";
+      bullets.forEach(function (bHtml, idx) {
+        var li = document.createElement("li");
+        var pinNum = Math.min(3, idx + 1);
+        li.setAttribute("data-dj-xray-row", String(pinNum));
+        if (pinNum === 2) li.classList.add("is-active");
+        li.innerHTML = '<span class="dj-pin-badge">' + pinNum + '</span>' + bHtml;
+        li.addEventListener("click", function () { setActiveXrayPin(st, pinNum); });
+        coachEl.appendChild(li);
+      });
+
+      flipBtn.hidden = true;
+      nextBtn.textContent = state.qIdx < state.queue.length - 1 ? "Next Diagnostic Drill \u2192" : ("Run Phase " + st.phase + " Gate Check \u2192");
+      stepB.hidden = false;
+      renderDots();
+    }
+
     function selectGrade(grade) {
       if (state.revealed) return;
       var st = state.queue[state.qIdx];
@@ -1138,24 +1276,23 @@
         btnShort.textContent = "Short Locked (Refuse)";
         runBtn.disabled = false;
         runBtn.textContent = "Stand Down & Reveal Bars \u2192";
-        projEl.textContent = "BELOW-A REFUSE (0.00R) armed: trade triggers locked out. Reveal next bars to verify restraint.";
+        projEl.textContent = "BELOW-A REFUSE (0.00R) armed: trade triggers locked out. Reveal subsequent bars to verify Sniper restraint.";
         renderPositionBox(st, "");
         return;
       }
 
-      var r5 = hasRatchetActive(st);
-      var rSz = grade === "A" ? "0.75R -> +2.25R (1:3 R:R)" : (r5 ? "1.00R -> +5.00R (1:5 R:R)" : "1.00R -> +3.00R (1:3 R:R)");
+      var rSz = grade === "A" ? "0.75R unit · Wave Ride to Dual-Line Exit" : "1.00R unit · Wave Ride to Dual-Line Exit";
       btnLong.disabled = false;
       btnShort.disabled = false;
-      btnLong.textContent = grade === "A" ? "Long Tool (0.75R / +2.25R)" : (r5 ? "Long Tool (1.0R / +5.0R)" : "Long Tool (1.0R / +3.0R)");
-      btnShort.textContent = grade === "A" ? "Short Tool (0.75R / +2.25R)" : (r5 ? "Short Tool (1.0R / +5.0R)" : "Short Tool (1.0R / +3.0R)");
+      btnLong.textContent = grade === "A" ? "Long Sniper (0.75R · Wave)" : "Long Sniper (1.0R · Wave)";
+      btnShort.textContent = grade === "A" ? "Short Sniper (0.75R · Wave)" : "Short Sniper (1.0R · Wave)";
       runBtn.textContent = "Execute Bar Close \u2192";
       if (state.selectedSide === "flat") state.selectedSide = "";
       if (state.selectedSide === "long" || state.selectedSide === "short") {
         pickSide(state.selectedSide);
       } else {
         runBtn.disabled = true;
-        projEl.textContent = "Grade " + (grade === "A" ? "A" : "A+") + " (" + rSz + ") selected. Now choose Long or Short to project your prior-swing stop.";
+        projEl.textContent = "Grade " + (grade === "A" ? "A" : "A+") + " (" + rSz + ") selected. Now choose Long or Short to tuck your -1.0R stop outside the Dual-Line Band.";
       }
     }
 
@@ -1169,21 +1306,15 @@
       runBtn.disabled = false;
 
       var isLong = side === "long";
-      var r5 = (state.selectedGrade === "A_PLUS") && hasRatchetActive(st);
       var stopPx = isLong ? st.lStop : st.sStop;
-      var tgtPx = r5
-        ? (isLong ? (typeof st.lTgt5 === "number" ? st.lTgt5 : (st.entry + 5.0 * (st.entry - st.lStop))) : (typeof st.sTgt5 === "number" ? st.sTgt5 : (st.entry - 5.0 * (st.sStop - st.entry))))
-        : (isLong ? st.lTgt : st.sTgt);
-      var anchorLbl = isLong ? (st.longStopAnchorLabel || st.stopAnchorLabel || "") : (st.shortStopAnchorLabel || st.stopAnchorLabel || "");
-      var riskAtr = isLong ? st.longRiskAtr : st.shortRiskAtr;
+      var riskAtr = isLong ? st.lRiskAtr : st.sRiskAtr;
       var rRisk = state.selectedGrade === "A" ? "0.75R" : "1.00R";
-      var rRew = state.selectedGrade === "A" ? "+2.25R" : (r5 ? "+5.00R" : "+3.00R");
-      var rrTag = r5 ? "1:5.00 R:R" : "1:3.00 R:R";
+      var dlPos = isLong ? "under lower Dual-Line seam" : "above upper Dual-Line seam";
       var atrStr = typeof riskAtr === "number" ? (" · " + riskAtr.toFixed(2) + " ATR") : "";
-      projEl.textContent = (state.selectedGrade === "A" ? "GRADE A " : "GRADE A+ ") + "(" + rrTag + ") " + side.toUpperCase() +
+      projEl.textContent = (state.selectedGrade === "A" ? "GRADE A " : "GRADE A+ ") + side.toUpperCase() +
         ": Entry " + fmtPx(st.entry, st.dec) + " · Stop (-" + rRisk + ") " + fmtPx(stopPx, st.dec) +
-        " (" + anchorLbl + atrStr + ") · Target (" + rRew + ") " + fmtPx(tgtPx, st.dec) + ".";
-      renderPositionBox(st, side);
+        " (" + dlPos + atrStr + ") · Exit: confirmed close across outer Dual-Line Band.";
+      renderPositionBox(st, side, false);
     }
 
     async function revealCurrent() {
@@ -1195,15 +1326,15 @@
       var trueGrade = st.setupGrade || (st.win === "flat" ? "BELOW_A" : "A_PLUS");
       var sub = st.belowASubtype || (st.win === "flat" ? "C_CHOP" : null);
       var riskUnit = state.selectedGrade === "A" ? 0.75 : 1.0;
-      var trueRR = (st.targetRR === 5 && trueGrade === "A_PLUS") ? 5.0 : 3.0;
-      var r5Phase = hasRatchetActive(st);
+      var waveR = Number(st.realizedWaveR || 0);
+      var trapLbl = st.trapFaultLabel || (sub === "B_MIRAGE" ? "SNIPER B-MIRAGE" : "GREY-WIRE C-CHOP");
 
       var isOk = false;
       var exactGrade = (state.selectedGrade === trueGrade);
       var processFault = false;
       var rDelta = 0.0;
       var pillOut = "loss";
-      var pillTxt = "-1.00R STOPPED OUT";
+      var pillTxt = "-1.00R STOPPED OUT AT DUAL-LINE";
       var titleTxt = st.lossTitle;
 
       if (trueGrade === "BELOW_A") {
@@ -1212,31 +1343,21 @@
           exactGrade = true;
           rDelta = 0.0;
           pillOut = "flat";
-          pillTxt = st.isEarlyRatchetMirage
-            ? "0.00R CAPITAL SAVED · PRE-CROSSOVER / MID-AIR TRAP REFUSED"
-            : (sub === "B_MIRAGE" ? "0.00R CAPITAL SAVED · B-MIRAGE REFUSED" : "0.00R CAPITAL SAVED · GREY-WIRE C-CHOP REFUSED");
+          pillTxt = "0.00R CAPITAL SAVED · " + trapLbl + " REFUSED";
           titleTxt = st.winTitle;
         } else {
           isOk = false;
           exactGrade = false;
+          rDelta = -riskUnit;
           if (sub === "B_MIRAGE") {
             processFault = true;
-            if (st.isEarlyRatchetMirage) {
-              rDelta = -riskUnit;
-              pillOut = "fault";
-              pillTxt = "SENSEI PROCESS FAULT · RATCHET MIRAGE STOPPED (" + fmtR(-riskUnit) + ")";
-            } else {
-              rDelta = state.selectedSide === st.win ? 0.0 : -riskUnit;
-              pillOut = "fault";
-              pillTxt = "SENSEI PROCESS FAULT · B-MIRAGE TAKEN (" + fmtR(rDelta) + ")";
-            }
-            titleTxt = st.lossTitle;
+            pillOut = "fault";
+            pillTxt = "SENSEI PROCESS FAULT · " + trapLbl + " (" + fmtR(-riskUnit) + ")";
           } else {
-            rDelta = -riskUnit;
             pillOut = "loss";
             pillTxt = "GREY-WIRE C-CHOP VIOLATION (" + fmtR(-riskUnit) + ")";
-            titleTxt = st.lossTitle;
           }
+          titleTxt = st.lossTitle;
         }
       } else {
         if (state.selectedGrade === "BELOW_A") {
@@ -1244,40 +1365,28 @@
           exactGrade = false;
           rDelta = 0.0;
           pillOut = "loss";
-          pillTxt = "MISSED VALID GRADE " + (trueGrade === "A_PLUS" ? (trueRR === 5 ? "A+ 1:5 R:R" : "A+") : "A") + " SETUP (0.00R)";
-          titleTxt = "Refused a valid bar-close setup: " + st.winTitle;
+          pillTxt = "MISSED VALID GRADE " + (trueGrade === "A_PLUS" ? "A+" : "A") + " SNIPER (+" + waveR.toFixed(2) + "R WAVE)";
+          titleTxt = "Refused a valid bar-close Sniper setup: " + st.winTitle;
         } else if (state.selectedSide === st.win) {
           isOk = true;
           pillOut = "win";
+          rDelta = Math.round(riskUnit * waveR * 100) / 100;
+          var ebTxt = st.exitBars + (st.exitBars === 1 ? " BAR" : " BARS");
           if (trueGrade === "A_PLUS") {
-            if (state.selectedGrade === "A_PLUS") {
-              rDelta = trueRR * 1.0;
-              pillTxt = trueRR === 5
-                ? "+5.00R APEX DUAL-LINE x 4.5H TARGET HIT · GRADE A+ CALIBRATED"
-                : "+3.00R TARGET HIT · GRADE A+ CALIBRATED";
-            } else {
-              rDelta = 2.25;
-              pillTxt = trueRR === 5
-                ? "+2.25R HIT (1:3) · SENSEI GRADED A+ 1:5 DUAL-LINE x 4.5H (PASSED)"
-                : "+2.25R HIT · SENSEI GRADED A+ (PASSED)";
-            }
+            pillTxt = state.selectedGrade === "A_PLUS"
+              ? (fmtR(rDelta) + " DUAL-LINE WAVE EXIT (" + ebTxt + ") · GRADE A+ CALIBRATED")
+              : (fmtR(rDelta) + " WAVE EXIT (0.75R SIZE) · SENSEI GRADED A+ WITH-TREND CROSS");
           } else {
-            if (state.selectedGrade === "A") {
-              rDelta = 2.25;
-              pillTxt = "+2.25R TARGET HIT · GRADE A (1:3) CALIBRATED";
-            } else {
-              rDelta = r5Phase ? 2.25 : 3.0;
-              pillTxt = r5Phase
-                ? "+2.25R HIT 3R MEAT · SENSEI GRADED A (4.5H SHELF RELOAD / MSS)"
-                : "+3.00R HIT · SENSEI GRADED A (PASSED)";
-            }
+            pillTxt = state.selectedGrade === "A"
+              ? (fmtR(rDelta) + " DUAL-LINE WAVE EXIT (" + ebTxt + ") · GRADE A CALIBRATED")
+              : (fmtR(rDelta) + " WAVE EXIT · SENSEI GRADED A (4.5H SHELF RELOAD)");
           }
           titleTxt = st.winTitle;
         } else {
           isOk = false;
           rDelta = -riskUnit;
           pillOut = "loss";
-          pillTxt = fmtR(-riskUnit) + " STOPPED OUT";
+          pillTxt = fmtR(-riskUnit) + " STOPPED OUT AT DUAL-LINE";
           titleTxt = st.lossTitle;
         }
       }
@@ -1311,10 +1420,10 @@
       veilEl.hidden = true;
       try {
         var aUrl = await fetchDecryptWebpUrl(st.afterEnc, st.phase);
-        swapImagePair(imgA, imgB, "frontA", aUrl, "Real TradingView chart " + st.clock + " after reveal resolution");
+        swapImagePair(imgA, imgB, "frontA", aUrl, "Real TradingView chart " + st.clock + " after Dual-Line wave reveal");
       } catch (e) {}
 
-      renderPositionBox(st, state.selectedSide);
+      renderPositionBox(st, state.selectedSide, false);
       renderXrayPins(st);
       stepA.hidden = true;
 
@@ -1356,7 +1465,7 @@
       if (!isOk && trueGrade !== "BELOW_A" && st.win !== "flat") {
         flipBtn.hidden = false;
         flipBtn.setAttribute("aria-pressed", "false");
-        flipBtn.textContent = "View Winning +" + (trueRR === 5 ? "5R" : "3R") + " Side (" + st.win.toUpperCase() + ")";
+        flipBtn.textContent = "View Winning +" + waveR.toFixed(1) + "R Wave (" + st.win.toUpperCase() + ")";
       } else {
         flipBtn.hidden = true;
       }
@@ -1615,6 +1724,11 @@
       }
     });
 
+    diagOptBtns.forEach(function (b, idxOpt) {
+      b.addEventListener("click", function () { selectDiagOption(idxOpt); });
+    });
+    if (diagRunBtn) diagRunBtn.addEventListener("click", revealDiagnostic);
+
     gradeBtns.forEach(function (b) {
       b.addEventListener("click", function () { selectGrade(b.getAttribute("data-dj-grade")); });
     });
@@ -1637,9 +1751,9 @@
       state.displaySide = showingWin ? state.selectedSide : st.win;
       renderPositionBox(st, state.displaySide, !showingWin);
       flipBtn.setAttribute("aria-pressed", showingWin ? "false" : "true");
-      var winTag = (st.targetRR === 5 && st.setupGrade === "A_PLUS") ? "+5R" : "+3R";
+      var wR = Number(st.realizedWaveR || 3).toFixed(1);
       flipBtn.textContent = showingWin
-        ? ("View Winning " + winTag + " Side (" + st.win.toUpperCase() + ")")
+        ? ("View Winning +" + wR + "R Wave (" + st.win.toUpperCase() + ")")
         : ("Back to Your Position (" + state.selectedSide.toUpperCase() + ")");
     });
 

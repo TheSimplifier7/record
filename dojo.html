@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
-<title>Execution Dojo · Sensei Edition · 116-Setup Curriculum · The Simplifier</title>
-<meta name="description" content="Private 11-phase, 116-setup Sensei Execution Dojo on real locked-scale TradingView charts with Kata walkthroughs, A+/A/Below-A grading, X-Ray pins, and Desk Dossier.">
+<title>Execution Dojo · Sniper Edition · 116-Setup Curriculum · The Simplifier</title>
+<meta name="description" content="Private 11-phase, 116-setup Sniper Execution Dojo on real locked-scale TradingView charts: 24 Diagnostic Eye-Calibration drills plus 92 zero-midstream Dual-Line x 4.5H wave-ride setups.">
 <meta name="theme-color" content="#0B1220">
 <link rel="canonical" href="https://thesimplifier7.com/dojo.html">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
@@ -183,6 +183,11 @@
   .dj-scan-chip[aria-pressed="true"]{border-color:#10B981;background:#083327;color:#6EE7B7}
 
   .dj-grade-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .dj-diag-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .dj-diag-opt{min-height:46px;padding:9px 12px;border:1px solid rgba(203,213,225,.32);border-radius:6px;background:#101E35;color:#F3EDE2;font:600 12.5px/1.3 "IBM Plex Mono",monospace;text-align:left;cursor:pointer;transition:background-color .14s ease,border-color .14s ease}
+  .dj-diag-opt:hover{border-color:#E8B84F;background:#162846}
+  .dj-diag-opt[aria-pressed="true"]{border-color:#E8B84F;background:#E8B84F;color:#07111F}
+  .dj-diag-bar .pbs-run{grid-column:1/-1;justify-self:start}
   .dj-grade-btn{min-height:42px;padding:7px 13px;border-radius:6px;font:700 11.5px/1.25 "IBM Plex Mono",monospace;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;text-align:center}
   .dj-grade-ap{border:1px solid #E8B84F;background:#241D0E;color:#F5D480}
   .dj-grade-ap:hover,.dj-grade-ap[aria-pressed="true"]{background:#E8B84F;color:#07111F}
@@ -241,9 +246,13 @@
   .pbs-overlay{position:absolute;inset:0;z-index:3;pointer-events:none}
   .pbs-zone{position:absolute;box-sizing:border-box}
   .pbs-zone-reward{background:rgba(16,185,129,.17);border-top:1.5px solid #10B981;border-bottom:1.5px solid #10B981;border-left:1px solid rgba(16,185,129,.45);border-right:1px solid rgba(16,185,129,.45)}
+  .pbs-zone-reward.is-open-wave{background:linear-gradient(180deg,rgba(16,185,129,.08),rgba(16,185,129,.22));border-top:1.5px dashed #34D399;border-bottom:1.5px dashed #34D399}
   .pbs-zone-risk{background:rgba(239,68,68,.18);border-top:1.5px solid #EF4444;border-bottom:1.5px solid #EF4444;border-left:1px solid rgba(239,68,68,.45);border-right:1px solid rgba(239,68,68,.45)}
   .pbs-entry-line{position:absolute;height:0;border-top:1.5px solid #E8B84F}
-  .pbs-swing-line{position:absolute;height:0;border-top:1px dashed #F87171}
+  .pbs-exit-line{position:absolute;width:0;border-left:2px dashed #34D399;box-shadow:0 0 8px rgba(52,211,153,.55);z-index:4}
+  .pbs-r-tick{position:absolute;height:0;border-top:1px dotted rgba(110,231,183,.55);z-index:3}
+  .pbs-r-tick span{position:absolute;right:4px;top:-12px;font:600 9px/1 "IBM Plex Mono",monospace;color:#A7F3D0;background:rgba(7,17,31,.78);padding:1px 4px;border-radius:2px}
+  .pbs-swing-line{position:absolute;height:0;border-top:1.5px dashed #F87171}
   .pbs-swing-tick{position:absolute;width:0;border-left:1px dashed rgba(248,113,113,.75)}
   .pbs-swing-ring{position:absolute;width:7px;height:7px;box-sizing:border-box;border:1.5px solid #F87171;border-radius:50%;background:rgba(15,30,58,.65);transform:translate(-50%,-50%);box-shadow:0 0 6px rgba(248,113,113,.65)}
   .pbs-tag{position:absolute;display:inline-flex;align-items:center;gap:5px;padding:2px 6px;border-radius:3px;font:600 10.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.03em;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45)}
@@ -264,6 +273,7 @@
   }
   @media (max-width:640px){
     .dj-phases,.dj-phases-mentee,.dj-belt-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dj-diag-bar{grid-template-columns:1fr}
     .dj-login-card,.dj-preview,.dj-brief,.dj-lock-box,.dj-dossier{padding:16px 14px}
     .dj-syl-list li{grid-template-columns:1fr;gap:3px}
     .dj-stage .tv-bar-id{white-space:normal;line-height:1.3}
@@ -308,9 +318,9 @@
 <main id="main" tabindex="-1">
   <div class="dj-head ds-navy">
     <div class="dj-wrap">
-      <p class="dj-crumb"><a href="playbook.html">Mechanical Playbook</a> · Execution Dojo · Sensei Edition</p>
+      <p class="dj-crumb"><a href="playbook.html">Mechanical Playbook</a> · Execution Dojo · Sniper Edition</p>
       <h1>The 116-Setup Execution Dojo</h1>
-      <p class="dj-lede">Eleven progressive mastery phases built on 232 wide-context TradingView v2027.2 plates. Drill Bradley's canonical 4-tool doctrine: Fan spine, Knuckles, and 12h/23h walls, Hinge solid fortress rails and 3-bar MSS, Gate lit slope vs muted grey wire, and Ratchet Dual-Line x 4.5H crossovers (1:5 R:R) plus 4.5H shelf reloads (1:3 R:R).</p>
+      <p class="dj-lede">Eleven progressive phases built on 232 wide-context TradingView v2027.2 plates. Phases 1 to 3 run 24 Diagnostic Eye-Calibration drills (zero fake trades without The Ratchet). Phase 0 and Phases 4 to 10 run 92 pure Sniper setups: exact t=0 with-trend Dual-Line x 4.5H crosses and 4.5H shelf reloads, protective stops tucked outside the Dual-Line Band, and dynamic wave-ride exits on Dual-Line close.</p>
     </div>
   </div>
 
@@ -341,26 +351,26 @@
         </div>
 
         <aside class="dj-preview ds-navy" aria-label="11-phase syllabus overview">
-          <p class="dj-k">Sensei Edition · 11 Phases · 116 Real Setups · A+ / A / Below-A</p>
+          <p class="dj-k">Sniper Edition · 11 Phases · 24 Diagnostic + 92 Sniper Execution Setups</p>
           <h2>Trial Flight Deck to Obsidian Sensei Certification</h2>
           <ol class="dj-syl-list" start="0">
-            <li><span class="dj-syl-p">Phase 0 · 10</span><span class="dj-syl-t"><b>Full-Suite Trial Flight Deck (All 5 Tools)</b>Dual-Line x 4.5H A+ 1:5 R:R crossovers, 4.5H shelf reloads, and B-Mirage/grey-wire traps (Pass 7/10)</span><span class="dj-syl-tag" data-tier="trial">7-Day Trial</span></li>
+            <li><span class="dj-syl-p">Phase 0 · 10</span><span class="dj-syl-t"><b>Full-Suite Trial Flight Deck (All 5 Tools)</b>Exact t=0 with-trend Dual-Line x 4.5H crosses, 4.5H shelf reloads, Dual-Line stops, wave-ride exits, and Sniper traps (Pass 7/10)</span><span class="dj-syl-tag" data-tier="trial">7-Day Trial</span></li>
           </ol>
-          <p class="dj-syl-subh">Paid Member Mastery · Phases 1 to 6 · 56 Setups · Tool-by-Tool Build</p>
+          <p class="dj-syl-subh">Paid Member Mastery · Phases 1 to 6 · 56 Setups · 24 Eye-Calibration + 32 Sniper Execution</p>
           <ol class="dj-syl-list" start="1">
-            <li><span class="dj-syl-p">Phase 1 · 8</span><span class="dj-syl-t"><b>The Fan Only (v2027.2)</b>2H spine flips, unmitigated step Knuckles, and 12h/23h wall traps (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
-            <li><span class="dj-syl-p">Phase 2 · 8</span><span class="dj-syl-t"><b>Fan + The Hinge (v2027.2)</b>Dotted vs solid fortress rails, 3-bar MSS bridges, and Next-MSS radar (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
-            <li><span class="dj-syl-p">Phase 3 · 10</span><span class="dj-syl-t"><b>Fan + Hinge + The Gate (v2027.2)</b>Bold lit MTF slope beams vs thin muted grey counter-trend wires (Pass 7/10)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
-            <li><span class="dj-syl-p">Phase 4 · 8</span><span class="dj-syl-t"><b>Full 4-Tool Desk Suite (+The Ratchet)</b>Dual-Line x 4.5H A+ crossovers (1:5 R:R), 4.5H shelf reloads (1:3 R:R), and pre-cross/mid-air traps (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
-            <li><span class="dj-syl-p">Phase 5 · 10</span><span class="dj-syl-t"><b>Bullion 5-Tool Stack</b>Gold, Gold Futures, Silver, Platinum over Furnace pools (Pass 7/10)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
-            <li><span class="dj-syl-p">Phase 6 · 12</span><span class="dj-syl-t"><b>Multi-Asset Certification</b>Naked-eye default-settings exam across 9 feeds (Pass 9/12)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
+            <li><span class="dj-syl-p">Phase 1 · 8</span><span class="dj-syl-t"><b>The Fan Diagnostic (Eye-Calibration)</b>2H spine regimes, step Knuckles, and 12h/23h walls: 3-choice chart reading, zero fake trades (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
+            <li><span class="dj-syl-p">Phase 2 · 8</span><span class="dj-syl-t"><b>Fan + The Hinge Diagnostic (Eye-Calibration)</b>Fortress rails, 3-bar MSS bridges, and Next-MSS radar: 3-choice structure read, zero fake trades (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
+            <li><span class="dj-syl-p">Phase 3 · 8</span><span class="dj-syl-t"><b>Fan + Hinge + The Gate Diagnostic (Eye-Calibration)</b>Bold lit MTF slope beams vs thin muted grey counter-trend wires: 3-choice flow permission read (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
+            <li><span class="dj-syl-p">Phase 4 · 10</span><span class="dj-syl-t"><b>Full 4-Tool Sniper Engine (+The Ratchet)</b>Exact t=0 with-trend Dual-Line x 4.5H crosses, 4.5H shelf reloads, Dual-Line stops, wave-ride exits, and 4 Sniper traps (Pass 7/10)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
+            <li><span class="dj-syl-p">Phase 5 · 10</span><span class="dj-syl-t"><b>Bullion 5-Tool Sniper Stack</b>Gold, Gold Futures, Silver, Platinum over Furnace stop pools with wave-ride Dual-Line exits (Pass 7/10)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
+            <li><span class="dj-syl-p">Phase 6 · 12</span><span class="dj-syl-t"><b>Multi-Asset Sniper Certification</b>Naked-eye default-settings exam across liquid global markets (Pass 9/12)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
           </ol>
-          <p class="dj-syl-subh">Senior Mentee Exam · Phases 7 to 10 · 50 Unhinted Traps &amp; Home Runs</p>
+          <p class="dj-syl-subh">Senior Mentee Exam · Phases 7 to 10 · 50 Unhinted Sniper Traps &amp; Wave Runners</p>
           <ol class="dj-syl-list" start="7">
-            <li><span class="dj-syl-p">Phase 7 · 12</span><span class="dj-syl-t"><b>Session Fix &amp; Open Fakeouts</b>Wick traps and B-Mirage lures vs A+ releases (Pass 9/12)</span><span class="dj-syl-tag" data-tier="mentee">1:1 Mentorship</span></li>
-            <li><span class="dj-syl-p">Phase 8 · 12</span><span class="dj-syl-t"><b>Counter-Fan Lures &amp; Exhaustion</b>Spine lures vs fresh cycles across metals, oil, BTC (Pass 9/12)</span><span class="dj-syl-tag" data-tier="mentee">1:1 Mentorship</span></li>
-            <li><span class="dj-syl-p">Phase 9 · 12</span><span class="dj-syl-t"><b>Partial-Stack vs 5/5 Coaxial</b>Single-tool vetoes and C-Chop immunity (Pass 9/12 + 0 chop)</span><span class="dj-syl-tag" data-tier="mentee">1:1 Mentorship</span></li>
-            <li><span class="dj-syl-p">Phase 10 · 14</span><span class="dj-syl-t"><b>Blind Senior Desk Final Exam</b>Minimal header across all markets (Pass 11/14 &amp; +18R)</span><span class="dj-syl-tag" data-tier="mentee">1:1 Mentorship</span></li>
+            <li><span class="dj-syl-p">Phase 7 · 12</span><span class="dj-syl-t"><b>Session Fix &amp; Counter-Fan Traps</b>Counter-Fan crosses and pre-cross pokes vs true with-trend ignitions (Pass 9/12)</span><span class="dj-syl-tag" data-tier="mentee">1:1 Mentorship</span></li>
+            <li><span class="dj-syl-p">Phase 8 · 12</span><span class="dj-syl-t"><b>Mid-Stream Chases &amp; Exhaustion</b>Refuse late mid-stream chases and mid-air reloads across metals, oil, BTC (Pass 9/12)</span><span class="dj-syl-tag" data-tier="mentee">1:1 Mentorship</span></li>
+            <li><span class="dj-syl-p">Phase 9 · 12</span><span class="dj-syl-t"><b>Partial-Stack Friction vs 5/5 Coaxial</b>Single-tool vetoes and grey-wire immunity (Pass 9/12 + 0 chop)</span><span class="dj-syl-tag" data-tier="mentee">1:1 Mentorship</span></li>
+            <li><span class="dj-syl-p">Phase 10 · 14</span><span class="dj-syl-t"><b>Blind Senior Desk Final Exam</b>Minimal header across all markets (Pass 11/14 &amp; +20R realized)</span><span class="dj-syl-tag" data-tier="mentee">1:1 Mentorship</span></li>
           </ol>
           <div class="dj-preview-acts">
             <a class="hs-btn hs-gold" href="start.html">Start 7-day free trial</a>
@@ -495,17 +505,23 @@
             <div class="pbs-head-row" data-dj-scan-opt-wrap hidden>
               <button type="button" class="dj-btn-sm" data-dj-scan-opt-btn aria-pressed="false">Show Optional Pre-Flight Scan</button>
             </div>
+            <div class="dj-diag-bar" data-dj-diag-bar hidden role="group" aria-label="Diagnostic structure read">
+              <button type="button" class="dj-diag-opt" data-dj-diag-opt="0" aria-pressed="false"></button>
+              <button type="button" class="dj-diag-opt" data-dj-diag-opt="1" aria-pressed="false"></button>
+              <button type="button" class="dj-diag-opt" data-dj-diag-opt="2" aria-pressed="false"></button>
+              <button type="button" class="pbs-run" data-dj-diag-run disabled>Reveal Next 40 Bars &#8594;</button>
+            </div>
             <div class="dj-grade-row" data-dj-grade-bar role="group" aria-label="Step 1: Grade setup quality">
-              <button type="button" class="dj-grade-btn dj-grade-ap" data-dj-grade="A_PLUS" aria-pressed="false">Grade A+ · 1:5 R:R Runner (1.0R -&gt; +5.0R)</button>
-              <button type="button" class="dj-grade-btn dj-grade-a" data-dj-grade="A" aria-pressed="false">Grade A · 1:3 R:R Structure (0.75R -&gt; +2.25R)</button>
-              <button type="button" class="dj-grade-btn dj-grade-ba" data-dj-grade="BELOW_A" aria-pressed="false">Below-A · Refuse (0.0R)</button>
+              <button type="button" class="dj-grade-btn dj-grade-ap" data-dj-grade="A_PLUS" aria-pressed="false">Grade A+ · With-Trend Cross (1.0R · Wave Ride)</button>
+              <button type="button" class="dj-grade-btn dj-grade-a" data-dj-grade="A" aria-pressed="false">Grade A · 4.5H Shelf Reload (0.75R · Wave Ride)</button>
+              <button type="button" class="dj-grade-btn dj-grade-ba" data-dj-grade="BELOW_A" aria-pressed="false">Below-A · Stand Down / Refuse (0.0R)</button>
             </div>
             <div class="pbs-ctrl-row" data-dj-strike-bar>
-              <button type="button" class="pbs-tool pbs-long" data-dj-pick="long" aria-pressed="false" disabled>Long Tool (Locked)</button>
-              <button type="button" class="pbs-tool pbs-short" data-dj-pick="short" aria-pressed="false" disabled>Short Tool (Locked)</button>
+              <button type="button" class="pbs-tool pbs-long" data-dj-pick="long" aria-pressed="false" disabled>Long Sniper (Locked)</button>
+              <button type="button" class="pbs-tool pbs-short" data-dj-pick="short" aria-pressed="false" disabled>Short Sniper (Locked)</button>
               <button type="button" class="pbs-run" data-dj-run disabled>Execute Bar Close &#8594;</button>
             </div>
-            <p class="pbs-proj" data-dj-proj>Step 1: Grade A+ (1:5 R:R Dual-Line x 4.5H crossover), A (1:3 R:R 4.5H shelf reload or MSS), or Below-A Refuse before touching directional triggers.</p>
+            <p class="pbs-proj" data-dj-proj>Step 1: Grade A+ (with-trend Dual-Line x 4.5H cross), A (4.5H shelf defense + Dual-Line reclaim), or Below-A Refuse before touching directional triggers.</p>
           </div>
           <div class="pbs-reveal" data-dj-step-b hidden>
             <div class="pbs-res-head">
@@ -538,6 +554,9 @@
             <div class="pbs-zone pbs-zone-reward" data-dj-reward></div>
             <div class="pbs-zone pbs-zone-risk" data-dj-risk></div>
             <div class="pbs-entry-line" data-dj-entry></div>
+            <div class="pbs-exit-line" data-dj-exit-line hidden></div>
+            <div class="pbs-r-tick" data-dj-tick-3r hidden><span>+3R</span></div>
+            <div class="pbs-r-tick" data-dj-tick-5r hidden><span>+5R</span></div>
             <span class="pbs-tag pbs-tag-reward" data-dj-tag-reward></span>
             <span class="pbs-tag pbs-tag-risk" data-dj-tag-risk></span>
             <span class="pbs-tag pbs-tag-entry" data-dj-tag-entry></span>
@@ -568,6 +587,6 @@
 
 <script src="house.js?v=1a0638a537" defer></script>
 <script src="refcarry.js?v=30c8494955" defer></script>
-<script src="dojo_engine.js?v=20e787ba4f" defer></script>
+<script src="dojo_engine.js?v=2af5aff4e1" defer></script>
 </body>
 </html>
