@@ -1,7 +1,8 @@
-/* dojo_engine.js · 24 Dec 2026 (D-037 Dojo V2.1 Crown 1:5 R:R 4.5H Ratchet State-Flip Doctrine)
+/* dojo_engine.js · 24 Dec 2026 (D-038 Dojo V3 Canonical 4-Tool Trade Doctrine & v2027.2 Suite)
    Client-side WebCrypto PBKDF2-HMAC-SHA256 (210,000 iter) + AES-256-GCM keyring & plate decryptor.
-   Six Sensei training systems + Crown A+ 1:5 R:R Ratchet Flip projection (1.0R -> +5.0R) vs Grade A 1:3 R:R
-   (0.75R -> +2.25R) vs Below-A Early Knife-Catch / C-Chop Refusal (0.00R) with outcome-independent Process Faults. */
+   Six Sensei training systems aligned strictly to BRADLEY_TRADE_DOCTRINE.md: Fan Spine/Knuckles/12h-23h walls,
+   Hinge dotted-vs-solid fortress rails & 3-bar MSS, Gate lit slope vs muted grey wire, and Ratchet Two-Speed
+   Dual-Line x 4.5H Crossover (A+ 1:5 R:R) + 4.5H Structural Shelf Reload (A 1:3 R:R) vs Below-A Process Faults. */
 (function () {
   "use strict";
 
@@ -17,12 +18,12 @@
   ];
 
   var PAID_PHASE_STUBS = [
-    { phase: 1, shortTitle: "P1 · The Fan", title: "Phase 1: The Fan (Macro Gravity)", rankTitle: "Rank 1 · Macro Gravity", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold 6m/10m, Silver 15m" },
-    { phase: 2, shortTitle: "P2 · +The Hinge", title: "Phase 2: The Fan + The Hinge", rankTitle: "Rank 2 · Structural Chambers", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold 6m/10m, WTI Oil 15m" },
-    { phase: 3, shortTitle: "P3 · +The Gate", title: "Phase 3: Fan + Hinge + The Gate", rankTitle: "Rank 3 · Flow Permission", tier: "full", count: 10, passMin: 7, zeroChopReq: true, passMinNetR: null, standDownEnabled: true, assets: "Gold 6m/10m, Nasdaq 15m, EURUSD 15m" },
-    { phase: 4, shortTitle: "P4 · +Ratchet", title: "Phase 4: Full 4-Tool Desk Suite (+The Ratchet)", rankTitle: "Rank 4 · Trailing Carry", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold 6m/10m, Silver 15m, Bitcoin 15m" },
+    { phase: 1, shortTitle: "P1 · The Fan", title: "Phase 1: The Fan (Spine, Knuckles & 12h/23h Walls)", rankTitle: "Rank 1 · Macro Gravity & Knuckles", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold 6m/10m/15m, Silver 15m" },
+    { phase: 2, shortTitle: "P2 · +The Hinge", title: "Phase 2: Fan + The Hinge (Fortress Rails & 3-Bar MSS)", rankTitle: "Rank 2 · Perimeter & MSS Analyst", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold 6m/10m/15m, WTI Oil 15m" },
+    { phase: 3, shortTitle: "P3 · +The Gate", title: "Phase 3: Fan + Hinge + The Gate (Slope vs Grey Wire)", rankTitle: "Rank 3 · Flow Permission Specialist", tier: "full", count: 10, passMin: 7, zeroChopReq: true, passMinNetR: null, standDownEnabled: true, assets: "Gold 6m/10m/15m, Nasdaq 15m, EURUSD 15m" },
+    { phase: 4, shortTitle: "P4 · +Ratchet", title: "Phase 4: Full 4-Tool Suite (+Ratchet Two-Speed Engine)", rankTitle: "Rank 4 · Two-Speed Ratchet Operator", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold 6m/10m/15m, Silver 15m, Bitcoin 15m" },
     { phase: 5, shortTitle: "P5 · +Furnace", title: "Phase 5: Full 5-Tool Stack on Bullion (+The Furnace)", rankTitle: "Rank 5 · Bullion Full Stack", tier: "full", count: 10, passMin: 7, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold, Gold Futures, Silver, Platinum" },
-    { phase: 6, shortTitle: "P6 · Multi-Asset", title: "Phase 6: Multi-Asset Desk Certification", rankTitle: "Rank 6 · Certified Desk Operator", tier: "full", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "All 9 Liquid Feeds" }
+    { phase: 6, shortTitle: "P6 · Multi-Asset", title: "Phase 6: Multi-Asset Desk Certification", rankTitle: "Rank 6 · Certified Desk Operator", tier: "full", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "All 12 Liquid Feeds" }
   ];
 
   var MENTEE_PHASE_STUBS = [
@@ -711,7 +712,7 @@
       }
 
       scanChipsWrap.innerHTML = "";
-      var labels = { fan: "Fan Gravity", hinge: "Hinge Swing", gate: "Gate Close", ratchet: "Ratchet Path", furnace: "Furnace Fuel" };
+      var labels = { fan: "Fan Spine & Knuckles", hinge: "Hinge Rails & MSS", gate: "Gate Side & Slope", ratchet: "Ratchet Dual x 4.5H", furnace: "Furnace Pool" };
       function updateTally() {
         var cnt = 0;
         for (var i = 0; i < keys.length; i++) if (state.scanChecked[keys[i]]) cnt++;
@@ -1090,7 +1091,7 @@
       runBtn.disabled = true;
       runBtn.textContent = "Execute Bar Close \u2192";
       projEl.textContent = hasRatchetActive(st)
-        ? "Step 1: Grade A+ (1:5 R:R 4.5H Ratchet flip), A (1:3 R:R structure), or Below-A Refuse before touching directional triggers."
+        ? "Step 1: Grade A+ (1:5 R:R Dual-Line x 4.5H crossover), A (1:3 R:R 4.5H shelf reload or MSS), or Below-A Refuse before touching directional triggers."
         : "Step 1: Grade this bar-close setup (A+, A, or Below-A Refuse) before touching directional triggers.";
 
       stepA.hidden = false;
@@ -1212,8 +1213,8 @@
           rDelta = 0.0;
           pillOut = "flat";
           pillTxt = st.isEarlyRatchetMirage
-            ? "0.00R CAPITAL SAVED · EARLY KNIFE-CATCH REFUSED"
-            : (sub === "B_MIRAGE" ? "0.00R CAPITAL SAVED · B-MIRAGE REFUSED" : "0.00R CAPITAL SAVED · C-CHOP REFUSED");
+            ? "0.00R CAPITAL SAVED · PRE-CROSSOVER / MID-AIR TRAP REFUSED"
+            : (sub === "B_MIRAGE" ? "0.00R CAPITAL SAVED · B-MIRAGE REFUSED" : "0.00R CAPITAL SAVED · GREY-WIRE C-CHOP REFUSED");
           titleTxt = st.winTitle;
         } else {
           isOk = false;
@@ -1223,17 +1224,17 @@
             if (st.isEarlyRatchetMirage) {
               rDelta = -riskUnit;
               pillOut = "fault";
-              pillTxt = "SENSEI PROCESS FAULT · EARLY KNIFE-CATCH STOPPED (" + fmtR(-riskUnit) + ")";
+              pillTxt = "SENSEI PROCESS FAULT · RATCHET MIRAGE STOPPED (" + fmtR(-riskUnit) + ")";
             } else {
               rDelta = state.selectedSide === st.win ? 0.0 : -riskUnit;
               pillOut = "fault";
-              pillTxt = "SENSEI PROCESS FAULT · B-MIRAGE TAKEN (0.00R)";
+              pillTxt = "SENSEI PROCESS FAULT · B-MIRAGE TAKEN (" + fmtR(rDelta) + ")";
             }
             titleTxt = st.lossTitle;
           } else {
             rDelta = -riskUnit;
             pillOut = "loss";
-            pillTxt = "C-CHOP VIOLATION (" + fmtR(-riskUnit) + ")";
+            pillTxt = "GREY-WIRE C-CHOP VIOLATION (" + fmtR(-riskUnit) + ")";
             titleTxt = st.lossTitle;
           }
         }
@@ -1252,12 +1253,12 @@
             if (state.selectedGrade === "A_PLUS") {
               rDelta = trueRR * 1.0;
               pillTxt = trueRR === 5
-                ? "+5.00R APEX 5R TARGET HIT · GRADE A+ CALIBRATED"
+                ? "+5.00R APEX DUAL-LINE x 4.5H TARGET HIT · GRADE A+ CALIBRATED"
                 : "+3.00R TARGET HIT · GRADE A+ CALIBRATED";
             } else {
               rDelta = 2.25;
               pillTxt = trueRR === 5
-                ? "+2.25R HIT (1:3) · SENSEI GRADED A+ 1:5 RUNNER (PASSED)"
+                ? "+2.25R HIT (1:3) · SENSEI GRADED A+ 1:5 DUAL-LINE x 4.5H (PASSED)"
                 : "+2.25R HIT · SENSEI GRADED A+ (PASSED)";
             }
           } else {
@@ -1267,7 +1268,7 @@
             } else {
               rDelta = r5Phase ? 2.25 : 3.0;
               pillTxt = r5Phase
-                ? "+2.25R HIT 3R MEAT · SENSEI GRADED A (MID-WAVE)"
+                ? "+2.25R HIT 3R MEAT · SENSEI GRADED A (4.5H SHELF RELOAD / MSS)"
                 : "+3.00R HIT · SENSEI GRADED A (PASSED)";
             }
           }

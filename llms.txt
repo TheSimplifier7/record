@@ -16,10 +16,10 @@
 
 ## The 4-Tool Pure-Light Desk Suite (Invite-Only on TradingView)
 
-- **The Fan**: Maps the 2-hour bullion gold step-hysteresis mean, knuckle vault, and right-edge 4-state status fin.
-- **The Gate**: Aligns 30-minute through daily flow across a 5-clock permission beam with a 0.03 ATR chop deadband and a 3+2 Tactical and Macro right-edge LED spine.
-- **The Ratchet**: Tracks the 4.5-hour stepped structural ceiling or floor, defended-shelf glints, and bar-close trailing flip glints without premature break-even stops.
-- **The Hinge**: Frames wick-snapped 2-hour early-swing chambers with a burning countdown fuse and marks the sole-suite Market Structure Shift (MSS) fracture plane.
+- **The Fan**: Maps the 2-hour bullion gold spine, unmitigated step-corner Knuckles, and zero-squash 12-hour and 23-hour macro walls with a right-edge status fin.
+- **The Gate**: Separates aligned multi-timeframe flow (bold lit sloping beam) from counter-trend bounces and chop (thin muted grey wire) with a 3+2 right-edge LED spine.
+- **The Ratchet**: Pairs the fast Dual-Line Band (Tight and Wide E5) with the slower 4.5-hour Structural Line to time regime crossovers, wave exits, and 4.5-hour shelf reloads.
+- **The Hinge**: Maps major perimeter highs and lows as dotted single-pivot or solid multi-test fortress rails, marks origin-of-move 3-bar MSS bridges, and projects the live Next-MSS radar band.
 
 ## Live Open-Source Pine Script v6 Tools on TradingView (10 Shipped Scripts)
 
