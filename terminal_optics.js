@@ -729,192 +729,242 @@
     var SETUPS = [
       {
         id: 1,
-        clock: "SETUP 1 OF 5 · TVC:GOLD (6M) · 22 DEC 11:30 UTC",
-        archetype: "Setup 1 of 5 · Counter-Flow Support Trap",
-        question: "Gold bounces back toward 3,592 beneath a coral Gate and stepped crimson Ratchet. Project your 1R:3R position at bar close.",
+        clock: "SETUP 1 OF 5 · TVC:GOLD (15M) · 14 DEC 13:15 UTC",
+        archetype: "Setup 1 of 5 · Counter-Flow Bounce Under Coral Gate",
+        question: "Gold bounces to 3,704.90 beneath the 3,753 Fan spine, 3,748 Furnace stop pool, coral Gate, and crimson Ratchet. Project your 1R:3R position at bar close.",
         beforeImg: "assets/playbook-sim/setup1_before.webp",
         afterImg: "assets/playbook-sim/setup1_after.webp",
         winningSide: "short",
-        winBars: 15,
-        loseBars: 1,
+        winBars: 14,
+        loseBars: 5,
         fmtDec: 2,
-        entry: 3589.46,
-        longStop: 3587.21,
-        longTarget: 3596.21,
-        shortStop: 3595.54,
-        shortTarget: 3571.21,
-        decX: 59.769,
-        maskX: 60.421,
-        endX: 88.748,
-        entryY: 42.846,
-        longStopY: 46.999,
-        longTargetY: 30.385,
-        shortStopY: 31.607,
-        shortTargetY: 76.562,
-        blindSpot: "counter-flow dip buying under a coral Gate",
-        winTitle: "SHORT hit +3.0R (3,571.21) in 15 bars directly into the 3,567.50 Furnace stop pool.",
-        lossTitle: "LONG stopped out -1.0R (3,587.21) on the very next bar before a $22 drop.",
+        entry: 3704.90,
+        longStop: 3686.47,
+        longTarget: 3760.20,
+        shortStop: 3719.55,
+        shortTarget: 3660.94,
+        longSwingX: 56.701,
+        longSwingY: 61.556,
+        longSwingPrice: 3687.86,
+        longStopAnchorLabel: "Prior 15m swing low - 0.15 ATR",
+        longRiskAtr: 1.99,
+        shortSwingX: 67.593,
+        shortSwingY: 42.094,
+        shortSwingPrice: 3718.16,
+        shortStopAnchorLabel: "Prior 15m swing high + 0.15 ATR",
+        shortRiskAtr: 1.58,
+        decX: 68.874,
+        maskX: 69.220,
+        endX: 91.299,
+        entryY: 50.612,
+        longStopY: 62.450,
+        longTargetY: 15.097,
+        shortStopY: 41.200,
+        shortTargetY: 78.847,
+        blindSpot: "counter-flow dip buying beneath a coral Gate and crimson Ratchet",
+        winTitle: "SHORT hit +3.0R (3,660.94) in 14 bars with -1R anchored above the 3,718.16 prior 15m swing high.",
+        lossTitle: "LONG stopped out -1.0R (3,686.47) in 5 bars before Gold dropped $44 into the 3,660 target.",
         winBullets: [
-          "<b>The Gate &amp; Ratchet:</b> Solid coral permission beam at 3,592.3 and stepped crimson ceiling at 3,596.5 kept bearish flow intact.",
-          "<b>The Hinge &amp; Fan:</b> Upper crimson Hinge chamber capped 3,612.5 with macro gravity leaning short below The Fan.",
-          "<b>The Furnace:</b> Resting lower stop pool at 3,567.50 acted as the clean institutional liquidity magnet below."
+          "<b>The Gate &amp; Ratchet:</b> Coral bearish beam and stepped crimson Ratchet ceiling near 3,712 capped the rebound on bar close.",
+          "<b>The Fan &amp; Furnace:</b> Overhead 3,753 Fan spine and 3,748 copper Furnace stop pool anchored macro downward gravity.",
+          "<b>True Swing Stop (1.58 ATR):</b> Anchoring -1R at 3,719.55 (prior 15m swing high 3,718.16 + 0.15 ATR) absorbed noise into +3.0R."
         ],
         lossBullets: [
-          "<b>Why LONG looked tempting:</b> A three-bar bounce off 3,583 looked like an intraday double-bottom support hold.",
-          "<b>Which tools vetoed it:</b> The Gate stayed bright coral overhead at 3,592.3 and The Ratchet locked a crimson ceiling at 3,596.5.",
-          "<b>The mechanical fix:</b> Never buy bounce candles beneath a coral Gate and crimson Ratchet; align with the 3,567.50 Furnace draw."
+          "<b>Why LONG looked tempting:</b> A sharp bounce off 3,676 back into 3,705 looked like a V-bottom reclaim to counter-trend buyers.",
+          "<b>Which tools vetoed it:</b> The Fan (3,753), red Hinge chamber, coral Gate, and stepped crimson Ratchet all leaned bearish.",
+          "<b>The mechanical fix:</b> Anchor -1R above the confirmed prior swing high (3,718.16 -> 3,719.55) and align with the full bearish stack."
         ]
       },
       {
         id: 2,
-        clock: "SETUP 2 OF 5 · TVC:GOLD (6M) · 17 DEC 16:18 UTC",
-        archetype: "Setup 2 of 5 · Stop-Raid Sweep & Bar-Close Reclaim",
-        question: "Gold sweeps below the 3,667 Hinge floor with defended glints, then closes back above the Ratchet. Which side aligns?",
+        clock: "SETUP 2 OF 5 · TVC:GOLD (15M) · 21 DEC 06:00 UTC",
+        archetype: "Setup 2 of 5 · Double-Pool Ceiling & Coral Rejection",
+        question: "Gold stalls at 3,659.47 beneath the fresh 3,691 Furnace pool, 3,753 Fan spine, coral Gate, and stepped crimson Hinge. Project your 3R box.",
         beforeImg: "assets/playbook-sim/setup2_before.webp",
         afterImg: "assets/playbook-sim/setup2_after.webp",
-        winningSide: "long",
-        winBars: 13,
-        loseBars: 6,
+        winningSide: "short",
+        winBars: 32,
+        loseBars: 5,
         fmtDec: 2,
-        entry: 3677.86,
-        longStop: 3669.27,
-        longTarget: 3703.63,
-        shortStop: 3681.01,
-        shortTarget: 3668.41,
-        decX: 59.769,
-        maskX: 60.421,
-        endX: 88.748,
-        entryY: 63.340,
-        longStopY: 73.354,
-        longTargetY: 33.298,
-        shortStopY: 59.668,
-        shortTargetY: 74.356,
-        blindSpot: "chasing downside sweeps after a Ratchet reclaim",
-        winTitle: "LONG hit +3.0R (3,703.63) in 13 bars and ran all the way to 3,720.00.",
-        lossTitle: "SHORT stopped out -1.0R (3,681.01) within 6 bars as Gold squeezed $42 higher.",
+        entry: 3659.47,
+        longStop: 3647.34,
+        longTarget: 3695.87,
+        shortStop: 3671.75,
+        shortTarget: 3622.62,
+        longSwingX: 43.298,
+        longSwingY: 65.787,
+        longSwingPrice: 3648.35,
+        longStopAnchorLabel: "Prior 15m swing low - 0.15 ATR",
+        longRiskAtr: 1.80,
+        shortSwingX: 64.790,
+        shortSwingY: 54.931,
+        shortSwingPrice: 3670.74,
+        shortStopAnchorLabel: "Prior 15m swing high + 0.15 ATR",
+        shortRiskAtr: 1.82,
+        decX: 67.950,
+        maskX: 68.291,
+        endX: 91.337,
+        entryY: 60.395,
+        longStopY: 66.278,
+        longTargetY: 42.746,
+        shortStopY: 54.440,
+        shortTargetY: 78.262,
+        blindSpot: "buying counter-trend bounces under a fresh Furnace ceiling and coral Gate",
+        winTitle: "SHORT hit +3.0R (3,622.62) in 32 bars as Gold flushed cleanly beneath the 3,691 Furnace cap.",
+        lossTitle: "LONG stopped out -1.0R (3,647.34) in 5 bars as the 04:30 bounce failed back under structure.",
         winBullets: [
-          "<b>The Hinge:</b> Three white defended-shelf glints rejected the 3,667 lower chamber sweep without bearish acceptance.",
-          "<b>The Ratchet:</b> Confirmed 16:18 close at 3,677.86 broke back above the crimson ceiling and flipped The Ratchet sapphire.",
-          "<b>The Gate &amp; Carry:</b> Coral bearish permission cleared into neutral transition while stepped sapphire rails trailed to 3,701."
+          "<b>The Furnace &amp; Fan:</b> Fresh Asian copper stop pool at 3,691 and 3,753 Fan spine stacked heavy overhead supply.",
+          "<b>The Gate &amp; Ratchet:</b> Bright coral Gate ignition at 03:00 and stepped crimson Ratchet shelf capped the bounce at 3,665.",
+          "<b>True Swing Stop (1.82 ATR):</b> Placing -1R above the 3,670.74 prior 15m swing high (3,671.75) held cleanly into 3,622.62 (+3.0R)."
         ],
         lossBullets: [
-          "<b>Why SHORT looked tempting:</b> Price had just flushed from 3,698 down to 3,661 and sat beneath recent intraday highs.",
-          "<b>Which tools vetoed it:</b> The Hinge printed three defended-floor glints at 3,667 and The Ratchet flipped bullish on the 16:18 bar close.",
-          "<b>The mechanical fix:</b> Wait for bar close after a stop raid; once The Ratchet flips sapphire above a defended Hinge floor, shorts are over."
+          "<b>Why LONG looked tempting:</b> Four rising candles off 3,648 looked like a clean recovery back toward the 3,691 high.",
+          "<b>Which tools vetoed it:</b> The Gate fired coral bearish permission and The Ratchet failed to reclaim above 3,666 on bar close.",
+          "<b>The mechanical fix:</b> Respect overhead Furnace ceilings and coral Gate rejections; place stops behind confirmed prior swings."
         ]
       },
       {
         id: 3,
-        clock: "SETUP 3 OF 5 · TVC:GOLD (6M) · 18 DEC 07:00 UTC",
-        archetype: "Setup 3 of 5 · 4-Hour Muted Chop Into Gate Ignition",
-        question: "After 4 hours of flat chop under muted slate deadband, a fresh coral Gate ignition glint fires at 07:00 UTC. Project your 3R box.",
+        clock: "SETUP 3 OF 5 · COMEX:GC1 (15M) · 10 DEC 14:45 UTC",
+        archetype: "Setup 3 of 5 · COMEX Gold Futures Stop-Sweep Rejection",
+        question: "COMEX Gold Futures wick up into the stepped crimson Ratchet ceiling at 3,810 beneath the 3,882 Furnace pool, then close back at 3,788.80. Project your 3R box.",
         beforeImg: "assets/playbook-sim/setup3_before.webp",
         afterImg: "assets/playbook-sim/setup3_after.webp",
         winningSide: "short",
-        winBars: 20,
-        loseBars: 3,
+        winBars: 41,
+        loseBars: 10,
         fmtDec: 2,
-        entry: 3671.50,
-        longStop: 3668.13,
-        longTarget: 3681.61,
-        shortStop: 3675.85,
-        shortTarget: 3658.45,
-        decX: 59.013,
-        maskX: 59.656,
-        endX: 88.817,
-        entryY: 57.313,
-        longStopY: 60.975,
-        longTargetY: 46.326,
-        shortStopY: 52.586,
-        shortTargetY: 71.494,
-        blindSpot: "fading fresh Gate permission ignitions out of sideways chop",
-        winTitle: "SHORT hit +3.0R (3,658.45) in 20 bars as Gold flushed cleanly down to 3,648.00.",
-        lossTitle: "LONG stopped out -1.0R (3,668.13) in 3 bars before the 4-hour box broke lower.",
+        entry: 3788.80,
+        longStop: 3736.96,
+        longTarget: 3944.31,
+        shortStop: 3829.04,
+        shortTarget: 3668.09,
+        longSwingX: 20.122,
+        longSwingY: 65.432,
+        longSwingPrice: 3740.00,
+        longStopAnchorLabel: "Prior 15m swing low - 0.15 ATR",
+        longRiskAtr: 2.56,
+        shortSwingX: 43.029,
+        shortSwingY: 44.244,
+        shortSwingPrice: 3826.00,
+        shortStopAnchorLabel: "Prior 15m swing high + 0.15 ATR",
+        shortRiskAtr: 1.99,
+        decX: 66.556,
+        maskX: 66.890,
+        endX: 92.559,
+        entryY: 53.409,
+        longStopY: 66.180,
+        longTargetY: 15.097,
+        shortStopY: 43.496,
+        shortTargetY: 83.148,
+        blindSpot: "chasing breakout wicks rejected by a crimson Ratchet ceiling",
+        winTitle: "SHORT hit +3.0R (3,668.09) in 41 bars after the 3,810 crimson Ratchet ceiling rejected the sweep.",
+        lossTitle: "LONG stopped out -1.0R (3,736.96) in 10 bars as futures broke back through the 3,780 Fan step.",
         winBullets: [
-          "<b>The Gate:</b> Stayed muted thin slate from 03:00 to 06:54, then fired a white specular ignition glint turning bright coral at 07:00 UTC.",
-          "<b>The Ratchet &amp; Hinge:</b> Crimson Ratchet ceiling (3,684) and red Hinge fracture plane (3,681) capped every sideways rally.",
-          "<b>The Furnace:</b> Upper resting stop pool remained far overhead at 3,720 with zero floor support beneath 3,670."
+          "<b>The Ratchet &amp; Hinge:</b> Stepped crimson Ratchet seam at 3,810 rejected every upper wick beneath the red Hinge fracture chamber.",
+          "<b>The Furnace:</b> Upper copper stop pool at 3,882 remained untouched as repeated failures drained buying pressure.",
+          "<b>True Swing Stop (1.99 ATR):</b> Anchoring -1R above the 3,826.00 prior 15m swing high (3,829.04) survived NY-open volatility to +3.0R."
         ],
         lossBullets: [
-          "<b>Why LONG looked tempting:</b> Range-bound traders tried to buy the bottom edge of a four-hour 3,671 support floor.",
-          "<b>Which tools vetoed it:</b> The Gate broke out of deadband chop into bright coral bearish permission right on the 07:00 candle close.",
-          "<b>The mechanical fix:</b> Stay flat while The Gate is muted slate, then trade WITH the first confirmed directional ignition instead of fading it."
+          "<b>Why LONG looked tempting:</b> Price sat just above the 3,780 Fan shelf right after an impulsive upward wick probe.",
+          "<b>Which tools vetoed it:</b> The 14:45 bar closed back below the crimson Ratchet ceiling (3,810) with zero confirmed bullish reclaim.",
+          "<b>The mechanical fix:</b> Never trade mid-bar breakout wicks; wait for bar-close acceptance and anchor stops outside prior swings."
         ]
       },
       {
         id: 4,
-        clock: "SETUP 4 OF 5 · TVC:GOLD (10M) · 16 DEC 19:30 UTC",
-        archetype: "Setup 4 of 5 · Pullback Defended by The Ratchet (10m Gold)",
-        question: "Gold reclaims above the crimson ceiling, pulls back, and holds the new sapphire Ratchet floor on bar close. Project your 3R box.",
+        clock: "SETUP 4 OF 5 · COMEX:GC1 (15M) · 10 DEC 08:00 UTC",
+        archetype: "Setup 4 of 5 · Molten Fan Step Defense (COMEX Gold Futures)",
+        question: "COMEX Gold Futures pull back straight onto the newly stepped 3,780 Fan bullion spine and confirm at 3,783.30. Which side carries 3R?",
         beforeImg: "assets/playbook-sim/setup4_before.webp",
         afterImg: "assets/playbook-sim/setup4_after.webp",
         winningSide: "long",
-        winBars: 17,
-        loseBars: 2,
+        winBars: 21,
+        loseBars: 13,
         fmtDec: 2,
-        entry: 3641.69,
-        longStop: 3630.14,
-        longTarget: 3676.33,
-        shortStop: 3646.32,
-        shortTarget: 3627.81,
-        decX: 59.769,
-        maskX: 60.421,
-        endX: 88.748,
-        entryY: 53.111,
-        longStopY: 65.393,
-        longTargetY: 16.265,
-        shortStopY: 48.191,
-        shortTargetY: 67.873,
-        blindSpot: "shorting pullbacks defended by a sapphire Ratchet floor",
-        winTitle: "LONG hit +3.0R (3,676.33) in 17 bars while stepped sapphire Ratchet shelves carried the trend.",
-        lossTitle: "SHORT stopped out -1.0R (3,646.32) in 2 bars as buyers broke through the 3,643 shelf.",
+        entry: 3783.30,
+        longStop: 3771.91,
+        longTarget: 3817.46,
+        shortStop: 3810.49,
+        shortTarget: 3701.75,
+        longSwingX: 7.459,
+        longSwingY: 56.466,
+        longSwingPrice: 3773.40,
+        longStopAnchorLabel: "Prior 15m swing low - 0.15 ATR",
+        longRiskAtr: 1.15,
+        shortSwingX: 67.131,
+        shortSwingY: 43.186,
+        shortSwingPrice: 3809.00,
+        shortStopAnchorLabel: "Prior 15m swing high + 0.15 ATR",
+        shortRiskAtr: 2.75,
+        decX: 69.725,
+        maskX: 70.076,
+        endX: 92.427,
+        entryY: 52.773,
+        longStopY: 57.020,
+        longTargetY: 40.032,
+        shortStopY: 42.632,
+        shortTargetY: 83.195,
+        blindSpot: "shorting straight into an unbroken molten Fan support step",
+        winTitle: "LONG hit +3.0R (3,817.46) in 21 bars bouncing cleanly off the defended 3,780 Fan bullion spine.",
+        lossTitle: "SHORT stopped out -1.0R (3,810.49) in 13 bars selling straight into the 3,780 Fan support floor.",
         winBullets: [
-          "<b>The Ratchet:</b> Confirmed bar closes held cleanly above the newly flipped sapphire trailing floor at 3,635.5 without breaking.",
-          "<b>The Gate:</b> Bearish coral beam terminated at 3,633 as price cleared above intermediate resistance on 10m close.",
-          "<b>The Hinge:</b> Breakout above 3,642.5 flipped the crimson ceiling into a fresh sapphire floor chamber at 20:10 UTC."
+          "<b>The Fan (3,780):</b> Stepped molten gold 2H spine held every 15m close above 3,780, keeping primary macro gravity LONG.",
+          "<b>True Swing Stop (1.15 ATR):</b> Tight structural -1R below prior swing low 3,773.40 (3,771.91) yielded fast 3R leverage to 3,817.46.",
+          "<b>The Furnace:</b> Upper copper stop pool at 3,882 sat cleanly overhead as the resting liquidity target."
         ],
         lossBullets: [
-          "<b>Why SHORT looked tempting:</b> Price paused right beneath the old red Hinge horizontal line at 3,642.5 after an earlier selloff.",
-          "<b>Which tools vetoed it:</b> The Ratchet had already flipped sapphire at 3,635.5 and defended the pullback on every 10m bar close.",
-          "<b>The mechanical fix:</b> Respect a defended sapphire Ratchet floor; wait for a confirmed close back beneath the rail before shorting."
+          "<b>Why SHORT looked tempting:</b> Three red candles dropping from 3,825 down to 3,783 looked like an accelerating breakdown.",
+          "<b>Which tool vetoed it:</b> Price landed directly on the unbroken 3,780 Fan spine with zero confirmed close below the gold rail.",
+          "<b>The mechanical fix:</b> Never sell directly into an unbroken Fan spine; wait for a confirmed close through the mean or buy the defense."
         ]
       },
       {
         id: 5,
-        clock: "SETUP 5 OF 5 · CME_MINI:NQ1 (15M) · 18 DEC 15:00 UTC",
+        clock: "SETUP 5 OF 5 · CME_MINI:NQ1 (15M) · 18 DEC 11:30 UTC",
         archetype: "Setup 5 of 5 · Cross-Market Default Settings (Nasdaq Futures)",
-        question: "Same default settings on Nasdaq futures: sapphire Gate, sapphire Ratchet, sapphire Hinge, and Furnace floor below. Project your 3R box.",
+        question: "Same default settings on Nasdaq futures: stepped rising Fan (26,980), sapphire Gate, sapphire Hinge floor, and 26,060 Furnace base. Project your 3R box.",
         beforeImg: "assets/playbook-sim/setup5_before.webp",
         afterImg: "assets/playbook-sim/setup5_after.webp",
         winningSide: "long",
-        winBars: 19,
-        loseBars: 1,
+        winBars: 15,
+        loseBars: 11,
         fmtDec: 2,
-        entry: 27656.25,
-        longStop: 27510.47,
-        longTarget: 28093.59,
-        shortStop: 27769.03,
-        shortTarget: 27317.91,
-        decX: 59.769,
-        maskX: 60.421,
-        endX: 88.748,
-        entryY: 55.613,
-        longStopY: 67.497,
-        longTargetY: 19.960,
-        shortStopY: 46.419,
-        shortTargetY: 83.195,
-        blindSpot: "picking tops against full sapphire Gate and Ratchet alignment",
-        winTitle: "LONG hit +3.0R (28,093.59) in 19 bars as Nasdaq futures trended to 28,170 on default settings.",
-        lossTitle: "SHORT stopped out -1.0R (27,769.03) on the very next 15m bar as momentum expanded higher.",
+        entry: 27544.25,
+        longStop: 27461.58,
+        longTarget: 27792.25,
+        shortStop: 27634.17,
+        shortTarget: 27274.50,
+        longSwingX: 62.468,
+        longSwingY: 32.835,
+        longSwingPrice: 27467.25,
+        longStopAnchorLabel: "Prior 15m swing low - 0.15 ATR",
+        longRiskAtr: 2.19,
+        shortSwingX: 27.870,
+        shortSwingY: 28.395,
+        shortSwingPrice: 27628.50,
+        shortStopAnchorLabel: "Prior 15m swing high + 0.15 ATR",
+        shortRiskAtr: 2.38,
+        decX: 68.874,
+        maskX: 69.220,
+        endX: 91.299,
+        entryY: 30.715,
+        longStopY: 32.991,
+        longTargetY: 23.887,
+        shortStopY: 28.239,
+        shortTargetY: 38.142,
+        blindSpot: "picking tops against full sapphire Gate, Ratchet, Hinge, and Fan alignment",
+        winTitle: "LONG hit +3.0R (27,792.25) in 15 bars on Nasdaq futures using unchanged Gold default settings.",
+        lossTitle: "SHORT stopped out -1.0R (27,634.17) in 11 bars fading full 5-tool sapphire alignment.",
         winBullets: [
-          "<b>Full Stack Alignment:</b> Sapphire Gate (27,530), stepped sapphire Ratchet floor, sapphire Hinge chamber (27,450), and rising bullion Fan.",
-          "<b>The Furnace:</b> Asian resting stop pool at 27,360 held cleanly underneath the entire morning base.",
-          "<b>Cross-Market Proof:</b> Zero parameter tuning required; the same Gold default settings govern Nasdaq index futures cleanly."
+          "<b>Full Stack Alignment:</b> Stepped rising Fan (26,980), bright sapphire Gate, defended sapphire Hinge chamber, and sapphire Ratchet trail.",
+          "<b>True Swing Stop (2.19 ATR):</b> Anchoring -1R behind the 27,467.25 prior 15m swing low (27,461.58) cleared +3.0R in 15 bars.",
+          "<b>Cross-Market Proof:</b> Zero parameter tuning; the exact same Gold default settings govern Nasdaq index futures cleanly."
         ],
         lossBullets: [
-          "<b>Why SHORT looked tempting:</b> The 14:45 red pullback candle after a sharp NY-open spike looked overextended to top-pickers.",
-          "<b>Which tools vetoed it:</b> Every Desk Suite instrument (Gate, Ratchet, Hinge, and Fan) was aligned bullish with the 14:45 low defended above 27,530.",
-          "<b>The mechanical fix:</b> Never fade an aligned sapphire Gate and Ratchet wave until a confirmed bar closes back through the trailing seam."
+          "<b>Why SHORT looked tempting:</b> Sideways consolidation near 27,544 after an earlier morning surge tempted retail top-pickers.",
+          "<b>Which tools vetoed it:</b> All four Desk Suite tools stayed aligned bullish with every bar close defended above the 27,467 swing shelf.",
+          "<b>The mechanical fix:</b> Never fade an aligned sapphire stack until a confirmed bar closes cleanly back beneath the trailing seam."
         ]
       }
     ];
@@ -946,6 +996,9 @@
     var replayBtn = root.querySelector("[data-pbs-replay]");
     var veilEl = root.querySelector("[data-pbs-veil]");
     var posWrap = root.querySelector("[data-pbs-pos]");
+    var swingLine = root.querySelector("[data-pbs-swing-line]");
+    var swingTick = root.querySelector("[data-pbs-swing-tick]");
+    var swingRing = root.querySelector("[data-pbs-swing-ring]");
     var rewardEl = root.querySelector("[data-pbs-reward]");
     var riskEl = root.querySelector("[data-pbs-risk]");
     var entryEl = root.querySelector("[data-pbs-entry]");
@@ -1017,11 +1070,39 @@
       var tgtY = isLong ? st.longTargetY : st.shortTargetY;
       var stopPx = isLong ? st.longStop : st.shortStop;
       var tgtPx = isLong ? st.longTarget : st.shortTarget;
+      var swX = isLong ? st.longSwingX : st.shortSwingX;
+      var swY = isLong ? st.longSwingY : st.shortSwingY;
 
       var rewTop = Math.min(entryY, tgtY);
       var rewH = Math.max(2, Math.abs(entryY - tgtY));
       var rskTop = Math.min(entryY, stopY);
       var rskH = Math.max(1.8, Math.abs(entryY - stopY));
+
+      if (swingLine && swingRing && typeof swX === "number" && swX > 1 && swX < leftPct - 0.3) {
+        swingLine.style.left = swX.toFixed(3) + "%";
+        swingLine.style.width = Math.max(0.8, leftPct - swX).toFixed(3) + "%";
+        swingLine.style.top = stopY.toFixed(3) + "%";
+        swingLine.hidden = false;
+        swingRing.style.left = swX.toFixed(3) + "%";
+        swingRing.style.top = (typeof swY === "number" ? swY : stopY).toFixed(3) + "%";
+        swingRing.hidden = false;
+        if (swingTick) {
+          var tTop = Math.min(stopY, typeof swY === "number" ? swY : stopY);
+          var tH = Math.abs(stopY - (typeof swY === "number" ? swY : stopY));
+          if (tH > 0.25) {
+            swingTick.style.left = swX.toFixed(3) + "%";
+            swingTick.style.top = tTop.toFixed(3) + "%";
+            swingTick.style.height = tH.toFixed(3) + "%";
+            swingTick.hidden = false;
+          } else {
+            swingTick.hidden = true;
+          }
+        }
+      } else {
+        if (swingLine) swingLine.hidden = true;
+        if (swingTick) swingTick.hidden = true;
+        if (swingRing) swingRing.hidden = true;
+      }
 
       rewardEl.style.left = leftPct.toFixed(3) + "%";
       rewardEl.style.width = widthPct.toFixed(3) + "%";
@@ -1100,9 +1181,12 @@
       var stopPx = side === "long" ? st.longStop : st.shortStop;
       var tgtPx = side === "long" ? st.longTarget : st.shortTarget;
       var riskPts = Math.abs(st.entry - stopPx);
+      var riskAtr = side === "long" ? st.longRiskAtr : st.shortRiskAtr;
+      var ancLbl = side === "long" ? st.longStopAnchorLabel : st.shortStopAnchorLabel;
       if (projEl) {
         projEl.textContent = (side === "long" ? "LONG" : "SHORT") + " projected: Entry " + fmtPx(st.entry) +
-          " · -1R Stop " + fmtPx(stopPx) + " (" + fmtPx(riskPts) + " risk) · +3R Target " + fmtPx(tgtPx) + ".";
+          " · -1R Stop " + fmtPx(stopPx) + " (" + ancLbl + ", " + Number(riskAtr).toFixed(2) + " ATR / " + fmtPx(riskPts) +
+          " risk) · +3R Target " + fmtPx(tgtPx) + ".";
       }
       renderPositionBox(st, side);
     }

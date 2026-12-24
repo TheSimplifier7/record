@@ -1,14 +1,23 @@
-/* dojo_engine.js · 24 Dec 2026 (D-034 amending D-033: 3-Tier 106-Setup Progressive Execution Dojo)
+/* dojo_engine.js · 24 Dec 2026 (D-035 amending D-033/D-034: 3-Tier 116-Setup Execution Dojo)
    Client-side WebCrypto PBKDF2-HMAC-SHA256 (210,000 iter) + AES-256-GCM keyring & on-demand plate decryptor.
    Zero plaintext emails/names in git.
-   Tier 1 (trial): Phase 1 (8 setups) + locked Phases 2-6 (Full Desk) & 7-10 (1:1 Mentorship).
-   Tier 2 (full): Phases 1-6 (56 setups) + locked Phases 7-10 (1:1 Mentorship Vault).
-   Tier 3 (mentee): All 10 Phases (106 setups = 56 Core + 50 Senior Desk Discrimination Gauntlet) + Trap/Home-Run telemetry. */
+   Tier 1 (trial  -> K_trial): Phase 0 Trial Flight Deck (10 full-stack setups across 6 markets) + Paid Paywall on P1-P6.
+   Tier 2 (full   -> K_trial + K_full): Phase 0 + Phases 1-6 (66 setups: component-by-component mastery) + Mentorship lock on P7-P10.
+   Tier 3 (mentee -> K_trial + K_full + K_mentee): All 11 Phases P0-P10 (116 setups) + Trap/Home-Run scorecard + swing-anchor optics. */
 (function () {
   "use strict";
 
   var UID_DOMAIN = "ts7-dojo-v1:";
   var KEYRING_URL = "assets/dojo/keyring.json";
+
+  var PAID_PHASE_STUBS = [
+    { phase: 1, shortTitle: "P1 · The Fan", title: "Phase 1: The Fan (Macro Gravity)", rankTitle: "Rank 1 · Macro Gravity", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, standDownEnabled: false, assets: "Gold 6m/10m, Silver 15m" },
+    { phase: 2, shortTitle: "P2 · +The Hinge", title: "Phase 2: The Fan + The Hinge", rankTitle: "Rank 2 · Structural Chambers", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, standDownEnabled: false, assets: "Gold 6m/10m, WTI Oil 15m" },
+    { phase: 3, shortTitle: "P3 · +The Gate", title: "Phase 3: Fan + Hinge + The Gate", rankTitle: "Rank 3 · Flow Permission", tier: "full", count: 10, passMin: 7, zeroChopReq: true, passMinNetR: null, standDownEnabled: true, assets: "Gold 6m, Nasdaq 15m, EURUSD 15m" },
+    { phase: 4, shortTitle: "P4 · +Ratchet", title: "Phase 4: Full 4-Tool Desk Suite (+The Ratchet)", rankTitle: "Rank 4 · Trailing Carry", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold 10m, Silver 15m, Bitcoin 15m" },
+    { phase: 5, shortTitle: "P5 · +Furnace", title: "Phase 5: Full 5-Tool Stack on Bullion (+The Furnace)", rankTitle: "Rank 5 · Bullion Full Stack", tier: "full", count: 10, passMin: 7, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold 6m/10m, Silver 15m" },
+    { phase: 6, shortTitle: "P6 · Multi-Asset", title: "Phase 6: Multi-Asset Desk Certification", rankTitle: "Rank 6 · Certified Desk Operator", tier: "full", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "All 8 Markets" }
+  ];
 
   var MENTEE_PHASE_STUBS = [
     { phase: 7, shortTitle: "P7 · Fix Traps", title: "Phase 7: Session Fix & Open Fakeouts", rankTitle: "Rank 7 · Fix & Open Discriminator", tier: "mentee", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, standDownEnabled: true, assets: "Gold 6m, Silver 15m, Nasdaq 15m" },
@@ -26,8 +35,8 @@
     kMentee: null,
     phases: [],
     setupsByPhase: {},
-    activePhase: 1,
-    lastOpenPhase: 1,
+    activePhase: 0,
+    lastOpenPhase: 0,
     queue: [],
     qIdx: 0,
     isRetryQueue: false,
@@ -114,7 +123,7 @@
 
   async function fetchDecryptWebpUrl(encUrl, phaseNum) {
     if (state.blobCache[encUrl]) return state.blobCache[encUrl];
-    var keyObj = phaseNum === 1 ? state.kTrial : (phaseNum <= 6 ? state.kFull : state.kMentee);
+    var keyObj = phaseNum === 0 ? state.kTrial : (phaseNum <= 6 ? state.kFull : state.kMentee);
     if (!keyObj) throw new Error("Locked phase key unavailable");
     var resp = await fetch(encUrl + "?e=" + encodeURIComponent(String(state.epoch || 1)), { cache: "force-cache" });
     if (!resp.ok) throw new Error("Plate fetch failed (" + resp.status + ")");
@@ -134,7 +143,7 @@
 
   function loadProgress(uid) {
     try {
-      var raw = localStorage.getItem("ts7_dojo_prog_" + uid);
+      var raw = localStorage.getItem("ts7_dojo_prog_v2_" + uid);
       if (raw) {
         var parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") {
@@ -151,7 +160,7 @@
   function saveProgress() {
     if (!state.uid) return;
     try {
-      localStorage.setItem("ts7_dojo_prog_" + state.uid, JSON.stringify(state.progress));
+      localStorage.setItem("ts7_dojo_prog_v2_" + state.uid, JSON.stringify(state.progress));
     } catch (e) {}
   }
 
@@ -180,6 +189,7 @@
     var copyBtn = appSec.querySelector("[data-dj-copy]");
     var briefToggleBtn = appSec.querySelector("[data-dj-brief-toggle]");
     var logoutBtn = appSec.querySelector("[data-dj-logout]");
+    var phasesTrialWrap = appSec.querySelector("[data-dj-phases-trial]");
     var phasesWrap = appSec.querySelector("[data-dj-phases]");
     var phasesMenteeWrap = appSec.querySelector("[data-dj-phases-mentee]");
 
@@ -195,7 +205,7 @@
     var lockH = appSec.querySelector("[data-dj-lock-h]");
     var lockP = appSec.querySelector("[data-dj-lock-p]");
     var lockCta = appSec.querySelector("[data-dj-lock-cta]");
-    var backP1Btn = appSec.querySelector("[data-dj-back-p1]");
+    var backP0Btn = appSec.querySelector("[data-dj-back-p0]");
 
     var stageEl = appSec.querySelector("[data-dj-stage]");
     var clockEl = appSec.querySelector("[data-dj-clock]");
@@ -225,6 +235,9 @@
     var imgB = appSec.querySelector("[data-dj-img-b]");
     var veilEl = appSec.querySelector("[data-dj-veil]");
     var posWrap = appSec.querySelector("[data-dj-pos]");
+    var swingLineEl = appSec.querySelector("[data-dj-swing-line]");
+    var swingTickEl = appSec.querySelector("[data-dj-swing-tick]");
+    var swingRingEl = appSec.querySelector("[data-dj-swing-ring]");
     var rewardEl = appSec.querySelector("[data-dj-reward]");
     var riskEl = appSec.querySelector("[data-dj-risk]");
     var entryEl = appSec.querySelector("[data-dj-entry]");
@@ -240,15 +253,16 @@
     }
 
     function hasTierAccessForPhase(pNum) {
-      if (pNum === 1) return true;
+      if (pNum === 0) return true;
       if (pNum <= 6) return state.tier === "full" || state.tier === "mentee";
       return state.tier === "mentee";
     }
 
     function isPhaseUnlocked(pNum) {
       if (!hasTierAccessForPhase(pNum)) return false;
-      if (pNum === 1) return true;
-      /* For 1:1 Mentees, Phase 7 (entry to Senior Mentee Exam) opens immediately; Phases 8-10 progress sequentially. */
+      if (pNum === 0) return true;
+      /* Entry gates: P1 opens immediately for Paid/Mentee; P7 opens immediately for 1:1 Mentee. */
+      if (pNum === 1 && (state.tier === "full" || state.tier === "mentee")) return true;
       if (pNum === 7 && state.tier === "mentee") return true;
       return !!state.progress.passed[String(pNum - 1)];
     }
@@ -279,10 +293,11 @@
     }
 
     function computeGlobalStats() {
-      var maxPhase = state.tier === "mentee" ? 10 : 6;
+      var maxPhaseIdx = state.tier === "mentee" ? 10 : (state.tier === "full" ? 6 : 0);
+      var totalPhases = maxPhaseIdx + 1;
       var cleared = 0, highestRank = "Rank 0 · Candidate", totalNetR = 0;
       var trapTot = 0, trapHit = 0, hrTot = 0, hrHit = 0;
-      for (var p = 1; p <= maxPhase; p++) {
+      for (var p = 0; p <= maxPhaseIdx; p++) {
         if (state.progress.passed[String(p)]) {
           cleared++;
           var pm = phaseMeta(p);
@@ -295,29 +310,31 @@
           if (!res) continue;
           if (res.ok) totalNetR += (st.win === "flat" ? 0 : 3);
           else totalNetR -= 1;
-          if (st.setupClass === "home_run") {
-            hrTot++;
-            if (res.ok) hrHit++;
-          } else if (st.setupClass === "trap_reversal" || st.setupClass === "stand_down") {
-            trapTot++;
-            if (res.ok) trapHit++;
+          if (p >= 7) {
+            if (st.setupClass === "home_run") {
+              hrTot++;
+              if (res.ok) hrHit++;
+            } else if (st.setupClass === "trap_reversal" || st.setupClass === "stand_down") {
+              trapTot++;
+              if (res.ok) trapHit++;
+            }
           }
         }
       }
-      return { cleared: cleared, maxPhase: maxPhase, highestRank: highestRank, totalNetR: totalNetR, trapTot: trapTot, trapHit: trapHit, hrTot: hrTot, hrHit: hrHit };
+      return { cleared: cleared, totalPhases: totalPhases, highestRank: highestRank, totalNetR: totalNetR, trapTot: trapTot, trapHit: trapHit, hrTot: hrTot, hrHit: hrHit };
     }
 
     function renderSessionHeader() {
       var g = computeGlobalStats();
       if (tierPill) {
         tierPill.setAttribute("data-tier", state.tier);
-        if (state.tier === "mentee") tierPill.textContent = "TIER 3 · 1:1 MENTEE VAULT (106 SETUPS)";
-        else if (state.tier === "full") tierPill.textContent = "TIER 2 · FULL DESK (56 SETUPS)";
-        else tierPill.textContent = "TIER 1 · TRIAL ACCESS (PHASE 1)";
+        if (state.tier === "mentee") tierPill.textContent = "TIER 3 · 1:1 MENTEE VAULT (116 SETUPS)";
+        else if (state.tier === "full") tierPill.textContent = "TIER 2 · PAID DESK SUITE (66 SETUPS)";
+        else tierPill.textContent = "TIER 1 · 7-DAY TRIAL FLIGHT DECK (PHASE 0)";
       }
       if (rankEl) rankEl.textContent = g.highestRank;
       if (netREl) netREl.textContent = (g.totalNetR >= 0 ? "+" : "") + g.totalNetR.toFixed(1) + "R";
-      if (clearedEl) clearedEl.textContent = g.cleared + "/" + g.maxPhase + " Phases";
+      if (clearedEl) clearedEl.textContent = g.cleared + "/" + g.totalPhases + (g.totalPhases === 1 ? " Phase" : " Phases");
     }
 
     function buildPhaseButton(pm) {
@@ -330,6 +347,7 @@
       var passed = !!state.progress.passed[String(pm.phase)];
       var stAttr = "locked";
       if (!tierOk && pm.phase >= 7) stAttr = "mentee-locked";
+      else if (!tierOk && pm.phase >= 1 && pm.phase <= 6) stAttr = "paid-locked";
       else if (pm.phase === state.activePhase && unlocked) stAttr = "active";
       else if (passed) stAttr = "passed";
       else if (unlocked) stAttr = "open";
@@ -337,9 +355,9 @@
       var statusTxt = passed
         ? "Cleared"
         : (unlocked
-          ? (pm.count + " Setups")
+          ? (pm.phase === 0 ? "10 Full-Stack Setups · All 5 Tools Live (Gold, Silver, NQ1, BTCUSD, CL1, EURUSD)" : (pm.count + " Setups"))
           : (!tierOk
-            ? (pm.phase >= 7 ? "1:1 Mentorship" : "Full Desk")
+            ? (pm.phase >= 7 ? "1:1 Mentorship" : "Paid Desk Suite")
             : ("Pass P" + (pm.phase - 1))));
       var gateLbl = "Gate " + pm.passMin + "/" + pm.count + (pm.passMinNetR ? (" · +" + pm.passMinNetR + "R") : "");
       btn.innerHTML =
@@ -351,11 +369,13 @@
     }
 
     function renderPhaseBar() {
+      if (phasesTrialWrap) phasesTrialWrap.innerHTML = "";
       if (phasesWrap) phasesWrap.innerHTML = "";
       if (phasesMenteeWrap) phasesMenteeWrap.innerHTML = "";
       state.phases.forEach(function (pm) {
         var btn = buildPhaseButton(pm);
-        if (pm.phase <= 6 && phasesWrap) phasesWrap.appendChild(btn);
+        if (pm.phase === 0 && phasesTrialWrap) phasesTrialWrap.appendChild(btn);
+        else if (pm.phase >= 1 && pm.phase <= 6 && phasesWrap) phasesWrap.appendChild(btn);
         else if (pm.phase >= 7 && phasesMenteeWrap) phasesMenteeWrap.appendChild(btn);
       });
     }
@@ -379,7 +399,7 @@
       if (!side || side === "flat") { posWrap.hidden = true; return; }
       var isLong = side === "long";
       var leftPct = st.decX;
-      var widthPct = Math.max(16, st.endX - st.decX);
+      var widthPct = Math.max(14, st.endX - st.decX);
       var entryY = st.entryY;
       var stopY = isLong ? st.lStopY : st.sStopY;
       var tgtY = isLong ? st.lTgtY : st.sTgtY;
@@ -404,6 +424,29 @@
       entryEl.style.left = leftPct.toFixed(3) + "%";
       entryEl.style.width = widthPct.toFixed(3) + "%";
       entryEl.style.top = entryY.toFixed(3) + "%";
+
+      /* Left-reaching 1px dashed coral anchor line + 5px hollow ring on the exact prior fractal swing wick */
+      var swingX = isLong ? st.longSwingX : st.shortSwingX;
+      var swingY = isLong ? st.longSwingY : st.shortSwingY;
+      if (swingLineEl && swingTickEl && swingRingEl && typeof swingX === "number" && typeof swingY === "number" && swingX > 1 && swingX < leftPct) {
+        swingLineEl.style.left = swingX.toFixed(3) + "%";
+        swingLineEl.style.width = Math.max(0.4, leftPct - swingX).toFixed(3) + "%";
+        swingLineEl.style.top = stopY.toFixed(3) + "%";
+        swingLineEl.hidden = false;
+
+        swingTickEl.style.left = swingX.toFixed(3) + "%";
+        swingTickEl.style.top = Math.min(swingY, stopY).toFixed(3) + "%";
+        swingTickEl.style.height = Math.max(0.4, Math.abs(stopY - swingY)).toFixed(3) + "%";
+        swingTickEl.hidden = false;
+
+        swingRingEl.style.left = swingX.toFixed(3) + "%";
+        swingRingEl.style.top = swingY.toFixed(3) + "%";
+        swingRingEl.hidden = false;
+      } else {
+        if (swingLineEl) swingLineEl.hidden = true;
+        if (swingTickEl) swingTickEl.hidden = true;
+        if (swingRingEl) swingRingEl.hidden = true;
+      }
 
       var compact = window.innerWidth < 600;
       var tagLeft = (leftPct + 0.6).toFixed(3) + "%";
@@ -449,8 +492,7 @@
       var pm = phaseMeta(pNum);
       lockBox.hidden = true;
       stageEl.hidden = true;
-      var totalP = state.tier === "mentee" ? 10 : 6;
-      briefK.textContent = "Phase " + pm.phase + " of " + totalP + " · " + pm.assets;
+      briefK.textContent = (pm.phase === 0 ? "7-Day Trial Flight Deck" : ("Phase " + pm.phase + " of 10")) + " · " + pm.assets;
       briefH.textContent = pm.theoryTitle || pm.title;
       briefList.innerHTML = (pm.theoryPoints || []).map(function (pt) { return "<li>" + pt + "</li>"; }).join("");
       var gateExtra = (pm.zeroChopReq ? " + 0 Muted-Chop Clicks" : "") + (pm.passMinNetR ? (" + Min +" + pm.passMinNetR + ".0R Net") : "");
@@ -472,10 +514,10 @@
           lockCta.textContent = "Explore 1:1 Mentorship";
           lockCta.hidden = false;
         }
-      } else if (state.tier === "trial" && pNum > 1 && pNum <= 6) {
-        lockK.textContent = "Tier 2 Full Access Required · Phases 2 to 6 (48 Multi-Market Setups)";
-        lockH.textContent = pm.title + " · Locked on Trial Tier";
-        lockP.textContent = "Phases 2 to 6 unlock automatically with your same login once full membership settles, or message hello@thesimplifier7.com for instant upgrade.";
+      } else if (state.tier === "trial" && pNum >= 1 && pNum <= 6) {
+        lockK.textContent = "Paid Desk Suite Paywall · Phases 1 to 6 (56 Component-by-Component Setups)";
+        lockH.textContent = pm.title + " · Paid Desk Suite Members";
+        lockP.textContent = "Phases 1 to 6 isolate every instrument step by step (The Fan, +The Hinge, +The Gate, +The Ratchet, +The Furnace, and Multi-Asset Certification) across 56 locked-scale charts. They unlock automatically with your same login once paid Desk Suite membership settles, or message hello@thesimplifier7.com for instant activation.";
         if (lockCta) {
           lockCta.href = "start.html";
           lockCta.textContent = "Start 7-day free trial";
@@ -539,7 +581,7 @@
         ? "Unhinted drill: commit Long 3R, Short 3R, or Stand Down (0R) strictly from the confirmed bar-close chart."
         : (pm.standDownEnabled
           ? "Select Long, Short, or Stand Down (0R) if The Gate holds muted-slate deadband chop."
-          : "Tap Long or Short to project Entry, structural -1R Stop, and +3R Target onto the real price scale.");
+          : "Tap Long or Short to project Entry, true prior-swing -1R Stop, and +3R Target onto the real price scale.");
 
       stepA.hidden = false;
       stepB.hidden = true;
@@ -576,11 +618,15 @@
         projEl.textContent = "STAND DOWN (0R) selected: stay flat and protect capital while non-aligned tape clears.";
         renderPositionBox(st, "");
       } else {
-        var stopPx = side === "long" ? st.lStop : st.sStop;
-        var tgtPx = side === "long" ? st.lTgt : st.sTgt;
-        var rPts = Math.abs(st.entry - stopPx);
+        var isLong = side === "long";
+        var stopPx = isLong ? st.lStop : st.sStop;
+        var tgtPx = isLong ? st.lTgt : st.sTgt;
+        var anchorLbl = isLong ? (st.longStopAnchorLabel || st.stopAnchorLabel || "") : (st.shortStopAnchorLabel || st.stopAnchorLabel || "");
+        var riskAtr = isLong ? st.longRiskAtr : st.shortRiskAtr;
+        var atrStr = typeof riskAtr === "number" ? (" · " + riskAtr.toFixed(2) + " ATR") : "";
+        var ancStr = anchorLbl ? (" (" + anchorLbl + atrStr + ")") : "";
         projEl.textContent = side.toUpperCase() + " projected: Entry " + fmtPx(st.entry, st.dec) +
-          " · -1R Stop " + fmtPx(stopPx, st.dec) + " (" + fmtPx(rPts, st.dec) + " risk) · +3R Target " + fmtPx(tgtPx, st.dec) + ".";
+          " · -1R Stop " + fmtPx(stopPx, st.dec) + ancStr + " · +3R Target " + fmtPx(tgtPx, st.dec) + ".";
         renderPositionBox(st, side);
       }
     }
@@ -604,7 +650,7 @@
       veilEl.hidden = true;
       try {
         var aUrl = await fetchDecryptWebpUrl(st.afterEnc, st.phase);
-        swapImageUrl(aUrl, "Real TradingView chart " + st.clock + " after 30-bar resolution");
+        swapImageUrl(aUrl, "Real TradingView chart " + st.clock + " after reveal resolution");
       } catch (e) {}
 
       renderPositionBox(st, state.selectedSide);
@@ -667,8 +713,8 @@
       var sign = ps.netR >= 0 ? "+" : "";
       if (ps.passOk) {
         gcScoreEl.textContent = "PHASE " + pNum + " CLEARED · " + ps.wins + "/" + ps.total + " HIT · " + sign + ps.netR.toFixed(1) + "R NET";
-        if (state.tier === "trial" && pNum === 1) {
-          gcSubEl.textContent = "Rank 1 (Macro Gravity) cleared. Phases 2 to 6 (48 multi-market setups across Oil, Nasdaq, S&P 500, FX, Crypto, and Bullion) unlock automatically with your same login once full membership settles, or message hello@thesimplifier7.com for instant upgrade.";
+        if (state.tier === "trial" && pNum === 0) {
+          gcSubEl.textContent = "Phase 0 Trial Flight Deck cleared across all five live tools. Phases 1 to 6 (56 component-by-component setups: The Fan -> +The Hinge -> +The Gate -> +The Ratchet -> +The Furnace -> Multi-Asset Certification) unlock automatically with your same login once paid Desk Suite membership settles, or message hello@thesimplifier7.com for instant activation.";
           var bUpgrade = document.createElement("a");
           bUpgrade.className = "hs-btn hs-gold";
           bUpgrade.href = "start.html";
@@ -676,7 +722,7 @@
           gcActsEl.appendChild(bUpgrade);
         } else if (state.tier === "full" && pNum === 6) {
           var gF = computeGlobalStats();
-          gcSubEl.textContent = "Rank 6 Desk Certification complete across all 56 Core TradingView setups (" + (gF.totalNetR >= 0 ? "+" : "") + gF.totalNetR.toFixed(1) + "R cumulative). Phases 7 to 10 (50 unhinted trap-discrimination drills) unlock inside 1:1 Private Desk Mentorship.";
+          gcSubEl.textContent = "Rank 6 Desk Certification complete across Phase 0 and Phases 1 to 6 (" + (gF.totalNetR >= 0 ? "+" : "") + gF.totalNetR.toFixed(1) + "R cumulative). Phases 7 to 10 (50 unhinted trap-discrimination drills) unlock inside 1:1 Private Desk Mentorship.";
           var bMent = document.createElement("a");
           bMent.className = "hs-btn hs-gold";
           bMent.href = "mentorship.html";
@@ -734,12 +780,12 @@
       });
       var topMiss = Object.keys(missedMap).sort(function (a, b) { return missedMap[b] - missedMap[a]; }).slice(0, 3);
       var tierLabel = state.tier === "mentee"
-        ? "1:1 Mentee Vault (106 Setups)"
-        : (state.tier === "full" ? "Full Desk (56 Setups)" : "Trial (Phase 1)");
+        ? "1:1 Mentee Vault (116 Setups)"
+        : (state.tier === "full" ? "Paid Desk Suite (66 Setups)" : "7-Day Trial (Phase 0 Flight Deck)");
       var lines = [
         "THE SIMPLIFIER EXECUTION DOJO SCORECARD",
         "Tier: " + tierLabel,
-        "Rank: " + g.highestRank + " (" + g.cleared + "/" + g.maxPhase + " Phases Cleared)",
+        "Rank: " + g.highestRank + " (" + g.cleared + "/" + g.totalPhases + " Phases Cleared)",
         "Active Phase: Phase " + state.activePhase + " (" + ps.wins + "/" + ps.total + " Hit, " + (ps.netR >= 0 ? "+" : "") + ps.netR.toFixed(1) + "R)",
         "Cumulative Net R: " + (g.totalNetR >= 0 ? "+" : "") + g.totalNetR.toFixed(1) + "R at 1:3 R:R"
       ];
@@ -792,20 +838,23 @@
           tier = "mentee";
         }
 
+        var byPhase = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 10: [] };
         var trialData = await fetchDecryptJson(kr.bundles.trial, kTrialObj, kr.key_epoch);
-        var byPhase = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 10: [] };
+        var mergedPhases = (trialData.phases || []).slice();
         (trialData.setups || []).forEach(function (s) {
           if (byPhase[s.phase]) byPhase[s.phase].push(s);
         });
 
         if (kFullObj && kr.bundles && kr.bundles.full) {
           var fullData = await fetchDecryptJson(kr.bundles.full, kFullObj, kr.key_epoch);
+          (fullData.phases || []).forEach(function (fp) { mergedPhases.push(fp); });
           (fullData.setups || []).forEach(function (s) {
             if (byPhase[s.phase]) byPhase[s.phase].push(s);
           });
+        } else {
+          PAID_PHASE_STUBS.forEach(function (st) { mergedPhases.push(st); });
         }
 
-        var mergedPhases = (trialData.phases || []).slice();
         if (kMenteeObj && kr.bundles && kr.bundles.mentee) {
           var menteeData = await fetchDecryptJson(kr.bundles.mentee, kMenteeObj, kr.key_epoch);
           (menteeData.phases || []).forEach(function (mp) { mergedPhases.push(mp); });
@@ -830,7 +879,7 @@
         gateSec.hidden = true;
         appSec.hidden = false;
         renderSessionHeader();
-        selectPhase(1, true);
+        selectPhase(0, true);
         fireGC("dojo/login-" + tier, "Execution Dojo Login (" + tier + ")");
       } catch (err) {
         errEl.textContent = "Invalid email or password, or access has been revoked. Check your Dojo login card or contact hello@thesimplifier7.com.";
@@ -876,7 +925,7 @@
       else startPhaseDrills(state.activePhase, false);
     });
 
-    backP1Btn.addEventListener("click", function () { selectPhase(state.lastOpenPhase || 1, true); });
+    backP0Btn.addEventListener("click", function () { selectPhase(state.lastOpenPhase, true); });
 
     copyBtn.addEventListener("click", function () {
       var txt = buildMenteeScorecardText();
