@@ -731,7 +731,7 @@
       }
 
       scanChipsWrap.innerHTML = "";
-      var labels = { fan: "Fan Spine & Knuckles", hinge: "Hinge Rails & MSS", gate: "Gate Side & Slope", ratchet: "Ratchet Dual x 4.5H", furnace: "Furnace Pool" };
+      var labels = { fan: "Fan Spine & Knuckles", hinge: "Hinge Rails & MSS", gate: "Gate Side & Slope", ratchet: "Ratchet Dual x Struct", furnace: "Furnace Pool" };
       function updateTally() {
         var cnt = 0;
         for (var i = 0; i < keys.length; i++) if (state.scanChecked[keys[i]]) cnt++;
@@ -778,7 +778,7 @@
         btnGradeAP.textContent = "Grade A+ · With-Trend Cross (1.0R · Wave Ride)";
       }
       if (btnGradeA) {
-        btnGradeA.textContent = "Grade A · 4.5H Shelf Reload (0.75R · Wave Ride)";
+        btnGradeA.textContent = "Grade A · Structural Shelf Reload (0.75R · Wave Ride)";
       }
       if (btnGradeBA) {
         btnGradeBA.textContent = "Below-A · Stand Down / Refuse (0.0R)";
@@ -1125,7 +1125,7 @@
         ? ("Morning Warmup " + (state.qIdx + 1) + " of " + state.queue.length + " · Blind Sniper Calibration")
         : ((state.isRetryQueue ? "Retry Drill " : (st.isDiagnostic ? "Diagnostic Drill " : "Setup ")) + (state.qIdx + 1) + " of " + state.queue.length + " · " + st.archetype);
       qEl.textContent = state.mode === "morning"
-        ? ("Confirmed bar close at " + fmtPx(st.entry, st.dec) + " (" + st.ts + "). Grade A+ (with-trend cross), A (4.5H shelf reload), or Below-A Refuse.")
+        ? ("Confirmed bar close at " + fmtPx(st.entry, st.dec) + " (" + st.ts + "). Grade A+ (with-trend cross), A (structural shelf reload), or Below-A Refuse.")
         : st.question;
       qEl.hidden = false;
 
@@ -1156,7 +1156,7 @@
         btnShort.textContent = "Short Sniper (Locked)";
         runBtn.disabled = true;
         runBtn.textContent = "Execute Bar Close \u2192";
-        projEl.textContent = "Step 1: Grade A+ (with-trend Dual-Line x 4.5H cross), A (4.5H shelf defense + Dual-Line reclaim), or Below-A Refuse before touching directional triggers.";
+        projEl.textContent = "Step 1: Grade A+ (with-trend Dual-Line x Structural Line cross), A (structural shelf defense + Dual-Line reclaim), or Below-A Refuse before touching directional triggers.";
       }
 
       stepA.hidden = false;
@@ -1379,7 +1379,7 @@
           } else {
             pillTxt = state.selectedGrade === "A"
               ? (fmtR(rDelta) + " DUAL-LINE WAVE EXIT (" + ebTxt + ") · GRADE A CALIBRATED")
-              : (fmtR(rDelta) + " WAVE EXIT · SENSEI GRADED A (4.5H SHELF RELOAD)");
+              : (fmtR(rDelta) + " WAVE EXIT · SENSEI GRADED A (STRUCTURAL SHELF RELOAD)");
           }
           titleTxt = st.winTitle;
         } else {
