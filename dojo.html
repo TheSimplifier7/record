@@ -39,6 +39,28 @@
   .dj-head{background:#0B1220;border-bottom:3px solid #E8B84F;color:#F3EDE2}
   .dj-wrap{box-sizing:border-box;max-width:72rem;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
   .dj-head .dj-wrap{padding-block:clamp(22px,3.2vw,36px);display:grid;gap:8px}
+  .dj-head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 18px}
+  .dj-head-copy{display:grid;gap:8px;min-width:0}
+  .dj-head-btn{min-height:42px;padding:0 15px;border:1px solid #E8B84F;border-radius:6px;background:rgba(232,184,79,.14);color:#E8B84F;font:700 12px/1 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
+  .dj-head-btn:hover,.dj-head-btn[aria-expanded="true"]{background:#E8B84F;color:#07111F}
+
+  .dj-screener{margin:0 0 20px;padding:20px 22px;border:1px solid #2A3B58;border-top:3px solid #E8B84F;border-radius:10px;background:#0B1220;color:#F3EDE2;display:grid;gap:14px}
+  .dj-scr-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+  .dj-scr-head h2{margin:4px 0 0;font:700 23px/1.06 "Barlow Condensed","Arial Narrow",sans-serif!important;text-transform:uppercase!important;letter-spacing:.02em!important;color:#F3EDE2!important}
+  .dj-scr-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid rgba(203,213,225,.18);border-bottom:1px solid rgba(203,213,225,.18)}
+  .dj-scr-tbl{width:100%;min-width:580px;border-collapse:collapse;font:400 13.5px/1.42 "Barlow",system-ui,sans-serif;color:#CBD5E1}
+  .dj-scr-tbl th{padding:9px 10px;text-align:left;font:600 11px/1.25 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#E8B84F;border-bottom:1px solid rgba(232,184,79,.32);background:#08101D}
+  .dj-scr-tbl td{padding:9px 10px;border-bottom:1px solid rgba(203,213,225,.12);vertical-align:top}
+  .dj-scr-tbl tr:last-child td{border-bottom:0}
+  .dj-scr-tbl b{color:#F3EDE2;font-weight:600}
+  .dj-scr-tbl code{font:600 12px/1.3 "IBM Plex Mono",monospace;color:#E8B84F;background:rgba(232,184,79,.10);padding:1px 5px;border-radius:3px}
+  .dj-scr-steps{margin:0;padding-left:18px;display:grid;gap:5px;font:400 14px/1.48 "Barlow",system-ui,sans-serif;color:#CBD5E1}
+  .dj-scr-steps b{color:#F3EDE2}
+  .dj-scr-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:4px}
+  html.ds-arch body .dj-screener a.hs-btn.hs-gold{background:#E8B84F!important;border-color:#E8B84F!important;color:#07111F!important;text-decoration:none!important}
+  html.ds-arch body .dj-screener a.hs-btn.hs-gold:hover{background:#F2C96B!important;color:#07111F!important}
+  html.ds-arch body main .dj-screener a.dj-preview-link{color:#F3EDE2!important;border-bottom:0!important}
+  html.ds-arch body main .dj-screener a.dj-preview-link:hover{color:#E8B84F!important}
   .dj-crumb{margin:0;max-width:none!important;font:600 11.5px/1.3 "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:#E8B84F}
   html.ds-arch body main .dj-head .dj-crumb a{color:#CBD5E1!important;text-decoration:underline;text-underline-offset:3px;border-bottom:0!important}
   html.ds-arch body main .dj-head .dj-crumb a:hover{color:#E8B84F!important}
@@ -274,7 +296,8 @@
   @media (max-width:640px){
     .dj-phases,.dj-phases-mentee,.dj-belt-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
     .dj-diag-bar{grid-template-columns:1fr}
-    .dj-login-card,.dj-preview,.dj-brief,.dj-lock-box,.dj-dossier{padding:16px 14px}
+    .dj-login-card,.dj-preview,.dj-brief,.dj-lock-box,.dj-dossier,.dj-screener{padding:16px 14px}
+    .dj-head-btn{width:100%}
     .dj-syl-list li{grid-template-columns:1fr;gap:3px}
     .dj-stage .tv-bar-id{white-space:normal;line-height:1.3}
     .pbs-hud,.dj-kata-hud{padding:12px 12px 14px}
@@ -318,13 +341,75 @@
 <main id="main" tabindex="-1">
   <div class="dj-head ds-navy">
     <div class="dj-wrap">
-      <p class="dj-crumb"><a href="playbook.html">Mechanical Playbook</a> · Execution Dojo · Sniper Edition</p>
-      <h1>The 116-Setup Execution Dojo</h1>
+      <div class="dj-head-row">
+        <div class="dj-head-copy">
+          <p class="dj-crumb"><a href="playbook.html">Mechanical Playbook</a> · Execution Dojo · Sniper Edition</p>
+          <h1>The 116-Setup Execution Dojo</h1>
+        </div>
+        <button type="button" class="dj-head-btn" id="dj-screener-head-btn" data-dj-screener-toggle aria-expanded="false" aria-controls="dj-screener-drawer">Pine Screener &amp; Alerts</button>
+      </div>
       <p class="dj-lede">Eleven progressive phases built on 232 wide-context TradingView v2027.2 plates. Phases 1 to 3 run 24 Diagnostic Eye-Calibration drills (zero fake trades without The Ratchet). Phase 0 and Phases 4 to 10 run 92 pure Sniper setups: exact t=0 with-trend Dual-Line x 4.5H crosses and 4.5H shelf reloads, protective stops tucked outside the Dual-Line Band, and dynamic wave-ride exits on Dual-Line close.</p>
     </div>
   </div>
 
   <div class="dj-wrap dj-main">
+    <section class="dj-screener ds-navy" id="dj-screener-drawer" data-dj-screener-drawer hidden aria-label="40-Symbol TradingView Pine Screener and Bar-Close Alerts Reference">
+      <div class="dj-scr-head">
+        <div>
+          <p class="dj-k" style="color:#E8B84F">TradingView Pine Screener &amp; Alerts · v2027.2 Suite</p>
+          <h2>40-Symbol Pine Screener &amp; Once-Per-Bar-Close Alert Reference</h2>
+        </div>
+        <button type="button" class="dj-btn-sm" data-dj-screener-close>Hide Reference</button>
+      </div>
+      <div class="dj-scr-scroll">
+        <table class="dj-scr-tbl">
+          <thead>
+            <tr>
+              <th>Tool (v2027.2)</th>
+              <th>Screener Plot Column</th>
+              <th>Long Filter (Bullish)</th>
+              <th>Short Filter (Bearish)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>The Ratchet v2027.2</b></td>
+              <td><code>Ratchet Signal State</code></td>
+              <td><code>= +2</code> (A+ Cross) or <code>= +1</code> (A 4.5H Reload)</td>
+              <td><code>= -2</code> (A+ Cross) or <code>= -1</code> (A 4.5H Reload)</td>
+            </tr>
+            <tr>
+              <td><b>The Fan v2027.2</b></td>
+              <td><code>Screener State</code> (2H Regime)</td>
+              <td><code>&gt;= +1</code> (Aligned above 2H spine)</td>
+              <td><code>&lt;= -1</code> (Aligned below 2H spine)</td>
+            </tr>
+            <tr>
+              <td><b>The Gate v2027.2</b></td>
+              <td><code>Screener State</code> (Gate Slope)</td>
+              <td><code>&gt;= +1</code> (Bold bullish slope, non-zero)</td>
+              <td><code>&lt;= -1</code> (Bold bearish slope, non-zero)</td>
+            </tr>
+            <tr>
+              <td><b>The Hinge v2027.2</b></td>
+              <td><code>Screener State</code> (2H MSS / Rail)</td>
+              <td><code>&gt;= 0</code> (No opposing solid fortress block)</td>
+              <td><code>&lt;= 0</code> (No opposing solid fortress block)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ol class="dj-scr-steps">
+        <li><b>Import 40-Symbol Watchlist:</b> Download the `.txt` file below and import it into TradingView Watchlist, then select it inside TradingView Pine Screener (15m or 30m for cross-market radar; 6m and 10m for live Gold execution).</li>
+        <li><b>Set Once Per Bar Close Alerts:</b> Open <b>The Ratchet v2027.2</b> on your target chart, click Create Alert, choose <b>Any alert() function call</b>, and lock Trigger to <b>Once Per Bar Close</b> so intrabar wicks never fire premature notices.</li>
+        <li><b>Verify 4-Tool Alignment Before Entry:</b> Confirm the 2H Fan regime agrees, The Gate beam is lit (never a thin muted grey wire), and no solid Hinge fortress rail blocks immediate runway.</li>
+      </ol>
+      <div class="dj-scr-acts">
+        <a class="hs-btn hs-gold" href="assets/Simplifier_40_Symbol_Watchlist.txt" download="Simplifier_40_Symbol_Watchlist.txt">Download 40-Symbol Watchlist (.txt)</a>
+        <a class="dj-preview-link" href="welcome.html">First-5-Min Activation Checklist</a>
+        <a class="dj-preview-link" href="tv.html">TradingView Profile &amp; Scripts (/tv)</a>
+      </div>
+    </section>
     <section class="dj-gate" data-dojo-gate aria-label="Execution Dojo sign-in">
       <div class="dj-gate-grid">
         <div class="dj-login-card">
@@ -390,6 +475,7 @@
         </div>
         <div class="dj-sess-r">
           <button type="button" class="dj-btn-sm is-gold" data-dj-morning-btn aria-pressed="false">Morning 5-Chart Kata</button>
+          <button type="button" class="dj-btn-sm" data-dj-screener-toggle aria-expanded="false" aria-controls="dj-screener-drawer">Pine Screener &amp; Alerts</button>
           <button type="button" class="dj-btn-sm" data-dj-clock-btn aria-pressed="false">20s Clock</button>
           <button type="button" class="dj-btn-sm" data-dj-kata-open>Sensei Kata</button>
           <button type="button" class="dj-btn-sm" data-dj-dossier-toggle aria-pressed="false">Desk Dossier</button>
@@ -587,6 +673,6 @@
 
 <script src="house.js?v=1a0638a537" defer></script>
 <script src="refcarry.js?v=04ff2f0e7d" defer></script>
-<script src="dojo_engine.js?v=2af5aff4e1" defer></script>
+<script src="dojo_engine.js?v=05423950a7" defer></script>
 </body>
 </html>

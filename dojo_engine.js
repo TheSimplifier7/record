@@ -1815,6 +1815,32 @@
     if (copyBtn) copyBtn.addEventListener("click", function () { copyDossierNow(copyBtn, "Copy Dossier"); });
     if (copyDosBtn) copyDosBtn.addEventListener("click", function () { copyDossierNow(copyDosBtn, "Copy Mentee Dossier"); });
 
+    // Collapsible 40-Symbol Pine Screener & Bar-Close Alerts reference drawer
+    var scrDrawer = document.querySelector("[data-dj-screener-drawer]");
+    var scrToggles = Array.prototype.slice.call(document.querySelectorAll("[data-dj-screener-toggle]"));
+    var scrCloseBtn = document.querySelector("[data-dj-screener-close]");
+    function setScreenerOpen(open) {
+      if (!scrDrawer) return;
+      scrDrawer.hidden = !open;
+      scrToggles.forEach(function (btn) {
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.setAttribute("aria-pressed", open ? "true" : "false");
+      });
+    }
+    scrToggles.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (!scrDrawer) return;
+        setScreenerOpen(scrDrawer.hidden);
+      });
+    });
+    if (scrCloseBtn) {
+      scrCloseBtn.addEventListener("click", function () { setScreenerOpen(false); });
+    }
+    try {
+      var qp = new URLSearchParams(window.location.search || "");
+      if (qp.get("screener") === "1" || window.location.hash === "#screener") setScreenerOpen(true);
+    } catch (eScr) {}
+
     logoutBtn.addEventListener("click", function () {
       stopShotClock();
       revokeAllBlobs();
