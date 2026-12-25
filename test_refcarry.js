@@ -268,6 +268,41 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
       "start.html mounts #st-mobile-skip fast-lane and all 4 GoatCounter handle/checkout micro-events"
     );
   }
+  /* 25 Dec 2026: zero-cookie, zero-PII GoatCounter conversion event beacons + /welcome.html v2027.2 onboarding checks. */
+  {
+    const { sanitizeRef, beaconPath } = require("./refcarry.js");
+    const fs = require("fs"), path = require("path");
+    check(sanitizeRef("x-reply") === "x-reply", "sanitizeRef keeps clean allowlisted tag");
+    check(sanitizeRef("site") === "direct" && sanitizeRef("") === "direct" && sanitizeRef(null) === "direct", "sanitizeRef defaults untagged/site to direct");
+    check(sanitizeRef("TV-Sig`!") === "tv-sig", "sanitizeRef lowercases and strips unsafe characters");
+    check(sanitizeRef("a".repeat(40)).length === 24, "sanitizeRef clamps to 24 characters");
+    check(beaconPath("playbook-sim-complete", "x-reply") === "ev/playbook-sim-complete/x-reply", "beaconPath formats ev/playbook-sim-complete/<ref>");
+    check(beaconPath("playbook-to-start", "site") === "ev/playbook-to-start/direct", "beaconPath maps site to direct");
+    check(beaconPath("stripe-trial-click", "tv-sig") === "ev/stripe-trial-click/tv-sig", "beaconPath formats ev/stripe-trial-click/<ref>");
+    check(beaconPath("mentorship-apply-click", "x-bio") === "ev/mentorship-apply-click/x-bio", "beaconPath formats ev/mentorship-apply-click/<ref>");
+    const wlSrc = fs.readFileSync(path.join(__dirname, "welcome.html"), "utf8");
+    const mtSrc = fs.readFileSync(path.join(__dirname, "mentorship.html"), "utf8");
+    const toSrc = fs.readFileSync(path.join(__dirname, "terminal_optics.js"), "utf8");
+    check(
+      wlSrc.includes("First 5 Minutes Desk Activation Checklist") &&
+      wlSrc.includes("JqSyo9Tg-The-Simplifier-The-Fan") &&
+      wlSrc.includes("mlmldiu3-The-Gate-TheSimplifier7") &&
+      wlSrc.includes("KuPS5Ajp-The-Hinge-TheSimplifier7") &&
+      wlSrc.includes("sVPjezsq-The-Ratchet-TheSimplifier7") &&
+      wlSrc.includes("Ratchet Signal State") &&
+      wlSrc.includes('href="dojo.html"') &&
+      !wlSrc.includes("First 25 Founding") &&
+      !wlSrc.includes("56-setup Execution Dojo"),
+      "welcome.html mounts the v2027.2 First 5 Minutes Desk Activation Checklist with zero stale pre-v2027.2 copy"
+    );
+    check(
+      toSrc.includes("playbook-sim-complete") &&
+      toSrc.includes("playbook-to-start") &&
+      stSrc.includes("stripe-trial-click") &&
+      mtSrc.includes("mentorship-apply-click"),
+      "all 4 zero-cookie GoatCounter conversion beacons are wired across playbook, start, and mentorship"
+    );
+  }
 }
 
 if (fails.length) {
