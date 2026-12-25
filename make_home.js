@@ -1047,7 +1047,7 @@ const html = H.leanHead({
 ${H.band(null, "home")}
 ${MAIN}
 ${H.tail("home")}
-<script src="terminal_optics.js?v=20261221v7" defer></script>
+<script src="terminal_optics.js?v=20273" defer></script>
 </body>
 </html>
 `;
