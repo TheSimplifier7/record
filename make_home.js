@@ -101,8 +101,8 @@ const ASSEMBLY_STEPS = [
   {
     num: "04",
     name: "The Ratchet",
-    tag: "Dual-Line Band vs 4.5H Structural Line",
-    body: "With-trend Dual-Line x 4.5h ignition, stops tucked directly outside the Dual-Line Band, and wave exits on band close."
+    tag: "Dual-Line Band vs Calendar Structural Line",
+    body: "With-trend Dual-Line x Calendar Structural Line (1D intraday, 1W daily, 1M weekly, 12M monthly) ignition, Dual-Line stops, and band-close wave exits."
   },
   {
     num: "05",
@@ -141,9 +141,9 @@ const INST_CARDS = [
     idx: "04",
     tool: "ratchet",
     name: "The Ratchet",
-    clock: "Two-Speed Dual-Line x 4.5H Engine",
-    body: "With-trend Dual-Line x 4.5h crosses trigger ignition; stops hug the Dual-Line Band while waves ride to band-close exit.",
-    spec: "Dual-Line x 4.5H · Real 6m TV Capture"
+    clock: "Two-Speed Dual-Line x Calendar Engine",
+    body: "Pairs the Dual-Line Band with the Calendar Structural Line (1D intraday, 1W daily, 1M weekly, 12M monthly); stops hug the band while waves ride to band-close exit.",
+    spec: "Dual-Line x 1D/1W/1M/12M · Real 6m TV Capture"
   }
 ];
 

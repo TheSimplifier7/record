@@ -18,7 +18,7 @@
 
 - **The Fan**: Maps the 2-hour bullion gold spine, unmitigated step-corner Knuckles, and zero-squash 12-hour and 23-hour macro walls with a right-edge status fin.
 - **The Gate**: Separates aligned multi-timeframe flow (bold lit sloping beam) from counter-trend bounces and chop (thin muted grey wire) with a 3+2 right-edge LED spine.
-- **The Ratchet**: Pairs the fast Dual-Line Band (Tight and Wide E5) with the slower 4.5-hour Structural Line for with-trend ignition, Dual-Line protective stops, wave-ride exits, and 4.5-hour shelf reloads.
+- **The Ratchet**: Pairs the fast Dual-Line Band (Tight and Wide E5) with the auto-routing Calendar Structural Line (Daily 1D on intraday charts, Weekly 1W on 1D, Monthly 1M on 1W, Yearly 12M on 1M; manual 4.5H override available) for with-trend ignition, Dual-Line protective stops, wave-ride exits, and structural shelf reloads.
 - **The Hinge**: Maps major perimeter highs and lows as dotted single-pivot or solid multi-test fortress rails, marks origin-of-move 3-bar MSS bridges, and projects the live Next-MSS radar band.
 
 ## Live Open-Source Pine Script v6 Tools on TradingView (10 Shipped Scripts)

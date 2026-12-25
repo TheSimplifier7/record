@@ -170,7 +170,7 @@ const DESK_SUITE = `<section class="tools-suite" aria-labelledby="tools-suite-h"
     <ul class="tools-suite-list">
       <li><b>01 THE FAN</b>2-hour gold step-hysteresis mean and 4-state status fin.</li>
       <li><b>02 THE GATE</b>5-clock 30m-to-Daily flow permission beam and chop deadband.</li>
-      <li><b>03 THE RATCHET</b>4.5-hour stepped structural shelf and bar-close trailing exit.</li>
+      <li><b>03 THE RATCHET</b>Calendar Structural Line (1D intraday, 1W daily, 1M weekly, 12M monthly) and bar-close Dual-Line wave exit.</li>
       <li><b>04 THE HINGE</b>2-hour wick-snapped swing chamber and MSS fracture plane.</li>
     </ul>
     <div class="tools-suite-acts">
