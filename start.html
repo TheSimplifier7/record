@@ -414,7 +414,8 @@ html:not(.st-js) .st-form{display:none!important}
     var tick = document.getElementById("st-tick");
     if (!RC || !form || !inp) return;
 
-    var effTag = RC.pick((RC.resolveTag ? RC.resolveTag(window.location.search) : RC.tagFrom(window.location.search)), "start");
+    var rawTag = RC.resolveTag ? RC.resolveTag(window.location.search) : RC.tagFrom(window.location.search);
+    var effTag = RC.pick(rawTag, "start");
     var baseCheckout = RC.rewrite(RC.SET, window.location.href, effTag) || RC.SET;
     var mobileSkip = document.getElementById("st-mobile-skip");
     var focusTracked = false;
@@ -432,6 +433,11 @@ html:not(.st-js) .st-form{display:none!important}
       if (skipUrl) mobileSkip.setAttribute("data-checkout-url", skipUrl);
       mobileSkip.addEventListener("click", function () {
         var dest = mobileSkip.getAttribute("data-checkout-url") || skipUrl;
+        if (typeof RC.fireEvent === "function") {
+          RC.fireEvent("stripe-trial-click", "Mobile Apple Pay Stripe trial checkout click", rawTag);
+        } else {
+          trackGC("ev/stripe-trial-click/direct", "Mobile Apple Pay Stripe trial checkout click");
+        }
         trackGC("plan-click/start-mobile-skip", "Mobile Apple Pay fast-lane checkout opened");
         if (dest) window.location.href = dest;
       });
@@ -529,6 +535,11 @@ html:not(.st-js) .st-form{display:none!important}
       var nextUrl = RC.withUser(baseCheckout, c.name);
       if (!nextUrl) { showBlock(RC.MSG.chars); inp.focus(); return; }
       try { sessionStorage.setItem("tsv_tvu", c.name); } catch (e2) {}
+      if (typeof RC.fireEvent === "function") {
+        RC.fireEvent("stripe-trial-click", "Validated Stripe trial checkout click", rawTag);
+      } else {
+        trackGC("ev/stripe-trial-click/direct", "Validated Stripe trial checkout click");
+      }
       trackGC("plan-click/start-card", "Checkout opened. Not a completed trial.");
       window.location.href = nextUrl;
     });
@@ -537,7 +548,7 @@ html:not(.st-js) .st-form{display:none!important}
 </script>
 <script src="house.js?v=1a0638a537" defer></script>
 <script src="svgfloor.js?v=ddba5e2fe2" defer></script>
-<script src="refcarry.js?v=30c8494955" defer></script>
-<script src="terminal_optics.js?v=fee63c64d5" defer></script>
+<script src="refcarry.js?v=04ff2f0e7d" defer></script>
+<script src="terminal_optics.js?v=d0007925cd" defer></script>
 </body>
 </html>

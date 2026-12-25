@@ -1352,7 +1352,11 @@
       }
       if (stepC) stepC.hidden = false;
       updateDots();
-      fireGC("playbook-sim/complete", "Playbook 5-Setup Sniper Scorecard Complete");
+      if (window.Refcarry && typeof window.Refcarry.fireEvent === "function") {
+        window.Refcarry.fireEvent("playbook-sim-complete", "Playbook 5-Setup Sniper Scorecard Complete");
+      } else {
+        fireGC("ev/playbook-sim-complete/direct", "Playbook 5-Setup Sniper Scorecard Complete");
+      }
     }
 
     btnLong.addEventListener("click", function () { pickSide("long"); });
@@ -1388,7 +1392,11 @@
     }
     if (ctaLink) {
       ctaLink.addEventListener("click", function () {
-        fireGC("playbook-sim/cta-click", "Playbook 5-Setup Scorecard Trial CTA Click");
+        if (window.Refcarry && typeof window.Refcarry.fireEvent === "function") {
+          window.Refcarry.fireEvent("playbook-to-start", "Playbook 5-Setup Scorecard Trial CTA Click");
+        } else {
+          fireGC("ev/playbook-to-start/direct", "Playbook 5-Setup Scorecard Trial CTA Click");
+        }
       });
     }
     modeBtns.forEach(function (b) {

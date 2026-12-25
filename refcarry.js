@@ -222,8 +222,32 @@
     var base = rewrite(href || SET, pageHref, tag) || SET;
     return withUser(base, PENDING_MOBILE);
   }
+  /* 25 Dec 2026: zero-cookie, zero-PII GoatCounter conversion event beacons encoding sticky first-touch ref
+     (sanitized to [a-z0-9_-]{1,24}, defaulting to "direct" when untagged or "site"). */
+  function sanitizeRef(r) {
+    var k = normTag(r).toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 24);
+    if (!k || k === DEFAULT_TAG) return "direct";
+    return k;
+  }
+  function beaconPath(evName, refVal) {
+    var ev = String(evName || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
+    return "ev/" + (ev || "event") + "/" + sanitizeRef(refVal);
+  }
+  function fireEvent(evName, title, refOverride) {
+    var refTag = refOverride;
+    if (refTag == null && typeof window !== "undefined") {
+      try { refTag = resolveTag(window.location.search || ""); } catch (e0) { refTag = DEFAULT_TAG; }
+    }
+    var p = beaconPath(evName, refTag);
+    try {
+      if (typeof window !== "undefined" && window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path: p, title: title || evName, event: true });
+      }
+    } catch (e1) {}
+    return p;
+  }
   function isSet(href) { return typeof href === "string" && href.indexOf(SET) === 0; }
-  var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, resolveTag: resolveTag, readStoredTag: readStoredTag, saveStoredTag: saveStoredTag, isExternalTag: isExternalTag, gcReferrer: gcReferrer, isInternalReferrer: isInternalReferrer, REF_KEY: REF_KEY, REF_TTL_MS: REF_TTL_MS, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, normUser: normUser, checkUser: checkUser, MSG: MSG, withUser: withUser, mobileSkipUrl: mobileSkipUrl, PENDING_MOBILE: PENDING_MOBILE, isSet: isSet, SET: SET, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
+  var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, resolveTag: resolveTag, readStoredTag: readStoredTag, saveStoredTag: saveStoredTag, isExternalTag: isExternalTag, gcReferrer: gcReferrer, isInternalReferrer: isInternalReferrer, sanitizeRef: sanitizeRef, beaconPath: beaconPath, fireEvent: fireEvent, REF_KEY: REF_KEY, REF_TTL_MS: REF_TTL_MS, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, normUser: normUser, checkUser: checkUser, MSG: MSG, withUser: withUser, mobileSkipUrl: mobileSkipUrl, PENDING_MOBILE: PENDING_MOBILE, isSet: isSet, SET: SET, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
   var tag = resolveTag(window.location.search);
@@ -418,7 +442,14 @@
   document.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.shiftKey || e.altKey) return;
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-    if (!a || !isSet(a.href) || a.hasAttribute("data-mobile-skip")) return;
+    if (!a) return;
+    var onPlaybook = /\/playbook(?:\.html)?$/i.test(window.location.pathname || "");
+    var rawH = a.getAttribute("href") || "";
+    var isPlaybookStartLink = onPlaybook && (isSet(a.href) || /^\/?start\.html(?:[?#]|$)/i.test(rawH) || a.hasAttribute("data-pbs-cta"));
+    if (isPlaybookStartLink && !a.hasAttribute("data-pbs-cta")) {
+      fireEvent("playbook-to-start", "Playbook to start trial CTA", tag);
+    }
+    if (!isSet(a.href) || a.hasAttribute("data-mobile-skip")) return;
     e.preventDefault();
     /* 15 Dec 2026: all Desk Suite trial buttons route to start.html carrying the allowlisted campaign tag
        (or page-level data-ref such as caliper when untagged), unless the anchor explicitly carries data-tb-modal;
