@@ -171,7 +171,7 @@ const DESK_SUITE = `<section class="tools-suite" aria-labelledby="tools-suite-h"
       <li><b>01 THE FAN</b>4-hour primary spine (2H option), 4H+ Knuckle Sandwiches, and 1D/1W Calendar Macro Spines.</li>
       <li><b>02 THE GATE</b>5-clock EMA 50 directional permission beam and muted grey chop deadband.</li>
       <li><b>03 THE RATCHET</b>Ultra-Long Smooth Macro Ribbon for Ribbon-Kiss pullbacks, Unmitigated Dual-Line Knuckles, and on-chart wave-carry exit (optional Calendar Bigger Clock).</li>
-      <li><b>04 THE HINGE</b>Zero-zigzag x2+ tested fortress pools, 1-to-3 bar MSS SWEPT trap-reversal beacons, and Next-MSS radar.</li>
+      <li><b>04 THE HINGE</b>Institutional Stop-Pool &amp; Sweep-Hinge Radar: PDH/PDL, PWH/PWL, EQH/EQL, Major Displacement pools &amp; Defended Sweep Fortresses.</li>
     </ul>
     <div class="tools-suite-acts">
       <a class="hs-btn hs-gold" href="${H.SET_CHECKOUT}" data-tv="tools-trial">${H.BUY}</a>

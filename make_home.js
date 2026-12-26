@@ -89,8 +89,8 @@ const ASSEMBLY_STEPS = [
   {
     num: "02",
     name: "The Hinge",
-    tag: "x2+ Fortress Pools, Sweep-Trap & Next-MSS",
-    body: "Zero-zigzag x2+ tested fortress pools, 1-to-3 bar MSS SWEPT trap-reversal beacons, 3-bar MSS bridges, and live Next-MSS."
+    tag: "Institutional Stop-Pool & Sweep-Hinge Radar",
+    body: "Calendar PDH/PDL & PWH/PWL, EQH/EQL, and Major Displacement pools upgrading into Solid Defended Sweep Fortresses (0% stretch)."
   },
   {
     num: "03",
@@ -125,9 +125,9 @@ const INST_CARDS = [
     idx: "02",
     tool: "hinge",
     name: "The Hinge",
-    clock: "x2+ Fortress Pools & Sweep-Trap Compass",
-    body: "Highlights x2+ and x3+ tested institutional fortress pools (zero zigzag noise), 1-to-3 bar MSS SWEPT trap beacons, and Next-MSS.",
-    spec: "x2+ Fortress + MSS · Real 6m TV Capture"
+    clock: "Stop-Pool & Sweep-Hinge Radar",
+    body: "Calendar PDH/PDL, PWH/PWL, EQH/EQL, and Major Displacement pools upgrading into Solid Defended Sweep Fortresses (zero zigzags).",
+    spec: "Stop-Pool + Sweep Fortress · Real 6m TV Capture"
   },
   {
     idx: "03",
@@ -1047,7 +1047,7 @@ const html = H.leanHead({
 ${H.band(null, "home")}
 ${MAIN}
 ${H.tail("home")}
-<script src="terminal_optics.js?v=20276" defer></script>
+<script src="terminal_optics.js?v=20277" defer></script>
 </body>
 </html>
 `;
