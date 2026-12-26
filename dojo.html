@@ -348,7 +348,7 @@
         </div>
         <button type="button" class="dj-head-btn" id="dj-screener-head-btn" data-dj-screener-toggle aria-expanded="false" aria-controls="dj-screener-drawer">Pine Screener &amp; Alerts</button>
       </div>
-      <p class="dj-lede">Eleven progressive phases built on 232 wide-context TradingView archive plates (v2027.2 manual 4.5H clock; live Ratchet v2027.3 defaults to Calendar 1D intraday, 1W daily, 1M weekly, 12M monthly). Phases 1 to 3 run 24 Diagnostic Eye-Calibration drills (zero fake trades without The Ratchet). Phase 0 and Phases 4 to 10 run 92 pure Sniper setups: exact t=0 with-trend Dual-Line crosses and structural shelf reloads, protective stops tucked outside the Dual-Line Band, and dynamic wave-ride exits on Dual-Line close.</p>
+      <p class="dj-lede">Eleven progressive phases built on 232 wide-context TradingView archive plates (v2027.2 archive clocks; live Desk Suite v2027.3/v2027.5 defaults to 4H Fan Primary Spine + 1D/1W Macro, x2+ Hinge Fortress &amp; Sweep-Trap Compass, EMA 50 Gate, and Ratchet Calendar 1D intraday, 1W daily, 1M weekly, 12M monthly). Phases 1 to 3 run 24 Diagnostic Eye-Calibration drills (zero fake trades without The Ratchet). Phase 0 and Phases 4 to 10 run 92 pure Sniper setups: exact t=0 with-trend Dual-Line crosses and structural shelf reloads, protective stops tucked outside the Dual-Line Band, and dynamic wave-ride exits on Dual-Line close.</p>
     </div>
   </div>
 
@@ -373,36 +373,36 @@
           </thead>
           <tbody>
             <tr>
-              <td><b>The Ratchet v2027.3</b></td>
+              <td><b>The Ratchet v2027.5</b></td>
               <td><code>Ratchet Signal State</code></td>
               <td><code>= +2</code> (A+ Cross) or <code>= +1</code> (A Shelf Reload)</td>
               <td><code>= -2</code> (A+ Cross) or <code>= -1</code> (A Shelf Reload)</td>
             </tr>
             <tr>
-              <td><b>The Fan v2027.2</b></td>
-              <td><code>Screener State</code> (2H Regime)</td>
-              <td><code>&gt;= +1</code> (Aligned above 2H spine)</td>
-              <td><code>&lt;= -1</code> (Aligned below 2H spine)</td>
+              <td><b>The Fan v2027.3</b></td>
+              <td><code>Screener State</code> (4H Spine / Dual-Spine)</td>
+              <td><code>&gt;= +1</code> (Aligned above 4H primary spine)</td>
+              <td><code>&lt;= -1</code> (Aligned below 4H primary spine)</td>
             </tr>
             <tr>
-              <td><b>The Gate v2027.2</b></td>
-              <td><code>Screener State</code> (Gate Slope)</td>
+              <td><b>The Gate v2027.3</b></td>
+              <td><code>Screener State</code> (EMA 50 Gate Slope)</td>
               <td><code>&gt;= +1</code> (Bold bullish slope, non-zero)</td>
               <td><code>&lt;= -1</code> (Bold bearish slope, non-zero)</td>
             </tr>
             <tr>
-              <td><b>The Hinge v2027.2</b></td>
-              <td><code>Screener State</code> (2H MSS / Rail)</td>
-              <td><code>&gt;= 0</code> (No opposing solid fortress block)</td>
-              <td><code>&lt;= 0</code> (No opposing solid fortress block)</td>
+              <td><b>The Hinge v2027.3</b></td>
+              <td><code>Screener State</code> (x2+ Fortress / Sweep-Trap)</td>
+              <td><code>&gt;= 0</code> (No opposing x2+ fortress block)</td>
+              <td><code>&lt;= 0</code> (No opposing x2+ fortress block)</td>
             </tr>
           </tbody>
         </table>
       </div>
       <ol class="dj-scr-steps">
         <li><b>Import 40-Symbol Watchlist:</b> Download the `.txt` file below and import it into TradingView Watchlist, then select it inside TradingView Pine Screener (15m or 30m for cross-market radar; 6m and 10m for live Gold execution).</li>
-        <li><b>Set Once Per Bar Close Alerts:</b> Open <b>The Ratchet v2027.3</b> (Calendar Structural Line default: Daily <code>1D</code> on intraday, <code>1W</code> on <code>1D</code>, <code>1M</code> on <code>1W</code>, <code>12M</code> on <code>1M</code>; manual <code>4.5H</code> override retained), click Create Alert, choose <b>Any alert() function call</b>, and lock Trigger to <b>Once Per Bar Close</b> so intrabar wicks never fire premature notices.</li>
-        <li><b>Verify 4-Tool Alignment Before Entry:</b> Confirm the 2H Fan regime agrees, The Gate beam is lit (never a thin muted grey wire), and no solid Hinge fortress rail blocks immediate runway.</li>
+        <li><b>Set Once Per Bar Close Alerts:</b> Open <b>The Ratchet v2027.5</b> (Calendar Structural Line default: Daily <code>1D</code> on intraday, <code>1W</code> on <code>1D</code>, <code>1M</code> on <code>1W</code>, <code>12M</code> on <code>1M</code>; manual <code>4.5H</code> override retained), click Create Alert, choose <b>Any alert() function call</b>, and lock Trigger to <b>Once Per Bar Close</b> so intrabar wicks never fire premature notices.</li>
+        <li><b>Verify 4-Tool Alignment Before Entry:</b> Confirm the 4H Fan primary spine agrees (Dual-Spine Lock with 1D where active), The Gate EMA 50 beam is lit (never a thin muted grey wire), and no solid x2+ Hinge fortress rail blocks immediate runway.</li>
       </ol>
       <div class="dj-scr-acts">
         <a class="hs-btn hs-gold" href="assets/Simplifier_40_Symbol_Watchlist.txt" download="Simplifier_40_Symbol_Watchlist.txt">Download 40-Symbol Watchlist (.txt)</a>
@@ -443,8 +443,8 @@
           </ol>
           <p class="dj-syl-subh">Paid Member Mastery · Phases 1 to 6 · 56 Setups · 24 Eye-Calibration + 32 Sniper Execution</p>
           <ol class="dj-syl-list" start="1">
-            <li><span class="dj-syl-p">Phase 1 · 8</span><span class="dj-syl-t"><b>The Fan Diagnostic (Eye-Calibration)</b>2H spine regimes, step Knuckles, and 12h/23h walls: 3-choice chart reading, zero fake trades (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
-            <li><span class="dj-syl-p">Phase 2 · 8</span><span class="dj-syl-t"><b>Fan + The Hinge Diagnostic (Eye-Calibration)</b>Fortress rails, 3-bar MSS bridges, and Next-MSS radar: 3-choice structure read, zero fake trades (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
+            <li><span class="dj-syl-p">Phase 1 · 8</span><span class="dj-syl-t"><b>The Fan Diagnostic (Eye-Calibration)</b>Spine regimes, 4H+ Knuckle Sandwiches, and macro spines: 3-choice chart reading, zero fake trades (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
+            <li><span class="dj-syl-p">Phase 2 · 8</span><span class="dj-syl-t"><b>Fan + The Hinge Diagnostic (Eye-Calibration)</b>x2+ fortress pools, Sweep-Trap &amp; 3-bar MSS bridges, and Next-MSS radar: 3-choice structure read, zero fake trades (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
             <li><span class="dj-syl-p">Phase 3 · 8</span><span class="dj-syl-t"><b>Fan + Hinge + The Gate Diagnostic (Eye-Calibration)</b>Bold lit MTF slope beams vs thin muted grey counter-trend wires: 3-choice flow permission read (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
             <li><span class="dj-syl-p">Phase 4 · 10</span><span class="dj-syl-t"><b>Full 4-Tool Sniper Engine (+The Ratchet)</b>Exact t=0 with-trend Dual-Line crosses, structural shelf reloads, Dual-Line stops, wave-ride exits, and 4 Sniper traps (Pass 7/10)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
             <li><span class="dj-syl-p">Phase 5 · 10</span><span class="dj-syl-t"><b>Bullion 5-Tool Sniper Stack</b>Gold, Gold Futures, Silver, Platinum over Furnace stop pools with wave-ride Dual-Line exits (Pass 7/10)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
@@ -673,6 +673,6 @@
 
 <script src="house.js?v=1a0638a537" defer></script>
 <script src="refcarry.js?v=04ff2f0e7d" defer></script>
-<script src="dojo_engine.js?v=916a1e25dc" defer></script>
+<script src="dojo_engine.js?v=944fd3af83" defer></script>
 </body>
 </html>

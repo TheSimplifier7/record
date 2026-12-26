@@ -10,10 +10,10 @@
 
   /* Bitmask order: bit 16 = Ratchet, bit 8 = Gate, bit 4 = Fan, bit 2 = Hinge, bit 1 = Furnace */
   var TOOLS = [
-    { key: "ratchet", bit: 16, name: "The Ratchet", color: "#F0604A", desc: "Dual-Line Band vs Calendar Structural Line" },
-    { key: "gate",    bit: 8,  name: "The Gate",    color: "#E2574C", desc: "Bold lit MTF slope vs muted grey wire" },
-    { key: "fan",     bit: 4,  name: "The Fan",     color: "#FFCE54", desc: "2H bullion spine, Knuckles & 12h/23h walls" },
-    { key: "hinge",   bit: 2,  name: "The Hinge",   color: "#8DB0F5", desc: "Fortress perimeter rails & 3-bar MSS" },
+    { key: "ratchet", bit: 16, name: "The Ratchet", color: "#F0604A", desc: "Dual-Line Band, Knuckles & Calendar Line" },
+    { key: "gate",    bit: 8,  name: "The Gate",    color: "#E2574C", desc: "Bold lit EMA 50 MTF slope vs grey wire" },
+    { key: "fan",     bit: 4,  name: "The Fan",     color: "#FFCE54", desc: "4H spine, 4H+ Sandwiches & 1D/1W macro" },
+    { key: "hinge",   bit: 2,  name: "The Hinge",   color: "#8DB0F5", desc: "x2+ fortress pools & Sweep-Trap MSS" },
     { key: "furnace", bit: 1,  name: "The Furnace", color: "#D97724", desc: "Free open-source stop pools" }
   ];
 
