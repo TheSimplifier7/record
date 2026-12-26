@@ -303,6 +303,22 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
       "all 4 zero-cookie GoatCounter conversion beacons are wired across playbook, start, and mentorship"
     );
   }
+  /* 26 Dec 2026 (D-049): Founding Annual €990/yr Stripe Payment Link sticky attribution & username carry. */
+  {
+    const { isStripeBuy, mobileSkipUrl, PENDING_MOBILE, beaconPath } = require("./refcarry.js");
+    const sampleAnn = "https://buy.stripe.com/testAnnualFounding990";
+    check(isStripeBuy(SET) && isStripeBuy(sampleAnn) && !isStripeBuy("https://thesimplifier7.com/start.html"), "isStripeBuy validates both monthly and Founding Annual Stripe links");
+    const annRewritten = rewrite(sampleAnn, "https://thesimplifier7.com/start.html?ref=x-reply", "x-reply");
+    check(
+      withUser(annRewritten, "GoldDesk_EU") === sampleAnn + "?client_reference_id=x-reply__tv__GoldDesk_EU&utm_source=x-reply&utm_medium=site",
+      "Founding Annual Stripe URL carries sticky ?ref= and TradingView username"
+    );
+    check(
+      mobileSkipUrl(sampleAnn, "https://thesimplifier7.com/start.html?ref=tv-sig", "tv-sig") === sampleAnn + "?client_reference_id=tv-sig__tv__" + PENDING_MOBILE + "&utm_source=tv-sig&utm_medium=site",
+      "Founding Annual mobile skip routes cleanly with PENDING_MOBILE sentinel"
+    );
+    check(beaconPath("stripe-annual-click", "x-post") === "ev/stripe-annual-click/x-post", "stripe-annual-click beacon formats cleanly");
+  }
 }
 
 if (fails.length) {

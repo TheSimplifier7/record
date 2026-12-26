@@ -121,6 +121,9 @@ html .hs-bot,html .botnav{display:none}
   html .hs-foot-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 24px;padding-block:40px 48px}
   html .hs-foot-id{grid-column:1/-1}
 }
+@media (max-width:520px){
+  html:not(.ds-arch) .hs-band .hs-tools{display:none!important}
+}
 @media print{html .hs-band,html .hd-band,html .hs-bot,html .botnav{display:none!important}}
 @media (prefers-reduced-motion:reduce){html .hs-btn,html .hd-btn,html .hs-nav a,html .hs-foot nav a{transition:none!important}}
 

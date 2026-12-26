@@ -145,6 +145,7 @@
      and checked before it travels. 19 Dec 2026: checkout requires a validated username in client_reference_id so
      Stripe never needs to ask for the username a second time. */
   var SET = "https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04";   /* the Desk Suite checkout, as house_parts SET_CHECKOUT */
+  var ANNUAL = "";                                             /* D-049 Founding Annual €990/yr checkout, populated when live */
   var SEP = "__tv__";
   var PENDING_MOBILE = "PENDING_MOBILE";
   function cleanUser(s) { return String(s == null ? "" : s).replace(/\s+/g, "").replace(/^@+/, ""); }
@@ -247,14 +248,17 @@
     return p;
   }
   function isSet(href) { return typeof href === "string" && href.indexOf(SET) === 0; }
-  var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, resolveTag: resolveTag, readStoredTag: readStoredTag, saveStoredTag: saveStoredTag, isExternalTag: isExternalTag, gcReferrer: gcReferrer, isInternalReferrer: isInternalReferrer, sanitizeRef: sanitizeRef, beaconPath: beaconPath, fireEvent: fireEvent, REF_KEY: REF_KEY, REF_TTL_MS: REF_TTL_MS, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, normUser: normUser, checkUser: checkUser, MSG: MSG, withUser: withUser, mobileSkipUrl: mobileSkipUrl, PENDING_MOBILE: PENDING_MOBILE, isSet: isSet, SET: SET, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
+  function isAnnual(href) { return Boolean(ANNUAL) && typeof href === "string" && href.indexOf(ANNUAL) === 0; }
+  function isStripeBuy(href) { return typeof href === "string" && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+/.test(href); }
+  var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, resolveTag: resolveTag, readStoredTag: readStoredTag, saveStoredTag: saveStoredTag, isExternalTag: isExternalTag, gcReferrer: gcReferrer, isInternalReferrer: isInternalReferrer, sanitizeRef: sanitizeRef, beaconPath: beaconPath, fireEvent: fireEvent, REF_KEY: REF_KEY, REF_TTL_MS: REF_TTL_MS, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, normUser: normUser, checkUser: checkUser, MSG: MSG, withUser: withUser, mobileSkipUrl: mobileSkipUrl, PENDING_MOBILE: PENDING_MOBILE, isSet: isSet, isAnnual: isAnnual, isStripeBuy: isStripeBuy, SET: SET, ANNUAL: ANNUAL, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
   var tag = resolveTag(window.location.search);
   function stamp(a) {
     var rawHref = a.getAttribute("href") || "";
-    if (a.hasAttribute("data-mobile-skip") && isSet(rawHref)) {
-      var skipNext = mobileSkipUrl(SET, window.location.href, pick(tag, a.getAttribute("data-ref")));
+    if (a.hasAttribute("data-mobile-skip") && isStripeBuy(rawHref)) {
+      var baseLink = isSet(rawHref) ? SET : rawHref.split("?")[0];
+      var skipNext = mobileSkipUrl(baseLink, window.location.href, pick(tag, a.getAttribute("data-ref")));
       if (skipNext) a.href = skipNext;
       return;
     }

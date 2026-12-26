@@ -665,8 +665,8 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
   for (const f of fs.readdirSync(HERE).filter(f => f.endsWith(".html"))) {
     for (const m of rd(f).matchAll(/<a\b[^>]*href="(https:\/\/buy\.stripe\.com\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/g)) {
       const words = m[2].replace(/<[^>]+>/g, "").trim();
-      /* 27 Nov 2026: the yearly Desk Suite's own link, once he turns it on, reads Pay yearly; nothing else may. */
-      if (HPb.ANNUAL.live && HPb.ANNUAL.url && m[1] === HPb.ANNUAL.url && words === "Pay yearly") continue;
+      /* 27 Nov 2026 / 26 Dec 2026 (D-049): the yearly Desk Suite's own link, once live, reads Pay yearly or Founding Annual · €990/yr; nothing else may. */
+      if (HPb.ANNUAL.live && HPb.ANNUAL.url && m[1] === HPb.ANNUAL.url && (words === "Pay yearly" || words === HPb.ANNUAL.cta)) continue;
       if (m[1] !== HPb.SET_CHECKOUT || words !== HPb.BUY) buyOff.push(f + " (" + words + ")");
     }
   }

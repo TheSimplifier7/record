@@ -1,8 +1,8 @@
-/* terminal_optics.js · 21 Dec 2026 (v4.1 Real Locked-Viewport TradingView Supercharts Engine)
-   Replaces all synthetic chart drawings on index, method, playbook, and start with 32 real pixel-locked
-   TradingView Supercharts Retina WebP plates (TVC:GOLD 6m, Dec 17 to Dec 21, 0.00px drift, 2^5 bitmask),
+/* terminal_optics.js · 26 Dec 2026 (D-050 Real Locked-Viewport TradingView Supercharts Engine)
+   32 real pixel-locked TradingView Supercharts Retina WebP plates (TVC:GOLD 10m, Dec 16 to Dec 24,
+   locked scale 3,550 to 3,742, 0.00px drift, 2^5 bitmask) captured on the live D-049 suite,
    authentic TradingView Eye-Icon toggles, 5 real-pixel Porter-Duff 3D scroll assembly layers, 4 real
-   zoomed Bento crossfade cards, 5-card Squarespace-clean floating constellation, and 96s walkthrough modal. */
+   zoomed Bento crossfade cards, 5-card floating constellation, and 96s walkthrough modal. */
 (function () {
   "use strict";
 
@@ -10,10 +10,10 @@
 
   /* Bitmask order: bit 16 = Ratchet, bit 8 = Gate, bit 4 = Fan, bit 2 = Hinge, bit 1 = Furnace */
   var TOOLS = [
-    { key: "ratchet", bit: 16, name: "The Ratchet", color: "#F0604A", desc: "P3 Smooth Macro Ribbon, Knuckles & Wave Exit" },
-    { key: "gate",    bit: 8,  name: "The Gate",    color: "#E2574C", desc: "3-Lock Flow, Volatility Coil & 15m-1W MTF" },
-    { key: "fan",     bit: 4,  name: "The Fan",     color: "#FFCE54", desc: "4H spine, causal 4H+ Sandwiches & 1D/1W" },
-    { key: "hinge",   bit: 2,  name: "The Hinge",   color: "#8DB0F5", desc: "Zonal Liquidity Sandwiches & Breaker Flips" },
+    { key: "ratchet", bit: 16, name: "The Ratchet", color: "#F0604A", desc: "Smooth Macro Ribbon, Knuckles & Wave Exit" },
+    { key: "gate",    bit: 8,  name: "The Gate",    color: "#E2574C", desc: "Flow Conviction, Volatility Coil & 15m-1W Stack" },
+    { key: "fan",     bit: 4,  name: "The Fan",     color: "#FFCE54", desc: "4H primary spine, knuckle clusters & 1D/1W macro" },
+    { key: "hinge",   bit: 2,  name: "The Hinge",   color: "#8DB0F5", desc: "Defended Liquidity Fortresses & Polarity Breakers" },
     { key: "furnace", bit: 1,  name: "The Furnace", color: "#D97724", desc: "Free open-source stop pools" }
   ];
 
@@ -29,7 +29,7 @@
   }
 
   function plateUrl(mask) {
-    return "assets/tv-real/stack-" + toBits(mask) + ".webp";
+    return "assets/tv-real/stack-" + toBits(mask) + ".webp?v=d050";
   }
 
   function warmUrl(url) {
@@ -78,20 +78,20 @@
   function describeMask(mask) {
     if (mask === 0) {
       return {
-        tag: "Bare TVC:GOLD · 6m",
+        tag: "Bare TVC:GOLD · 10m",
         text: "Zero indicators active. Click any TradingView eye icon above to toggle individual real Pine v6 scripts."
       };
     }
     if (mask === 1) {
       return {
         tag: "Free: The Furnace Only",
-        text: "Open-source copper-amber stop pools at 3,720, 3,691 (Asian trap), and 3,612.5 live floor hit."
+        text: "Open-source copper-amber stop pools at 3,719.2, 3,690.5, 3,662.5, and the 3,567.6 defended floor."
       };
     }
     if (mask === 30) {
       return {
         tag: "Full 4-Tool Desk Suite",
-        text: "All four invite-only tools active: 3,753.0 Fan spine, Hinge chambers, coral Gate beam, and stepped Ratchet trail."
+        text: "All four invite-only tools active: 3,691.5 Fan spine, Hinge fortresses, coral Gate flow beam, and Smooth Macro Ribbon."
       };
     }
     if (mask === 31) {
@@ -106,11 +106,11 @@
     }
     if (active.length === 1) {
       var solo = TOOLS.filter(function (t) { return (mask & t.bit) !== 0; })[0];
-      return { tag: solo.name + " Solo", text: solo.desc + " isolated on real locked TVC:GOLD 6m candles." };
+      return { tag: solo.name + " Solo", text: solo.desc + " isolated on real locked TVC:GOLD 10m candles." };
     }
     return {
       tag: active.length + " Scripts Active",
-      text: active.join(" + ") + " live on locked TVC:GOLD 6m candles."
+      text: active.join(" + ") + " live on locked TVC:GOLD 10m candles."
     };
   }
 
@@ -247,11 +247,11 @@
     if (!stage || plateEls.length < 5) return;
 
     var LABELS = [
-      "01 · THE FAN LOCKED · REAL 3,753.0 2H BULLION SPINE",
-      "02 · + THE HINGE LOCKED · REAL 2H SWING CHAMBER",
-      "03 · + THE GATE LOCKED · REAL CORAL BEAM + 3+2 SPINE",
-      "04 · + THE RATCHET LOCKED · REAL STEPPED SHELF & TRAIL",
-      "05 · + THE FURNACE LOCKED · REAL 3,691 & 3,612.5 POOLS"
+      "01 · THE FAN LOCKED · REAL 3,691.5 4H BULLION SPINE",
+      "02 · + THE HINGE LOCKED · REAL 3,726 & 3,568 FORTRESS ZONES",
+      "03 · + THE GATE LOCKED · REAL CORAL FLOW BEAM & CHOP MUTE",
+      "04 · + THE RATCHET LOCKED · REAL SMOOTH MACRO RIBBON & KNUCKLES",
+      "05 · + THE FURNACE LOCKED · REAL 3,719, 3,690.5 & 3,567.6 POOLS"
     ];
     var ORDER = ["fan", "hinge", "gate", "ratchet", "furnace"];
 
@@ -259,17 +259,18 @@
     var lastProgress = -1;
 
     function applyProgress(prog) {
-      var pClamped = Math.max(0, Math.min(1, prog));
+      /* Floor at 0.22 so Layer 01 (The Fan) is always painted at full clarity on initial load and full-page scroll */
+      var pClamped = Math.max(0.22, Math.min(1, prog));
       if (Math.abs(pClamped - lastProgress) < 0.002) return;
       lastProgress = pClamped;
-      var activeIdx = Math.min(4, Math.floor(pClamped * 4.999));
+      var activeIdx = Math.min(4, Math.floor(((pClamped - 0.02) / 0.98) * 4.999));
 
       var tiltEnv = REDUCED_MOTION ? 0 : Math.sin(pClamped * Math.PI);
-      var rx = (11.2 * tiltEnv).toFixed(2);
-      var ry = (-12.0 * tiltEnv).toFixed(2);
+      var rx = (3.4 * tiltEnv).toFixed(2);
+      var ry = (-4.0 * tiltEnv).toFixed(2);
       stage.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
 
-      if (progEl) progEl.style.transform = "scaleX(" + Math.max(0.08, pClamped).toFixed(3) + ")";
+      if (progEl) progEl.style.transform = "scaleX(" + Math.max(0.2, pClamped).toFixed(3) + ")";
       if (readoutEl) readoutEl.textContent = LABELS[activeIdx];
 
       stepEls.forEach(function (el, idx) {
@@ -280,19 +281,18 @@
       plateEls.forEach(function (img) {
         var kind = img.getAttribute("data-asm-layer");
         var idx = ORDER.indexOf(kind);
-        var startP = idx * 0.19;
-        var local = Math.max(0, Math.min(1, (pClamped - startP) / 0.17));
+        var local = idx === 0 ? 1 : Math.max(0, Math.min(1, (pClamped - (0.20 + (idx - 1) * 0.19)) / 0.17));
         var eased = 1 - Math.pow(1 - local, 3);
-        var tz = REDUCED_MOTION ? 0 : ((1 - eased) * (72 + idx * 18));
-        var ty = REDUCED_MOTION ? 0 : ((1 - eased) * -22);
+        var ty = REDUCED_MOTION ? 0 : ((1 - eased) * -14);
+        var sc = REDUCED_MOTION ? 1 : (1 + (1 - eased) * 0.025);
         img.style.opacity = eased.toFixed(3);
-        img.style.transform = "translate3d(0," + ty.toFixed(1) + "px," + tz.toFixed(1) + "px)";
+        img.style.transform = "translate3d(0," + ty.toFixed(1) + "px,0) scale(" + sc.toFixed(4) + ")";
       });
     }
 
     function updateFromScroll() {
       if (manualIdx >= 0) {
-        applyProgress((manualIdx + 0.85) / 5);
+        applyProgress((manualIdx + 0.92) / 5);
         return;
       }
       if (window.innerWidth < 980) {
@@ -300,20 +300,24 @@
         return;
       }
       var rect = sec.getBoundingClientRect();
-      var span = Math.max(1, rect.height - window.innerHeight);
-      applyProgress(Math.max(0, Math.min(1, (-rect.top) / span)));
+      /* Smoothly animate from 0.22 (when section enters lower viewport) to 1.00 (as section scrolls through) */
+      var startY = window.innerHeight * 0.45;
+      var span = Math.max(1, rect.height - window.innerHeight * 0.35);
+      var raw = (startY - rect.top) / span;
+      applyProgress(0.22 + Math.max(0, Math.min(1, raw)) * 0.78);
     }
 
     stepEls.forEach(function (el, idx) {
       el.addEventListener("click", function () {
         manualIdx = idx;
         lastProgress = -1;
-        applyProgress((idx + 0.88) / 5);
+        applyProgress((idx + 0.94) / 5);
         if (window.innerWidth >= 980) {
           var rect = sec.getBoundingClientRect();
-          var targetY = window.scrollY + rect.top + ((idx + 0.35) / 5) * Math.max(0, rect.height - window.innerHeight);
-          window.scrollTo({ top: targetY, behavior: REDUCED_MOTION ? "auto" : "smooth" });
-          setTimeout(function () { manualIdx = -1; }, 700);
+          if (rect.top > window.innerHeight * 0.3 || rect.bottom < window.innerHeight * 0.5) {
+            sec.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "start" });
+          }
+          setTimeout(function () { manualIdx = -1; }, 900);
         }
       });
     });
@@ -590,12 +594,12 @@
     var chBtns = [].slice.call(dlg.querySelectorAll("[data-walk-step]"));
 
     var CHAPTERS = [
-      { mask: 0,  k: "00:00 TO 00:15 · BARE TVC:GOLD 6M", t: "Raw Dec 17 to Dec 21 Gold candles with zero indicators. Retail dip-buyers guess blind through the midday trap." },
-      { mask: 1,  k: "00:15 TO 00:30 · FREE: THE FURNACE", t: "Real copper-amber stop pools at 3,720, 3,691 (Asian trap), and 3,612.5 lower floor hit live on Dec 21." },
-      { mask: 3,  k: "00:30 TO 00:45 · + THE HINGE", t: "Smoked-glass Liquidity Sandwiches and Swept Fortress shelves frame confirmed closes above 3,617.49 and the 3,690 upper barrier." },
-      { mask: 7,  k: "00:45 TO 01:00 · + THE FAN", t: "Dead-flat molten bullion Primary Spine (4H live v11.0 default) stands overhead at 3,753.0 with causal Knuckle Sandwiches." },
-      { mask: 15, k: "01:00 TO 01:15 · + THE GATE", t: "3-Lock Institutional Flow beam and Calendar 15m/1H/4H/1D/1W permission rail keep long permission SHUT across every bounce." },
-      { mask: 31, k: "01:15 TO 01:30 · + THE RATCHET", t: "P3 Smooth Macro Ribbon and Unmitigated Dual-Line Knuckles trail cleanly lower into the 3,617.49 breakdown." }
+      { mask: 0,  k: "00:00 TO 00:15 · BARE TVC:GOLD 10M", t: "Raw Dec 16 to Dec 24 Gold candles with zero indicators. Retail dip-buyers guess blind through the multi-day sell-off." },
+      { mask: 1,  k: "00:15 TO 00:30 · FREE: THE FURNACE", t: "Real copper-amber stop pools at 3,719.2, 3,690.5, 3,662.5, and the 3,567.6 lower floor hit live." },
+      { mask: 3,  k: "00:30 TO 00:45 · + THE HINGE", t: "Clustered liquidity zones frame the 3,719 to 3,726 supply barrier and the 3,567 to 3,574 defended fortress floor." },
+      { mask: 7,  k: "00:45 TO 01:00 · + THE FAN", t: "Dead-flat golden 4-hour primary spine caps the Dec 18 and Dec 21 rallies cleanly at 3,691.5." },
+      { mask: 15, k: "01:00 TO 01:15 · + THE GATE", t: "Institutional flow beam lights coral off 3,663 into 3,568 and mutes low-volume chop into a quiet grey wire." },
+      { mask: 31, k: "01:15 TO 01:30 · + THE RATCHET", t: "Ultra-Long Smooth Macro Ribbon and unmitigated horizontal knuckles trail cleanly down from 3,683 to 3,612." }
     ];
 
     var mp4Failed = false, mp4Mounted = false;
@@ -730,8 +734,8 @@
       {
         "id": 1,
         "clock": "SETUP 1 OF 5 · TVC:GOLD (15M) · 18 Dec 02:30 UTC",
-        "archetype": "Setup 1 of 5 · With-Trend P3 Ribbon-Kiss / Knuckle (-2 · Wave Ride)",
-        "question": "Gold 15m closed at 3,683.43 (18 Dec 02:30 UTC) on the exact t=0 bar where Ratchet v10.0 fired a P3 Ribbon-Kiss / Knuckle reclaim (-2) WITH 4H Fan Spine (3,691.75) and lit 3-Lock Gate v10.0. Project your outer-Ribbon stop.",
+        "archetype": "Setup 1 of 5 · With-Trend Ribbon-Kiss / Knuckle (-2 · Wave Ride)",
+        "question": "Gold 15m closed at 3,683.43 (18 Dec 02:30 UTC) on the exact t=0 bar where The Ratchet fired a Smooth Macro Ribbon-Kiss / Knuckle reclaim (-2) WITH the 4H Fan Spine (3,691.75) and lit Gate flow beam. Project your outer-Ribbon stop.",
         "beforeImg": "assets/playbook-sim/setup1_before.webp",
         "afterImg": "assets/playbook-sim/setup1_after.webp",
         "winningSide": "short",
@@ -766,25 +770,25 @@
         "shortSeamY": 32.009,
         "shortTargetY": 74.497,
         "shortTarget5Y": 96.132,
-        "blindSpot": "fading or missing an exact t=0 with-trend P3 Ribbon-Kiss ignition",
-        "winTitle": "SHORT rode +2.10R to confirmed outer P3 Ribbon close exit (3,651.82) in 96 bars.",
-        "lossTitle": "Missed or fought confirmed SHORT P3 Ribbon-Kiss ignition (+2.10R wave to 3,651.82).",
+        "blindSpot": "fading or missing an exact t=0 with-trend Ribbon-Kiss ignition",
+        "winTitle": "SHORT rode +2.10R to confirmed outer Macro Ribbon close exit (3,651.82) in 96 bars.",
+        "lossTitle": "Missed or fought confirmed SHORT Ribbon-Kiss ignition (+2.10R wave to 3,651.82).",
         "winBullets": [
-          "<b>Exact t=0 With-Trend Ignition (-2):</b> Ratchet v10.0 fired a P3 Smooth Macro Ribbon-Kiss / Dual-Line Knuckle reclaim on confirmed close at 3,683.43 WITH Fan v11.0 4H Spine (3,691.75) and lit 3-Lock Gate v10.0.",
-          "<b>Outer-Ribbon Protective Stop (1.66 ATR):</b> Initial -1.0R tucked directly above upper outer P3 Ribbon seam (3,697.37 -> 3,698.45), zero wide guesswork.",
-          "<b>Wave-Carry Exit on Outer Ribbon Close:</b> Held bar by bar with zero fixed cap until confirmed outer P3 Wide Macro Ribbon close exit at 3,651.82 (+2.10R in 96 bars)."
+          "<b>Exact t=0 With-Trend Ignition (-2):</b> The Ratchet fired a Smooth Macro Ribbon-Kiss / Knuckle reclaim on confirmed close at 3,683.43 WITH the 4H Fan Spine (3,691.75) and lit Gate flow beam.",
+          "<b>Outer-Ribbon Protective Stop (1.66 ATR):</b> Initial -1.0R tucked directly above the upper outer Macro Ribbon seam (3,697.37 -> 3,698.45), zero wide guesswork.",
+          "<b>Wave-Carry Exit on Outer Ribbon Close:</b> Held bar by bar with zero fixed cap until confirmed outer Wide Macro Ribbon close exit at 3,651.82 (+2.10R in 96 bars)."
         ],
         "lossBullets": [
           "<b>Why LONG looked tempting:</b> Prior pullback bars into the Ribbon tempted fading instead of waiting for with-trend ignition.",
-          "<b>Which tools aligned SHORT:</b> Fan v11.0 4H Spine (3,691.75), Hinge v9.0 open zonal lane, lit 3-Lock Gate v10.0, and exact t=0 Ratchet v10.0 (-2).",
-          "<b>The D-046 Sniper rule:</b> Strike strictly at t=0 with the 4H Fan Spine, tuck -1R outside the outer P3 Ribbon, and ride to confirmed Ribbon close exit."
+          "<b>Which tools aligned SHORT:</b> 4H Fan Spine (3,691.75), open Hinge liquidity lane, lit Gate flow beam, and exact t=0 Ratchet trigger (-2).",
+          "<b>The Sniper rule:</b> Strike strictly at t=0 with the 4H Fan Spine, tuck -1R outside the outer Macro Ribbon, and ride to confirmed Ribbon close exit."
         ]
       },
       {
         "id": 2,
         "clock": "SETUP 2 OF 5 · TVC:GOLD (15M) · 2 Dec 10:00 UTC",
-        "archetype": "Setup 2 of 5 · With-Trend P3 Ribbon-Kiss / Knuckle (+2 · Wave Ride)",
-        "question": "Gold 15m closed at 3,624.00 (2 Dec 10:00 UTC) on the exact t=0 bar where Ratchet v10.0 fired a P3 Ribbon-Kiss / Knuckle reclaim (+2) WITH 4H Fan Spine (3,611.88) and lit 3-Lock Gate v10.0. Project your outer-Ribbon stop.",
+        "archetype": "Setup 2 of 5 · With-Trend Ribbon-Kiss / Knuckle (+2 · Wave Ride)",
+        "question": "Gold 15m closed at 3,624.00 (2 Dec 10:00 UTC) on the exact t=0 bar where The Ratchet fired a Smooth Macro Ribbon-Kiss / Knuckle reclaim (+2) WITH the 4H Fan Spine (3,611.88) and lit Gate flow beam. Project your outer-Ribbon stop.",
         "beforeImg": "assets/playbook-sim/setup2_before.webp",
         "afterImg": "assets/playbook-sim/setup2_after.webp",
         "winningSide": "long",
@@ -819,25 +823,25 @@
         "shortSeamY": 62.472,
         "shortTargetY": 73.947,
         "shortTarget5Y": 79.83,
-        "blindSpot": "fading or missing an exact t=0 with-trend P3 Ribbon-Kiss ignition",
-        "winTitle": "LONG rode +8.49R to confirmed outer P3 Ribbon close exit (3,741.39) in 96 bars.",
-        "lossTitle": "Missed or fought confirmed LONG P3 Ribbon-Kiss ignition (+8.49R wave to 3,741.39).",
+        "blindSpot": "fading or missing an exact t=0 with-trend Ribbon-Kiss ignition",
+        "winTitle": "LONG rode +8.49R to confirmed outer Macro Ribbon close exit (3,741.39) in 96 bars.",
+        "lossTitle": "Missed or fought confirmed LONG Ribbon-Kiss ignition (+8.49R wave to 3,741.39).",
         "winBullets": [
-          "<b>Exact t=0 With-Trend Ignition (+2):</b> Ratchet v10.0 fired a P3 Smooth Macro Ribbon-Kiss / Dual-Line Knuckle reclaim on confirmed close at 3,624.00 WITH Fan v11.0 4H Spine (3,611.88) and lit 3-Lock Gate v10.0.",
-          "<b>Outer-Ribbon Protective Stop (1.82 ATR):</b> Initial -1.0R tucked directly under lower outer P3 Ribbon seam (3,611.09 -> 3,610.18), zero wide guesswork.",
-          "<b>Wave-Carry Exit on Outer Ribbon Close:</b> Held bar by bar with zero fixed cap until confirmed outer P3 Wide Macro Ribbon close exit at 3,741.39 (+8.49R in 96 bars)."
+          "<b>Exact t=0 With-Trend Ignition (+2):</b> The Ratchet fired a Smooth Macro Ribbon-Kiss / Knuckle reclaim on confirmed close at 3,624.00 WITH the 4H Fan Spine (3,611.88) and lit Gate flow beam.",
+          "<b>Outer-Ribbon Protective Stop (1.82 ATR):</b> Initial -1.0R tucked directly under lower outer Macro Ribbon seam (3,611.09 -> 3,610.18), zero wide guesswork.",
+          "<b>Wave-Carry Exit on Outer Ribbon Close:</b> Held bar by bar with zero fixed cap until confirmed outer Wide Macro Ribbon close exit at 3,741.39 (+8.49R in 96 bars)."
         ],
         "lossBullets": [
           "<b>Why SHORT looked tempting:</b> Prior pullback bars into the Ribbon tempted fading instead of waiting for with-trend ignition.",
-          "<b>Which tools aligned LONG:</b> Fan v11.0 4H Spine (3,611.88), Hinge v9.0 open zonal lane, lit 3-Lock Gate v10.0, and exact t=0 Ratchet v10.0 (+2).",
-          "<b>The D-046 Sniper rule:</b> Strike strictly at t=0 with the 4H Fan Spine, tuck -1R outside the outer P3 Ribbon, and ride to confirmed Ribbon close exit."
+          "<b>Which tools aligned LONG:</b> 4H Fan Spine (3,611.88), open Hinge liquidity lane, lit Gate flow beam, and exact t=0 Ratchet trigger (+2).",
+          "<b>The Sniper rule:</b> Strike strictly at t=0 with the 4H Fan Spine, tuck -1R outside the outer Macro Ribbon, and ride to confirmed Ribbon close exit."
         ]
       },
       {
         "id": 3,
         "clock": "SETUP 3 OF 5 · COMEX:GC1 (15M) · 2 Dec 10:00 UTC",
-        "archetype": "Setup 3 of 5 · P3 Macro Ribbon Shelf Reload (LONG · Wave Ride)",
-        "question": "Gold Fut 15m pulled back, physically defended the P3 Tight Ribbon (3,650.39, 0.00 ATR) inside outer Wide (3,637.44), and closed back with 4H Fan (3,612.81) and lit 3-Lock Gate v10.0 at 3,649.20. Project your stop.",
+        "archetype": "Setup 3 of 5 · Smooth Macro Ribbon Shelf Reload (LONG · Wave Ride)",
+        "question": "Gold Fut 15m pulled back, physically defended the Tight Macro Ribbon (3,650.39, 0.00 ATR) inside outer Wide (3,637.44), and closed back with the 4H Fan (3,612.81) and lit Gate flow beam at 3,649.20. Project your stop.",
         "beforeImg": "assets/playbook-sim/setup3_before.webp",
         "afterImg": "assets/playbook-sim/setup3_after.webp",
         "winningSide": "long",
@@ -872,25 +876,25 @@
         "shortSeamY": 64.657,
         "shortTargetY": 68.037,
         "shortTarget5Y": 70.04,
-        "blindSpot": "fading or missing a confirmed P3 Macro Ribbon shelf reload",
-        "winTitle": "LONG rode +9.41R to confirmed outer P3 Ribbon close exit (3,767.90) in 96 bars.",
-        "lossTitle": "Missed or fought confirmed LONG P3 Ribbon shelf reload (+9.41R wave to 3,767.90).",
+        "blindSpot": "fading or missing a confirmed Macro Ribbon shelf reload",
+        "winTitle": "LONG rode +9.41R to confirmed outer Macro Ribbon close exit (3,767.90) in 96 bars.",
+        "lossTitle": "Missed or fought confirmed LONG Macro Ribbon shelf reload (+9.41R wave to 3,767.90).",
         "winBullets": [
-          "<b>P3 Macro Ribbon Shelf Defense:</b> Pullback tested within 0.00 ATR of inner P3 Tight Ribbon (3,650.39), held outer Wide (3,637.44), and closed back with trend at 3,649.20.",
-          "<b>Outer-Ribbon Stop (1.79 ATR):</b> Initial -1.0R tucked under lower outer P3 Ribbon seam (3,637.44 -> 3,636.59) with aligned 4H Fan (3,612.81) and lit 3-Lock Gate v10.0.",
-          "<b>Dynamic Wave-Carry Exit:</b> Held cleanly until the first confirmed bar closed back across the outer P3 Wide Macro Ribbon at 3,767.90 (+9.41R in 96 bars)."
+          "<b>Smooth Macro Ribbon Shelf Defense:</b> Pullback tested within 0.00 ATR of inner Tight Ribbon (3,650.39), held outer Wide (3,637.44), and closed back with trend at 3,649.20.",
+          "<b>Outer-Ribbon Stop (1.79 ATR):</b> Initial -1.0R tucked under lower outer Macro Ribbon seam (3,637.44 -> 3,636.59) with aligned 4H Fan (3,612.81) and lit Gate flow beam.",
+          "<b>Dynamic Wave-Carry Exit:</b> Held cleanly until the first confirmed bar closed back across the outer Wide Macro Ribbon at 3,767.90 (+9.41R in 96 bars)."
         ],
         "lossBullets": [
-          "<b>Why SHORT or hesitation tempted traders:</b> The routine pullback into the P3 Ribbon looked like trend exhaustion.",
-          "<b>Which tools confirmed LONG:</b> Fan v11.0 4H Spine (3,612.81), open Hinge v9.0 zonal runway, and lit 3-Lock Gate v10.0 flow stayed aligned.",
-          "<b>The D-046 Sniper rule:</b> Never reload in mid-air; reload strictly once the P3 Macro Ribbon shelf holds and reclaims with trend."
+          "<b>Why SHORT or hesitation tempted traders:</b> The routine pullback into the Macro Ribbon looked like trend exhaustion.",
+          "<b>Which tools confirmed LONG:</b> 4H Fan Spine (3,612.81), open Hinge liquidity runway, and lit Gate flow stayed aligned.",
+          "<b>The Sniper rule:</b> Never reload in mid-air; reload strictly once the Macro Ribbon shelf holds and reclaims with trend."
         ]
       },
       {
         "id": 4,
         "clock": "SETUP 4 OF 5 · COMEX:GC1 (10M) · 18 Dec 08:00 UTC",
         "archetype": "Setup 4 of 5 · Counter-Fan Trap Against 4H Spine (Stand Down 0.00R)",
-        "question": "Gold Fut 10m closed at 3,691.60 (18 Dec 08:00 UTC) as Ratchet v10.0 reclaimed 3,689.70 AGAINST the prevailing Fan v11.0 4H Spine (3,714.87). Long, Short, or Stand Down?",
+        "question": "Gold Fut 10m closed at 3,691.60 (18 Dec 08:00 UTC) as The Ratchet reclaimed 3,689.70 AGAINST the prevailing 4H Fan Spine (3,714.87). Long, Short, or Stand Down?",
         "beforeImg": "assets/playbook-sim/setup4_before.webp",
         "afterImg": "assets/playbook-sim/setup4_after.webp",
         "winningSide": "flat",
@@ -929,21 +933,21 @@
         "winTitle": "STAND DOWN (0.00R SAVED): Refused counter-Fan LONG lure fighting 4H Spine (3,714.87).",
         "lossTitle": "COUNTER-FAN PROCESS FAULT (-1.00R): Fighting the prevailing 4H Fan Spine (3,714.87) failed.",
         "winBullets": [
-          "<b>Snipers Only Trade With The 4H Fan:</b> The Fan v11.0 4H Spine (3,714.87) firmly opposed this LONG reclaim at 3,691.60.",
+          "<b>Snipers Only Trade With The 4H Fan:</b> The 4H Fan Spine (3,714.87) firmly opposed this LONG reclaim at 3,691.60.",
           "<b>Counter-Trend Impatience Veto:</b> A Ratchet reclaim (3,689.70) fighting macro 4H gravity is a trap, never an A+ setup.",
           "<b>Capital Preserved (0.00R):</b> Standing flat avoided a counter-trend stop sweep and kept dry powder for with-trend ignition."
         ],
         "lossBullets": [
           "<b>Why LONG looked tempting:</b> Local candle momentum reclaimed 3,689.70, making the counter-trend bounce look loud.",
-          "<b>Which tool vetoed it:</b> The prevailing Fan v11.0 4H Spine (3,714.87) stood squarely against the move.",
-          "<b>The D-046 Sniper rule:</b> Only strike P3 Ribbon-Kiss and Dual-Line Knuckle triggers aligned WITH the prevailing 4H Fan Spine."
+          "<b>Which tool vetoed it:</b> The prevailing 4H Fan Spine (3,714.87) stood squarely against the move.",
+          "<b>The Sniper rule:</b> Only strike Ribbon-Kiss and horizontal knuckle triggers aligned WITH the prevailing 4H Fan Spine."
         ]
       },
       {
         "id": 5,
         "clock": "SETUP 5 OF 5 · CME_MINI:ES1 (15M) · 23 Dec 14:30 UTC",
         "archetype": "Setup 5 of 5 · Cross-Market Default Settings (S&P 500 15m · +2)",
-        "question": "Identical Gold default settings on S&P 500 15m: exact t=0 Ratchet v10.0 P3 Ribbon-Kiss (+2) at 7,411.00 WITH 4H Fan Spine (7,267.29) and lit 3-Lock Gate v10.0 flow. Strike or Stand Down?",
+        "question": "Identical Gold default settings on S&P 500 15m: exact t=0 Smooth Macro Ribbon-Kiss (+2) at 7,411.00 WITH the 4H Fan Spine (7,267.29) and lit Gate flow beam. Strike or Stand Down?",
         "beforeImg": "assets/playbook-sim/setup5_before.webp",
         "afterImg": "assets/playbook-sim/setup5_after.webp",
         "winningSide": "long",
@@ -978,18 +982,18 @@
         "shortSeamY": 49.143,
         "shortTargetY": 69.744,
         "shortTarget5Y": 80.305,
-        "blindSpot": "fading or missing an exact t=0 with-trend P3 Ribbon-Kiss ignition",
-        "winTitle": "LONG rode +1.48R to confirmed outer P3 Ribbon close exit (7,494.75) in 96 bars.",
-        "lossTitle": "Missed or fought confirmed LONG P3 Ribbon-Kiss ignition (+1.48R wave to 7,494.75).",
+        "blindSpot": "fading or missing an exact t=0 with-trend Ribbon-Kiss ignition",
+        "winTitle": "LONG rode +1.48R to confirmed outer Macro Ribbon close exit (7,494.75) in 96 bars.",
+        "lossTitle": "Missed or fought confirmed LONG Ribbon-Kiss ignition (+1.48R wave to 7,494.75).",
         "winBullets": [
-          "<b>Exact t=0 With-Trend Ignition (+2):</b> Ratchet v10.0 fired a P3 Smooth Macro Ribbon-Kiss / Dual-Line Knuckle reclaim on confirmed close at 7,411.00 WITH Fan v11.0 4H Spine (7,267.29) and lit 3-Lock Gate v10.0.",
-          "<b>Outer-Ribbon Protective Stop (5.55 ATR):</b> Initial -1.0R tucked directly under lower outer P3 Ribbon seam (7,355.58 -> 7,354.35), zero wide guesswork.",
-          "<b>Wave-Carry Exit on Outer Ribbon Close:</b> Held bar by bar with zero fixed cap until confirmed outer P3 Wide Macro Ribbon close exit at 7,494.75 (+1.48R in 96 bars)."
+          "<b>Exact t=0 With-Trend Ignition (+2):</b> The Ratchet fired a Smooth Macro Ribbon-Kiss / Knuckle reclaim on confirmed close at 7,411.00 WITH the 4H Fan Spine (7,267.29) and lit Gate flow beam.",
+          "<b>Outer-Ribbon Protective Stop (5.55 ATR):</b> Initial -1.0R tucked directly under lower outer Macro Ribbon seam (7,355.58 -> 7,354.35), zero wide guesswork.",
+          "<b>Wave-Carry Exit on Outer Ribbon Close:</b> Held bar by bar with zero fixed cap until confirmed outer Wide Macro Ribbon close exit at 7,494.75 (+1.48R in 96 bars)."
         ],
         "lossBullets": [
           "<b>Why SHORT looked tempting:</b> Prior pullback bars into the Ribbon tempted fading instead of waiting for with-trend ignition.",
-          "<b>Which tools aligned LONG:</b> Fan v11.0 4H Spine (7,267.29), Hinge v9.0 open zonal lane, lit 3-Lock Gate v10.0, and exact t=0 Ratchet v10.0 (+2).",
-          "<b>The D-046 Sniper rule:</b> Strike strictly at t=0 with the 4H Fan Spine, tuck -1R outside the outer P3 Ribbon, and ride to confirmed Ribbon close exit."
+          "<b>Which tools aligned LONG:</b> 4H Fan Spine (7,267.29), open Hinge liquidity lane, lit Gate flow beam, and exact t=0 Ratchet trigger (+2).",
+          "<b>The Sniper rule:</b> Strike strictly at t=0 with the 4H Fan Spine, tuck -1R outside the outer Macro Ribbon, and ride to confirmed Ribbon close exit."
         ]
       }
     ];
