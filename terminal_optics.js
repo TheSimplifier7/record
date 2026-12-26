@@ -11,9 +11,9 @@
   /* Bitmask order: bit 16 = Ratchet, bit 8 = Gate, bit 4 = Fan, bit 2 = Hinge, bit 1 = Furnace */
   var TOOLS = [
     { key: "ratchet", bit: 16, name: "The Ratchet", color: "#F0604A", desc: "P3 Smooth Macro Ribbon, Knuckles & Wave Exit" },
-    { key: "gate",    bit: 8,  name: "The Gate",    color: "#E2574C", desc: "Bold lit EMA 50 MTF slope vs grey wire" },
-    { key: "fan",     bit: 4,  name: "The Fan",     color: "#FFCE54", desc: "4H spine, 4H+ Sandwiches & 1D/1W macro" },
-    { key: "hinge",   bit: 2,  name: "The Hinge",   color: "#8DB0F5", desc: "Stop-Pool & Sweep-Hinge Radar" },
+    { key: "gate",    bit: 8,  name: "The Gate",    color: "#E2574C", desc: "3-Lock Flow, Volatility Coil & 15m-1W MTF" },
+    { key: "fan",     bit: 4,  name: "The Fan",     color: "#FFCE54", desc: "4H spine, causal 4H+ Sandwiches & 1D/1W" },
+    { key: "hinge",   bit: 2,  name: "The Hinge",   color: "#8DB0F5", desc: "Zonal Liquidity Sandwiches & Breaker Flips" },
     { key: "furnace", bit: 1,  name: "The Furnace", color: "#D97724", desc: "Free open-source stop pools" }
   ];
 

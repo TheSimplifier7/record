@@ -83,20 +83,20 @@ const ASSEMBLY_STEPS = [
   {
     num: "01",
     name: "The Fan",
-    tag: "4H Primary Spine, 4H+ Sandwiches & 1D/1W Walls",
-    body: "4-hour primary spine (2H manual option), 4H+ Knuckle Sandwiches, and fast session-cached 1D/1W Calendar Macro Spines."
+    tag: "4H Primary Spine, Causal 4H+ Sandwiches & 1D/1W",
+    body: "4-hour primary spine (2H manual option), causal 4H+ Knuckle Sandwiches, and fast 1D/1W Calendar Macro Spines (0% stretch)."
   },
   {
     num: "02",
     name: "The Hinge",
-    tag: "Institutional Stop-Pool & Sweep-Hinge Radar",
-    body: "Calendar PDH/PDL & PWH/PWL, EQH/EQL, and Major Displacement pools upgrading into Solid Defended Sweep Fortresses (0% stretch)."
+    tag: "Agglomerative Zonal Intelligence Detective",
+    body: "Multi-pivot [Body Seam .. Outer Wick] Liquidity Sandwiches, Swept Defended Fortresses, and x3+ Breaker Flips (0% stretch)."
   },
   {
     num: "03",
     name: "The Gate",
-    tag: "MTF Sloping Beam vs Muted Grey Wire",
-    body: "Collapses into a thin muted grey wire during counter-trend chop and lights a bold sloping beam on aligned flow."
+    tag: "3-Lock Institutional Flow & 5-Clock MTF Engine",
+    body: "Volume-adaptive Flow Conviction, Volatility Coil release, and 15m/1H/4H/1D/1W Calendar MTF stack driving SHUT/TACTICAL/OPEN beams."
   },
   {
     num: "04",
@@ -117,25 +117,25 @@ const INST_CARDS = [
     idx: "01",
     tool: "fan",
     name: "The Fan",
-    clock: "4H Spine · 4H+ Sandwiches · 1D/1W Macro",
-    body: "4-hour primary spine, 4H+ Knuckle Sandwiches, and fast session-cached 1D/1W Calendar Macro Spines with Dual-Spine Lock.",
+    clock: "4H Spine · Causal 4H+ Sandwiches · 1D/1W",
+    body: "4-hour primary spine, causal 4H+ Knuckle Sandwiches, and fast session-cached 1D/1W Calendar Macro Spines with Dual-Spine Lock.",
     spec: "4H Primary + 1D/1W · Real 6m TV Capture"
   },
   {
     idx: "02",
     tool: "hinge",
     name: "The Hinge",
-    clock: "Stop-Pool & Sweep-Hinge Radar",
-    body: "Calendar PDH/PDL, PWH/PWL, EQH/EQL, and Major Displacement pools upgrading into Solid Defended Sweep Fortresses (zero zigzags).",
-    spec: "Stop-Pool + Sweep Fortress · Real 6m TV Capture"
+    clock: "Zonal Intelligence Detective · Breaker Flips",
+    body: "Agglomerative [Body Seam .. Outer Wick] Liquidity Sandwiches, Swept Defended Fortresses, and x3+ Breaker Retest Zones (0% stretch).",
+    spec: "Zonal Sandwiches + Breakers · Real 6m TV Capture"
   },
   {
     idx: "03",
     tool: "gate",
     name: "The Gate",
-    clock: "Lit Slope Beam vs Muted Grey Wire",
-    body: "Bold lit sloping beam grants MTF directional permission; thin muted grey wire enforces stand-down in counter-trend chop.",
-    spec: "Grey-Wire Filter · Real 6m TV Capture"
+    clock: "3-Lock Flow · Coil Release · 15m-1W MTF",
+    body: "Flow Conviction, Volatility Coil release, and 15m/1H/4H/1D/1W Calendar MTF stack drive 3-tier SHUT/TACTICAL/OPEN beams.",
+    spec: "3-Lock Flow Engine · Real 6m TV Capture"
   },
   {
     idx: "04",
@@ -1047,7 +1047,7 @@ const html = H.leanHead({
 ${H.band(null, "home")}
 ${MAIN}
 ${H.tail("home")}
-<script src="terminal_optics.js?v=20277" defer></script>
+<script src="terminal_optics.js?v=20278" defer></script>
 </body>
 </html>
 `;

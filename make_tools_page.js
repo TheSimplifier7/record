@@ -168,10 +168,10 @@ const DESK_SUITE = `<section class="tools-suite" aria-labelledby="tools-suite-h"
     <h2 id="tools-suite-h">Four Bar-Close Instruments. Zero Chart Text.</h2>
     <p class="tools-suite-sub">Built and tested on gold, confirmed strictly on bar close. Runs together on one chart with a slot left for The Furnace.</p>
     <ul class="tools-suite-list">
-      <li><b>01 THE FAN</b>4-hour primary spine (2H option), 4H+ Knuckle Sandwiches, and 1D/1W Calendar Macro Spines.</li>
-      <li><b>02 THE GATE</b>5-clock EMA 50 directional permission beam and muted grey chop deadband.</li>
+      <li><b>01 THE FAN</b>4-hour primary spine (2H option), causal 4H+ Knuckle Sandwiches, and 1D/1W Calendar Macro Spines (0% stretch).</li>
+      <li><b>02 THE GATE</b>3-Lock Institutional Flow, Volatility Coil &amp; 15m/1H/4H/1D/1W Calendar MTF Permission Engine on EMA 50.</li>
       <li><b>03 THE RATCHET</b>Ultra-Long Smooth Macro Ribbon for Ribbon-Kiss pullbacks, Unmitigated Dual-Line Knuckles, and on-chart wave-carry exit (optional Calendar Bigger Clock).</li>
-      <li><b>04 THE HINGE</b>Institutional Stop-Pool &amp; Sweep-Hinge Radar: PDH/PDL, PWH/PWL, EQH/EQL, Major Displacement pools &amp; Defended Sweep Fortresses.</li>
+      <li><b>04 THE HINGE</b>Agglomerative Zonal Intelligence Detective: Multi-Pivot [Body Seam .. Outer Wick] Liquidity Sandwiches, Swept Fortresses &amp; x3+ Breaker Flips.</li>
     </ul>
     <div class="tools-suite-acts">
       <a class="hs-btn hs-gold" href="${H.SET_CHECKOUT}" data-tv="tools-trial">${H.BUY}</a>
