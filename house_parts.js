@@ -134,6 +134,7 @@ const SUBSTACK_URL = "https://thesimplifier.substack.com";
 const NAV = [
   ["set", "./#set", "Desk Suite"],
   ["playbook", "playbook.html", "Playbook"],
+  ["dojo", "dojo.html", "Dojo"],
   ["tools", "tools.html", "Free tools"],
   ["mentorship", "mentorship.html", "Mentorship"]
 ];
@@ -213,7 +214,7 @@ const fanFoot = () => `<footer class="hs-foot">
     <p>${RISK}</p>
     <p>${PARTNER_LINE}</p>
   </div>
-  <nav aria-label="The site"><p class="hs-foot-h">The site</p><a href="method.html">Desk Suite</a><a href="playbook.html">1-Page Playbook</a><a href="caliper.html">The Caliper</a><a href="tools.html">Free tools</a><a href="${SUBSTACK_URL}" rel="noopener">Sunday Substack Article</a><a href="${LESSONS}" rel="noopener">Lessons on X</a><a href="mentorship.html">1:1 Desk Mentorship</a></nav>
+  <nav aria-label="The site"><p class="hs-foot-h">The site</p><a href="method.html">Desk Suite</a><a href="playbook.html">1-Page Playbook</a><a href="dojo.html">Execution Dojo (116 Drills)</a><a href="caliper.html">The Caliper</a><a href="tools.html">Free tools</a><a href="${SUBSTACK_URL}" rel="noopener">Sunday Substack Article</a><a href="${LESSONS}" rel="noopener">Lessons on X</a><a href="mentorship.html">1:1 Desk Mentorship</a></nav>
   <nav aria-label="The small print"><p class="hs-foot-h">The small print</p><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a><a href="aviso-legal.html">Aviso legal</a><a href="mailto:hello@thesimplifier7.com">hello@thesimplifier7.com</a><a href="${BILLING}">Manage subscription</a></nav>
 </div></footer>`;
 
@@ -268,24 +269,21 @@ function partner(id, tag = "h2") {
    The Hinge: Confirms structural swings and marks Market Structure Shifts (MSS). / The confirmation box counts bars...
    The Gate: Maps intermediate structural levels and prints bar-close test outcomes (THROUGH, HELD, FAILED, REJECTED)...
    The Ratchet: Keeps you inside winning moves and signals the mechanical exit... */
-/* 26 Dec 2026 (D-046): Aligned to BRADLEY_TRADE_DOCTRINE.md & live_production/ (Fan v2027.4 / v11.0 4H Primary Spine + Causal 4H+ Knuckle Sandwiches + 1D/1W Calendar Macro,
-   Gate v2027.4 / v10.0 3-Lock Institutional Flow, Volatility Coil & 15m/1H/4H/1D/1W Calendar MTF Permission Engine,
-   Hinge v2027.6 / v9.0 Agglomerative Zonal Intelligence Detective [Multi-Pivot Body Seam..Outer Wick Liquidity Sandwiches, Swept Fortresses & x3+ Breaker Flips],
-   Ratchet v2027.6 / v10.0 P3 Ultra-Long Smooth Macro Ribbon + Unmitigated Dual-Line Knuckles + optional Calendar Bigger Clock). */
+/* 26 Dec 2026 (D-050): Aligned to live D-049 Desk Suite in crisp trader English (zero internal compiler codes or preset IDs). */
 const SET_TOOLS = [
-  { name: "The Fan", win: "Know which side of the 4-hour primary spine, causal 4H+ Knuckle Sandwiches, and 1D/1W Calendar Macro Spines you trade from.", img: "pure_fan_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Fan's bullion gold spine, unmitigated Knuckles, and right-edge status fin on Bradley's gold chart on TradingView, December 2026",
-    q: "Which side of the 4-hour primary spine is price on, and do causal 4H+ Knuckle Sandwiches or 1D/1W Calendar Macro Spines sit ahead?",
-    job: ["Maps the 4-hour primary spine (2H manual option retained), causal 4H+ Knuckle Sandwiches (anchored from the 2nd-knuckle confirmation), and fast session-cached 1D and 1W Calendar Macro Spines with Dual-Spine Lock and 0% Y-axis stretch.", "Above the rising 4-hour primary spine, primary bias is long; below it, short. Unmitigated 4H+ Knuckle Sandwiches and 1D/1W macro spines frame major retest ceilings and floors with pure zoom-aware viewport clamping.", "Price closes cleanly through the 4-hour primary spine or mitigates the active Knuckle shelf on confirmed bar close."] },
-  { name: "The Gate", win: "Read 3-Lock Institutional Flow, Volatility Coil releases, and 15m/1H/4H/1D/1W Calendar MTF permission.", img: "pure_gate_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Gate's 3-Lock Institutional Flow beam, muted chop wire, and 5-pip Calendar MTF light spine on Bradley's gold chart on TradingView, December 2026",
-    q: "Are Flow Conviction, Volatility Coil release, and the 15m/1H/4H/1D/1W Calendar MTF stack aligned into FULL OPEN, or shut in a muted slate wire?",
-    job: ["3-Lock Institutional Flow, Volatility Coil, and Calendar MTF Permission Engine on EMA 50: combines volume-adaptive RVOL and directional body efficiency (Lock 1 + Climax Absorption Stall Glints), volatility coil-to-expansion release and >3.0 HTF ATR exhaustion dimming (Lock 2), and a Calendar 15m/1H/4H/1D/1W 5-clock stack (Lock 3).", "Renders a 3-tier optical beam: SHUT (1px recessed slate wire, mandatory stand-down), TACTICAL (muted directional tint, zero dots in chop), and FULL INSTITUTIONAL OPEN (molten Coral/Sapphire beam + crisp single wave-origin ignition node) with a right-edge 5-pip light spine.", "A confirmed bar close breaks back across the EMA 50 beam, collapses into SHUT slate wire, or prints an opposing Climax Absorption Stall Glint."] },
-  { name: "The Ratchet", win: "Read Ribbon-Kiss pullbacks, Unmitigated Dual-Line Knuckles, and on-chart P3 Macro Ribbon wave-carry exits.", img: "pure_ratchet_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Ratchet's Ultra-Long Smooth Macro Ribbon and unmitigated Dual-Line shelves on Bradley's gold chart on TradingView, December 2026 (archive plate)",
+  { name: "The Fan", win: "Know which side of the 4-hour primary spine, higher-timeframe knuckle clusters, and daily or weekly macro spines you trade from.", img: "pure_fan_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Fan's bullion gold spine, unmitigated Knuckles, and right-edge status fin on Bradley's gold chart on TradingView, December 2026",
+    q: "Which side of the 4-hour primary spine is price on, and do structural knuckle clusters or daily/weekly macro spines sit ahead?",
+    job: ["Maps the 4-hour primary spine (with an optional 2-hour setting), confirmed higher-timeframe knuckle clusters, and daily and weekly calendar macro spines without distorting the candle price scale.", "Above a rising 4-hour primary spine, primary bias is long; below it, short. Unmitigated knuckle shelves and daily or weekly spines frame major overhead ceilings and floor targets cleanly.", "Price closes cleanly through the 4-hour primary spine or breaks the active knuckle shelf on a confirmed bar close."] },
+  { name: "The Gate", win: "Mutes low-volume chop into a recessed grey wire, lighting full directional beams only when flow conviction, volatility release, and the 15m-to-1W clock stack align.", img: "pure_gate_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Gate's 3-Lock Institutional Flow beam, muted chop wire, and 5-pip Calendar MTF light spine on Bradley's gold chart on TradingView, December 2026",
+    q: "Are flow conviction, volatility expansion, and the 15m-to-1W calendar clock stack aligned into a full directional beam, or muted in a recessed grey wire?",
+    job: ["Combines relative-volume flow conviction, volatility coil expansion, and a five-clock 15m-to-1W calendar stack around the 50 EMA to separate genuine institutional drives from deadband chop.", "Mutes low-volume chop into a thin recessed grey wire (mandatory stand-down), dims transitional drift, and lights a full directional coral or sapphire beam with a clean wave-origin dot only when all three locks align.", "A confirmed bar close crosses back across the 50 EMA beam, collapses into a muted grey wire, or prints an opposing climax absorption glint."] },
+  { name: "The Ratchet", win: "Read Ribbon-Kiss pullbacks, unmitigated horizontal knuckle shelves, and on-chart Smooth Macro Ribbon wave-carry exits.", img: "pure_ratchet_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Ratchet's Ultra-Long Smooth Macro Ribbon and unmitigated Dual-Line shelves on Bradley's gold chart on TradingView, December 2026 (archive plate)",
     tv: "https://www.tradingview.com/script/sVPjezsq-The-Ratchet-TheSimplifier7/",
-    q: "Has price kissed and reclaimed the locked P3 Smooth Macro Ribbon or an unmitigated Dual-Line Knuckle in the Fan trend?",
-    job: ["Defaults to the P3 Ultra-Long Smooth Macro Ribbon (E89 double-smoothed, strict one-way monotonic lock; P0/P1/P2/Custom selectable) with Unmitigated Dual-Line Knuckles (0% Y-axis stretch) and optional Calendar Bigger Clock (Off by default; Auto 1D/1W/1M/12M and 4.5H retained).", "With-trend Ribbon-Kiss pullbacks and Unmitigated Dual-Line Knuckle reclaims (+2/-2) align entries inside the prevailing Fan and Gate trend while letting winning waves ride bar-by-bar to confirmed outer Wide Macro Ribbon close.", "A confirmed candle closes back across the outer Wide P3 Macro Ribbon (mechanical wave-carry exit)."] },
-  { name: "The Hinge", win: "Detect multi-pivot Zonal Liquidity Sandwiches, Swept Defended Fortresses, and x3+ Breaker Flips.", img: "pure_hinge_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Hinge's Zonal Liquidity Sandwiches, Swept Defended Fortresses, and ASSAY sweep markers on Bradley's gold chart on TradingView, December 2026",
-    q: "Where do clustered multi-pivot Zonal Liquidity Sandwiches, Swept Defended Fortresses, and x3+ Breaker Retest Zones sit?",
-    job: ["Agglomerative Zonal Intelligence Detective: clusters confirmed structural swings (>=6-bar separation) and Calendar pools (PDH/PDL, PWH/PWL, PMH/PML, PYH/PYL, plus opt-in Asian Range and Unfilled Reopen Gap Magnets) within 0.45 HTF ATR into razor-sharp [Body Seam .. Outer Wick] Liquidity Sandwiches (0.12 to 0.50 HTF ATR, causally anchored from the 2nd touch, max 2 ranked zones per side, 0% Y-axis stretch, zero zigzags).", "3-stage detective lifecycle: Armed Stacks upgrade into Solid Defended Fortresses with 6-bar ASSAY sweep apex markers on 1-to-3 bar liquidity sweeps closing back outside; x3+ Heavy Sandwiches broken decisively flip once into recessed Breaker Retest Zones; scored 0 to 100 on Zonal Confluence.", "2 consecutive closes >0.25 ATR or 1 displacement close >0.65 ATR through a zone retires x2 stacks and flips x3+ Heavy Sandwiches into a one-time Breaker Retest Zone."] }
+    q: "Has price kissed and reclaimed the locked Smooth Macro Ribbon or an unmitigated horizontal knuckle shelf in line with The Fan?",
+    job: ["Defaults to the Ultra-Long Smooth Macro Ribbon (strict one-way trailing lock, with faster curve profiles available) paired with unmitigated horizontal knuckle shelves and an optional higher calendar clock.", "With-trend Ribbon-Kiss pullbacks and horizontal knuckle reclaims align entries inside the prevailing Fan and Gate direction while letting winning waves ride bar-by-bar to a confirmed outer ribbon close.", "A confirmed candle closes back across the outer Wide Smooth Macro Ribbon, triggering a mechanical on-chart wave-carry exit."] },
+  { name: "The Hinge", win: "Clusters stacked swing highs, lows, and daily/weekly stop pools into defended fortresses and polarity breakers.", img: "pure_hinge_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Hinge's Zonal Liquidity Sandwiches, Swept Defended Fortresses, and ASSAY sweep markers on Bradley's gold chart on TradingView, December 2026",
+    q: "Where do stacked swing liquidity zones, swept defended fortresses, and heavy polarity breakers sit on the chart?",
+    job: ["Clusters stacked swing highs, lows, and daily, weekly, monthly, or yearly stop pools from candle-body absorption to the outer sweep wick, upgrading raided levels into defended fortresses and polarity breakers with zero diagonal zigzags.", "Tracks a three-stage lifecycle: clustered swing shelves upgrade into solid defended fortresses with sweep-apex markers after a failed raid, while heavily tested zones broken decisively flip once into recessed breaker retest shelves.", "Two consecutive closes or a single strong displacement close beyond a zone retires minor stacks and flips heavily tested zones into a one-time polarity breaker."] }
 ];
 const MAIL_ENDPOINT = "https://script.google.com/macros/s/AKfycbzBzhbQC6s4R06NSsNWj75AaSExhEO9JtZkk9KUBLyu_cusOmqfNThSORKoNNYjduOr/exec";
 /* 27 Nov 2026, 10:31, his word: the email is The Sunday Desk Note, sent Sunday evening (his script moves from Saturday).
@@ -406,10 +404,11 @@ const foundingHtml = () => FOUNDING_LINE.replace(/^([^:]+:)(.*)$/, (m, a, b) => 
 const ANNUAL = {
   live: false,
   url: "",
+  mailto: "mailto:hello@thesimplifier7.com?subject=Founding%20Annual%20Seat%20(%E2%82%AC990%2Fyr)",
   price: "€990/yr",
   per: "VAT included",
   cta: "Founding Annual · €990/yr",
-  note: "Limited to the first 15 annual seats. Save 2 months (€198), unlock all 66 Execution Dojo drills on Day 1, and lock a 2026 tax-year software invoice."
+  note: "First 15 annual seats: save €198, Day-1 access to all 66 Dojo drills, and a 2026 invoice."
 };
 const SET_TERMS = "7 days free, then €99 a month, VAT included. Card at checkout. Cancel before day 8 and pay nothing.";
 function plans(R) {
@@ -424,6 +423,7 @@ function plans(R) {
       </ol>
       <a class="hs-btn hs-gold plan-btn s4-btn" href="${SET_CHECKOUT}" data-tv="plans-site-trial" data-plan="set">${BUY}</a>
       <p class="s4-fine">${SET_TERMS}</p>
+      <p class="s4-found"><b>Founding Annual (${esc(ANNUAL.price)}):</b> ${esc(ANNUAL.note)} ${ANNUAL.live && ANNUAL.url ? `<a href="${ANNUAL.url}" data-tv="plans-site-annual" data-annual-checkout="1">${esc(ANNUAL.cta)}</a>` : `<a href="${ANNUAL.mailto}" data-x="plans-annual-request">Request annual link</a>`}</p>
     </div>`;
   const tv = SPACE_LIVE ? `
     <div class="s4-route" data-route="tradingview">

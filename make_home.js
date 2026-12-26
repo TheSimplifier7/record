@@ -32,9 +32,9 @@ if (dprobs.length) {
 
 const CARD = H.OG_X_CARD();
 const TITLE = "Your Chart, The Desk's Read \u00b7 The Simplifier";
-const DESC = "Ten years on a London metals derivatives desk (2003 to 2013) and over two decades in metals. Bar-close liquidity and structural execution tools for 6m and 10m Gold, Silver and Platinum on TradingView, plus 1:1 desk mentorship.";
+const DESC = "Ten years on a London metals derivatives desk (2003 to 2013) and over two decades in metals. Bar-close liquidity and structural execution tools for 10m, 15m, 30m, and 1H Gold, Silver, US Indices, Bitcoin, and FX on TradingView, plus 1:1 desk mentorship.";
 const SOCIAL_TITLE = "Your Chart, The Desk's Read \u00b7 The Simplifier";
-const SOCIAL_DESC = "6m/10m Gold bar-close tools on TradingView: free Furnace stops + 4-tool Desk Suite (\u20ac0 trial).";
+const SOCIAL_DESC = "10m to 1H Gold bar-close tools on TradingView: free Furnace stops, 4-tool Desk Suite, and 116-drill Execution Dojo (\u20ac0 trial).";
 
 const SET = H.SET_TOOLS;
 const FREE = JSON.parse(fs.readFileSync(path.join(HERE, "tools.json"), "utf8")).tools.filter(x => x.live === true);
@@ -46,14 +46,14 @@ const KUNKAFA = {
   quote: "People don't panic out of what they own. They get sold out of what they rent."
 };
 const ASSAY = {
-  n: 586,
-  date: "2 December 2026",
+  n: 640,
+  date: "26 December 2026",
   url: "https://www.tradingview.com/script/2MWmSDgx-The-Assay-TheSimplifier7/"
 };
 const FURNACE = {
   url: "https://www.tradingview.com/script/K4788dnV-The-Furnace-Thermodynamic-Stop-Pool-Liquidity-Engine/",
-  date: "18 December 2026",
-  boosts: 304
+  date: "26 December 2026",
+  boosts: 339
 };
 
 const REC = R;
@@ -83,32 +83,32 @@ const ASSEMBLY_STEPS = [
   {
     num: "01",
     name: "The Fan",
-    tag: "4H Primary Spine, Causal 4H+ Sandwiches & 1D/1W",
-    body: "4-hour primary spine (2H manual option), causal 4H+ Knuckle Sandwiches, and fast 1D/1W Calendar Macro Spines (0% stretch)."
+    tag: "4-Hour Primary Spine & Daily/Weekly Macro",
+    body: "Golden 4-hour primary spine (2-hour option), higher-timeframe knuckle shelves, and daily or weekly macro spines framing directional bias."
   },
   {
     num: "02",
     name: "The Hinge",
-    tag: "Agglomerative Zonal Intelligence Detective",
-    body: "Multi-pivot [Body Seam .. Outer Wick] Liquidity Sandwiches, Swept Defended Fortresses, and x3+ Breaker Flips (0% stretch)."
+    tag: "Defended Liquidity Fortresses & Breakers",
+    body: "Clusters stacked swing highs, lows, and daily/weekly stop pools from candle-body absorption to outer sweep wick into defended fortresses."
   },
   {
     num: "03",
     name: "The Gate",
-    tag: "3-Lock Institutional Flow & 5-Clock MTF Engine",
-    body: "Volume-adaptive Flow Conviction, Volatility Coil release, and 15m/1H/4H/1D/1W Calendar MTF stack driving SHUT/TACTICAL/OPEN beams."
+    tag: "Flow Conviction, Volatility & 5-Clock Stack",
+    body: "Mutes low-volume chop into a recessed grey wire, lighting full directional beams when flow, volatility release, and the 15m-to-1W stack align."
   },
   {
     num: "04",
     name: "The Ratchet",
     tag: "Ultra-Long Smooth Macro Ribbon",
-    body: "Locked P3 Smooth Macro Ribbon for Ribbon-Kiss pullbacks, Unmitigated Dual-Line Knuckles, and on-chart wave-carry exits (optional Calendar Bigger Clock)."
+    body: "Smooth Macro Ribbon for Ribbon-Kiss pullbacks, unmitigated horizontal knuckle shelves, and mechanical bar-close wave-carry exits."
   },
   {
     num: "05",
     name: "The Furnace",
     tag: "Free Open-Source Stop Pools",
-    body: "Maps where resting stops sit: 3,720 ceiling, 3,691 Asian trap, and the 3,612.5 lower floor tagged live."
+    body: "Maps resting stop pools free: 3,719.2 ceiling, 3,690.5 resistance, 3,662.5 cap, and the 3,567.6 defended lower floor."
   }
 ];
 
@@ -117,33 +117,33 @@ const INST_CARDS = [
     idx: "01",
     tool: "fan",
     name: "The Fan",
-    clock: "4H Spine · Causal 4H+ Sandwiches · 1D/1W",
-    body: "4-hour primary spine, causal 4H+ Knuckle Sandwiches, and fast session-cached 1D/1W Calendar Macro Spines with Dual-Spine Lock.",
-    spec: "4H Primary + 1D/1W · Real 6m TV Capture"
+    clock: "4-Hour Spine · Knuckle Shelves · 1D/1W Macro",
+    body: "4-hour primary spine, confirmed higher-timeframe knuckle clusters, and daily or weekly calendar macro spines framing major overhead ceilings and floors.",
+    spec: "4H Primary + 1D/1W · Real 10m TV Capture"
   },
   {
     idx: "02",
     tool: "hinge",
     name: "The Hinge",
-    clock: "Zonal Intelligence Detective · Breaker Flips",
-    body: "Agglomerative [Body Seam .. Outer Wick] Liquidity Sandwiches, Swept Defended Fortresses, and x3+ Breaker Retest Zones (0% stretch).",
-    spec: "Zonal Sandwiches + Breakers · Real 6m TV Capture"
+    clock: "Liquidity Fortresses · Polarity Breakers",
+    body: "Clusters stacked swing highs, lows, and daily/weekly stop pools into defended fortresses and polarity breakers with zero diagonal zigzags.",
+    spec: "Fortresses + Breakers · Real 10m TV Capture"
   },
   {
     idx: "03",
     tool: "gate",
     name: "The Gate",
-    clock: "3-Lock Flow · Coil Release · 15m-1W MTF",
-    body: "Flow Conviction, Volatility Coil release, and 15m/1H/4H/1D/1W Calendar MTF stack drive 3-tier SHUT/TACTICAL/OPEN beams.",
-    spec: "3-Lock Flow Engine · Real 6m TV Capture"
+    clock: "Flow Conviction · Volatility · 15m-1W Stack",
+    body: "Mutes low-volume chop into a recessed grey wire, lighting full directional beams only when flow, volatility release, and higher clocks align.",
+    spec: "Flow Permission Engine · Real 10m TV Capture"
   },
   {
     idx: "04",
     tool: "ratchet",
     name: "The Ratchet",
-    clock: "P3 Smooth Macro Ribbon · Knuckles",
-    body: "Ultra-Long Smooth Macro Ribbon for Ribbon-Kiss pullbacks, Unmitigated Dual-Line Knuckles, and on-chart wave-carry exits (optional Calendar Bigger Clock).",
-    spec: "P3 Macro Ribbon · Real 6m TV Capture"
+    clock: "Smooth Macro Ribbon · Knuckle Shelves",
+    body: "Ultra-Long Smooth Macro Ribbon for Ribbon-Kiss pullbacks, unmitigated horizontal knuckle shelves, and mechanical wave-carry exits on bar close.",
+    spec: "Smooth Macro Ribbon · Real 10m TV Capture"
   }
 ];
 
@@ -254,23 +254,24 @@ html.ds-obsidian body .kx-hero h1.hm-h1{
 .kx-asm-step-h{font:700 24px/1.05 var(--ds-cond);letter-spacing:-.01em;text-transform:uppercase;color:#F3EDE2}
 .kx-asm-step-p{margin:0;font:400 14.5px/1.5 var(--c-ui);color:#CBD5E1;max-width:none!important}
 .kx-asm-col-r{position:relative;min-width:0}
-.kx-asm-sticky{position:sticky;top:92px;perspective:1400px}
+.kx-asm-sticky{position:sticky;top:92px;perspective:1600px}
 .kx-asm-frame{
   position:relative;border:1px solid rgba(232,184,79,.32);border-radius:12px;
   background:#0C1B33;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 30px 72px -24px rgba(0,0,0,.84);
-  overflow:hidden;transform-style:preserve-3d;will-change:transform;
-  transition:transform .12s linear;
+  overflow:hidden;will-change:transform;
+  transition:transform .16s ease-out;
 }
 .kx-asm-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#0B172B;border-bottom:1px solid rgba(214,218,223,.12)}
 .kx-asm-readout{font:600 10.5px/1.25 var(--c-fig);letter-spacing:.04em;color:#E8B84F;text-transform:uppercase}
 .kx-asm-hint{font:500 10px/1.2 var(--c-fig);letter-spacing:.05em;color:#CBD5E1;text-transform:uppercase}
 .kx-asm-prog-track{height:2px;background:rgba(214,218,223,.12);overflow:hidden}
-.kx-asm-prog-fill{height:100%;width:100%;background:#E8B84F;transform-origin:left center;transform:scaleX(.2);will-change:transform}
-.kx-asm-stage{position:relative;width:100%;aspect-ratio:2048/1226;background:#0C1B33;transform-style:preserve-3d;overflow:hidden}
+.kx-asm-prog-fill{height:100%;width:100%;background:#E8B84F;transform-origin:left center;transform:scaleX(.22);will-change:transform}
+.kx-asm-stage{position:relative;width:100%;aspect-ratio:2048/1226;background:#0C1B33;overflow:hidden}
 .kx-asm-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none;user-select:none}
 .kx-asm-stage img[data-asm-layer]{will-change:transform,opacity;opacity:0}
+.kx-asm-stage img[data-asm-layer="fan"]{opacity:1}
 @media (min-width:981px){
-  .kx-asm-steps{gap:clamp(140px,22vh,220px);padding:24px 0 80px}
+  .kx-asm-steps{gap:20px;padding:0 0 12px}
 }
 
 /* BAND 3: 4-Instrument Real-Chart Dark Bento Deck (Pixel-Locked Bare vs Active Crossfade) */
@@ -357,6 +358,9 @@ html.ds-obsidian body .hm-tier h3{margin:0!important;font:700 26px/1.04 var(--ds
 .hm-tc{margin-top:auto;padding-top:8px;display:grid;gap:8px}
 .hm-tc .hs-btn{width:100%;justify-content:center;min-height:46px!important}
 .hm-tier-links{margin:0;font:500 13px/1.45 var(--c-ui);color:#CBD5E1;text-align:center;max-width:none!important}
+.hm-annual{margin:8px 0 0;padding:10px 12px;border-radius:8px;background:rgba(232,184,79,.08);border:1px solid rgba(232,184,79,.32);font:400 13px/1.48 var(--c-ui);color:#CBD5E1;max-width:none!important}
+.hm-annual b{color:#E8B84F;font-weight:600}
+.hm-annual a{color:#F3EDE2;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 /* BAND 6: Full-Bleed Dark Obsidian Architectural Founder Section + Verbatim Voices */
 .hm-founder-sec{
@@ -540,9 +544,9 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
     </div>
 
     <div class="kx-stage-wrap">
-      <div class="tv-stage hm-term" data-tv-stage data-tv-default="31" data-chart-showcase aria-label="Interactive real TradingView Supercharts TVC:GOLD 6m capture with independent indicator eye toggles">
+      <div class="tv-stage hm-term" data-tv-stage data-tv-default="31" data-chart-showcase aria-label="Interactive real TradingView Supercharts TVC:GOLD 10m capture with independent indicator eye toggles">
         <div class="tv-bar">
-          <span class="tv-bar-id"><span class="tv-bar-dot" aria-hidden="true"></span>REAL TRADINGVIEW · TVC:GOLD · 6M</span>
+          <span class="tv-bar-id"><span class="tv-bar-dot" aria-hidden="true"></span>REAL TRADINGVIEW · TVC:GOLD · 10M</span>
           <div class="tv-presets" role="group" aria-label="Indicator presets">
             <button type="button" class="tv-preset" data-tv-preset="0" aria-pressed="false">Bare Candles</button>
             <button type="button" class="tv-preset" data-tv-preset="1" aria-pressed="false">Free Furnace Only</button>
@@ -551,10 +555,10 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
           </div>
         </div>
         <div class="tv-glass">
-          <img class="tv-plate-img is-front" data-tv-img-a data-real-tv-img="hero" src="assets/tv-real/stack-11111.webp" width="2048" height="1226" fetchpriority="high" decoding="async" alt="Real TradingView Supercharts capture of TVC:GOLD 6m from Dec 17 to Dec 21 with The Fan, The Hinge, The Gate, The Ratchet, and free open-source The Furnace">
-          <img class="tv-plate-img" data-tv-img-b src="assets/tv-real/stack-00000.webp" width="2048" height="1226" decoding="async" alt="" aria-hidden="true">
+          <img class="tv-plate-img is-front" data-tv-img-a data-real-tv-img="hero" src="assets/tv-real/stack-11111.webp?v=d050" width="2048" height="1226" fetchpriority="high" decoding="async" alt="Real TradingView Supercharts capture of TVC:GOLD 10m from Dec 16 to Dec 24 with The Fan, The Hinge, The Gate, The Ratchet, and free open-source The Furnace">
+          <img class="tv-plate-img" data-tv-img-b src="assets/tv-real/stack-00000.webp?v=d050" width="2048" height="1226" decoding="async" alt="" aria-hidden="true">
           <div class="tv-legend" role="group" aria-label="Toggle real Pine v6 indicators on TradingView chart">
-            <div class="tv-leg-head"><span>GOLD · 6 · TVC</span><span class="tv-leg-cnt" data-tv-count>5/5 ON</span></div>
+            <div class="tv-leg-head"><span>GOLD · 10 · TVC</span><span class="tv-leg-cnt" data-tv-count>5/5 ON</span></div>
             ${TV_LEGEND_ITEMS.map(it => `<button type="button" class="tv-leg-row" data-tv-row data-tv-bit="${it.bit}" aria-pressed="true" aria-label="Toggle ${esc(it.name)} on chart"><span class="tv-leg-l"><i class="tv-leg-sw" style="background:${it.color}" aria-hidden="true"></i><span class="tv-leg-name">${esc(it.name)}</span>${it.free ? `<span class="tv-leg-free">Free</span>` : ""}</span>${EYE_SVG}</button>`).join("\n            ")}
           </div>
         </div>
@@ -564,7 +568,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
         </div>
         <div class="tv-keys">
           <span>Click any eye icon · 32 real Supercharts states · Keys 0 to 5</span>
-          <span>Dec 17 to Dec 21 · Locked Scale 3,602 to 3,764</span>
+          <span>Dec 16 to Dec 24 · Locked Scale 3,550 to 3,742</span>
         </div>
       </div>
     </div>
@@ -579,13 +583,13 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       </div>
       <div class="hm-pcol">
         <p class="hm-pcell-k">02 · Open-Source Proof</p>
-        <p class="hm-pcell-v"><a href="tools.html" data-tv="home-bento-tools">${FREE.length} free scripts · 1,430+ boosts</a></p>
+        <p class="hm-pcell-v"><a href="tools.html" data-tv="home-bento-tools">${FREE.length} free scripts · 1,440+ boosts</a></p>
         <p class="hm-pcell-s">The Assay (${ASSAY.n}) &amp; The Furnace (${FURNACE.boosts})</p>
       </div>
       <div class="hm-pcol">
-        <p class="hm-pcell-k">03 · Clean Glass</p>
-        <p class="hm-pcell-v">4 instruments · 0 chart text</p>
-        <p class="hm-pcell-s">Automated 24/7 Invite-Only access</p>
+        <p class="hm-pcell-k">03 · Execution Dojo</p>
+        <p class="hm-pcell-v"><a href="dojo.html" data-x="home-bento-dojo">116 calibrated bar-close drills</a></p>
+        <p class="hm-pcell-s">+ 5 free Playbook replay setups</p>
       </div>
       <div class="hm-pcol">
         <p class="hm-pcell-k">04 · Graded Record</p>
@@ -603,7 +607,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
         <p class="arch-k">Scroll-Choreographed Real TradingView Assembly</p>
         <h2 class="arch-h2" id="asm-h">Five Real Pine v6 Layers Locking Onto Gold</h2>
       </div>
-      <p class="arch-sub">Scroll or click any chapter to watch the actual TradingView indicator pixels glide through 3D space onto bare TVC:GOLD 6m candles.</p>
+      <p class="arch-sub">Scroll or click any chapter to watch the actual TradingView indicator pixels glide onto bare TVC:GOLD 10m candles.</p>
     </div>
 
     <div class="kx-asm-grid">
@@ -619,17 +623,17 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
         <div class="kx-asm-sticky">
           <div class="kx-asm-frame" data-assembly-stage>
             <div class="kx-asm-bar">
-              <span class="kx-asm-readout" data-asm-readout>01 · THE FAN LOCKED · REAL 3,753.0 2H BULLION SPINE</span>
-              <span class="kx-asm-hint">Scroll to assemble</span>
+              <span class="kx-asm-readout" data-asm-readout>01 · THE FAN LOCKED · REAL 3,691.5 4H BULLION SPINE</span>
+              <span class="kx-asm-hint">Scroll or click chapters</span>
             </div>
             <div class="kx-asm-prog-track" aria-hidden="true"><div class="kx-asm-prog-fill" data-asm-progress></div></div>
             <div class="kx-asm-stage">
-              <img class="kx-asm-img kx-asm-base" data-real-tv-img="asm-base" src="assets/tv-real/stack-00000.webp" width="2048" height="1226" loading="lazy" decoding="async" alt="Real bare TradingView TVC:GOLD 6m candlestick base plate">
-              <img class="kx-asm-img" data-asm-layer="fan" src="assets/tv-real/delta-fan.webp" width="2048" height="1226" loading="lazy" decoding="async" alt="" aria-hidden="true">
-              <img class="kx-asm-img" data-asm-layer="hinge" src="assets/tv-real/delta-hinge.webp" width="2048" height="1226" loading="lazy" decoding="async" alt="" aria-hidden="true">
-              <img class="kx-asm-img" data-asm-layer="gate" src="assets/tv-real/delta-gate.webp" width="2048" height="1226" loading="lazy" decoding="async" alt="" aria-hidden="true">
-              <img class="kx-asm-img" data-asm-layer="ratchet" src="assets/tv-real/delta-ratchet.webp" width="2048" height="1226" loading="lazy" decoding="async" alt="" aria-hidden="true">
-              <img class="kx-asm-img" data-asm-layer="furnace" src="assets/tv-real/delta-furnace.webp" width="2048" height="1226" loading="lazy" decoding="async" alt="" aria-hidden="true">
+              <img class="kx-asm-img kx-asm-base" data-real-tv-img="asm-base" src="assets/tv-real/stack-00000.webp?v=d050" width="2048" height="1226" decoding="async" alt="Real bare TradingView TVC:GOLD 10m candlestick base plate">
+              <img class="kx-asm-img" data-asm-layer="fan" src="assets/tv-real/delta-fan.webp?v=d050" width="2048" height="1226" decoding="async" alt="" aria-hidden="true">
+              <img class="kx-asm-img" data-asm-layer="hinge" src="assets/tv-real/delta-hinge.webp?v=d050" width="2048" height="1226" decoding="async" alt="" aria-hidden="true">
+              <img class="kx-asm-img" data-asm-layer="gate" src="assets/tv-real/delta-gate.webp?v=d050" width="2048" height="1226" decoding="async" alt="" aria-hidden="true">
+              <img class="kx-asm-img" data-asm-layer="ratchet" src="assets/tv-real/delta-ratchet.webp?v=d050" width="2048" height="1226" decoding="async" alt="" aria-hidden="true">
+              <img class="kx-asm-img" data-asm-layer="furnace" src="assets/tv-real/delta-furnace.webp?v=d050" width="2048" height="1226" decoding="async" alt="" aria-hidden="true">
             </div>
           </div>
         </div>
@@ -651,8 +655,8 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
     <div class="kx-deck" data-inst-deck>
       ${INST_CARDS.map(ic => `<article class="kx-inst kx-inst-${ic.tool}" data-tilt-card data-bento-active="true">
         <div class="kx-bento-media">
-          <img class="kx-bento-img" src="assets/tv-real/bento-${ic.tool}-off.webp" width="880" height="520" loading="lazy" decoding="async" alt="Bare TradingView TVC:GOLD 6m candles without ${esc(ic.name)}">
-          <img class="kx-bento-img kx-bento-on" src="assets/tv-real/bento-${ic.tool}-on.webp" width="880" height="520" loading="lazy" decoding="async" alt="Real TradingView TVC:GOLD 6m capture showing ${esc(ic.name)} active">
+          <img class="kx-bento-img" src="assets/tv-real/bento-${ic.tool}-off.webp?v=d050" width="880" height="520" decoding="async" alt="Bare TradingView TVC:GOLD 10m candles without ${esc(ic.name)}">
+          <img class="kx-bento-img kx-bento-on" src="assets/tv-real/bento-${ic.tool}-on.webp?v=d050" width="880" height="520" decoding="async" alt="Real TradingView TVC:GOLD 10m capture showing ${esc(ic.name)} active">
           <button type="button" class="kx-bento-btn" data-bento-toggle aria-pressed="true"><span>Active · Hide</span></button>
         </div>
         <div class="kx-inst-body">
@@ -687,8 +691,8 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
         </div>
         <canvas id="hm-split-retail" class="hm-split-canvas" data-chart-role="split-retail" data-bars="110" aria-label="Cluttered retail chart with tangled moving averages, overlapping rectangles, mid-bar markers, and cramped oscillators"></canvas>
         <ul class="hm-sp-rows">
-          <li><b>Mid-candle arrows</b> trap dip-buys inside the midday range and breakdown.</li>
-          <li><b>Floating tables &amp; zones</b> bury resting stop structure at 3,691 and 3,612.5.</li>
+          <li><b>Mid-candle arrows</b> trap dip-buys inside the multi-day slide below 3,691.5.</li>
+          <li><b>Floating tables &amp; zones</b> bury resting stop structure at 3,719 and 3,567.6.</li>
           <li><b>Lagging oscillators</b> fight each other in mid-range chop.</li>
           <li><b>Zero mechanical invalidation</b> leaves stops guessed after entry.</li>
         </ul>
@@ -700,12 +704,12 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <div class="hm-split-pane hm-split-pure ds-navy">
         <div class="hm-sp-top">
           <div>
-            <p class="hm-sp-tag">Real TradingView Capture · TVC:GOLD 6m</p>
+            <p class="hm-sp-tag">Real TradingView Capture · TVC:GOLD 10m</p>
             <h3>Four Orthogonal Clocks. Zero Chart Text.</h3>
           </div>
           <button type="button" class="hm-sp-toggle" data-split-toggle aria-pressed="true">Show Bare Candles</button>
         </div>
-        <img id="hm-split-pure-img" class="hm-split-real" data-real-tv-img="split-pure" src="assets/tv-real/stack-11111.webp" width="2048" height="1226" decoding="async" alt="Real TradingView Supercharts capture of the 4-tool Desk Suite over free open-source Furnace stop pools on TVC:GOLD 6m">
+        <img id="hm-split-pure-img" class="hm-split-real" data-real-tv-img="split-pure" src="assets/tv-real/stack-11111.webp?v=d050" width="2048" height="1226" decoding="async" alt="Real TradingView Supercharts capture of the 4-tool Desk Suite over free open-source Furnace stop pools on TVC:GOLD 10m">
         <ul class="hm-sp-rows">
           ${SET.map((x, idx) => `<li><span class="sp-idx">0${idx + 1}</span><b>${esc(x.name)}</b>${esc(x.win)}</li>`).join("\n          ")}
         </ul>
@@ -737,25 +741,25 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
         <p class="hm-tier-tag">Lane 00 · Open Source</p>
         <p class="hm-tp"><b>\u20ac0</b> no card · Pine v6</p>
         <ul class="hm-list">
-          <li><b>Ten open-source TradingView scripts,</b> <i>The Furnace</i> the latest. Maps where resting stop pools sit free.</li>
-          <li><b>The Caliper</b> CME futures, CFD, and spot metals sizing in your browser.</li>
+          <li><b>Ten open-source TradingView scripts,</b> <i>The Furnace</i> the latest. Maps resting stop pools free.</li>
+          <li><b>5-Setup Interactive Playbook</b> plus The Caliper position sizer in your browser.</li>
           <li><b>Free Sunday Substack Article</b> on COMEX and LBMA clearing plumbing.</li>
         </ul>
         <div class="hm-tc">
           <a class="hs-btn hs-ghost" href="tools.html" data-tv="home-tier-tools">Explore ${FREE.length} free tools</a>
-          <p class="hm-tier-links"><a href="caliper.html" data-x="home-tier-caliper">The Caliper</a> · <a href="https://thesimplifier.substack.com" target="_blank" rel="noopener" data-tv="home-tier-substack">Sunday Substack Article</a></p>
+          <p class="hm-tier-links"><a href="playbook.html" data-x="home-tier-free-pb">5-Setup Playbook</a> · <a href="caliper.html" data-x="home-tier-caliper">The Caliper</a></p>
         </div>
       </article>
 
       <article class="hm-tier hm-tier-main">
         <h3>The Desk Suite</h3>
-        <p class="hm-tier-tag">Lane 01 · Founding Cohort · Standalone</p>
+        <p class="hm-tier-tag">Lane 01 · Founding Monthly &amp; Annual</p>
         <p class="hm-tp"><b>\u20ac99</b> / mo VAT included · <b>\u20ac0</b> for 7 days</p>${H.FOUNDING.open ? `
         <p class="hm-found">${H.foundingHtml()}</p>` : ""}
         <ul class="hm-list">
-          <li><b>Four invite-only TradingView tools</b> (The Fan, The Hinge, The Gate, The Ratchet) for permission and trailing bar-close invalidation.</li>
-          <li><b>Default settings out of the box</b> for 6m and 10m Gold, Silver, Platinum, FX, and Indices.</li>
-          <li><b>Standalone charting.</b> Includes the free <a href="playbook.html" data-tv="home-tier-playbook">1-Page Mechanical Playbook</a>.</li>
+          <li><b>Four invite-only TradingView tools</b> (The Fan, The Hinge, The Gate, The Ratchet) with default settings for 10m, 15m, 30m, and 1H Gold, Silver, US Indices, Bitcoin, and FX.</li>
+          <li><b>Execution Dojo (66 calibrated bar-close drills):</b> 10 Phase 0 Trial Flight Deck drills on Day 1 + 56 Phases 1 to 6 Full Mastery drills, plus the 5-Setup Playbook Simulator.</li>
+          <li><b>Automated 24/7 activation</b> under Invite-Only Scripts within 60 seconds of checkout.</li>
         </ul>
         <div class="hm-ql" data-quick-launch>
           <label for="hm-tvu">TradingView username (optional quick launch)</label>
@@ -764,19 +768,19 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
         </div>
         <div class="hm-tc">
           ${BTN("tier")}
-          <p class="hm-tier-links">Cancel before day 8 and pay \u20ac0 · <a class="nw" href="playbook.html">1-Page Playbook</a></p>
-        </div>${H.ANNUAL.live && H.ANNUAL.url ? `
-        <p class="hm-annual"><b>${esc(H.ANNUAL.cta)}</b> (${esc(H.ANNUAL.per)}). ${esc(H.ANNUAL.note)} <a href="${H.ANNUAL.url}" data-tv="home-tier-annual" data-annual-checkout="1">${esc(H.ANNUAL.cta)}</a></p>` : ""}
+          <p class="hm-tier-links">Cancel before day 8 and pay \u20ac0 · <a class="nw" href="dojo.html">Execution Dojo</a> · <a class="nw" href="playbook.html">Playbook</a></p>
+        </div>
+        <p class="hm-annual"><b>Founding Annual (${esc(H.ANNUAL.price)}):</b> ${esc(H.ANNUAL.note)} ${H.ANNUAL.live && H.ANNUAL.url ? `<a href="${H.ANNUAL.url}" data-tv="home-tier-annual" data-annual-checkout="1">${esc(H.ANNUAL.cta)}</a>` : `<a href="${H.ANNUAL.mailto}" data-x="home-tier-annual-req">Request annual link</a>`}</p>
       </article>
 
       <article class="hm-tier hm-tier-exec ds-navy">
         <h3>1:1 Desk Mentorship</h3>
-        <p class="hm-tier-tag">Lane 02 · 4 Seats / Year</p>
+        <p class="hm-tier-tag">Lane 02 · Q1 Intake · 4 Seats / Year</p>
         <p class="hm-tp"><b>\u20ac6,000</b> + VAT</p>
         <ul class="hm-list">
-          <li><b>24 private 60-minute sessions</b> over 12 weeks (\u20ac250/session + VAT).</li>
-          <li><b>Written personal desk protocol</b> for risk sizing and bar-close execution.</li>
-          <li><b>Full Desk Suite included</b> during mentorship. By written application only.</li>
+          <li><b>24 private 60-minute sessions</b> over 12 weeks (\u20ac250/session + VAT) with your written desk protocol.</li>
+          <li><b>116-Drill Senior Execution Dojo Vault:</b> unlocks Phases 7 to 10 (50-drill Senior Discrimination Gauntlet).</li>
+          <li><b>Full Desk Suite included</b> during mentorship. Q1 intake by written application only.</li>
         </ul>
         <div class="hm-tc">
           <a class="hs-btn hs-ghost" href="mentorship.html" data-tv="home-tier-mentorship">Apply for 1:1 mentorship</a>
@@ -804,8 +808,8 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
           <p class="ds-cmp-k">Paid Execution Governance · \u20ac0 Trial then \u20ac99/mo</p>
           <h3>The 4-Tool Desk Suite</h3>
           <ul class="ds-cmp-list">
-            <li><b>Full bar-close governance</b> across bias, 5-clock permission, swing shifts, and trailing exits.</li>
-            <li><b>Stops premature dip-buys</b> across the midday trap down into the 3,612.5 floor.</li>
+            <li><b>Full bar-close governance</b> across bias, 5-clock permission, swing fortresses, and trailing exits.</li>
+            <li><b>Stops premature dip-buys</b> across the slide below 3,691.5 down into the 3,567.6 floor.</li>
             <li><b>Institutional cost floor:</b> less than $1.00/oz per month on one 100 oz COMEX GC contract.</li>
           </ul>
         </div>
@@ -828,12 +832,12 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <div class="hm-founder-copy">
         <p class="arch-k">The Desk Behind the Instruments</p>
         <h2 class="hm-founder-h2" id="remora-h">Built for My Own <span>Gold Book First.</span></h2>
-        <p><b>Ten years on a London precious metals derivatives desk (2003 to 2013) and over two decades in metals.</b> Through 2008, May 2011 CME silver margin hikes, and April 2013, size moved on collateral and liquidity, never stories. Today I trade 6m and 10m Gold, Silver, and Platinum quietly from Andalusia.</p>
-        <p>The Furnace (free open-source) maps resting stop pools; the 4-tool Desk Suite (The Fan, The Hinge, The Gate, The Ratchet) strips words, tables, and lag off my own TradingView glass. Wait for institutional flow to commit, mark bar-close invalidation, and keep every public call and miss online (${RT.held} held · ${RT.wrong} wrong).</p>
+        <p><b>Ten years on a London precious metals derivatives desk (2003 to 2013) and over two decades in metals.</b> Through 2008, May 2011 CME silver margin hikes, and April 2013, size moved on collateral and liquidity, never stories. Today I trade 10m, 15m, 30m, and 1H Gold, Silver, US Indices, Bitcoin, and FX quietly from Andalusia.</p>
+        <p>The Furnace (free open-source) maps resting stop pools; the 4-tool Desk Suite (The Fan, The Hinge, The Gate, The Ratchet) strips words, tables, and lag off my own TradingView glass. Wait for institutional flow to commit, mark bar-close invalidation, and drill the rules inside the 116-setup Execution Dojo.</p>
         <ul class="hm-founder-stats">
           <li><b>2003 to 2013</b><span>London Metals Desk</span></li>
-          <li><b>6m &amp; 10m Close</b><span>Live Gold Execution</span></li>
-          <li><b>${RT.held} Held · ${RT.wrong} Wrong</b><span>Public Archive Online</span></li>
+          <li><b>10M to 1H Close</b><span>Live Multi-Market Execution</span></li>
+          <li><b>116 Dojo Drills</b><span>Progressive Bar-Close Lab</span></li>
         </ul>
         <blockquote class="hm-pull">
           <p>&ldquo;${esc(KUNKAFA.quote)}&rdquo;</p>
@@ -894,10 +898,10 @@ ${H.signup("home-mid", { last: false })}
     <div class="kx-const-core">
       <p class="ds-eyebrow"><span class="ds-eyebrow-dot" aria-hidden="true"></span><span>FOUNDING RATE LOCK · \u20ac0 TODAY</span></p>
       <h2 id="final-h">Four instruments.<span>Zero words on the glass.</span></h2>
-      <p class="kx-const-sub">\u20ac0 for 7 days · Locks \u20ac99/mo Founding rate (\u20ac3.30/day, first 15 desks) before the \u20ac149/mo step.</p>
+      <p class="kx-const-sub">\u20ac0 for 7 days · Locks \u20ac99/mo Founding rate (\u20ac3.30/day, first 15 desks) or \u20ac990/yr Founding Annual (first 15 annual seats).</p>
       <div class="kx-const-acts">
         ${BTN("final")}
-        <a class="hs-btn hs-ghost" href="playbook.html" data-tv="home-final-playbook">1-Page Playbook</a>
+        <a class="hs-btn hs-ghost" href="dojo.html" data-tv="home-final-dojo">Execution Dojo (116 Drills)</a>
       </div>
     </div>
 
@@ -911,7 +915,7 @@ ${H.signup("home-mid", { last: false })}
         </ul>
         <div class="kx-gal-meta">
           <span class="kx-gal-k">TradingView Native</span>
-          <span class="kx-gal-v">Invite-Only · 1-2 Min Access</span>
+          <span class="kx-gal-v">Invite-Only · ~45s Access</span>
         </div>
       </div>
 
@@ -924,25 +928,25 @@ ${H.signup("home-mid", { last: false })}
       </div>
 
       <div class="kx-gal kx-gal-gold kx-g3" data-float-node data-amp-x="6" data-amp-y="10" data-depth="1.0" data-rx="3" data-ry="5">
-        <img src="assets/tv-real/const-furnace.webp" width="320" height="200" loading="lazy" decoding="async" alt="Real TradingView capture of free open-source The Furnace stop pools on Gold">
+        <img src="assets/tv-real/const-furnace.webp?v=d050" width="320" height="200" decoding="async" alt="Real TradingView capture of free open-source The Furnace stop pools on Gold 10m">
         <div class="kx-gal-meta">
           <span class="kx-gal-k">Open-Source Flagship</span>
-          <span class="kx-gal-v">The Furnace · ${FURNACE.boosts}+ Boosts</span>
+          <span class="kx-gal-v">The Furnace · ${FURNACE.boosts} Boosts</span>
         </div>
       </div>
 
       <div class="kx-gal kx-g4" data-float-node data-amp-x="7" data-amp-y="9" data-depth="1.05" data-rx="-3" data-ry="-5">
-        <img src="assets/tv-real/const-gate-ratchet.webp" width="320" height="200" loading="lazy" decoding="async" alt="Real TradingView capture of The Gate and The Ratchet bar-close trail on Gold">
+        <img src="assets/tv-real/const-gate-ratchet.webp?v=d050" width="320" height="200" decoding="async" alt="Real TradingView capture of The Gate and The Ratchet Smooth Macro Ribbon on Gold 10m">
         <div class="kx-gal-meta">
           <span class="kx-gal-k">Bar-Close Governance</span>
-          <span class="kx-gal-v">Gate + Ratchet Trail</span>
+          <span class="kx-gal-v">Gate + Ratchet Ribbon</span>
         </div>
       </div>
 
       <div class="kx-gal kx-gal-gold kx-g5" data-float-node data-amp-x="6" data-amp-y="7" data-depth="0.85" data-rx="3" data-ry="-4">
         <div class="kx-gal-meta">
           <span class="kx-gal-k">Founding · \u20ac0 Today</span>
-          <span class="kx-gal-v">\u20ac99/mo Lock (First 15 Desks)</span>
+          <span class="kx-gal-v">\u20ac99/mo or \u20ac990/yr (First 15)</span>
         </div>
       </div>
     </div>
@@ -951,16 +955,16 @@ ${H.signup("home-mid", { last: false })}
 
 <dialog id="hm-walk-dialog" class="ds-walk-dlg" data-walkthrough-modal aria-labelledby="hm-walk-title">
   <div class="ds-walk-head">
-    <p class="ds-walk-title" id="hm-walk-title">Dec 21 · Live Gold Desk Read (96s)</p>
+    <p class="ds-walk-title" id="hm-walk-title">Live Gold Desk Read (96s)</p>
     <button type="button" class="ds-walk-close" data-walk-close>Close (Esc)</button>
   </div>
   <div class="ds-walk-video-wrap" data-walk-video-wrap hidden></div>
   <div class="ds-walk-stage" data-walk-stage hidden>
-    <img class="ds-walk-video" data-walk-img src="assets/tv-real/stack-11111.webp" width="2048" height="1226" alt="Real TradingView TVC:GOLD 6m walkthrough chapter frame">
+    <img class="ds-walk-video" data-walk-img src="assets/tv-real/stack-11111.webp?v=d050" width="2048" height="1226" alt="Real TradingView TVC:GOLD 10m walkthrough chapter frame">
     <div class="ds-walk-prog" aria-hidden="true"><div class="ds-walk-fill" data-walk-fill></div></div>
     <div class="ds-walk-cap">
-      <p class="ds-walk-k" data-walk-k>00:00 TO 00:15 · BARE TVC:GOLD 6M</p>
-      <p class="ds-walk-text" data-walk-text>Raw Dec 17 to Dec 21 Gold candles with zero indicators.</p>
+      <p class="ds-walk-k" data-walk-k>00:00 TO 00:15 · BARE TVC:GOLD 10M</p>
+      <p class="ds-walk-text" data-walk-text>Raw Dec 16 to Dec 24 Gold candles with zero indicators.</p>
     </div>
     <div class="ds-walk-ctrl">
       <div class="ds-walk-steps" role="group" aria-label="Jump to walkthrough chapter">
@@ -1047,7 +1051,7 @@ const html = H.leanHead({
 ${H.band(null, "home")}
 ${MAIN}
 ${H.tail("home")}
-<script src="terminal_optics.js?v=20279" defer></script>
+<script src="terminal_optics.js?v=${H.vOf("terminal_optics.js")}" defer></script>
 </body>
 </html>
 `;
