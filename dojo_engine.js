@@ -1,9 +1,9 @@
-/* dojo_engine.js · 26 Dec 2026 (D-039 / D-044 / D-046 Dojo V4 Sniper Doctrine; live Desk Suite v11.0 Fan + v10.0 3-Lock Flow Gate + v9.0 Zonal Detective Hinge + v10.0 Ratchet P3 Macro Ribbon, archive plates on v2027.2 manual 4.5H clock)
+/* dojo_engine.js · 26 Dec 2026 (D-046 / D-047 Dojo V4.1 Locked Suite Edition: 232 native D-046 plates across Fan v11.0, Hinge v9.0 Zonal Detective, Gate v10.0 3-Lock Flow, Ratchet v10.0 P3 Smooth Macro Ribbon, and Furnace v5.2)
    Client-side WebCrypto PBKDF2-HMAC-SHA256 (210,000 iter) + AES-256-GCM keyring & plate decryptor.
    Phases 1 to 3 run 24 Diagnostic Eye-Calibration drills (3-choice structure read, zero fake trades).
-   Phase 0 and Phases 4 to 10 run 92 pure full-stack Sniper drills: exact t=0 with-trend Dual-Line crosses
-   (+-2) and structural shelf reloads (+-1), initial -1.0R stop tucked directly outside the Dual-Line Band,
-   and dynamic wave-ride exit on confirmed bar close across the outer Dual-Line Band. */
+   Phase 0 and Phases 4 to 10 run 92 pure full-stack Sniper drills: exact t=0 with-trend Ribbon-Kiss / Knuckle
+   reclaims (+-2) and Ribbon shelf reloads, protective stops tucked outside the outer P3 Wide Ribbon,
+   and dynamic wave-carry exit on confirmed bar close across the outer Ribbon. */
 (function () {
   "use strict";
 
