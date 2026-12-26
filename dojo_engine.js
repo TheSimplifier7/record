@@ -19,7 +19,7 @@
   ];
 
   var PAID_PHASE_STUBS = [
-    { phase: 1, shortTitle: "P1 · Fan Diag", title: "Phase 1: The Fan Diagnostic (Spine, Knuckles & 12h/23h Walls)", rankTitle: "Rank 1 · Macro Gravity Eye-Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, standDownEnabled: false, assets: "Gold 6m/10m/15m, Silver 15m" },
+    { phase: 1, shortTitle: "P1 · Fan Diag", title: "Phase 1: The Fan Diagnostic (Primary Spine, Knuckle Sandwiches & Macro Spines)", rankTitle: "Rank 1 · Macro Gravity Eye-Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, standDownEnabled: false, assets: "Gold 6m/10m/15m, Silver 15m" },
     { phase: 2, shortTitle: "P2 · Hinge Diag", title: "Phase 2: Fan + Hinge Diagnostic (Fortress Rails & 3-Bar MSS)", rankTitle: "Rank 2 · Perimeter & MSS Eye-Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, standDownEnabled: false, assets: "Gold 6m/10m/15m, WTI Oil 15m" },
     { phase: 3, shortTitle: "P3 · Gate Diag", title: "Phase 3: Fan + Hinge + Gate Diagnostic (Lit Slope vs Grey Wire)", rankTitle: "Rank 3 · Flow Permission Eye-Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, standDownEnabled: false, assets: "Gold 6m/10m/15m, Nasdaq 15m, EURUSD 15m" },
     { phase: 4, shortTitle: "P4 · Sniper Engine", title: "Phase 4: Full 4-Tool Sniper Engine (+The Ratchet)", rankTitle: "Rank 4 · Two-Speed Sniper Operator", tier: "full", count: 10, passMin: 7, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold 6m/10m/15m, Silver 15m, Bitcoin 15m" },

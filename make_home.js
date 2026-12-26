@@ -83,14 +83,14 @@ const ASSEMBLY_STEPS = [
   {
     num: "01",
     name: "The Fan",
-    tag: "2H Spine, Knuckles & 12h/23h Walls",
-    body: "2-hour bullion spine stands overhead at 3,753.0 alongside unmitigated step Knuckles and 12h/23h regime pips."
+    tag: "4H Primary Spine, 4H+ Sandwiches & 1D/1W Walls",
+    body: "4-hour primary spine (2H manual option), 4H+ Knuckle Sandwiches, and fast session-cached 1D/1W Calendar Macro Spines."
   },
   {
     num: "02",
     name: "The Hinge",
-    tag: "Perimeter Rails, 3-Bar MSS & Next-MSS",
-    body: "Maps dotted single-pivot vs solid multi-test fortress rails, origin-of-move 3-bar MSS bridges, and live Next-MSS."
+    tag: "x2+ Fortress Pools, Sweep-Trap & Next-MSS",
+    body: "Zero-zigzag x2+ tested fortress pools, 1-to-3 bar MSS SWEPT trap-reversal beacons, 3-bar MSS bridges, and live Next-MSS."
   },
   {
     num: "03",
@@ -117,17 +117,17 @@ const INST_CARDS = [
     idx: "01",
     tool: "fan",
     name: "The Fan",
-    clock: "2H Spine · Knuckles · 12h/23h Walls",
-    body: "2-hour bullion spine, unmitigated step-corner Knuckles, and zero-squash 12h/23h macro walls with right-edge pips.",
-    spec: "2H Spine + Knuckles · Real 6m TV Capture"
+    clock: "4H Spine · 4H+ Sandwiches · 1D/1W Macro",
+    body: "4-hour primary spine, 4H+ Knuckle Sandwiches, and fast session-cached 1D/1W Calendar Macro Spines with Dual-Spine Lock.",
+    spec: "4H Primary + 1D/1W · Real 6m TV Capture"
   },
   {
     idx: "02",
     tool: "hinge",
     name: "The Hinge",
-    clock: "Dotted/Solid Fortress Rails & Next-MSS",
-    body: "Perimeter radar upgrades single-pivot dotted rails to solid x2+ fortresses and marks 3-bar MSS bridges plus Next-MSS.",
-    spec: "Sole-Suite MSS · Real 6m TV Capture"
+    clock: "x2+ Fortress Pools & Sweep-Trap Compass",
+    body: "Highlights x2+ and x3+ tested institutional fortress pools (zero zigzag noise), 1-to-3 bar MSS SWEPT trap beacons, and Next-MSS.",
+    spec: "x2+ Fortress + MSS · Real 6m TV Capture"
   },
   {
     idx: "03",
@@ -1047,7 +1047,7 @@ const html = H.leanHead({
 ${H.band(null, "home")}
 ${MAIN}
 ${H.tail("home")}
-<script src="terminal_optics.js?v=20273" defer></script>
+<script src="terminal_optics.js?v=20275" defer></script>
 </body>
 </html>
 `;
