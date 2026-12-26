@@ -766,7 +766,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
           ${BTN("tier")}
           <p class="hm-tier-links">Cancel before day 8 and pay \u20ac0 · <a class="nw" href="playbook.html">1-Page Playbook</a></p>
         </div>${H.ANNUAL.live && H.ANNUAL.url ? `
-        <p class="hm-annual"><b>${esc(H.ANNUAL.price)}</b> ${esc(H.ANNUAL.per)}. ${esc(H.ANNUAL.note)} <a href="${H.ANNUAL.url}" data-tv="home-tier-annual">Pay yearly</a></p>` : ""}
+        <p class="hm-annual"><b>${esc(H.ANNUAL.cta)}</b> (${esc(H.ANNUAL.per)}). ${esc(H.ANNUAL.note)} <a href="${H.ANNUAL.url}" data-tv="home-tier-annual" data-annual-checkout="1">${esc(H.ANNUAL.cta)}</a></p>` : ""}
       </article>
 
       <article class="hm-tier hm-tier-exec ds-navy">

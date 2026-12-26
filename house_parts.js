@@ -401,9 +401,16 @@ const SET_CHECKOUT = "https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04";
 const FOUNDING = { open: true, rate: 99, next: 149, seats: 15, until: "2027-12-31" };
 const FOUNDING_LINE = "Founding rate: €0 for 7 days · Locks €99/mo Founding rate (€3.30/day, first 15 desks) before the €149/mo step.";
 const foundingHtml = () => FOUNDING_LINE.replace(/^([^:]+:)(.*)$/, (m, a, b) => `<b>${esc(a)}</b>${esc(b)}`);
-/* 27 Nov 2026, 10:18, his word: the yearly Desk Suite is built and stays hidden until he gives its Stripe link, has checked
-   TradingView's vendor wording, and the Terms cover the 14-day withdrawal on a yearly payment. Turn on: live true, url set. */
-const ANNUAL = { live: false, url: "", price: "€990", per: "a year, VAT included", note: "Two months free, and a private 30-minute 1:1 chart audit." };
+/* 26 Dec 2026 (D-049): Founding Annual (€990/yr, first 15 annual seats, immediate 2026 invoice, Day-1 66-drill Dojo).
+   Stays dormant (live: false, url: "") until Bradley supplies the live Stripe Payment Link URL so zero placeholder links ship. */
+const ANNUAL = {
+  live: false,
+  url: "",
+  price: "€990/yr",
+  per: "VAT included",
+  cta: "Founding Annual · €990/yr",
+  note: "Limited to the first 15 annual seats. Save 2 months (€198), unlock all 66 Execution Dojo drills on Day 1, and lock a 2026 tax-year software invoice."
+};
 const SET_TERMS = "7 days free, then €99 a month, VAT included. Card at checkout. Cancel before day 8 and pay nothing.";
 function plans(R) {
   const site = `<div class="s4-route" data-route="site">
