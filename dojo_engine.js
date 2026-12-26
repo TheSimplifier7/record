@@ -1,4 +1,4 @@
-/* dojo_engine.js · 26 Dec 2026 (D-039 / D-042 Dojo V4 Sniper Doctrine; live Ratchet v2027.3 Calendar Structural Line default, archive plates on v2027.2 manual 4.5H clock)
+/* dojo_engine.js · 26 Dec 2026 (D-039 / D-044 Dojo V4 Sniper Doctrine; live Ratchet v2027.6 P3 Ultra-Long Smooth Macro Ribbon default + Bigger Clock Off, archive plates on v2027.2 manual 4.5H clock)
    Client-side WebCrypto PBKDF2-HMAC-SHA256 (210,000 iter) + AES-256-GCM keyring & plate decryptor.
    Phases 1 to 3 run 24 Diagnostic Eye-Calibration drills (3-choice structure read, zero fake trades).
    Phase 0 and Phases 4 to 10 run 92 pure full-stack Sniper drills: exact t=0 with-trend Dual-Line crosses

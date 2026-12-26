@@ -101,8 +101,8 @@ const ASSEMBLY_STEPS = [
   {
     num: "04",
     name: "The Ratchet",
-    tag: "Dual-Line Band vs Calendar Structural Line",
-    body: "With-trend Dual-Line x Calendar Structural Line (1D intraday, 1W daily, 1M weekly, 12M monthly) ignition, Dual-Line stops, and band-close wave exits."
+    tag: "Ultra-Long Smooth Macro Ribbon",
+    body: "Locked P3 Smooth Macro Ribbon for Ribbon-Kiss pullbacks, Unmitigated Dual-Line Knuckles, and on-chart wave-carry exits (optional Calendar Bigger Clock)."
   },
   {
     num: "05",
@@ -141,9 +141,9 @@ const INST_CARDS = [
     idx: "04",
     tool: "ratchet",
     name: "The Ratchet",
-    clock: "Two-Speed Dual-Line x Calendar Engine",
-    body: "Pairs the Dual-Line Band with the Calendar Structural Line (1D intraday, 1W daily, 1M weekly, 12M monthly); stops hug the band while waves ride to band-close exit.",
-    spec: "Dual-Line x 1D/1W/1M/12M · Real 6m TV Capture"
+    clock: "P3 Smooth Macro Ribbon · Knuckles",
+    body: "Ultra-Long Smooth Macro Ribbon for Ribbon-Kiss pullbacks, Unmitigated Dual-Line Knuckles, and on-chart wave-carry exits (optional Calendar Bigger Clock).",
+    spec: "P3 Macro Ribbon · Real 6m TV Capture"
   }
 ];
 
@@ -1047,7 +1047,7 @@ const html = H.leanHead({
 ${H.band(null, "home")}
 ${MAIN}
 ${H.tail("home")}
-<script src="terminal_optics.js?v=20275" defer></script>
+<script src="terminal_optics.js?v=20276" defer></script>
 </body>
 </html>
 `;
