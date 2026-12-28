@@ -1042,7 +1042,7 @@ const html = H.leanHead({
   socialDescription: SOCIAL_DESC,
   canonical: "https://thesimplifier7.com/",
   image: CARD,
-  alt: "The Simplifier: The Furnace stop pools and the 4-tool Pure-Light Desk Suite on TradingView.",
+  alt: "The Simplifier 4-Tool Auction Suite (Fan v12.0, Hinge v11.0, Gate v12.0, Ratchet v11.0) and 116-Drill Execution Dojo on TradingView.",
   css: CSS,
   arch: true,
   obsidian: true,
