@@ -1,9 +1,9 @@
-/* dojo_engine.js · 26 Dec 2026 (D-046 / D-047 Dojo V4.1 Locked Suite Edition: 232 native D-046 plates across Fan v11.0, Hinge v9.0 Zonal Detective, Gate v10.0 3-Lock Flow, Ratchet v10.0 P3 Smooth Macro Ribbon, and Furnace v5.2)
+/* dojo_engine.js · 28 Dec 2026 (D-061 Institutional Auction Doctrine Edition: 232 native plates across Fan v12.0, Hinge v11.0, Gate v12.0, Ratchet v11.0, and Furnace v5.2)
    Client-side WebCrypto PBKDF2-HMAC-SHA256 (210,000 iter) + AES-256-GCM keyring & plate decryptor.
-   Phases 1 to 3 run 24 Diagnostic Eye-Calibration drills (3-choice structure read, zero fake trades).
-   Phase 0 and Phases 4 to 10 run 92 pure full-stack Sniper drills: exact t=0 with-trend Ribbon-Kiss / Knuckle
-   reclaims (+-2) and Ribbon shelf reloads, protective stops tucked outside the outer P3 Wide Ribbon,
-   and dynamic wave-carry exit on confirmed bar close across the outer Ribbon. */
+   Phases 1 to 3 run 24 Diagnostic Eye-Calibration drills (3-choice Institutional Auction read, zero fake trades).
+   Phase 0 and Phases 4 to 10 run 92 full-stack wave-carry drills: exact t=0 with-trend Ribbon-Kiss / Dual-Line Knuckle
+   ignitions and Macro Ribbon shelf reloads, protective stops tucked outside the outer Wide Ribbon,
+   and anti-choke wave-carry exit on confirmed bar close across the outer Ribbon. */
 (function () {
   "use strict";
 
@@ -19,19 +19,19 @@
   ];
 
   var PAID_PHASE_STUBS = [
-    { phase: 1, shortTitle: "P1 · Fan Diag", title: "Phase 1: The Fan v11.0 Diagnostic (4H Spine, Causal Sandwiches & 1D/1W)", rankTitle: "Rank 1 · Macro Gravity Eye-Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, standDownEnabled: false, assets: "Gold 10m/15m, GC1 15m, Platinum 15m" },
-    { phase: 2, shortTitle: "P2 · Hinge Diag", title: "Phase 2: Fan + Hinge v9.0 Diagnostic (Zonal Sandwiches & Breakers)", rankTitle: "Rank 2 · Zonal Liquidity Eye-Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, standDownEnabled: false, assets: "Gold 10m/15m, GC1 15m, Silver 15m, WTI Oil 15m" },
-    { phase: 3, shortTitle: "P3 · Gate Diag", title: "Phase 3: Fan + Hinge + Gate v10.0 Diagnostic (3-Lock Flow vs SHUT Wire)", rankTitle: "Rank 3 · 3-Lock Flow Eye-Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, standDownEnabled: false, assets: "Gold 10m/15m, GC1 15m, Nasdaq 15m, EURUSD 15m" },
-    { phase: 4, shortTitle: "P4 · Sniper Engine", title: "Phase 4: Full 4-Tool D-046 Sniper Engine (+Ratchet v10.0 Smooth Macro Ribbon)", rankTitle: "Rank 4 · D-046 Sniper Operator", tier: "full", count: 10, passMin: 7, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold 10m/15m, Silver 15m, Nasdaq 15m, Bitcoin 15m" },
-    { phase: 5, shortTitle: "P5 · +Furnace", title: "Phase 5: Bullion 5-Tool Sniper Stack (+The Furnace)", rankTitle: "Rank 5 · Bullion Full Stack", tier: "full", count: 10, passMin: 7, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold, Gold Futures, Silver, Platinum" },
-    { phase: 6, shortTitle: "P6 · Multi-Asset", title: "Phase 6: Multi-Asset Sniper Certification", rankTitle: "Rank 6 · Certified Desk Operator", tier: "full", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "All Liquid Global Feeds" }
+    { phase: 1, shortTitle: "P1 · Fan Gravity", title: "Phase 1: The Fan Diagnostic (Macro Equilibrium Gravity & Elastic Stretch)", rankTitle: "Rank 1 · Macro Gravity Eye-Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, standDownEnabled: false, assets: "Gold 10m/15m, GC1 15m, Platinum 15m" },
+    { phase: 2, shortTitle: "P2 · Hinge Map", title: "Phase 2: Fan + The Hinge Diagnostic (3-Job Spatial Auction Map)", rankTitle: "Rank 2 · Spatial Auction Eye-Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, standDownEnabled: false, assets: "Gold 10m/15m, GC1 15m, Silver 15m, WTI Oil 15m" },
+    { phase: 3, shortTitle: "P3 · Gate Tape", title: "Phase 3: Fan + Hinge + The Gate Diagnostic (Live Tape Sponsorship vs Grey Wire)", rankTitle: "Rank 3 · Tape Sponsorship Eye-Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, standDownEnabled: false, assets: "Gold 10m/15m, GC1 15m, Nasdaq 15m, EURUSD 15m" },
+    { phase: 4, shortTitle: "P4 · Auction Stack", title: "Phase 4: Full 4-Tool Auction Engine (+The Ratchet Polarity & Carry)", rankTitle: "Rank 4 · Auction Stack Operator", tier: "full", count: 10, passMin: 7, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold 10m/15m, Silver 15m, Nasdaq 15m, Bitcoin 15m" },
+    { phase: 5, shortTitle: "P5 · +Furnace", title: "Phase 5: Bullion 5-Tool Auction Stack (+The Furnace)", rankTitle: "Rank 5 · Bullion Full Stack", tier: "full", count: 10, passMin: 7, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold, Gold Futures, Silver, Platinum" },
+    { phase: 6, shortTitle: "P6 · Multi-Asset", title: "Phase 6: Multi-Asset Institutional Auction Certification", rankTitle: "Rank 6 · Certified Desk Operator", tier: "full", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "All Liquid Global Feeds" }
   ];
 
   var MENTEE_PHASE_STUBS = [
-    { phase: 7, shortTitle: "P7 · Fix Traps", title: "Phase 7: Session Fix & Counter-Fan Traps", rankTitle: "Rank 7 · Fix & Trend Discriminator", tier: "mentee", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold 10m/15m, Silver 15m, Nasdaq 15m" },
-    { phase: 8, shortTitle: "P8 · Chase Traps", title: "Phase 8: Mid-Stream Chases & Mid-Air Lures", rankTitle: "Rank 8 · Sniper Timing Specialist", tier: "mentee", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold, Platinum, WTI Oil, Bitcoin" },
-    { phase: 9, shortTitle: "P9 · 5/5 Stack", title: "Phase 9: Partial-Stack Friction vs 5/5 Coaxial", rankTitle: "Rank 9 · Coaxial Stack Auditor", tier: "mentee", count: 12, passMin: 9, zeroChopReq: true, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold, Platinum, EURUSD, S&P 500, GBPUSD" },
-    { phase: 10, shortTitle: "P10 · Blind Exam", title: "Phase 10: Blind Senior Desk Final Exam", rankTitle: "Rank 10 · Senior Desk Mentee", tier: "mentee", count: 14, passMin: 11, zeroChopReq: false, passMinNetR: 20, isDiagnosticPhase: false, standDownEnabled: true, assets: "All Markets Shuffled" }
+    { phase: 7, shortTitle: "P7 · Spine vs Fortress", title: "Phase 7: Spine Obedience vs Swept-Fortress Unshackling", rankTitle: "Rank 7 · Contextual Auction Discriminator", tier: "mentee", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold 10m/15m, Silver 15m, Nasdaq 15m" },
+    { phase: 8, shortTitle: "P8 · Shelf Deferral", title: "Phase 8: Blocking-Shelf Deferral & Exhaustion Immunity", rankTitle: "Rank 8 · Vacuum Timing Specialist", tier: "mentee", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold, Platinum, WTI Oil, Bitcoin" },
+    { phase: 9, shortTitle: "P9 · Pullback-Snap", title: "Phase 9: Pullback-Snap Timing & Grey-Wire Immunity", rankTitle: "Rank 9 · Coaxial Auction Auditor", tier: "mentee", count: 12, passMin: 9, zeroChopReq: true, passMinNetR: null, isDiagnosticPhase: false, standDownEnabled: true, assets: "Gold, Platinum, EURUSD, S&P 500, GBPUSD" },
+    { phase: 10, shortTitle: "P10 · Blind Exam", title: "Phase 10: Blind Principal Contextual Auction Final Exam", rankTitle: "Rank 10 · Senior Desk Mentee", tier: "mentee", count: 14, passMin: 11, zeroChopReq: false, passMinNetR: 20, isDiagnosticPhase: false, standDownEnabled: true, assets: "All Markets Shuffled" }
   ];
 
   var state = {
@@ -731,7 +731,7 @@
       }
 
       scanChipsWrap.innerHTML = "";
-      var labels = { fan: "Fan Spine & Knuckles", hinge: "Hinge Rails & MSS", gate: "Gate Side & Slope", ratchet: "Ratchet Dual x Struct", furnace: "Furnace Pool" };
+      var labels = { fan: "Fan Gravity & Stretch", hinge: "Hinge 3-Job Spatial Map", gate: "Gate Tape Sponsorship", ratchet: "Ratchet Polarity & Carry", furnace: "Furnace Stop Fuel" };
       function updateTally() {
         var cnt = 0;
         for (var i = 0; i < keys.length; i++) if (state.scanChecked[keys[i]]) cnt++;
@@ -775,10 +775,10 @@
 
     function updateGradeButtonLabels(st) {
       if (btnGradeAP) {
-        btnGradeAP.textContent = "Grade A+ · With-Trend Cross (1.0R · Wave Ride)";
+        btnGradeAP.textContent = "Grade A+ · Ribbon-Kiss / Knuckle Ignition (1.0R · Wave Ride)";
       }
       if (btnGradeA) {
-        btnGradeA.textContent = "Grade A · Structural Shelf Reload (0.75R · Wave Ride)";
+        btnGradeA.textContent = "Grade A · Macro Ribbon Shelf Reload (0.75R · Wave Ride)";
       }
       if (btnGradeBA) {
         btnGradeBA.textContent = "Below-A · Stand Down / Refuse (0.0R)";
@@ -1125,7 +1125,7 @@
         ? ("Morning Warmup " + (state.qIdx + 1) + " of " + state.queue.length + " · Blind Sniper Calibration")
         : ((state.isRetryQueue ? "Retry Drill " : (st.isDiagnostic ? "Diagnostic Drill " : "Setup ")) + (state.qIdx + 1) + " of " + state.queue.length + " · " + st.archetype);
       qEl.textContent = state.mode === "morning"
-        ? ("Confirmed bar close at " + fmtPx(st.entry, st.dec) + " (" + st.ts + "). Grade A+ (with-trend cross), A (structural shelf reload), or Below-A Refuse.")
+        ? ("Confirmed bar close at " + fmtPx(st.entry, st.dec) + " (" + st.ts + "). Grade A+ (Ribbon-Kiss / Knuckle ignition), A (Macro Ribbon shelf reload), or Below-A Refuse.")
         : st.question;
       qEl.hidden = false;
 
@@ -1156,7 +1156,7 @@
         btnShort.textContent = "Short Sniper (Locked)";
         runBtn.disabled = true;
         runBtn.textContent = "Execute Bar Close \u2192";
-        projEl.textContent = "Step 1: Grade A+ (with-trend Dual-Line x Structural Line cross), A (structural shelf defense + Dual-Line reclaim), or Below-A Refuse before touching directional triggers.";
+        projEl.textContent = "Step 1: Grade A+ (with-trend Ribbon-Kiss or Dual-Line Knuckle ignition), A (Macro Ribbon shelf reload), or Below-A Refuse before touching directional triggers.";
       }
 
       stepA.hidden = false;

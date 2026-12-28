@@ -16,10 +16,10 @@
 
 ## The 4-Tool Pure-Light Desk Suite (Invite-Only on TradingView)
 
-- **The Fan**: Maps the 2-hour bullion gold spine, unmitigated step-corner Knuckles, and zero-squash 12-hour and 23-hour macro walls with a right-edge status fin.
-- **The Gate**: Separates aligned multi-timeframe flow (bold lit sloping beam) from counter-trend bounces and chop (thin muted grey wire) with a 3+2 right-edge LED spine.
-- **The Ratchet**: Pairs the fast Dual-Line Band (Tight and Wide E5) with the auto-routing Calendar Structural Line (Daily 1D on intraday charts, Weekly 1W on 1D, Monthly 1M on 1W, Yearly 12M on 1M; manual 4.5H override available) for with-trend ignition, Dual-Line protective stops, wave-ride exits, and structural shelf reloads.
-- **The Hinge**: Maps major perimeter highs and lows as dotted single-pivot or solid multi-test fortress rails, marks origin-of-move 3-bar MSS bridges, and projects the live Next-MSS radar band.
+- **The Fan**: Maps Macro Equilibrium Gravity and Elastic Stretch across the 4-hour primary spine, causal 4H+ knuckle sandwiches, and daily/weekly calendar macro spines without distorting the price scale.
+- **The Gate**: Measures Live Tape Sponsorship and Ignition by combining EMA 50 structural trend, volatility-coil expansion, and 15m/1H/4H/1D/1W multi-clock alignment.
+- **The Ratchet**: Governs Wave Possession and Anti-Choke Carry via the double-smoothed Ultra-Long Macro Ribbon and unmitigated Dual-Line Knuckles.
+- **The Hinge**: Builds a 3-Job Spatial Auction Map by clustering multi-pivot swings and calendar PDH/PDL/PWH/PWL pools from body absorption to outer sweep wick with zero diagonal zigzags.
 
 ## Live Open-Source Pine Script v6 Tools on TradingView (10 Shipped Scripts)
 
