@@ -45,11 +45,10 @@ const PARTNER_LINE = "TradingView links on this site are partner links. If you s
 const BOTH = "Same Desk Suite either way. Pick one route. If you already pay on this site, do not also subscribe on TradingView, and the other way round.";
 const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const vOf = file => crypto.createHash("sha256").update(fs.readFileSync(path.join(__dirname, file))).digest("hex").slice(0, 10);
-/* 28 Nov 2026, his word of 09:00: the link card under every page is the site's own (make_og_cards.js), under new names. */
-const OG_DESK = () => "https://thesimplifier7.com/og-desk-v2.png?v=" + vOf("og-desk-v2.png");
+/* 28 Dec 2026 (D-066A): cache-busted 1200x630 zero-C2PA Institutional Auction Suite + 116-Drill Dojo card using real D-050 10m Gold glass. */
+const OG_DESK = () => "https://thesimplifier7.com/assets/og-auction-2027.png";
 const OG_LAB = () => "https://thesimplifier7.com/og-lab-v2.png?v=" + vOf("og-lab-v2.png");
-/* 21 Dec 2026: dedicated zero-C2PA 1200x630 X/OG card for Furnace + 4-tool Desk Suite conversion. */
-const OG_X_CARD = () => "https://thesimplifier7.com/assets/x-card-20261221.png";
+const OG_X_CARD = () => "https://thesimplifier7.com/assets/og-auction-2027.png";
 
 const FONTS = '<link rel="preload" href="barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n' +
   '<link rel="preload" href="barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>\n' +  /* 12 Nov 2026, note 70: titles are Barlow at 500. It read: barlow-condensed-latin-700-normal.woff2 */
