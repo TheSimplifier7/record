@@ -83,26 +83,26 @@ const ASSEMBLY_STEPS = [
   {
     num: "01",
     name: "The Fan",
-    tag: "4-Hour Primary Spine & Daily/Weekly Macro",
-    body: "Golden 4-hour primary spine (2-hour option), higher-timeframe knuckle shelves, and daily or weekly macro spines framing directional bias."
+    tag: "Macro Equilibrium Gravity & Elastic Stretch",
+    body: "4-hour primary spine, causal 4H+ knuckle sandwiches, and daily/weekly calendar spines defining institutional tide and overextension stretch."
   },
   {
     num: "02",
     name: "The Hinge",
-    tag: "Defended Liquidity Fortresses & Breakers",
-    body: "Clusters stacked swing highs, lows, and daily/weekly stop pools from candle-body absorption to outer sweep wick into defended fortresses."
+    tag: "3-Job Spatial Auction Map",
+    body: "Clusters swings and daily/weekly pools into defended fortress backstops behind risk, blocking shelves to clear into open vacuum, and distant 3R+ harvest walls."
   },
   {
     num: "03",
     name: "The Gate",
-    tag: "Flow Conviction, Volatility & 5-Clock Stack",
-    body: "Mutes low-volume chop into a recessed grey wire, lighting full directional beams when flow, volatility release, and the 15m-to-1W stack align."
+    tag: "Live Tape Sponsorship & Ignition",
+    body: "EMA 50 trend, volatility-coil expansion, and 15m/1H/4H/1D/1W alignment: molten beam confirms active sponsorship; recessed grey wire locks out dead chop."
   },
   {
     num: "04",
     name: "The Ratchet",
-    tag: "Ultra-Long Smooth Macro Ribbon",
-    body: "Smooth Macro Ribbon for Ribbon-Kiss pullbacks, unmitigated horizontal knuckle shelves, and mechanical bar-close wave-carry exits."
+    tag: "Wave Possession & Anti-Choke Carry Rail",
+    body: "Double-smoothed Ultra-Long Macro Ribbon and Dual-Line Knuckles enforcing strict polarity possession and riding multi-session cascades without 3R caps."
   },
   {
     num: "05",
@@ -117,33 +117,33 @@ const INST_CARDS = [
     idx: "01",
     tool: "fan",
     name: "The Fan",
-    clock: "4-Hour Spine · Knuckle Shelves · 1D/1W Macro",
-    body: "4-hour primary spine, confirmed higher-timeframe knuckle clusters, and daily or weekly calendar macro spines framing major overhead ceilings and floors.",
-    spec: "4H Primary + 1D/1W · Real 10m TV Capture"
+    clock: "Macro Equilibrium Gravity · Elastic Stretch",
+    body: "4-hour primary spine, causal 4H+ knuckle sandwiches, and daily/weekly calendar spines defining institutional tide and overextension stretch.",
+    spec: "4H Spine + 1D/1W Macro · Real 10m TV Capture"
   },
   {
     idx: "02",
     tool: "hinge",
     name: "The Hinge",
-    clock: "Liquidity Fortresses · Polarity Breakers",
-    body: "Clusters stacked swing highs, lows, and daily/weekly stop pools into defended fortresses and polarity breakers with zero diagonal zigzags.",
-    spec: "Fortresses + Breakers · Real 10m TV Capture"
+    clock: "3-Job Spatial Auction Map",
+    body: "Clusters swings and PDH/PDL/PWH/PWL pools into defended fortress backstops, blocking shelves to clear into open vacuum, and distant 3R+ harvest walls.",
+    spec: "Backstop · Vacuum · Harvest · Real 10m TV Capture"
   },
   {
     idx: "03",
     tool: "gate",
     name: "The Gate",
-    clock: "Flow Conviction · Volatility · 15m-1W Stack",
-    body: "Mutes low-volume chop into a recessed grey wire, lighting full directional beams only when flow, volatility release, and higher clocks align.",
-    spec: "Flow Permission Engine · Real 10m TV Capture"
+    clock: "Live Tape Sponsorship · Ignition",
+    body: "EMA 50 structural trend, volatility-coil expansion, and 15m/1H/4H/1D/1W alignment: molten beam confirms sponsorship; recessed grey wire locks out chop.",
+    spec: "Molten Beam vs Grey Wire · Real 10m TV Capture"
   },
   {
     idx: "04",
     tool: "ratchet",
     name: "The Ratchet",
-    clock: "Smooth Macro Ribbon · Knuckle Shelves",
-    body: "Ultra-Long Smooth Macro Ribbon for Ribbon-Kiss pullbacks, unmitigated horizontal knuckle shelves, and mechanical wave-carry exits on bar close.",
-    spec: "Smooth Macro Ribbon · Real 10m TV Capture"
+    clock: "Wave Possession · Anti-Choke Carry",
+    body: "Double-smoothed Ultra-Long Macro Ribbon and Dual-Line Knuckles enforcing strict polarity possession and riding cascades without fixed 3R caps.",
+    spec: "Polarity & Wave Carry · Real 10m TV Capture"
   }
 ];
 

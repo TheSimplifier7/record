@@ -168,10 +168,10 @@ const DESK_SUITE = `<section class="tools-suite" aria-labelledby="tools-suite-h"
     <h2 id="tools-suite-h">Four Bar-Close Instruments. Zero Chart Text.</h2>
     <p class="tools-suite-sub">Built and tested on gold, confirmed strictly on bar close. Runs together on one chart with a slot left for The Furnace.</p>
     <ul class="tools-suite-list">
-      <li><b>01 THE FAN</b>4-hour primary spine (2-hour option), higher-timeframe knuckle clusters, and daily or weekly macro spines.</li>
-      <li><b>02 THE GATE</b>Mutes low-volume chop into a recessed grey wire, lighting full directional beams only when flow conviction, volatility release, and the 15m-to-1W stack align.</li>
-      <li><b>03 THE RATCHET</b>Ultra-Long Smooth Macro Ribbon for Ribbon-Kiss pullbacks, unmitigated horizontal knuckle shelves, and on-chart wave-carry exits.</li>
-      <li><b>04 THE HINGE</b>Clusters stacked swing highs, lows, and daily/weekly stop pools from candle-body absorption to outer sweep wick into defended fortresses and polarity breakers.</li>
+      <li><b>01 THE FAN</b>Macro Equilibrium Gravity and Elastic Stretch: 4-hour primary spine, causal 4H+ knuckle sandwiches, and daily/weekly calendar spines defining institutional tide and overextension.</li>
+      <li><b>02 THE HINGE</b>3-Job Spatial Auction Map: clusters multi-pivot swings and daily/weekly pools into defended fortress backstops, blocking shelves to clear into open vacuum, and distant 3R+ harvest walls.</li>
+      <li><b>03 THE GATE</b>Live Tape Sponsorship and Ignition: EMA 50 trend, volatility-coil expansion, and 15m/1H/4H/1D/1W alignment lighting a molten beam on real sponsorship and a recessed grey wire in chop.</li>
+      <li><b>04 THE RATCHET</b>Wave Possession and Anti-Choke Carry Rail: double-smoothed Ultra-Long Macro Ribbon and unmitigated Dual-Line Knuckles enforcing strict polarity possession and unclipped multi-session carry.</li>
     </ul>
     <div class="tools-suite-acts">
       <a class="hs-btn hs-gold" href="${H.SET_CHECKOUT}" data-tv="tools-trial">${H.BUY}</a>
@@ -201,7 +201,7 @@ const HERO_HTML = `<div class="hs-hero"><div class="hs-hero-in">
   </div>
   <div class="tl-hero-stats" aria-label="Open-source proof">
     <div class="tl-hstat"><span>Open-Source Catalog</span><b>${live.length} Live Pine v6 Scripts</b><small>Inspect every line on TradingView</small></div>
-    <div class="tl-hstat"><span>Community Proof</span><b>1,100+ Verified Boosts</b><small>The Assay (586, 2 Dec 2026) &amp; The Furnace</small></div>
+    <div class="tl-hstat"><span>Community Proof</span><b>1,440+ Verified Boosts</b><small>The Assay (640) &amp; The Furnace (339)</small></div>
   </div>
 </div></div>`;
 
