@@ -104,6 +104,7 @@ html.ds-arch footer.pg-foot a{color:#0B1A2E!important;font-weight:600!important}
 `;
 
 const BLURB = {
+  crucible: "Audits closed-bar stopping-volume shelves with a 48x20 half-hour UTC diurnal matrix and keeps every broken wall visible as a borderless ghost casing inside the denominator.",
   furnace: "Maps resting stop pockets, multi-touch walls, and bar-close wick-reclaim flares from native OHLCV data with zero words on your chart.",
   week: "Maps last week's high, low, and close with multi-year base rates on how often weekly edges break.",
   clockface: "Measures by the clock whether the session's high or low is statistically likely to be in.",
@@ -119,10 +120,10 @@ const BLURB = {
 const furnaceTool = live.find(t => t.key === "furnace") || live[0];
 const indexTools = live.filter(t => t.key !== furnaceTool.key);
 const names = live.map(t => t.name);
-const title = "10 Open-Source TradingView Scripts · The Simplifier";
-const description = "Ten open-source TradingView scripts, The Furnace the latest. Free stop-pool mapping paired with four invite-only Desk Suite tools (The Fan, The Hinge, The Gate, The Ratchet).";
-const socialTitle = "10 Open-Source TradingView Scripts · The Simplifier";
-const socialDescription = "Ten open-source Pine v6 scripts, The Furnace the latest. Pair with the 4-tool Desk Suite.";
+const title = `${live.length} Open-Source TradingView Scripts · The Simplifier`;
+const description = "Eleven open-source TradingView scripts, The Crucible and The Furnace the latest. Free closed-bar stopping-volume and stop-pool mapping paired with four invite-only Desk Suite tools (The Fan, The Hinge, The Gate, The Ratchet).";
+const socialTitle = `${live.length} Open-Source TradingView Scripts · The Simplifier`;
+const socialDescription = "Eleven open-source Pine v6 scripts, The Crucible and The Furnace the latest. Pair with the 4-tool Desk Suite.";
 const img = { url: H.OG_X_CARD(), w: 1200, h: 630 };
 
 const FLAGSHIP = `<section aria-labelledby="tl-flag-h">
@@ -150,7 +151,7 @@ const FLAGSHIP = `<section aria-labelledby="tl-flag-h">
 
 const INDEX = `<section class="tl-index-wrap" aria-labelledby="tl-idx-h">
     <p class="tl-sec-k">Complete Open-Source Catalog</p>
-    <h2 class="tl-sec-h" id="tl-idx-h">Nine More Pine Scripts (10 Total With The Furnace)</h2>
+    <h2 class="tl-sec-h" id="tl-idx-h">Ten More Pine Scripts (${live.length} Total With The Furnace)</h2>
     <div class="tl-index">
       ${indexTools.map((t, idx) => `<article class="tl-row" id="${esc(t.key)}">
         <div class="tl-row-top">
@@ -184,7 +185,7 @@ const DESK_SUITE = `<section class="tools-suite" aria-labelledby="tools-suite-h"
 const BRIDGE = `<section class="tl-bridge" aria-labelledby="tools-bridge-h">
     <div>
       <p class="tl-bridge-k" id="tools-bridge-h">Free Open-Source Layer vs. The Desk Suite</p>
-      <p>Ten open-source TradingView scripts, The Furnace the latest. The Furnace maps resting stop pools free; the four invite-only Desk Suite tools govern directional permission and trailing bar-close invalidation.</p>
+      <p>Eleven open-source TradingView scripts, The Crucible and The Furnace the latest. Free stopping-volume and stop-pool mapping paired with the four invite-only Desk Suite tools for directional permission and wave-carry invalidation.</p>
     </div>
     <div class="tl-bridge-acts">
       <a class="hs-btn hs-gold" href="${H.SET_CHECKOUT}" data-tv="tools-top-trial">${H.BUY}</a>

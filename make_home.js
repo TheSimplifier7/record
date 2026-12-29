@@ -55,6 +55,10 @@ const FURNACE = {
   date: "26 December 2026",
   boosts: 339
 };
+const CRUCIBLE = {
+  url: "https://www.tradingview.com/script/LNuzrrDp-The-Crucible-TheSimplifier7/",
+  date: "29 December 2026"
+};
 
 const REC = R;
 const RT = REC.tally, RN = REC.rows.length;
@@ -714,7 +718,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
           ${SET.map((x, idx) => `<li><span class="sp-idx">0${idx + 1}</span><b>${esc(x.name)}</b>${esc(x.win)}</li>`).join("\n          ")}
         </ul>
         <div class="hm-sp-foot">
-          <span class="hm-sp-note">Pair with free <a href="${H.aff(FURNACE.url)}" ${H.OUT} data-tv="home-furnace-tv">The Furnace</a> underneath.</span>
+          <span class="hm-sp-note">Pair with free <a href="${H.aff(FURNACE.url)}" ${H.OUT} data-tv="home-furnace-tv">The Furnace</a> and <a href="${H.aff(CRUCIBLE.url)}" ${H.OUT} data-tv="home-crucible-tv">The Crucible</a> underneath.</span>
           <div class="hm-sp-acts">
             ${BTN("set")}
             <a class="hs-btn hs-ghost" href="playbook.html" data-x="home-playbook">1-Page Playbook</a>
@@ -741,7 +745,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
         <p class="hm-tier-tag">Lane 00 · Open Source</p>
         <p class="hm-tp"><b>\u20ac0</b> no card · Pine v6</p>
         <ul class="hm-list">
-          <li><b>Ten open-source TradingView scripts,</b> <i>The Furnace</i> the latest. Maps resting stop pools free.</li>
+          <li><b>Eleven open-source TradingView scripts,</b> <a href="${H.aff(CRUCIBLE.url)}" ${H.OUT} data-tv="home-tier-crucible-tv"><i>The Crucible</i></a> and <a href="${H.aff(FURNACE.url)}" ${H.OUT} data-tv="home-tier-furnace-tv"><i>The Furnace</i></a> the latest.</li>
           <li><b>5-Setup Interactive Playbook</b> plus The Caliper position sizer in your browser.</li>
           <li><b>Free Sunday Substack Article</b> on COMEX and LBMA clearing plumbing.</li>
         </ul>

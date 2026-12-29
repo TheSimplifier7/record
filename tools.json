@@ -3,6 +3,15 @@
   "profile": "https://www.tradingview.com/u/TheSimplifier7/#published-scripts",
   "tools": [
     {
+      "key": "crucible",
+      "name": "The Crucible",
+      "title": "The Crucible - Closed-Bar Stopping Volume and Survivorship Audit",
+      "url": "https://www.tradingview.com/script/LNuzrrDp-The-Crucible-TheSimplifier7/",
+      "live": true,
+      "text": "Audits institutional stopping-volume shelves strictly on confirmed candle closes using a 48x20 half-hour UTC diurnal matrix and leaves every broken wall permanently visible as a borderless ghost casing inside the on-chart denominator.",
+      "text_from": "Published open-source on TradingView 29 December 2026 (LNuzrrDp)."
+    },
+    {
       "key": "furnace",
       "name": "The Furnace",
       "title": "The Furnace - Thermodynamic Stop-Pool & Liquidity Engine",
