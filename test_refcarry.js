@@ -157,9 +157,9 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
   check(resolveTag("?ref=test-grok", t0, ls2, ss2) === "test-grok" && !ls2.getItem(REF_KEY), "test-grok stays ephemeral and never writes sticky storage");
 }
 {
-  const existingTags = ["test-grok", "x-bio", "x-pin", "x-post", "x-reply", "x-0800", "tv-sig", "tv-status", "tv-profile", "caliper", "start", "playbook-audit", "tick", "briefing-2c", "site"];
-  const omniTags = ["yt-bio", "yt-video", "yt-short", "ig-bio", "ig-reel", "substack", "substack-note", "ss-note", "sunday-read", "tv-furnace", "tv-idea", "x-monograph01", "x-monograph02", "email-onboard", "email-d5", "email-d7", "email-ps"];
-  check(Object.keys(CAMPAIGNS).length === existingTags.length + omniTags.length, "CAMPAIGNS holds all 15 existing/internal tags and all 17 omnichannel tags");
+  const existingTags = ["test-grok", "x-bio", "x-pin", "x-post", "x-reply", "x-0800", "tv-sig", "tv-status", "tv-profile", "caliper", "start", "playbook-audit", "playbook-cta", "playbook-principal", "stripe-retry", "tick", "briefing-2c", "site"];
+  const omniTags = ["yt-bio", "yt-video", "yt-short", "ig-bio", "ig-reel", "substack", "substack-note", "ss-note", "sunday-read", "tv-furnace", "tv-idea", "tv-hub", "x-monograph01", "x-monograph02", "email-onboard", "email-d5", "email-d7", "email-ps", "vr-day4"];
+  check(Object.keys(CAMPAIGNS).length === existingTags.length + omniTags.length, "CAMPAIGNS holds all 18 existing/internal tags and all 19 omnichannel tags");
   for (const t of existingTags) check(CAMPAIGNS[t] === 1, "existing campaign tag stays on allowlist: " + t);
   for (const t of omniTags) {
     check(CAMPAIGNS[t] === 1, "omnichannel tag is on allowlist: " + t);
@@ -339,6 +339,52 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
       brSrc.includes("tier=principal_1on1_6k") &&
       brSrc.includes("og-auction-2027.png"),
       "briefing.html wires all 4 deterministic Velvet-Rope routing outcomes, Tally tier links, and GoatCounter beacons"
+    );
+  }
+  /* 29 Dec 2026 (D-089 Hopkins C-001): prefilled_email handoff, /tv.html parameter manual bridges, /start.html 2-field capture & zero-due disclosure, and /playbook.html two-path footer. */
+  {
+    const { validEmail, cleanEmail, resolveTag, REF_KEY } = require("./refcarry.js");
+    const fs = require("fs"), path = require("path");
+    check(validEmail("Trader@Desk.com") && cleanEmail("  Trader@Desk.com ") === "trader@desk.com", "validEmail and cleanEmail normalize clean addresses");
+    check(!validEmail("") && !validEmail("not-an-email") && !validEmail("a@b") && !validEmail("a b@c.com"), "validEmail rejects malformed email addresses");
+    const withEm = withUser(rewrite(set, "https://thesimplifier7.com/start.html?ref=tv-hub", "tv-hub"), "GoldDesk_7", "Trader@Desk.com");
+    const parsedEm = withEm ? new URL(withEm) : null;
+    check(
+      Boolean(parsedEm) &&
+      parsedEm.searchParams.get("client_reference_id") === "tv-hub__tv__GoldDesk_7" &&
+      parsedEm.searchParams.get("prefilled_email") === "trader@desk.com" &&
+      parsedEm.searchParams.get("utm_source") === "tv-hub",
+      "withUser appends prefilled_email alongside client_reference_id for zero double-typing in Stripe Checkout"
+    );
+    const lsC = {}, ssC = {};
+    const mkC = o => ({ getItem: k => (Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: k => { delete o[k]; } });
+    check(resolveTag("?ref=playbook-cta", 1798570000000, mkC(lsC), mkC(ssC)) === "playbook-cta" && !lsC[REF_KEY], "internal playbook-cta tag never pollutes sticky external localStorage");
+    check(resolveTag("?ref=stripe-retry", 1798570000000, mkC(lsC), mkC(ssC)) === "stripe-retry" && !lsC[REF_KEY], "internal stripe-retry tag never pollutes sticky external localStorage");
+    check(resolveTag("?ref=tv-hub", 1798570000000, mkC(lsC), mkC(ssC)) === "tv-hub" && Boolean(lsC[REF_KEY]), "external tv-hub tag persists in sticky 30-day localStorage");
+    const tvSrc = fs.readFileSync(path.join(__dirname, "tv.html"), "utf8");
+    const stSrc2 = fs.readFileSync(path.join(__dirname, "start.html"), "utf8");
+    const pbSrc = fs.readFileSync(path.join(__dirname, "playbook.html"), "utf8");
+    check(
+      tvSrc.includes("LNuzrrDp-The-Crucible-TheSimplifier7") &&
+      tvSrc.includes("K4788dnV-The-Furnace") &&
+      tvSrc.includes("2MWmSDgx-The-Assay") &&
+      tvSrc.includes("gLSvGcL4-The-Flow") &&
+      tvSrc.includes("playbook.html?ref=tv-hub") &&
+      tvSrc.includes("start.html?ref=tv-hub") &&
+      /<script data-goatcounter="https:\/\/thesimplifier\.goatcounter\.com\/count" src="https:\/\/gc\.zgo\.at\/count\.js"><\/script>/.test(tvSrc),
+      "tv.html serves the static Open-Source Parameter Manual with synchronous GoatCounter and tracked tv-hub bridges"
+    );
+    check(
+      stSrc2.includes('id="st-email"') &&
+      stSrc2.includes("Due today: EUR 0.00 for 7-day Desk Suite access") &&
+      stSrc2.includes("Day 8 rate: EUR 99.00 per month VAT included") &&
+      stSrc2.includes("Cancellation: Self-service in two clicks inside your Stripe Billing Portal prior to Day 8 with zero charge."),
+      "start.html mounts inline Email + TradingView username capture and exact transparent zero-due-today disclosure above CTA"
+    );
+    check(
+      pbSrc.includes('href="start.html?ref=playbook-cta"') &&
+      pbSrc.includes('href="mentorship.html?ref=playbook-principal"'),
+      "playbook.html mounts the two-path institutional footer with tracked playbook-cta and playbook-principal bridges"
     );
   }
 }

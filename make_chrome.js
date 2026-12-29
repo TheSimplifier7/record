@@ -66,11 +66,11 @@ for (const f of pages) {
   t = t.replace(/(<aside class="vx-slot" data-voices>)[\s\S]*?(<\/aside>)/, (m, a, b) => a + H.voices("mentorship") + b);
   t = t.split(/(<script[\s\S]*?<\/script>)/).map((seg, i) => i % 2 ? seg : seg.replace(/href="(https:\/\/www\.tradingview\.com[^"]*)"/g, (m, u) => `href="${H.aff(u)}"`)).join("");
   for (const s of SHARED) t = t.replace(new RegExp(s.replace(".", "\\.") + "\\?v=[0-9a-f]{10}", "g"), `${s}?v=${H.vOf(s)}`);
-  /* 23 Dec 2026: inject pre-count.js GoatCounter referrer hook right before GC_TAG on every counted page (keeps GC_TAG verbatim). */
-  const gcTag = '<script data-goatcounter="https://thesimplifier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
-  if (f !== "record.html" && f !== "embed.html" && t.includes(gcTag)) {
+  /* 23 Dec 2026: inject pre-count.js GoatCounter referrer hook right before count.js (async or sync) on every counted page. */
+  const gcRe = /<script data-goatcounter="https:\/\/thesimplifier\.goatcounter\.com\/count"(?:\s+async)?\s+src="https:\/\/gc\.zgo\.at\/count\.js"><\/script>/;
+  if (f !== "record.html" && f !== "embed.html" && gcRe.test(t)) {
     t = t.replace(/<script data-gc-ref>[\s\S]*?<\/script>\n?/g, "");
-    t = t.replace(gcTag, H.GC_REF_HOOK + "\n" + gcTag);
+    t = t.replace(gcRe, m => H.GC_REF_HOOK + "\n" + m);
   }
   if (t !== before) { fs.writeFileSync(file, t); changed++; }
 }
