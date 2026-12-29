@@ -29,7 +29,9 @@
      20 Dec 2026: add substack-note and tv-idea alongside existing x-reply for full 30-day sticky attribution.
      21 Dec 2026: add ss-note alias alongside substack-note for Substack Note attribution links.
      22 Dec 2026: add internal playbook-audit tag for untagged /playbook.html 3-bar replay audit trial clicks. */
-  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "x-monograph01": 1, "x-monograph02": 1, "tv-sig": 1, "tv-status": 1, "tv-profile": 1, "tv-idea": 1, "caliper": 1, "start": 1, "playbook-audit": 1, "tick": 1, "briefing-2c": 1, "site": 1, "yt-bio": 1, "yt-video": 1, "yt-short": 1, "ig-bio": 1, "ig-reel": 1, "substack": 1, "substack-note": 1, "ss-note": 1, "sunday-read": 1, "email-onboard": 1, "email-d5": 1, "email-d7": 1, "email-ps": 1, "tv-furnace": 1 };
+  /* 29 Dec 2026 (D-089 Hopkins C-001): add tv-hub (external TradingView manual hub), vr-day4 (external Velvet-Rope Day 4),
+     and internal funnel routing tags playbook-cta, playbook-principal, stripe-retry. */
+  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "x-monograph01": 1, "x-monograph02": 1, "tv-sig": 1, "tv-status": 1, "tv-profile": 1, "tv-idea": 1, "tv-hub": 1, "caliper": 1, "start": 1, "playbook-audit": 1, "playbook-cta": 1, "playbook-principal": 1, "stripe-retry": 1, "tick": 1, "briefing-2c": 1, "site": 1, "yt-bio": 1, "yt-video": 1, "yt-short": 1, "ig-bio": 1, "ig-reel": 1, "substack": 1, "substack-note": 1, "ss-note": 1, "sunday-read": 1, "email-onboard": 1, "email-d5": 1, "email-d7": 1, "email-ps": 1, "vr-day4": 1, "tv-furnace": 1 };
   function normTag(r) {
     if (typeof r !== "string") return "";
     return r.trim().replace(/^[`'".,;:!?()[\]{}<>/\\]+|[`'".,;:!?()[\]{}<>/\\]+$/g, "");
@@ -50,7 +52,7 @@
      with site, start or caliper, updating stored attribution only when a new valid external ?ref= arrives. */
   var REF_KEY = "tsv_ref";
   var REF_TTL_MS = 30 * 24 * 60 * 60 * 1000;
-  var INTERNAL_TAGS = { "site": 1, "start": 1, "caliper": 1, "playbook-audit": 1, "tick": 1, "briefing-2c": 1, "test-grok": 1 };
+  var INTERNAL_TAGS = { "site": 1, "start": 1, "caliper": 1, "playbook-audit": 1, "playbook-cta": 1, "playbook-principal": 1, "stripe-retry": 1, "tick": 1, "briefing-2c": 1, "test-grok": 1 };
   function isExternalTag(t) { return Boolean(campaign(t) && !Object.prototype.hasOwnProperty.call(INTERNAL_TAGS, t)); }
   function readStoredTag(nowMs, ls, ss) {
     var now = typeof nowMs === "number" ? nowMs : Date.now();
@@ -192,7 +194,14 @@
     if (/tradingview|admin|moderator/i.test(n)) return { name: n, soft: "TradingView does not allow new usernames with that word in them. Open tradingview.com/u/" + n + "/ and check it is your profile." };
     return { name: n };
   }
-  function withUser(href, user) {
+  function cleanEmail(raw) {
+    return String(raw == null ? "" : raw).replace(/[\u200B-\u200D\u2060\uFEFF]/g, "").trim().toLowerCase();
+  }
+  function validEmail(raw) {
+    var em = cleanEmail(raw);
+    return em.length >= 5 && em.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em);
+  }
+  function withUser(href, user, email) {
     var u = cleanUser(user);
     if (!validUser(u)) return null;
     try {
@@ -200,6 +209,9 @@
       if (!/^https:\/\/buy\.stripe\.com\//.test(url.href)) return null;
       var tag = campaign(url.searchParams.get("client_reference_id") || "") || DEFAULT_TAG;
       url.searchParams.set("client_reference_id", tag + SEP + u);
+      if (email != null && validEmail(email)) {
+        url.searchParams.set("prefilled_email", cleanEmail(email));
+      }
       if (!url.searchParams.has("utm_source")) { url.searchParams.set("utm_source", tag); url.searchParams.set("utm_medium", "site"); }
       return url.toString();
     } catch (e) { return null; }
@@ -250,7 +262,7 @@
   function isSet(href) { return typeof href === "string" && href.indexOf(SET) === 0; }
   function isAnnual(href) { return Boolean(ANNUAL) && typeof href === "string" && href.indexOf(ANNUAL) === 0; }
   function isStripeBuy(href) { return typeof href === "string" && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+/.test(href); }
-  var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, resolveTag: resolveTag, readStoredTag: readStoredTag, saveStoredTag: saveStoredTag, isExternalTag: isExternalTag, gcReferrer: gcReferrer, isInternalReferrer: isInternalReferrer, sanitizeRef: sanitizeRef, beaconPath: beaconPath, fireEvent: fireEvent, REF_KEY: REF_KEY, REF_TTL_MS: REF_TTL_MS, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, normUser: normUser, checkUser: checkUser, MSG: MSG, withUser: withUser, mobileSkipUrl: mobileSkipUrl, PENDING_MOBILE: PENDING_MOBILE, isSet: isSet, isAnnual: isAnnual, isStripeBuy: isStripeBuy, SET: SET, ANNUAL: ANNUAL, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
+  var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, resolveTag: resolveTag, readStoredTag: readStoredTag, saveStoredTag: saveStoredTag, isExternalTag: isExternalTag, gcReferrer: gcReferrer, isInternalReferrer: isInternalReferrer, sanitizeRef: sanitizeRef, beaconPath: beaconPath, fireEvent: fireEvent, REF_KEY: REF_KEY, REF_TTL_MS: REF_TTL_MS, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, cleanEmail: cleanEmail, validEmail: validEmail, normUser: normUser, checkUser: checkUser, MSG: MSG, withUser: withUser, mobileSkipUrl: mobileSkipUrl, PENDING_MOBILE: PENDING_MOBILE, isSet: isSet, isAnnual: isAnnual, isStripeBuy: isStripeBuy, SET: SET, ANNUAL: ANNUAL, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
   var tag = resolveTag(window.location.search);

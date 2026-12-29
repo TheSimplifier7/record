@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>10 Free Scripts + 4-Tool Desk Suite · The Simplifier</title>
-<meta name="description" content="Ten open-source TradingView scripts, The Furnace the latest. Free stop-pool mapping paired with four invite-only Desk Suite tools (The Fan, The Hinge, The Gate, The Ratchet) and 1:1 desk mentorship.">
+<title>Open-Source TradingView Parameter &amp; Architecture Manual · The Simplifier</title>
+<meta name="description" content="Static technical manual for The Simplifier open-source TradingView scripts (The Assay, The Furnace, The Flow, The Crucible): session clocks, confirmed-close bar-state rules, and feed guidance.">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://thesimplifier7.com/">
+<link rel="canonical" href="https://thesimplifier7.com/tv.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Simplifier">
 <meta property="og:url" content="https://thesimplifier7.com/tv.html">
-<meta property="og:title" content="10 Free Scripts + 4-Tool Desk Suite · The Simplifier">
-<meta property="og:description" content="The Furnace maps resting stops free. The 4-tool Desk Suite governs exits (€0 trial, €99/mo).">
+<meta property="og:title" content="Open-Source TradingView Parameter &amp; Architecture Manual · The Simplifier">
+<meta property="og:description" content="Session clocks, barstate.isconfirmed rules, and feed guidance for The Assay, The Furnace, The Flow, and The Crucible.">
 <meta property="og:image" content="https://thesimplifier7.com/assets/og-auction-2027.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Simplifier 4-Tool Auction Suite (Fan v12.0, Hinge v11.0, Gate v12.0, Ratchet v11.0) and 116-Drill Execution Dojo on TradingView.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TheSimplifier7">
-<meta name="twitter:title" content="10 Free Scripts + 4-Tool Desk Suite · The Simplifier">
-<meta name="twitter:description" content="The Furnace maps resting stops free. The 4-tool Desk Suite governs exits (€0 trial, €99/mo).">
+<meta name="twitter:title" content="Open-Source TradingView Parameter &amp; Architecture Manual · The Simplifier">
+<meta name="twitter:description" content="Session clocks, barstate.isconfirmed rules, and feed guidance for The Assay, The Furnace, The Flow, and The Crucible.">
 <meta name="twitter:image" content="https://thesimplifier7.com/assets/og-auction-2027.png">
 <meta name="theme-color" content="#0B1A2E">
 <link rel="preload" href="barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -55,46 +55,76 @@
 html.ds-arch,html.ds-arch body.tvb-body{margin:0;background:#FAF8F4!important;color:#243347!important;font:400 16px/1.56 "Barlow","Barlow Fallback",system-ui,-apple-system,sans-serif}
 .skip{position:absolute;left:-9999px;top:0;z-index:99;background:#E8B84F;color:#0B1A2E;padding:12px 16px;border-radius:0 0 8px 0;font:600 14px/1 "Barlow",system-ui,sans-serif;text-decoration:none}
 .skip:focus{left:0}
-html body main.tvb :is(p,li){max-width:none!important}
-.tvb{overflow-x:clip;padding:clamp(32px,4.5vw,56px) 0 clamp(48px,6vw,76px)}
+html body main.tvb :is(p,li,td,th,dd){max-width:none!important}
+.tvb{overflow-x:clip;padding:clamp(28px,4vw,52px) 0 clamp(48px,6vw,76px)}
 .tvb *{box-sizing:border-box}
 .tvb-wrap{max-width:74rem;margin:0 auto;padding-inline:clamp(16px,3.6vw,40px)}
-.tvb-head{position:relative;overflow:hidden;padding:clamp(28px,3.6vw,40px);border-radius:10px;background:#07111F;border:1px solid rgba(141,176,245,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 34px -18px rgba(7,17,31,.38);display:grid;gap:12px}
+.tvb-head{position:relative;overflow:hidden;padding:clamp(26px,3.5vw,38px);border-radius:10px;background:#07111F;border:1px solid rgba(141,176,245,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 34px -18px rgba(7,17,31,.38);display:grid;gap:12px}
 .tvb-head::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#E8B84F;pointer-events:none}
 .tvb-k{margin:0;font:600 11.5px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#E8B84F}
-html.ds-arch body .tvb h1{margin:0;font:700 clamp(2.1rem,4.2vw,3.35rem)/.94 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;letter-spacing:-.025em!important;text-transform:uppercase!important;color:#F3EDE2!important;max-width:22em;text-wrap:balance}
-.tvb-sub{margin:0;font:400 clamp(1rem,1.25vw,1.1rem)/1.56 "Barlow",system-ui,sans-serif;color:#CBD5E1;max-width:48rem!important}
-.tvb-cmp{margin:clamp(32px,4vw,48px) 0 0;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,3.6vw,48px);align-items:stretch}
-.tvb-col-free{padding:24px 0 8px;border-top:1px solid #D8D2C5;display:flex;flex-direction:column;gap:12px}
-.tvb-box-suite{position:relative;overflow:hidden;padding:28px 30px;border-radius:10px;background:#FFFFFF;border:1px solid #D8D2C5;box-shadow:0 1px 2px rgba(11,26,46,.04),0 14px 32px -18px rgba(11,26,46,.12);display:flex;flex-direction:column;gap:12px}
-.tvb-box-suite::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#E8B84F;pointer-events:none}
-.tvb-tag{margin:0;font:600 11px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#3E4D62}
-.tvb-box-suite .tvb-tag{color:#754E04}
-html.ds-arch body .tvb-cmp h2{margin:0;font:700 26px/1.04 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;text-transform:uppercase!important;letter-spacing:-.02em!important;color:#0B1A2E!important;text-wrap:balance}
-.tvb-cmp p{margin:0;font-size:15px;line-height:1.56;color:#243347}
-.tvb-list{margin:4px 0 0;padding:0 0 0 18px;display:grid;gap:8px;font-size:14.5px;line-height:1.5;color:#0B1A2E}
-.tvb-list span{color:#243347}
-.tvb-acts{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-.tvb-lanes{position:relative;overflow:hidden;margin:clamp(32px,4vw,48px) 0 0;padding:24px 28px;border-radius:10px;background:#07111F;border:1px solid rgba(141,176,245,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 32px -18px rgba(7,17,31,.36);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px}
-.tvb-lanes::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#E8B84F;pointer-events:none}
-.tvb-lanes p{margin:0;font-size:15px;line-height:1.56;color:#CBD5E1;max-width:44rem!important}
-.tvb-lanes b{color:#E8B84F;font-weight:600}
-.tvb-lanes-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-.tvb-link{color:#0B1A2E!important;font-size:14px;font-weight:600;text-decoration:underline;text-decoration-color:#BDB4A2;text-underline-offset:4px}
-.tvb-lanes .tvb-link{color:#F3EDE2!important;text-decoration-color:rgba(243,237,226,.35)}
-@media (max-width:860px){.tvb-cmp{grid-template-columns:minmax(0,1fr)}}
+html.ds-arch body .tvb h1{margin:0;font:700 clamp(2.1rem,4.1vw,3.3rem)/.94 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;letter-spacing:-.02em!important;text-transform:uppercase!important;color:#F3EDE2!important;text-wrap:balance}
+.tvb-sub{margin:0;font:400 clamp(1rem,1.2vw,1.08rem)/1.56 "Barlow",system-ui,sans-serif;color:#CBD5E1;max-width:52rem!important}
+.tvm-sec{margin:clamp(32px,4.2vw,48px) 0 0;padding-top:20px;border-top:1px solid #D8D2C5}
+.tvm-k{margin:0 0 6px;font:600 11px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#754E04}
+html.ds-arch body .tvm-sec h2{margin:0 0 10px;font:700 clamp(1.5rem,2.6vw,2rem)/1.04 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;text-transform:uppercase!important;letter-spacing:-.01em!important;color:#0B1A2E!important}
+.tvm-lede{margin:0 0 18px;font:400 15.5px/1.56 "Barlow",system-ui,sans-serif;color:#243347;max-width:52rem!important}
+.tvm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tvm-item{padding:20px 22px;border-radius:8px;background:#FFFFFF;border:1px solid #D8D2C5;display:flex;flex-direction:column;gap:8px}
+.tvm-item-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;padding-bottom:8px;border-bottom:1px solid #ECE6DA}
+.tvm-item h3{margin:0;font:700 22px/1.05 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;text-transform:uppercase!important;color:#0B1A2E!important}
+.tvm-id{font:600 11px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.05em;color:#754E04}
+.tvm-item p{margin:0;font:400 14.5px/1.52 "Barlow",system-ui,sans-serif;color:#243347}
+.tvm-spec{margin:4px 0 0;padding:10px 0 0;border-top:1px solid #ECE6DA;display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px;font-size:13.5px;line-height:1.45}
+.tvm-spec dt{font:600 11px/1.4 "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:#0B1A2E}
+.tvm-spec dd{margin:0;color:#243347}
+.tvm-item-act{margin-top:auto;padding-top:10px}
+.tvm-link{color:#0B1A2E!important;font:600 14px/1.3 "Barlow",system-ui,sans-serif;text-decoration:underline;text-decoration-color:#BDB4A2;text-underline-offset:4px}
+.tvm-link:hover{text-decoration-color:#0B1A2E}
+.tvm-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #0B1A2E;border-bottom:1px solid #D8D2C5}
+.tvm-rule{padding:18px 20px 18px 0;border-right:1px solid #D8D2C5;display:grid;gap:6px;align-content:start}
+.tvm-rule:not(:first-child){padding-left:20px}
+.tvm-rule:last-child{border-right:0;padding-right:0}
+.tvm-rule b{font:700 16px/1.25 "Barlow",system-ui,sans-serif;color:#0B1A2E}
+.tvm-rule p{margin:0;font:400 14.5px/1.52 "Barlow",system-ui,sans-serif;color:#243347}
+.tvm-rule code{font:500 12.5px/1.3 "IBM Plex Mono",ui-monospace,monospace;color:#0B1A2E;background:#ECE6DA;padding:1px 5px;border-radius:3px}
+.tvm-tbl-wrap{overflow-x:auto;border:1px solid #D8D2C5;border-radius:8px;background:#FFFFFF}
+.tvm-tbl{width:100%;border-collapse:collapse;font:400 14px/1.48 "Barlow",system-ui,sans-serif;color:#243347}
+.tvm-tbl th{padding:11px 14px;text-align:left;background:#0B1A2E;color:#F3EDE2;font:600 11px/1.25 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tvm-tbl td{padding:11px 14px;border-top:1px solid #ECE6DA;vertical-align:top}
+.tvm-tbl td:first-child{font:600 13.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;color:#0B1A2E;white-space:nowrap}
+.tvm-bridges{margin:clamp(32px,4.2vw,48px) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tvm-bridge{position:relative;overflow:hidden;padding:26px 28px;border-radius:10px;background:#FFFFFF;border:1px solid #D8D2C5;display:flex;flex-direction:column;gap:10px}
+.tvm-bridge::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#0B1A2E;pointer-events:none}
+.tvm-bridge-navy{background:#07111F;border:1px solid rgba(141,176,245,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 16px 34px -18px rgba(7,17,31,.4)}
+.tvm-bridge-navy::before{background:#E8B84F}
+.tvm-bridge h2{margin:0!important;font:700 25px/1.05 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;text-transform:uppercase!important;color:#0B1A2E!important}
+.tvm-bridge-navy h2{color:#F3EDE2!important}
+.tvm-bridge-navy .tvm-k{color:#E8B84F}
+.tvm-bridge p{margin:0;font:400 15px/1.54 "Barlow",system-ui,sans-serif;color:#243347}
+.tvm-bridge-navy p{color:#CBD5E1}
+.tvm-acts{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.tvm-bridge-navy .tvm-link{color:#F3EDE2!important;text-decoration-color:rgba(243,237,226,.38)}
+@media (max-width:860px){
+  .tvm-grid,.tvm-rules,.tvm-bridges{grid-template-columns:minmax(0,1fr)}
+  .tvm-rule{padding:16px 0!important;border-right:0;border-bottom:1px solid #D8D2C5}
+  .tvm-rule:last-child{border-bottom:0}
+}
+@media (max-width:520px){
+  .tvm-spec{grid-template-columns:minmax(0,1fr);gap:2px}
+  .tvm-item,.tvm-bridge{padding:18px 16px}
+}
 </style>
-<script data-gc-ref>(function(){try{var W=window,G=W.goatcounter=W.goatcounter||{},A={"x-bio":1,"x-pin":1,"x-post":1,"x-reply":1,"x-0800":1,"x-monograph01":1,"x-monograph02":1,"tv-sig":1,"tv-status":1,"tv-profile":1,"tv-idea":1,"yt-bio":1,"yt-video":1,"yt-short":1,"ig-bio":1,"ig-reel":1,"substack":1,"substack-note":1,"ss-note":1,"sunday-read":1,"email-onboard":1,"email-d5":1,"email-d7":1,"email-ps":1,"briefing-2c":1,"tv-furnace":1,"caliper":1,"start":1,"playbook-audit":1,"tick":1,"test-grok":1},I={"start":1,"caliper":1,"playbook-audit":1,"tick":1,"briefing-2c":1,"test-grok":1},cl=function(s){return typeof s==="string"?s.trim().replace(/^[`'".,;:!?()[\]{}<>\/\\]+|[`'".,;:!?()[\]{}<>\/\\]+$/g,""):""},ok=function(s){var k=cl(s);return k&&Object.prototype.hasOwnProperty.call(A,k)?k:""},ext=function(s){return ok(s)&&!Object.prototype.hasOwnProperty.call(I,s)},prev=G.referrer;G.referrer=function(r){var base=typeof prev==="function"?prev(r):(prev||r||"");try{var q=new URLSearchParams(location.search||""),inc=ok(q.get("ref")||q.get("utm_source"));if(inc)return inc;}catch(e){}if(base&&!/^https?:\/\/(?:www\.)?thesimplifier7\.com(?:\/|$|\?|#)/i.test(String(base).trim()))return base;try{var raw=localStorage.getItem("tsv_ref");if(raw){var p=JSON.parse(raw);if(p&&ext(p.tag)&&typeof p.exp==="number"&&p.exp>Date.now())return p.tag;}}catch(e2){}try{var sv=sessionStorage.getItem("tsv_ref");if(ext(sv))return sv;}catch(e3){}return base;};}catch(x){}})();</script>
-<script data-goatcounter="https://thesimplifier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-gc-ref>(function(){try{var W=window,G=W.goatcounter=W.goatcounter||{},A={"x-bio":1,"x-pin":1,"x-post":1,"x-reply":1,"x-0800":1,"x-monograph01":1,"x-monograph02":1,"tv-sig":1,"tv-status":1,"tv-profile":1,"tv-idea":1,"tv-hub":1,"yt-bio":1,"yt-video":1,"yt-short":1,"ig-bio":1,"ig-reel":1,"substack":1,"substack-note":1,"ss-note":1,"sunday-read":1,"email-onboard":1,"email-d5":1,"email-d7":1,"email-ps":1,"vr-day4":1,"briefing-2c":1,"tv-furnace":1,"caliper":1,"start":1,"playbook-audit":1,"playbook-cta":1,"playbook-principal":1,"stripe-retry":1,"tick":1,"test-grok":1},I={"start":1,"caliper":1,"playbook-audit":1,"playbook-cta":1,"playbook-principal":1,"stripe-retry":1,"tick":1,"briefing-2c":1,"test-grok":1},cl=function(s){return typeof s==="string"?s.trim().replace(/^[`'".,;:!?()[\]{}<>\/\\]+|[`'".,;:!?()[\]{}<>\/\\]+$/g,""):""},ok=function(s){var k=cl(s);return k&&Object.prototype.hasOwnProperty.call(A,k)?k:""},ext=function(s){return ok(s)&&!Object.prototype.hasOwnProperty.call(I,s)},prev=G.referrer;G.referrer=function(r){var base=typeof prev==="function"?prev(r):(prev||r||"");try{var q=new URLSearchParams(location.search||""),inc=ok(q.get("ref")||q.get("utm_source"));if(inc)return inc;}catch(e){}if(base&&!/^https?:\/\/(?:www\.)?thesimplifier7\.com(?:\/|$|\?|#)/i.test(String(base).trim()))return base;try{var raw=localStorage.getItem("tsv_ref");if(raw){var p=JSON.parse(raw);if(p&&ext(p.tag)&&typeof p.exp==="number"&&p.exp>Date.now())return p.tag;}}catch(e2){}try{var sv=sessionStorage.getItem("tsv_ref");if(ext(sv))return sv;}catch(e3){}return base;};}catch(x){}})();</script>
+<script data-goatcounter="https://thesimplifier.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 <script>(function(){var q=location.search,to="./"+(/[?&]ref=/.test(q)?q:(q?q+"&":"?")+"ref=tv-profile")+location.hash;if(/[?&]redirect=1(?:&|$)/.test(q)){location.replace(to);return;}try{if(!/[?&]ref=/.test(q)){var now=Date.now();sessionStorage.setItem("tsv_ref","tv-profile");localStorage.setItem("tsv_ref",JSON.stringify({tag:"tv-profile",ts:now,exp:now+2592000000}));}}catch(e){}})();</script>
-<noscript><meta http-equiv="refresh" content="15; url=./?ref=tv-profile"></noscript>
+<noscript><meta http-equiv="refresh" content="3600; url=./?ref=tv-profile"></noscript>
 </head>
 <body class="tvb-body hs-has-bot ds-arch">
 <a class="skip" href="#main">Skip to the page</a>
 
 <header class="hs-band">
   <div class="hs-wrap hs-band-in">
-    <a class="hs-brand" href="./?ref=tv-profile" aria-label="The Simplifier, home">THE SIMPLIFIER</a>
+    <a class="hs-brand" href="./?ref=tv-hub" aria-label="The Simplifier, home">THE SIMPLIFIER</a>
     <nav class="hs-nav" aria-label="The site">
       <span class="hs-clock" hidden title="Gold's sessions on New York hours, as in Gold's Sessions: Asia 18:00 to 03:00, London 03:00 to 08:00, New York 08:00 to 17:00."><i aria-hidden="true"></i><span class="hs-clock-s"></span><span class="hs-clock-t"></span></span>
       <a href="./#set">Desk Suite</a>
@@ -122,52 +152,159 @@ html.ds-arch body .tvb-cmp h2{margin:0;font:700 26px/1.04 "Barlow Condensed","Ba
 <main id="main" class="tvb" tabindex="-1">
   <div class="tvb-wrap">
     <section class="tvb-head ds-navy" aria-labelledby="tvb-h1">
-      <p class="tvb-k">From TradingView (@TheSimplifier7) · London Metals Desk (2003 to 2013)</p>
-      <h1 id="tvb-h1">How the 10 Free Scripts Connect to the 4-Tool Desk Suite</h1>
-      <p class="tvb-sub">Ten open-source TradingView scripts, The Furnace the latest. The Furnace maps resting stop pools free; the 4-tool Desk Suite governs permission and trailing bar-close invalidation.</p>
+      <p class="tvb-k">TradingView Open-Source Reference · @TheSimplifier7 · London Metals Desk (2003 to 2013)</p>
+      <h1 id="tvb-h1">Open-Source Architecture &amp; Parameter Manual</h1>
+      <p class="tvb-sub">Reference specification for our four flagship open-source Pine v6 instruments: session clocks, confirmed-close bar-state rules, and feed calibration across Gold, Silver, US Indices, FX, and Crypto.</p>
     </section>
 
-    <div class="tvb-cmp">
-      <section class="tvb-col-free" aria-labelledby="tvb-free-h">
-        <p class="tvb-tag">Lane 00 · Free Open Source</p>
-        <h2 id="tvb-free-h">Single-Layer Context &amp; Liquidity</h2>
-        <p>Ten open-source TradingView scripts isolating verifiable mechanics on native OHLCV:</p>
-        <ul class="tvb-list">
-          <li><b>The Furnace (Latest):</b> <span>Maps where resting buy-stop and sell-stop pools sit on confirmed bar close.</span></li>
-          <li><b>The Assay:</b> <span>Self-grading structural tests separating real holds from noise (640 boosts, live on TradingView).</span></li>
-          <li><b>The Caliper (Web Calculator):</b> <span>Exact spot, CFD, and CME futures position sizing on this site.</span></li>
-        </ul>
-        <div class="tvb-acts">
-          <a class="hs-btn hs-ghost" href="tools.html?ref=tv-profile" data-tv="tvb-tools">Browse all 10 free tools</a>
-          <a class="tvb-link" href="https://thesimplifier.substack.com" target="_blank" rel="noopener" data-tv="tvb-substack">Free Sunday Substack Article</a>
+    <section class="tvm-sec" aria-labelledby="tvm-scripts-h">
+      <p class="tvm-k">Section 01 · Flagship Open-Source Pine v6 Instruments</p>
+      <h2 id="tvm-scripts-h">Four Single-Layer Native OHLCV Instruments</h2>
+      <p class="tvm-lede">Every open-source script isolates one verifiable market mechanic on native OHLCV data with zero hidden repainting and full auditability inside TradingView's Pine Editor.</p>
+      <div class="tvm-grid">
+        <article class="tvm-item">
+          <div class="tvm-item-top">
+            <h3>The Crucible</h3>
+            <span class="tvm-id">PUB ID: LNuzrrDp · OPEN SOURCE</span>
+          </div>
+          <p>Audits closed-bar institutional stopping-volume shelves and preserves every broken wall as a borderless ghost casing inside the live hit-rate denominator.</p>
+          <dl class="tvm-spec">
+            <dt>Clock Matrix</dt><dd>48 x 20 half-hour UTC diurnal effort baseline so NY open volume never masks quiet London or Asia shelves.</dd>
+            <dt>Default Input</dt><dd>Default calibration works out of the box on 6m, 10m, 15m, 30m, and 1H liquid feeds with zero external calls.</dd>
+            <dt>Bar-State Law</dt><dd>Shelves lock strictly on confirmed bar close; broken walls stay visible to prevent survivorship illusion.</dd>
+          </dl>
+          <div class="tvm-item-act">
+            <a class="tvm-link" href="https://www.tradingview.com/script/LNuzrrDp-The-Crucible-TheSimplifier7/?aff_id=1174265" target="_blank" rel="sponsored noopener" data-tv="tvm-crucible">Open The Crucible on TradingView</a>
+          </div>
+        </article>
+
+        <article class="tvm-item">
+          <div class="tvm-item-top">
+            <h3>The Furnace</h3>
+            <span class="tvm-id">PUB ID: K4788dnV · OPEN SOURCE</span>
+          </div>
+          <p>Maps resting buy-stop and sell-stop liquidity pockets, multi-touch walls, wick-reclaim flares, and post-sweep fuel plumes directly from native OHLCV structure.</p>
+          <dl class="tvm-spec">
+            <dt>Stacking Rule</dt><dd>Switch to Copper-Ember Thermal Palette when running beneath the 4-tool Desk Suite so bullion gold stays reserved for The Fan.</dd>
+            <dt>Glass Output</dt><dd>Zero tables and zero text pills on the chart; pure geometry scaled to visible price action.</dd>
+            <dt>Slot Budget</dt><dd>Runs on TradingView Free (2-slot limit) or alongside all four Desk Suite tools on Essential (5-slot limit).</dd>
+          </dl>
+          <div class="tvm-item-act">
+            <a class="tvm-link" href="https://www.tradingview.com/script/K4788dnV-The-Furnace-Thermodynamic-Stop-Pool-Liquidity-Engine/?aff_id=1174265" target="_blank" rel="sponsored noopener" data-tv="tvm-furnace">Open The Furnace on TradingView</a>
+          </div>
+        </article>
+
+        <article class="tvm-item">
+          <div class="tvm-item-top">
+            <h3>The Assay</h3>
+            <span class="tvm-id">PUB ID: 2MWmSDgx · OPEN SOURCE</span>
+          </div>
+          <p>Separates real structural holds from statistical noise by grading its own boundary tests on the exact chart and timeframe you load it onto.</p>
+          <dl class="tvm-spec">
+            <dt>Core Mechanism</dt><dd>Two reference prices and an automatic ledger recording which boundary held or failed at confirmed close.</dd>
+            <dt>Validation</dt><dd>Zero lookahead; each completed bar updates the sample denominator transparently in real time.</dd>
+            <dt>Best Clocks</dt><dd>10m, 15m, 30m, 1H, and Daily charts across Gold, Silver, Platinum, and major FX pairs.</dd>
+          </dl>
+          <div class="tvm-item-act">
+            <a class="tvm-link" href="https://www.tradingview.com/script/2MWmSDgx-The-Assay-TheSimplifier7/?aff_id=1174265" target="_blank" rel="sponsored noopener" data-tv="tvm-assay">Open The Assay on TradingView</a>
+          </div>
+        </article>
+
+        <article class="tvm-item">
+          <div class="tvm-item-top">
+            <h3>The Flow</h3>
+            <span class="tvm-id">PUB ID: gLSvGcL4 · OPEN SOURCE</span>
+          </div>
+          <p>Draws two speeds of directional pressure directly onto candles as light so pullback compression stays visually distinct from full trend reversal.</p>
+          <dl class="tvm-spec">
+            <dt>Readout</dt><dd>Single calm right-edge status word paired with dual-speed candle light; zero oscillator sub-panes.</dd>
+            <dt>Defaults</dt><dd>Engineered to run on factory defaults across intraday futures, spot metals, US indices, and crypto.</dd>
+            <dt>Discipline</dt><dd>Read state transitions strictly after candle close; ignore flickering mid-bar color flips.</dd>
+          </dl>
+          <div class="tvm-item-act">
+            <a class="tvm-link" href="https://www.tradingview.com/script/gLSvGcL4-The-Flow-TheSimplifier7/?aff_id=1174265" target="_blank" rel="sponsored noopener" data-tv="tvm-flow">Open The Flow on TradingView</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tvm-sec" aria-labelledby="tvm-rules-h">
+      <p class="tvm-k">Section 02 · Execution Architecture Standards</p>
+      <h2 id="tvm-rules-h">Session Clocks &amp; Confirmed-Close Bar-State Rules</h2>
+      <div class="tvm-rules">
+        <div class="tvm-rule">
+          <b>01 · Session Clocks (NY &amp; UTC)</b>
+          <p>Metals liquidity turns on three institutional windows in New York time: Asia 18:00 to 03:00, London 03:00 to 08:00, and New York 08:00 to 17:00 settlement close. Diurnal matrices bucket every 30-minute UTC slot independently.</p>
+        </div>
+        <div class="tvm-rule">
+          <b>02 · Strict <code>barstate.isconfirmed</code></b>
+          <p>Every structural shelf, sweep flare, and regime flip commits strictly on confirmed candle close with <code>barmerge.lookahead_off</code>. Configure all TradingView alerts to Once Per Bar Close only.</p>
+        </div>
+        <div class="tvm-rule">
+          <b>03 · Default-Setting Portability</b>
+          <p>Do not curve-fit lengths to last week's tape. Keep default parameters fixed across Gold, Silver, Indices, FX, and Crypto, and audit all 11 free scripts on <a class="tvm-link" href="tools.html?ref=tv-hub">Free tools</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tvm-sec" aria-labelledby="tvm-feeds-h">
+      <p class="tvm-k">Section 03 · Timeframe &amp; Feed Calibration</p>
+      <h2 id="tvm-feeds-h">Recommended Feeds &amp; Execution Clocks</h2>
+      <div class="tvm-tbl-wrap">
+        <table class="tvm-tbl">
+          <thead>
+            <tr>
+              <th>Asset Class</th>
+              <th>Primary TradingView Feeds</th>
+              <th>Execution Clocks</th>
+              <th>Feed Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Precious Metals</td>
+              <td>TVC:GOLD, COMEX:GC1, COMEX:SI1 (front-month continuous)</td>
+              <td>6m, 10m live; 15m, 30m, 1H structure</td>
+              <td>Use real-time COMEX volume where available; TVC:GOLD provides continuous 23-hour benchmark spot pricing.</td>
+            </tr>
+            <tr>
+              <td>US Index Futures</td>
+              <td>CME_MINI:NQ1, CME_MINI:ES1, OANDA:NAS100USD</td>
+              <td>10m, 15m, 30m, 1H</td>
+              <td>OANDA:NAS100USD supplies clean non-delayed tick volume on accounts without a live CME data package.</td>
+            </tr>
+            <tr>
+              <td>Major FX &amp; Crypto</td>
+              <td>OANDA:EURUSD, OANDA:GBPJPY, BITSTAMP:BTCUSD</td>
+              <td>15m, 30m, 1H, 4H</td>
+              <td>Avoid illiquid weekend altcoin pairs; stick to deep spot venues with consistent 24-hour volume continuity.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="tvm-bridges" aria-label="Next institutional steps">
+      <section class="tvm-bridge" aria-labelledby="tvm-br1-h">
+        <p class="tvm-k">Bridge 01 · Methodology &amp; Research Monographs</p>
+        <h2 id="tvm-br1-h">Read the 1-Page Mechanical Playbook</h2>
+        <p>Walk through the five live bar-close Gold replay drills, full four-instrument job split, and downloadable 40-symbol watchlist before touching any paid subscription.</p>
+        <div class="tvm-acts">
+          <a class="hs-btn hs-ghost" href="playbook.html?ref=tv-hub" data-tv="tv-hub-playbook">Open Methodology &amp; Playbook</a>
+          <a class="tvm-link" href="tools.html?ref=tv-hub" data-tv="tv-hub-tools">All 11 open-source scripts</a>
         </div>
       </section>
 
-      <section class="tvb-box-suite" aria-labelledby="tvb-suite-h">
-        <p class="tvb-tag">Lane 01 · The 4-Tool Desk Suite (Founding Rate)</p>
-        <h2 id="tvb-suite-h">Directional Permission &amp; Trailing Exits</h2>
-        <p>Four invite-only TradingView tools (The Fan, The Hinge, The Gate, The Ratchet):</p>
-        <ul class="tvb-list">
-          <li><b>The Fan &amp; The Hinge:</b> <span>4-hour primary spine, higher-timeframe knuckle clusters, daily/weekly macro spines, and clustered swing liquidity fortresses with polarity breakers and zero diagonal zigzags.</span></li>
-          <li><b>The Gate &amp; The Ratchet:</b> <span>Flow conviction, volatility release, and 15m-to-1W directional beams (muting chop into a grey wire), plus the Ultra-Long Smooth Macro Ribbon for Ribbon-Kiss pullbacks, horizontal knuckles, and bar-close wave-carry exits.</span></li>
-          <li><b>Founding Terms:</b> <span>€0 for 7 days · Locks €99/mo Founding rate (first 15 desks) or €990/yr Founding Annual (first 15 annual seats, save €198 + Day-1 access to all 66 Execution Dojo drills).</span></li>
-        </ul>
-        <div class="tvb-acts">
-          <a class="hs-btn hs-gold" href="start.html?ref=tv-profile" data-tv="tvb-start">Start 7-day free trial</a>
-          <a class="hs-btn hs-ghost" href="playbook.html?ref=tv-profile" data-tv="tvb-playbook">Read 1-Page Playbook</a>
+      <section class="tvm-bridge tvm-bridge-navy ds-navy" aria-labelledby="tvm-br2-h">
+        <p class="tvm-k">Bridge 02 · 7-Day Invite-Only Desk Suite Provisioning</p>
+        <h2 id="tvm-br2-h">Activate the 4-Tool Invite-Only Suite</h2>
+        <p>Automated TradingView invite-only provisioning across The Fan, The Hinge, The Gate, and The Ratchet. EUR 0.00 due today for 7 days, then EUR 99.00/mo VAT included (Founding Cohort capped at 50 seats).</p>
+        <div class="tvm-acts">
+          <a class="hs-btn hs-gold" href="start.html?ref=tv-hub" data-tv="tv-hub-start">Start 7-day free trial</a>
+          <a class="tvm-link" href="mentorship.html?ref=tv-hub" data-tv="tv-hub-mentorship">1:1 Principal Mentorship</a>
         </div>
       </section>
     </div>
-
-    <section class="tvb-lanes ds-navy" aria-labelledby="tvb-m-h">
-      <div>
-        <p id="tvb-m-h"><b>Lane 02 · 1:1 Desk Mentorship (€6,000 + VAT):</b> Twenty-four 60-minute sessions over 12 weeks, capped at 4 seats per year. Includes Desk Suite access during mentorship, 10-minute application, and personal reply within 2 working days.</p>
-      </div>
-      <div class="tvb-lanes-acts">
-        <a class="hs-btn hs-ghost" href="mentorship.html?ref=tv-profile" data-tv="tvb-mentorship">Apply for 1:1 Mentorship</a>
-        <a class="tvb-link" href="./?ref=tv-profile">Full homepage</a>
-      </div>
-    </section>
   </div>
 </main>
 
@@ -187,6 +324,6 @@ html.ds-arch body .tvb-cmp h2{margin:0;font:700 26px/1.04 "Barlow Condensed","Ba
 </nav>
 
 <script src="house.js?v=1a0638a537" defer></script>
-<script src="refcarry.js?v=720358bb39" defer></script>
+<script src="refcarry.js?v=f642f380f6" defer></script>
 </body>
 </html>
