@@ -118,12 +118,12 @@ check(tagFrom("?ref=start") === "start" && pick("site", "start") === "start" && 
   check(/<script src="refcarry\.js[^"]*" defer><\/script>/.test(st), "start.html loads the trial box");
 }
 
-/* 4 Dec 2026: thesimplifier7.com/tv, the address in his TradingView profile's Website field. */
+/* 29 Dec 2026 (D-089 Hopkins C-001B): thesimplifier7.com/tv.html is now a static, indexable Open-Source Architecture & Parameter Manual (zero meta-refresh, zero noindex, synchronous GoatCounter, sticky tv-profile default, and tracked tv-hub bridges). */
 check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") === "tv-profile", "the tv-profile tag is on the allowlist");
 {
   const tv = require("fs").readFileSync(require("path").join(__dirname, "tv.html"), "utf8");
-  check(/ref=tv-profile/.test(tv) && /location\.replace\(to\)/.test(tv) && /url=\.\/\?ref=tv-profile/.test(tv), "tv.html forwards to the home page tagged tv-profile, with and without script");
-  check(/<meta name="robots" content="noindex">/.test(tv) && /data-goatcounter=/.test(tv), "tv.html is counted and kept out of search");
+  check(/tv-profile/.test(tv) && !/http-equiv="refresh"/i.test(tv), "tv.html stores tv-profile attribution without meta-refresh redirects");
+  check(!/<meta name="robots" content="[^"]*noindex/i.test(tv) && /data-goatcounter=/.test(tv), "tv.html is counted and indexable in search");
 }
 
 /* 15 Dec 2026: omnichannel campaign tags and start.html funnel routing across every page. */
@@ -374,17 +374,25 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
       /<script data-goatcounter="https:\/\/thesimplifier\.goatcounter\.com\/count" src="https:\/\/gc\.zgo\.at\/count\.js"><\/script>/.test(tvSrc),
       "tv.html serves the static Open-Source Parameter Manual with synchronous GoatCounter and tracked tv-hub bridges"
     );
+    const mtSrc2 = fs.readFileSync(path.join(__dirname, "mentorship.html"), "utf8");
+    const smSrc = fs.readFileSync(path.join(__dirname, "sitemap.xml"), "utf8");
     check(
       stSrc2.includes('id="st-email"') &&
+      !/<meta name="robots" content="[^"]*noindex/i.test(stSrc2) &&
+      stSrc2.indexOf('class="st-disc"') > 0 && stSrc2.indexOf('class="st-disc"') < stSrc2.indexOf('id="st-form"') &&
       stSrc2.includes("Due today: EUR 0.00 for 7-day Desk Suite access") &&
       stSrc2.includes("Day 8 rate: EUR 99.00 per month VAT included") &&
-      stSrc2.includes("Cancellation: Self-service in two clicks inside your Stripe Billing Portal prior to Day 8 with zero charge."),
-      "start.html mounts inline Email + TradingView username capture and exact transparent zero-due-today disclosure above CTA"
+      stSrc2.includes("Cancellation: Two clicks in Stripe Billing Portal prior to Day 8") &&
+      stSrc2.includes("setTimeout(go, 400)"),
+      "start.html is indexable, displays transparent zero-due-today terms above the 2-field form, and uses a 400ms fail-open beacon"
     );
     check(
       pbSrc.includes('href="start.html?ref=playbook-cta"') &&
-      pbSrc.includes('href="mentorship.html?ref=playbook-principal"'),
-      "playbook.html mounts the two-path institutional footer with tracked playbook-cta and playbook-principal bridges"
+      pbSrc.includes('href="mentorship.html?ref=playbook-principal"') &&
+      mtSrc2.includes('data-x="mentorship-fallback-hero"') &&
+      smSrc.includes("https://thesimplifier7.com/tv.html") &&
+      smSrc.includes("https://thesimplifier7.com/start.html"),
+      "playbook.html two-path footer, mentorship.html founder email fallback, and sitemap.xml indexability for tv.html and start.html all hold"
     );
   }
 }
