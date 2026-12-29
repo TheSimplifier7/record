@@ -84,25 +84,25 @@ const ASSEMBLY_STEPS = [
     num: "01",
     name: "The Fan",
     tag: "Macro Equilibrium Gravity & Elastic Stretch",
-    body: "4-hour primary spine, causal 4H+ knuckle sandwiches, and daily/weekly calendar spines defining institutional tide and overextension stretch."
+    body: "Maps the 4H Primary Spine, Daily, and Weekly regimes, flagging price stretched far from fair value and due back at the gas station."
   },
   {
     num: "02",
     name: "The Hinge",
     tag: "3-Job Spatial Auction Map",
-    body: "Clusters swings and daily/weekly pools into defended fortress backstops behind risk, blocking shelves to clear into open vacuum, and distant 3R+ harvest walls."
+    body: "Assigns every shelf one spatial job: defended backstop behind you, blocking obstacle in front of your boots, or target pool across the room."
   },
   {
     num: "03",
     name: "The Gate",
     tag: "Live Tape Sponsorship & Ignition",
-    body: "EMA 50 trend, volatility-coil expansion, and 15m/1H/4H/1D/1W alignment: molten beam confirms active sponsorship; recessed grey wire locks out dead chop."
+    body: "Verifies live institutional flow sponsorship and multi-timeframe clock alignment, keeping you flat when thin morning or holiday tape lacks wholesale backing."
   },
   {
     num: "04",
     name: "The Ratchet",
     tag: "Wave Possession & Anti-Choke Carry Rail",
-    body: "Double-smoothed Ultra-Long Macro Ribbon and Dual-Line Knuckles enforcing strict polarity possession and riding multi-session cascades without 3R caps."
+    body: "Guides multi-session wave carry beneath normal auction breathing, stopping nervous +1R break-even donations that hand winning trends back to routine noise."
   },
   {
     num: "05",
@@ -118,7 +118,7 @@ const INST_CARDS = [
     tool: "fan",
     name: "The Fan",
     clock: "Macro Equilibrium Gravity · Elastic Stretch",
-    body: "4-hour primary spine, causal 4H+ knuckle sandwiches, and daily/weekly calendar spines defining institutional tide and overextension stretch.",
+    body: "Maps the 4H Primary Spine, Daily, and Weekly regimes, flagging price stretched far from fair value and due back at the gas station.",
     spec: "4H Spine + 1D/1W Macro · Real 10m TV Capture"
   },
   {
@@ -126,7 +126,7 @@ const INST_CARDS = [
     tool: "hinge",
     name: "The Hinge",
     clock: "3-Job Spatial Auction Map",
-    body: "Clusters swings and PDH/PDL/PWH/PWL pools into defended fortress backstops, blocking shelves to clear into open vacuum, and distant 3R+ harvest walls.",
+    body: "Assigns every shelf one spatial job: defended backstop behind you, blocking obstacle in front of your boots, or target pool across the room.",
     spec: "Backstop · Vacuum · Harvest · Real 10m TV Capture"
   },
   {
@@ -134,7 +134,7 @@ const INST_CARDS = [
     tool: "gate",
     name: "The Gate",
     clock: "Live Tape Sponsorship · Ignition",
-    body: "EMA 50 structural trend, volatility-coil expansion, and 15m/1H/4H/1D/1W alignment: molten beam confirms sponsorship; recessed grey wire locks out chop.",
+    body: "Verifies live institutional flow sponsorship and multi-timeframe clock alignment, keeping you flat when thin morning or holiday tape lacks wholesale backing.",
     spec: "Molten Beam vs Grey Wire · Real 10m TV Capture"
   },
   {
@@ -142,7 +142,7 @@ const INST_CARDS = [
     tool: "ratchet",
     name: "The Ratchet",
     clock: "Wave Possession · Anti-Choke Carry",
-    body: "Double-smoothed Ultra-Long Macro Ribbon and Dual-Line Knuckles enforcing strict polarity possession and riding cascades without fixed 3R caps.",
+    body: "Guides multi-session wave carry beneath normal auction breathing, stopping nervous +1R break-even donations that hand winning trends back to routine noise.",
     spec: "Polarity & Wave Carry · Real 10m TV Capture"
   }
 ];
@@ -538,7 +538,7 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       <p class="hm-fromx"><img src="mark.jpg" width="24" height="24" alt="" decoding="async">From @TheSimplifier7 on X</p>
       <p class="ds-eyebrow"><span class="ds-eyebrow-dot" aria-hidden="true"></span><span>LONDON METALS DESK · <span class="nw">2003 TO 2013</span></span></p>
       <h1 class="hm-h1" id="hm-h1">Your chart. <span class="hm-gold">The desk&rsquo;s read.</span></h1>
-      <p class="hm-say">Ten years on a London metals derivatives desk, distilled into four bar-close TradingView instruments. Toggle each real indicator on or off directly on live gold.</p>
+      <p class="hm-say">Institutional market plumbing for Gold, Indices, and Bitcoin: we read who funds the fill and execute strictly on confirmed candle closes.</p>
       <p class="hm-acts">${BTN("hero")}<button type="button" class="hs-btn hs-ghost hm-watch-btn" id="hm-watch-open"><svg viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1.5 1.2L9 6 1.5 10.8V1.2z" fill="currentColor"/></svg>Watch 90s Desk Read</button></p>
       <p class="hm-micro-line"><span class="nw">\u20ac0 today</span> · <span class="nw">~45s provisioning</span> · <span class="nw">\u20ac99/mo Founding (first 15 desks)</span></p>
     </div>
@@ -830,10 +830,9 @@ const MAIN = `<main id="main" class="hm hm10 hm11" tabindex="-1">
       </figure>
 
       <div class="hm-founder-copy">
-        <p class="arch-k">The Desk Behind the Instruments</p>
+        <p class="arch-k">From the Desk</p>
         <h2 class="hm-founder-h2" id="remora-h">Built for My Own <span>Gold Book First.</span></h2>
-        <p><b>Ten years on a London precious metals derivatives desk (2003 to 2013) and over two decades in metals.</b> Through 2008, May 2011 CME silver margin hikes, and April 2013, size moved on collateral and liquidity, never stories. Today I trade 10m, 15m, 30m, and 1H Gold, Silver, US Indices, Bitcoin, and FX quietly from Andalusia.</p>
-        <p>The Furnace (free open-source) maps resting stop pools; the 4-tool Desk Suite (The Fan, The Hinge, The Gate, The Ratchet) strips words, tables, and lag off my own TradingView glass. Wait for institutional flow to commit, mark bar-close invalidation, and drill the rules inside the 116-setup Execution Dojo.</p>
+        <p>Most retail indicators quietly erase their dead, deleting broken support boxes the instant they fail so twenty days of hindsight look prophetic. That polite fiction lures traders into chasing mid-candle noise right where wholesale desks need exit liquidity. Ten years on a London metals desk taught me how the clearing machine actually breathes: large liquidity teams step back, wait at known physical addresses for impatient orders to fund their fills, and act on confirmed closes.</p>
         <ul class="hm-founder-stats">
           <li><b>2003 to 2013</b><span>London Metals Desk</span></li>
           <li><b>10M to 1H Close</b><span>Live Multi-Market Execution</span></li>

@@ -157,9 +157,9 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
   check(resolveTag("?ref=test-grok", t0, ls2, ss2) === "test-grok" && !ls2.getItem(REF_KEY), "test-grok stays ephemeral and never writes sticky storage");
 }
 {
-  const existingTags = ["test-grok", "x-bio", "x-pin", "x-post", "x-reply", "x-0800", "tv-sig", "tv-status", "tv-profile", "caliper", "start", "playbook-audit", "tick", "site"];
-  const omniTags = ["yt-bio", "yt-video", "yt-short", "ig-bio", "ig-reel", "substack", "substack-note", "ss-note", "sunday-read", "tv-furnace", "tv-idea"];
-  check(Object.keys(CAMPAIGNS).length === existingTags.length + omniTags.length, "CAMPAIGNS holds all 14 existing/internal tags and all 11 omnichannel tags");
+  const existingTags = ["test-grok", "x-bio", "x-pin", "x-post", "x-reply", "x-0800", "tv-sig", "tv-status", "tv-profile", "caliper", "start", "playbook-audit", "tick", "briefing-2c", "site"];
+  const omniTags = ["yt-bio", "yt-video", "yt-short", "ig-bio", "ig-reel", "substack", "substack-note", "ss-note", "sunday-read", "tv-furnace", "tv-idea", "x-monograph01", "x-monograph02", "email-onboard", "email-d5", "email-d7", "email-ps"];
+  check(Object.keys(CAMPAIGNS).length === existingTags.length + omniTags.length, "CAMPAIGNS holds all 15 existing/internal tags and all 17 omnichannel tags");
   for (const t of existingTags) check(CAMPAIGNS[t] === 1, "existing campaign tag stays on allowlist: " + t);
   for (const t of omniTags) {
     check(CAMPAIGNS[t] === 1, "omnichannel tag is on allowlist: " + t);
@@ -318,6 +318,28 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
       "Founding Annual mobile skip routes cleanly with PENDING_MOBILE sentinel"
     );
     check(beaconPath("stripe-annual-click", "x-post") === "ev/stripe-annual-click/x-post", "stripe-annual-click beacon formats cleanly");
+  }
+  /* 29 Dec 2026 (D-077B): /briefing.html intake gate, internal briefing-2c tag, and 6 new email/monograph omnichannel tags. */
+  {
+    const { resolveTag, REF_KEY } = require("./refcarry.js");
+    const fs = require("fs"), path = require("path");
+    const lsB = {}, ssB = {};
+    const mkB = o => ({ getItem: k => (Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: k => { delete o[k]; } });
+    check(resolveTag("?ref=briefing-2c", 1798500000000, mkB(lsB), mkB(ssB)) === "briefing-2c" && !lsB[REF_KEY], "internal briefing-2c tag never pollutes sticky external localStorage");
+    check(pick("site", "briefing-2c") === "briefing-2c" && pick("email-ps", "briefing-2c") === "email-ps", "briefing-2c promotes untagged visitors without overwriting external email-ps attribution");
+    const brSrc = fs.readFileSync(path.join(__dirname, "briefing.html"), "utf8");
+    check(
+      brSrc.includes('"briefing-routed-foundation"') &&
+      brSrc.includes('"briefing-routed-nonpredictive"') &&
+      brSrc.includes('"briefing-qualified-suite"') &&
+      brSrc.includes('"briefing-qualified-principal"') &&
+      brSrc.includes('"ev/" + name + "/"') &&
+      brSrc.includes("start.html?ref=briefing-2c") &&
+      brSrc.includes("tier=desk_suite_cohort") &&
+      brSrc.includes("tier=principal_1on1_6k") &&
+      brSrc.includes("og-auction-2027.png"),
+      "briefing.html wires all 4 deterministic Velvet-Rope routing outcomes, Tally tier links, and GoatCounter beacons"
+    );
   }
 }
 
