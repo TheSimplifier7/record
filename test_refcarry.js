@@ -84,7 +84,7 @@ check(sourceRef("caliper", "site") === "caliper", "the Caliper's email box says 
 const ok = (raw, name) => { const c = checkUser(raw); return !c.block && !c.soft && c.name === name; };
 const block = (raw, msg) => checkUser(raw).block === msg;
 const soft = raw => { const c = checkUser(raw); return !c.block && typeof c.soft === "string" && c.soft.length > 0; };
-check(soft("213123"), "1. a number-only name (a pasted user id) needs the tick");
+check(block("213123", MSG.digits) && block("1212121", MSG.digits), "1. pure-numeric dummy handles (pasted IDs) are blocked with a calm inline hint");
 check(ok("@TheSimplifier7", "TheSimplifier7"), "2. a leading @ is taken off");
 check(ok("thesimplifier7", "thesimplifier7"), "3. a plain name passes as typed, case kept");
 check(ok("https://www.tradingview.com/u/TheSimplifier7/", "TheSimplifier7"), "4. a pasted profile address gives the name");
@@ -96,14 +96,15 @@ check(block("", MSG.empty) && block("   ", MSG.empty) && block("@", MSG.empty), 
 check(block("Ñame", MSG.chars) && block("gold#1", MSG.chars) && block("<b>x</b>", MSG.chars), "9. other characters are stopped");
 check(soft("tradingview_fan") && soft("Admin7") && soft("the_moderator"), "10. tradingview, admin and moderator need the tick");
 check(soft("a".repeat(33)) && ok("a".repeat(32), "a".repeat(32)) && block("a".repeat(61), MSG.long), "11. over 32 needs the tick, over 60 is stopped");
-check(soft("777") && checkUser("777").soft.includes("tradingview.com/u/777/"), "12. the tick message names the profile to open");
+check(soft("tradingview_fan") && checkUser("tradingview_fan").soft.includes("tradingview.com/u/tradingview_fan/"), "12. the tick message names the profile to open");
+check(ok("GoldTrader7", "GoldTrader7") && ok("trader_2027", "trader_2027"), "12b. valid alphanumeric TradingView handles pass cleanly");
 check(normUser("@@Gold_UK/") === "Gold_UK", "13. repeated @ and a trailing slash are taken off");
 /* 5 Dec 2026: the trial flow audit. */
 check(ok("Gold_UK\u200B", "Gold_UK") && ok("\uFEFF@Gold_UK", "Gold_UK") && ok("Gold\u2060_UK", "Gold_UK"), "13b. invisible characters from a paste are taken off");
 check(ok("https://www.tradingview.com/u/Gold_UK/ideas/", "Gold_UK") && ok("tradingview.com/u/Gold_UK/#published-scripts", "Gold_UK"), "13c. a profile address with more after the name gives the name");
 check(block("https://www.tradingview.com/chart/AbCd1234/", MSG.link) && block("tradingview.com/script/sVPjezsq-The-Ratchet/", MSG.link) && block("www.example.com/x", MSG.link) && block("https://x.com/TheSimplifier7", MSG.link), "13d. any other link is stopped with the link message");
 check(block("gold.trader", MSG.dot) && block("john@gmail.com", MSG.email), "13e. a dot and an email keep their own messages");
-for (const raw of ["@TheSimplifier7", "https://www.tradingview.com/u/TheSimplifier7/", "213123", "tradingview_fan", "a".repeat(40)]) {
+for (const raw of ["@TheSimplifier7", "https://www.tradingview.com/u/TheSimplifier7/", "GoldTrader7", "tradingview_fan", "a".repeat(40)]) {
   const c = checkUser(raw);
   check(!c.block && withUser(set, c.name) && validUser(c.name), "14. every name that passes the check can travel to Stripe: " + raw.slice(0, 20));
 }
@@ -359,8 +360,10 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
     const lsC = {}, ssC = {};
     const mkC = o => ({ getItem: k => (Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: k => { delete o[k]; } });
     check(resolveTag("?ref=playbook-cta", 1798570000000, mkC(lsC), mkC(ssC)) === "playbook-cta" && !lsC[REF_KEY], "internal playbook-cta tag never pollutes sticky external localStorage");
+    check(resolveTag("?ref=playbook-principal", 1798570000000, mkC(lsC), mkC(ssC)) === "playbook-principal" && !lsC[REF_KEY], "internal playbook-principal tag never pollutes sticky external localStorage");
     check(resolveTag("?ref=stripe-retry", 1798570000000, mkC(lsC), mkC(ssC)) === "stripe-retry" && !lsC[REF_KEY], "internal stripe-retry tag never pollutes sticky external localStorage");
     check(resolveTag("?ref=tv-hub", 1798570000000, mkC(lsC), mkC(ssC)) === "tv-hub" && Boolean(lsC[REF_KEY]), "external tv-hub tag persists in sticky 30-day localStorage");
+    check(tagFrom("?ref=tv-sig") === "tv-sig" && tagFrom("?ref=tv-profile") === "tv-profile" && tagFrom("?ref=playbook-cta") === "playbook-cta" && tagFrom("?ref=playbook-principal") === "playbook-principal", "all 5 D-089 campaign tags resolve cleanly");
     const tvSrc = fs.readFileSync(path.join(__dirname, "tv.html"), "utf8");
     const stSrc2 = fs.readFileSync(path.join(__dirname, "start.html"), "utf8");
     const pbSrc = fs.readFileSync(path.join(__dirname, "playbook.html"), "utf8");
@@ -378,13 +381,15 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
     const smSrc = fs.readFileSync(path.join(__dirname, "sitemap.xml"), "utf8");
     check(
       stSrc2.includes('id="st-email"') &&
+      stSrc2.includes('id="st-disc-d8"') &&
       !/<meta name="robots" content="[^"]*noindex/i.test(stSrc2) &&
       stSrc2.indexOf('class="st-disc"') > 0 && stSrc2.indexOf('class="st-disc"') < stSrc2.indexOf('id="st-form"') &&
-      stSrc2.includes("Due today: EUR 0.00 for 7-day Desk Suite access") &&
-      stSrc2.includes("Day 8 rate: EUR 99.00 per month VAT included") &&
-      stSrc2.includes("Cancellation: Two clicks in Stripe Billing Portal prior to Day 8") &&
+      stSrc2.includes("Due today: EUR 0.00 for 7-day 4-tool Desk Suite access") &&
+      stSrc2.includes("10-drill Phase 0 Execution Dojo") &&
+      stSrc2.includes("1 Feb 2027 EUR 149/mo step-up") &&
+      stSrc2.includes("Cancel in two clicks inside Stripe Billing Portal before Day 8") &&
       stSrc2.includes("setTimeout(go, 400)"),
-      "start.html is indexable, displays transparent zero-due-today terms above the 2-field form, and uses a 400ms fail-open beacon"
+      "start.html is indexable, displays transparent zero-due-today + Phase 0 Dojo + 1 Feb 2027 terms above the 2-field form, and uses a 400ms fail-open beacon"
     );
     check(
       pbSrc.includes('href="start.html?ref=playbook-cta"') &&

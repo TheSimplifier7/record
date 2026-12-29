@@ -167,7 +167,8 @@
     chars: "Use only letters, numbers, underscores and hyphens, as TradingView does.",
     dot: "Usernames have no dots. Yours is the name in your profile address, tradingview.com/u/yourname/.",
     long: "That is longer than a TradingView username.",
-    link: "That is a link, not a username. Paste your profile address, tradingview.com/u/yourname/, or type the name after /u/."
+    link: "That is a link, not a username. Paste your profile address, tradingview.com/u/yourname/, or type the name after /u/.",
+    digits: "That looks like a numeric ID, not a TradingView username. Enter the handle from tradingview.com/u/yourname/."
   };
   /* 5 Dec 2026, his trader research audit (check the username input on the trial flow). Three gaps closed: invisible
      characters a paste can carry (zero-width spaces, word joiners, byte-order marks) are taken off; a profile address
@@ -190,7 +191,7 @@
     if (!/^[A-Za-z0-9_-]+$/.test(n)) return { name: n, block: MSG.chars };
     if (n.length > 60) return { name: n, block: MSG.long };
     if (n.length > 32) return { name: n, soft: "That is a long username. Open tradingview.com/u/" + n + "/ and check it is your profile." };
-    if (/^\d+$/.test(n)) return { name: n, soft: "Usernames made only of numbers are rare. Open tradingview.com/u/" + n + "/ and check it is your profile." };
+    if (/^\d+$/.test(n)) return { name: n, block: MSG.digits };
     if (/tradingview|admin|moderator/i.test(n)) return { name: n, soft: "TradingView does not allow new usernames with that word in them. Open tradingview.com/u/" + n + "/ and check it is your profile." };
     return { name: n };
   }
@@ -208,11 +209,22 @@
       var url = new URL(href);
       if (!/^https:\/\/buy\.stripe\.com\//.test(url.href)) return null;
       var tag = campaign(url.searchParams.get("client_reference_id") || "") || DEFAULT_TAG;
-      url.searchParams.set("client_reference_id", tag + SEP + u);
+      var utmS = url.searchParams.get("utm_source") || tag;
+      var utmM = url.searchParams.get("utm_medium") || "site";
+      var extras = [];
+      url.searchParams.forEach(function (v, k) {
+        if (k !== "prefilled_email" && k !== "client_reference_id" && k !== "utm_source" && k !== "utm_medium") {
+          extras.push([k, v]);
+        }
+      });
+      url.search = "";
       if (email != null && validEmail(email)) {
         url.searchParams.set("prefilled_email", cleanEmail(email));
       }
-      if (!url.searchParams.has("utm_source")) { url.searchParams.set("utm_source", tag); url.searchParams.set("utm_medium", "site"); }
+      url.searchParams.set("client_reference_id", tag + SEP + u);
+      url.searchParams.set("utm_source", utmS);
+      url.searchParams.set("utm_medium", utmM);
+      for (var ei = 0; ei < extras.length; ei++) url.searchParams.append(extras[ei][0], extras[ei][1]);
       return url.toString();
     } catch (e) { return null; }
   }

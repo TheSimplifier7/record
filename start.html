@@ -277,9 +277,9 @@ html:not(.st-js) .st-form{display:none!important}
           </div>
 
           <ul class="st-disc" aria-label="Trial billing disclosure">
-            <li>Due today: EUR 0.00 for 7-day Desk Suite access across The Fan, The Hinge, The Gate, and The Ratchet (automated TradingView invite-only provisioning).</li>
-            <li>Day 8 rate: EUR 99.00 per month VAT included, Founding Cohort capped at 50 seats before 1 February 2027 EUR 149.00 step-up.</li>
-            <li>Cancellation: Two clicks in Stripe Billing Portal prior to Day 8 with zero charge.</li>
+            <li>Due today: EUR 0.00 for 7-day 4-tool Desk Suite access (The Fan, The Hinge, The Gate, The Ratchet) plus 10-drill Phase 0 Execution Dojo.</li>
+            <li>Starting <span id="st-disc-d8">Day 8</span>: EUR 99.00/mo VAT included, grandfathered Founding 50 rate ahead of the 1 Feb 2027 EUR 149/mo step-up.</li>
+            <li>Cancel in two clicks inside Stripe Billing Portal before Day 8 for zero charge.</li>
           </ul>
 
           <p id="st-retry-note" class="st-preview" hidden>Your email and TradingView username are ready below to resume your EUR 0.00 trial.</p>
@@ -414,9 +414,11 @@ html:not(.st-js) .st-form{display:none!important}
       var d1 = document.getElementById("st-tl-d1");
       var d5 = document.getElementById("st-tl-d5");
       var d8 = document.getElementById("st-tl-d8");
+      var dd8 = document.getElementById("st-disc-d8");
       if (d1) d1.textContent = fmtOffset(0, false);
       if (d5) d5.textContent = fmtOffset(5, false);
       if (d8) d8.textContent = fmtOffset(7, false);
+      if (dd8) dd8.textContent = "Day 8 (" + fmtOffset(7, false) + ")";
     } catch (eDate) {}
 
     var RC = window.Refcarry;
@@ -630,7 +632,7 @@ html:not(.st-js) .st-form{display:none!important}
 </script>
 <script src="house.js?v=1a0638a537" defer></script>
 <script src="svgfloor.js?v=ddba5e2fe2" defer></script>
-<script src="refcarry.js?v=f642f380f6" defer></script>
+<script src="refcarry.js?v=03e7977ba3" defer></script>
 <script src="terminal_optics.js?v=c7df902350" defer></script>
 </body>
 </html>
