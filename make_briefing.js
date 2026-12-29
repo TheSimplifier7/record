@@ -19,7 +19,7 @@ const path = require("path");
 const H = require("./house_parts.js");
 
 const BRIEFING_TALLY_URL = "https://tally.so/r/EkVxJA";
-const CRUCIBLE_TV_URL = H.aff("https://www.tradingview.com/u/TheSimplifier7/#published-scripts");
+const CRUCIBLE_TV_URL = H.CRUCIBLE_URL;
 
 const CSS = `
 html.ds-arch,html.ds-arch body.br-body{background:#FAF8F4!important;color:#243347!important;margin:0;font:400 16px/1.58 "Barlow","Barlow Fallback",system-ui,-apple-system,sans-serif}

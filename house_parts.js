@@ -31,6 +31,7 @@ const aff = u => {
   return base + (base.includes("?") ? "&amp;" : "?") + AFF + hash;
 };
 const TV = aff("https://www.tradingview.com/u/TheSimplifier7/#published-scripts");
+const CRUCIBLE_URL = aff("https://www.tradingview.com/script/LNuzrrDp-The-Crucible-TheSimplifier7/");
 
 /* 15 Nov 2026, HALLMARK, his brief of 15 November. The doors to TradingView, used exactly as given.
    PARTNER is the free account through his partner link. (TradingView's Black Friday sale link ran in its place from
@@ -483,4 +484,4 @@ ol.house li.here{background:linear-gradient(90deg,var(--hs-here),transparent)}
 `;
 const stoneStyle = () => `<style id="hs-stone">${STONE_CSS}</style>`;
 
-module.exports = { GC_REF_HOOK, FOUNDING, FOUNDING_LINE, foundingHtml, OG_DESK, OG_LAB, OG_X_CARD, ANNUAL, VOICES, VOICE_FINE, voices, menu, LESSONS, BUY, RISK, SET_TOOLS, aff, AFF, SET_CHECKOUT, MAIL_ENDPOINT, signup, PARTNER_LINE, PARTNER, SPACE, SPACE_LIVE, OUT, BOTH, SET_TERMS, proof, partner, plans, BILLING, recordSeal, leanHead, fanFoot, TV, esc, vOf, FONTS, THEME_JS, headTags, earlyTags, strip, band, hero, bot, tail, top, STONE_CSS, stoneStyle, NAV };
+module.exports = { GC_REF_HOOK, FOUNDING, FOUNDING_LINE, foundingHtml, OG_DESK, OG_LAB, OG_X_CARD, ANNUAL, VOICES, VOICE_FINE, voices, menu, LESSONS, BUY, RISK, SET_TOOLS, aff, AFF, CRUCIBLE_URL, SET_CHECKOUT, MAIL_ENDPOINT, signup, PARTNER_LINE, PARTNER, SPACE, SPACE_LIVE, OUT, BOTH, SET_TERMS, proof, partner, plans, BILLING, recordSeal, leanHead, fanFoot, TV, esc, vOf, FONTS, THEME_JS, headTags, earlyTags, strip, band, hero, bot, tail, top, STONE_CSS, stoneStyle, NAV };
