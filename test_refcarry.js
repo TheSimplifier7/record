@@ -355,7 +355,7 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
       homeSrc2.indexOf('id="testimonials"') > 0 && homeSrc2.indexOf('id="testimonials"') < homeSrc2.indexOf('id="trial"') &&
       homeSrc2.includes('id="op-drill-bridge"') &&
       homeSrc2.includes('id="sunday-note"') &&
-      homeSrc2.includes('terrace_2026-12-02-620.webp') &&
+      homeSrc2.includes('terrace_2026-12-30-620.webp') &&
       !homeSrc2.includes('id="op-video-notes"') &&
       !homeSrc2.includes('data-partner="home"') &&
       homeSrc2.includes("EUR 0.00") &&

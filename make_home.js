@@ -221,7 +221,7 @@ html .op-btn-ghost:hover{border-color:rgba(243,237,226,.5);background:rgba(255,2
 .op-desk-byline{margin:2px 0 0;font:500 13.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;color:#94A3B8}
 .op-desk-byline strong{color:#F3EDE2;font-weight:600}
 .op-founder-fig{margin:0;border-radius:10px;overflow:hidden;border:1px solid rgba(232,184,79,.34);background:#07111F;box-shadow:0 16px 34px -18px rgba(0,0,0,.78);align-self:center}
-.op-founder-fig img{display:block;width:100%;height:auto!important;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%}
+.op-founder-fig img{display:block;width:100%;height:auto!important;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%}
 
 .op-tools-grid{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .op-tool-card{padding:20px 22px 22px;border-radius:12px;background:#0B1A2E;border:1px solid rgba(243,237,226,.11);display:grid;gap:10px;align-content:start}
@@ -766,7 +766,7 @@ const MAIN_HTML = `<main id="main" class="hm" tabindex="-1">
           <p class="op-desk-byline"><strong>Bradley van Eden</strong> · London metals derivatives desk, 2003 to 2013</p>
         </div>
         <figure class="op-founder-fig">
-          <img src="terrace_2026-12-02-620.webp" srcset="terrace_2026-12-02-400.webp 400w, terrace_2026-12-02-620.webp 620w" sizes="(max-width: 940px) 220px, 196px" width="620" height="775" loading="lazy" decoding="async" alt="Bradley van Eden, former London metals derivatives desk dealer, seated outdoors with a laptop on a coastal terrace in evening light">
+          <img src="terrace_2026-12-30-620.webp" srcset="terrace_2026-12-30-400.webp 400w, terrace_2026-12-30-620.webp 620w" sizes="(max-width: 940px) 220px, 196px" width="620" height="775" loading="lazy" decoding="async" alt="Bradley van Eden, former London metals derivatives desk dealer, seated outdoors on a coastal terrace with an open laptop and espresso">
         </figure>
       </div>
 
