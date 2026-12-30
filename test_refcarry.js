@@ -356,6 +356,10 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
       homeSrc2.includes('id="op-drill-bridge"') &&
       homeSrc2.includes('id="sunday-note"') &&
       homeSrc2.includes('terrace_2026-12-30-620.webp') &&
+      homeSrc2.includes('assets/walkthrough-desk-v1.mp4') &&
+      homeSrc2.includes('assets/walkthrough-poster.webp') &&
+      homeSrc2.includes('controls playsinline preload="metadata"') &&
+      !/<video[^>]*\bautoplay\b/i.test(homeSrc2) &&
       !homeSrc2.includes('id="op-video-notes"') &&
       !homeSrc2.includes('data-partner="home"') &&
       homeSrc2.includes("EUR 0.00") &&

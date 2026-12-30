@@ -391,12 +391,17 @@ html .hm-mail{scroll-margin-top:72px}
 `;
 
 const HERO_WALK = MEDIA.hero_walkthrough || {};
+const HERO_WALK_LEN = HERO_WALK.length || "3:12";
 const HERO_VIDEO_INNER = HERO_WALK.src
-  ? `<video controls playsinline preload="metadata" poster="${H.esc(HERO_WALK.poster || "assets/tv-real/stack-11110.webp")}"><source src="${H.esc(HERO_WALK.src)}" type="video/mp4"></video>`
+  ? `<video id="op-hero-video" controls playsinline preload="metadata" poster="${H.esc(HERO_WALK.poster || "assets/walkthrough-poster.webp")}" width="1280" height="720"><source src="${H.esc(HERO_WALK.src)}" type="video/mp4"></video>
+            <button type="button" class="op-video-scrim" id="op-video-play" hidden aria-label="Play 3-minute Gold walkthrough video">
+              <span class="op-play-ring" aria-hidden="true"><svg viewBox="0 0 18 20" width="20" height="22" fill="none"><path d="M3 2l13 8-13 8V2z" fill="currentColor"/></svg></span>
+              <span class="op-play-label">Play 3-Minute Walkthrough · Gold 15m (${H.esc(HERO_WALK_LEN)})</span>
+            </button>`
   : `<img src="assets/tv-real/stack-11110.webp?v=d050" width="2048" height="1226" decoding="async" fetchpriority="high" alt="Real TradingView Gold 10-minute chart showing The Fan, The Hinge, The Gate, and The Ratchet">
             <a class="op-video-scrim" href="#gold-drills" aria-label="Try the 3 live Gold bar-close drills">
               <span class="op-play-ring" aria-hidden="true"><svg viewBox="0 0 18 20" width="20" height="22" fill="none"><path d="M3 2l13 8-13 8V2z" fill="currentColor"/></svg></span>
-              <span class="op-play-label">2-Minute Walkthrough · Try 3 Real Gold Charts</span>
+              <span class="op-play-label">3-Minute Walkthrough · Try 3 Real Gold Charts</span>
             </a>`;
 
 const TOOLS_HTML = FOUR_TOOLS_CARDS.map(t => `<article class="op-tool-card">
@@ -461,6 +466,20 @@ const INTERACTIVE_JS = `<script>
       if(d8)d8.textContent=fmtOffset(7);
       if(dd8)dd8.textContent="Day 8 ("+fmtOffset(7)+")";
     }catch(eD){}
+
+    var heroVid=document.getElementById("op-hero-video");
+    var heroPlay=document.getElementById("op-video-play");
+    if(heroVid&&heroPlay){
+      heroPlay.hidden=false;
+      heroPlay.addEventListener("click",function(){
+        heroPlay.hidden=true;
+        try{
+          var p=heroVid.play();
+          if(p&&typeof p.catch==="function")p.catch(function(){});
+        }catch(eV){}
+      });
+      heroVid.addEventListener("play",function(){heroPlay.hidden=true;});
+    }
 
     var idx=0,picks={},completedFired=false;
     var tabs=document.querySelectorAll("[data-drill-tab]");
@@ -737,16 +756,16 @@ const MAIN_HTML = `<main id="main" class="hm" tabindex="-1">
         </div>
       </div>
 
-      <div class="op-video-shell" id="hero-video-slot" data-video-slot="bradley-2min">
+      <div class="op-video-shell" id="hero-video-slot" data-video-slot="bradley-3min">
         <div class="op-video-top">
-          <span class="op-video-dot"><i aria-hidden="true"></i>LIVE GOLD 10M · 4-TOOL DESK SUITE</span>
-          <span>16:9 WALKTHROUGH</span>
+          <span class="op-video-dot"><i aria-hidden="true"></i>LIVE GOLD 15M · 4-TOOL DESK SUITE</span>
+          <span>${H.esc(HERO_WALK_LEN)} WALKTHROUGH</span>
         </div>
         <div class="op-video-slot">
           ${HERO_VIDEO_INNER}
         </div>
         <div class="op-video-cap">
-          <span><b>2-minute screen-share walkthrough:</b> how the four tools read Gold on bar close.</span>
+          <span><b>3-minute screen-share walkthrough:</b> how the four tools read Gold on bar close.</span>
           <a href="#gold-drills">Try 3 Gold drills</a>
         </div>
       </div>

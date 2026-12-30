@@ -1,11 +1,11 @@
 {
  "about": "Media slots for the home page and the welcome page, 2 December 2026. A slot with an empty src stays off the page; nothing is shown in its place. Fill it, then run node make_media.js && node make_home.js && node verify_record.js. Video files are his own, his face and his voice; charts are his TradingView exports on the 30 minute floor, with TradingView's attribution visible.",
  "hero_walkthrough": {
-  "src": "",
-  "poster": "",
+  "src": "assets/walkthrough-desk-v1.mp4",
+  "poster": "assets/walkthrough-poster.webp",
   "captions": "",
-  "length": "",
-  "label": "Four pure-light instruments on 30-minute gold, default settings, zero tables and zero text labels"
+  "length": "3:12",
+  "label": "3-minute screen-share walkthrough: how the four tools read Gold on bar close."
  },
  "welcome_quickstart": {
   "src": "",
