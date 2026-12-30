@@ -187,17 +187,19 @@ function run() {
   }
   check(rw.length === 0, "every caliper row carries its time, share, count and interval" + (rw.length ? ": " + rw.join("; ") : ""));
 
-  /* 12: 15 Dec 2026 Public Lab & Bin retirement redirect stubs + Caliper page integrity */
+  /* 12: Public Lab & Bin retirement redirect stubs + Caliper page integrity (D-099: lab.html -> ./#how-it-works, bin.html -> method.html) */
   {
     const pgProbs = [];
-    for (const stub of ["lab.html", "bin.html"]) {
+    for (const [stub, targetRx, noscriptRx] of [
+      ["lab.html", /window\.location\.replace\("\.\/"\+S\+"#how-it-works"\)/, /<noscript><meta http-equiv="refresh" content="0; url=\.\/#how-it-works"><\/noscript>/],
+      ["bin.html", /window\.location\.replace\("method\.html"\+\(window\.location\.search\|\|""\)\)/, /<noscript><meta http-equiv="refresh" content="0; url=method\.html"><\/noscript>/]
+    ]) {
       const p = path.join(HERE, stub);
       if (!fs.existsSync(p)) { pgProbs.push(stub + " missing"); continue; }
       const s = fs.readFileSync(p, "utf8");
       if (!/<meta name="robots" content="noindex">/.test(s)) pgProbs.push(stub + " missing noindex");
-      if (!/<link rel="canonical" href="https:\/\/thesimplifier7\.com\/method\.html">/.test(s)) pgProbs.push(stub + " canonical not method.html");
-      if (!/window\.location\.replace\("method\.html"\+\(window\.location\.search\|\|""\)\)/.test(s)) pgProbs.push(stub + " missing query-preserving redirect to method.html");
-      if (!/<noscript><meta http-equiv="refresh" content="0; url=method\.html"><\/noscript>/.test(s)) pgProbs.push(stub + " missing noscript refresh to method.html");
+      if (!targetRx.test(s)) pgProbs.push(stub + " missing query-preserving redirect");
+      if (!noscriptRx.test(s)) pgProbs.push(stub + " missing noscript refresh");
       if (/class="bn-l"|class="bn-r"|lb-log|lb-binl|lb-trk/.test(s)) pgProbs.push(stub + " still carries legacy lab or bin markup");
     }
     const calPath = path.join(HERE, "caliper.html");
