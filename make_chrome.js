@@ -43,8 +43,8 @@ for (const f of pages) {
   let t = before;
   /* 27 Nov 2026: the phone's menu rides with the band's menu, written fresh each run. */
   t = t.replace(/<nav class="hs-nav" aria-label="The site">[\s\S]*?<\/nav>(\s*<details class="hs-menu">[\s\S]*?<\/details>)?/, m => { const c = currentOf(m) || KEY[f] || ""; return navFor(c).replace(/^\s+/, "") + "\n    " + menuFor(c); });
-  /* 18 Nov 2026: one button wording on every page; the band's button goes straight to the set's checkout. */
-  t = t.replace(/<div class="hs-tools">\s*<a class="hs-btn hs-ghost" href="[^"]*" data-tv="(?:plans-)?([^"]*?)(?:-band)?">[^<]*<\/a>/, (m, w) => `<div class="hs-tools">\n      <a class="hs-btn hs-ghost" href="${H.SET_CHECKOUT}" data-tv="band-${w.replace(/^band-/, "")}">${H.BUY}</a>`);
+  /* 30 Dec 2026 (D-098): top-right CTA points cleanly to ./#trial with exact Start 7-day free trial wording. */
+  t = t.replace(/<div class="hs-tools">\s*<a class="hs-btn hs-(?:ghost|gold)" href="[^"]*" data-tv="(?:plans-)?([^"]*?)(?:-band)?">[^<]*<\/a>/, (m, w) => `<div class="hs-tools">\n      <a class="hs-btn hs-gold" href="./#trial" data-tv="band-${w.replace(/^band-/, "")}">${H.BUY}</a>`);
   /* 5 Dec 2026: pages still marked botnav (the old icon bar) had the trial bar's contents drawn in the icon bar's grid,
      squeezed on a phone, and kept the band's button, which pushed a 360 px phone sideways. They take the house bar
      (hs-bot) like every other page.

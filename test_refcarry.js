@@ -110,21 +110,19 @@ for (const raw of ["@TheSimplifier7", "https://www.tradingview.com/u/TheSimplifi
 }
 for (const m of Object.values(MSG)) check(!/[\u2014!#]/.test(m), "15. the messages keep brand law: " + m.slice(0, 30));
 
-/* 4 Dec 2026: start.html, the shareable address that opens the trial box, marks an untagged visit start. */
+/* 30 Dec 2026 (D-098): start.html is a clean ?ref=-preserving noindex redirect stub to ./#trial; index.html mounts the inline 2-field trial box directly. */
 check(tagFrom("?ref=start") === "start" && pick("site", "start") === "start" && pick("x-bio", "start") === "x-bio", "the start tag is on the allowlist and never overwrites a campaign");
+check(tagFrom("#trial?ref=vr-day0") === "vr-day0" && tagFrom("#trial?ref=sub-sun-20270103") === "sub-sun-20270103" && tagFrom("#trial?ref=sub-monograph02") === "sub-monograph02", "D-098 #anchor?ref= hash queries extract allowlisted campaign tags cleanly");
 {
   const fs = require("fs"), st = fs.readFileSync(require("path").join(__dirname, "start.html"), "utf8");
-  const m = /<a [^>]*data-tb-auto[^>]*>/.exec(st);
-  check(m && m[0].includes('href="' + SET + '"') && m[0].includes('data-ref="start"'), "start.html carries one Desk Suite button that the box opens on arrival, tagged start");
-  check(/<script src="refcarry\.js[^"]*" defer><\/script>/.test(st), "start.html loads the trial box");
+  check(/<meta name="robots" content="noindex">/.test(st) && st.includes('"#trial"') && st.includes("window.location.replace"), "start.html redirects cleanly to ./#trial preserving ?ref=");
 }
 
-/* 29 Dec 2026 (D-089 Hopkins C-001B): thesimplifier7.com/tv.html is now a static, indexable Open-Source Architecture & Parameter Manual (zero meta-refresh, zero noindex, synchronous GoatCounter, sticky tv-profile default, and tracked tv-hub bridges). */
+/* 30 Dec 2026 (D-098): tv.html redirects cleanly to ./#open-source defaulting untagged arrivals to tv-profile while preserving any incoming ?ref=. */
 check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") === "tv-profile", "the tv-profile tag is on the allowlist");
 {
   const tv = require("fs").readFileSync(require("path").join(__dirname, "tv.html"), "utf8");
-  check(/tv-profile/.test(tv) && !/http-equiv="refresh"/i.test(tv), "tv.html stores tv-profile attribution without meta-refresh redirects");
-  check(!/<meta name="robots" content="[^"]*noindex/i.test(tv) && /data-goatcounter=/.test(tv), "tv.html is counted and indexable in search");
+  check(/tv-profile/.test(tv) && /<meta name="robots" content="noindex">/.test(tv) && tv.includes('"#open-source"') && tv.includes("window.location.replace"), "tv.html preserves tv-profile / incoming ?ref= and redirects to ./#open-source");
 }
 
 /* 15 Dec 2026: omnichannel campaign tags and start.html funnel routing across every page. */
@@ -159,8 +157,8 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
 }
 {
   const existingTags = ["test-grok", "x-bio", "x-pin", "x-post", "x-reply", "x-0800", "tv-sig", "tv-status", "tv-profile", "caliper", "start", "playbook-audit", "playbook-cta", "playbook-principal", "stripe-retry", "tick", "briefing-2c", "site"];
-  const omniTags = ["yt-bio", "yt-video", "yt-short", "ig-bio", "ig-reel", "substack", "substack-note", "ss-note", "sunday-read", "tv-furnace", "tv-idea", "tv-hub", "x-monograph01", "x-monograph02", "email-onboard", "email-d5", "email-d7", "email-ps", "vr-day4"];
-  check(Object.keys(CAMPAIGNS).length === existingTags.length + omniTags.length, "CAMPAIGNS holds all 18 existing/internal tags and all 19 omnichannel tags");
+  const omniTags = ["yt-bio", "yt-video", "yt-short", "ig-bio", "ig-reel", "substack", "substack-note", "ss-note", "sunday-read", "sub-sun-20270103", "sub-monograph02", "tv-furnace", "tv-idea", "tv-hub", "x-monograph01", "x-monograph02", "email-onboard", "email-d5", "email-d7", "email-ps", "vr-day0", "vr-day4"];
+  check(Object.keys(CAMPAIGNS).length === existingTags.length + omniTags.length, "CAMPAIGNS holds all 18 existing/internal tags and all 22 omnichannel tags");
   for (const t of existingTags) check(CAMPAIGNS[t] === 1, "existing campaign tag stays on allowlist: " + t);
   for (const t of omniTags) {
     check(CAMPAIGNS[t] === 1, "omnichannel tag is on allowlist: " + t);
@@ -197,8 +195,8 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
   const stSrc = require("fs").readFileSync(require("path").join(__dirname, "start.html"), "utf8");
   check(
     rcSrc.includes('!a.hasAttribute("data-tb-modal")') &&
-    rcSrc.includes('rewrite("start.html", window.location.href, eff) || "start.html"'),
-    "refcarry.js routes all non-modal Desk Suite trial CTAs to start.html with campaign preservation"
+    rcSrc.includes('rewrite("./#trial", window.location.href, eff) || "./#trial"'),
+    "refcarry.js routes all non-modal Desk Suite trial CTAs to ./#trial with campaign preservation"
   );
   /* 21 Dec 2026: strip stray trailing/leading punctuation (backticks, quotes, periods) on incoming ?ref= tags. */
   check(tagFrom("?ref=tv-profile`") === "tv-profile", "trailing backtick on tv-profile normalizes cleanly");
@@ -259,17 +257,8 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
       mobileSkipUrl(SET, "https://thesimplifier7.com/start.html", "start") === SET + "?client_reference_id=start__tv__" + PENDING_MOBILE + "&utm_source=start&utm_medium=site",
       "mobileSkipUrl routes untagged start visits with client_reference_id=start__tv__PENDING_MOBILE"
     );
-    check(
-      stSrc.includes('id="st-mobile-skip"') &&
-      stSrc.includes('data-mobile-skip="1"') &&
-      stSrc.includes("plan-focus/start-handle") &&
-      stSrc.includes("plan-invalid/start-handle") &&
-      stSrc.includes("plan-click/start-card") &&
-      stSrc.includes("plan-click/start-mobile-skip"),
-      "start.html mounts #st-mobile-skip fast-lane and all 4 GoatCounter handle/checkout micro-events"
-    );
   }
-  /* 25 Dec 2026: zero-cookie, zero-PII GoatCounter conversion event beacons + /welcome.html v2027.2 onboarding checks. */
+  /* 25 Dec 2026 / 30 Dec 2026 (D-098): zero-cookie GoatCounter conversion beacons + /welcome.html checks on 1-page storefront. */
   {
     const { sanitizeRef, beaconPath } = require("./refcarry.js");
     const fs = require("fs"), path = require("path");
@@ -282,8 +271,7 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
     check(beaconPath("stripe-trial-click", "tv-sig") === "ev/stripe-trial-click/tv-sig", "beaconPath formats ev/stripe-trial-click/<ref>");
     check(beaconPath("mentorship-apply-click", "x-bio") === "ev/mentorship-apply-click/x-bio", "beaconPath formats ev/mentorship-apply-click/<ref>");
     const wlSrc = fs.readFileSync(path.join(__dirname, "welcome.html"), "utf8");
-    const mtSrc = fs.readFileSync(path.join(__dirname, "mentorship.html"), "utf8");
-    const toSrc = fs.readFileSync(path.join(__dirname, "terminal_optics.js"), "utf8");
+    const homeSrc = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
     check(
       wlSrc.includes("First 5 Minutes Desk Activation Checklist") &&
       wlSrc.includes("JqSyo9Tg-The-Simplifier-The-Fan") &&
@@ -297,11 +285,10 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
       "welcome.html mounts the v2027.2 First 5 Minutes Desk Activation Checklist with zero stale pre-v2027.2 copy"
     );
     check(
-      toSrc.includes("playbook-sim-complete") &&
-      toSrc.includes("playbook-to-start") &&
-      stSrc.includes("stripe-trial-click") &&
-      mtSrc.includes("mentorship-apply-click"),
-      "all 4 zero-cookie GoatCounter conversion beacons are wired across playbook, start, and mentorship"
+      homeSrc.includes("playbook-sim-complete") &&
+      homeSrc.includes("stripe-trial-click") &&
+      homeSrc.includes("mentorship-apply-click"),
+      "zero-cookie GoatCounter conversion beacons are wired on the 1-page storefront (drills, trial submit, mentorship apply)"
     );
   }
   /* 26 Dec 2026 (D-049): Founding Annual €990/yr Stripe Payment Link sticky attribution & username carry. */
@@ -364,41 +351,30 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
     check(resolveTag("?ref=stripe-retry", 1798570000000, mkC(lsC), mkC(ssC)) === "stripe-retry" && !lsC[REF_KEY], "internal stripe-retry tag never pollutes sticky external localStorage");
     check(resolveTag("?ref=tv-hub", 1798570000000, mkC(lsC), mkC(ssC)) === "tv-hub" && Boolean(lsC[REF_KEY]), "external tv-hub tag persists in sticky 30-day localStorage");
     check(tagFrom("?ref=tv-sig") === "tv-sig" && tagFrom("?ref=tv-profile") === "tv-profile" && tagFrom("?ref=playbook-cta") === "playbook-cta" && tagFrom("?ref=playbook-principal") === "playbook-principal", "all 5 D-089 campaign tags resolve cleanly");
-    const tvSrc = fs.readFileSync(path.join(__dirname, "tv.html"), "utf8");
-    const stSrc2 = fs.readFileSync(path.join(__dirname, "start.html"), "utf8");
-    const pbSrc = fs.readFileSync(path.join(__dirname, "playbook.html"), "utf8");
-    check(
-      tvSrc.includes("LNuzrrDp-The-Crucible-TheSimplifier7") &&
-      tvSrc.includes("K4788dnV-The-Furnace") &&
-      tvSrc.includes("2MWmSDgx-The-Assay") &&
-      tvSrc.includes("gLSvGcL4-The-Flow") &&
-      tvSrc.includes("playbook.html?ref=tv-hub") &&
-      tvSrc.includes("start.html?ref=tv-hub") &&
-      /<script data-goatcounter="https:\/\/thesimplifier\.goatcounter\.com\/count" src="https:\/\/gc\.zgo\.at\/count\.js"><\/script>/.test(tvSrc),
-      "tv.html serves the static Open-Source Parameter Manual with synchronous GoatCounter and tracked tv-hub bridges"
-    );
-    const mtSrc2 = fs.readFileSync(path.join(__dirname, "mentorship.html"), "utf8");
+    const homeSrc2 = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
     const smSrc = fs.readFileSync(path.join(__dirname, "sitemap.xml"), "utf8");
     check(
-      stSrc2.includes('id="st-email"') &&
-      stSrc2.includes('id="st-disc-d8"') &&
-      !/<meta name="robots" content="[^"]*noindex/i.test(stSrc2) &&
-      stSrc2.indexOf('class="st-disc"') > 0 && stSrc2.indexOf('class="st-disc"') < stSrc2.indexOf('id="st-form"') &&
-      stSrc2.includes("Due today: EUR 0.00 for 7-day 4-tool Desk Suite access") &&
-      stSrc2.includes("10-drill Phase 0 Execution Dojo") &&
-      stSrc2.includes("1 Feb 2027 EUR 149/mo step-up") &&
-      stSrc2.includes("Cancel in two clicks inside Stripe Billing Portal before Day 8") &&
-      stSrc2.includes("setTimeout(go, 400)"),
-      "start.html is indexable, displays transparent zero-due-today + Phase 0 Dojo + 1 Feb 2027 terms above the 2-field form, and uses a 400ms fail-open beacon"
+      homeSrc2.includes('id="st-email"') &&
+      homeSrc2.includes('id="st-u"') &&
+      homeSrc2.includes('id="st-disc-d8"') &&
+      homeSrc2.indexOf('class="op-disc"') > 0 && homeSrc2.indexOf('class="op-disc"') < homeSrc2.indexOf('id="st-form"') &&
+      homeSrc2.includes("EUR 0.00") &&
+      homeSrc2.includes("EUR 99.00/mo VAT included") &&
+      homeSrc2.includes("1 Feb 2027 EUR 149/mo step-up") &&
+      homeSrc2.includes("Cancel in 2 clicks inside Stripe Billing Portal before Day 8") &&
+      homeSrc2.includes("setTimeout(go,400)") &&
+      homeSrc2.includes("LNuzrrDp-The-Crucible-TheSimplifier7") &&
+      homeSrc2.includes("K4788dnV-The-Furnace") &&
+      homeSrc2.includes("2MWmSDgx-The-Assay") &&
+      homeSrc2.includes("https://tally.so/r/EkVxJA") &&
+      homeSrc2.includes("hello@thesimplifier7.com"),
+      "index.html mounts the D-098 inline #trial 2-field form with open terms above form, 400ms fail-open beacon, free open-source links, and mentorship CTA"
     );
-    check(
-      pbSrc.includes('href="start.html?ref=playbook-cta"') &&
-      pbSrc.includes('href="mentorship.html?ref=playbook-principal"') &&
-      mtSrc2.includes('data-x="mentorship-fallback-hero"') &&
-      smSrc.includes("https://thesimplifier7.com/tv.html") &&
-      smSrc.includes("https://thesimplifier7.com/start.html"),
-      "playbook.html two-path footer, mentorship.html founder email fallback, and sitemap.xml indexability for tv.html and start.html all hold"
-    );
+    for (const [stub, anc] of [["start.html", "trial"], ["playbook.html", "how-it-works"], ["tv.html", "open-source"], ["tools.html", "open-source"], ["mentorship.html", "mentorship"]]) {
+      const sh = fs.readFileSync(path.join(__dirname, stub), "utf8");
+      check(sh.includes(`"#${anc}"`) && sh.includes("tsv_ref") && /<meta name="robots" content="noindex">/.test(sh), `${stub} preserves ?ref= into storage and redirects cleanly to ./#${anc}`);
+    }
+    check(smSrc.includes("https://thesimplifier7.com/"), "sitemap.xml keeps root indexable");
   }
 }
 

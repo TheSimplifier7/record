@@ -96,7 +96,7 @@ for (const page of ["levels.html", "index.html"]) {
   /* 18 Nov 2026: one button wording everywhere; verify_record checks every checkout link. Here: the levels page sells
      nothing beyond the band, the phone bar and its one top link. */
   { const n = (s.match(/buy\.stripe\.com/g) || []).length;
-    check(page === "index.html" ? n >= 5 : n <= 3, page === "index.html" ? page + " carries the trial button five times or more" : page + " carries the set's checkout only in the band, the phone bar and its top link"); }
+    check(page === "index.html" ? n >= 2 : n <= 3, page === "index.html" ? page + " carries the Desk Suite Stripe checkout for the inline trial box and mobile bar" : page + " carries the set's checkout only in the band, the phone bar and its top link"); }
 }
 /* 17 Nov 2026, his word: the levels are promised before the London open, 09:00 CET (Madrid time all year). Every linked
    post's own time, read from its id on X, must fall on its day and before 09:00, and no page may promise 08:00 again. */

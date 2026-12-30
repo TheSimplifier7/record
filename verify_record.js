@@ -709,8 +709,8 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     for (const m of h.match(/<p class="as-proof" data-proof>[\s\S]*?<\/p>/g) || []) if (m !== want) probs.push(f + ": a proof line does not match record.json's tally");
     if (!HP.SPACE_LIVE && h.includes("scripts/marketplace/TheSimplifier7")) probs.push(f + ": carries the Paid Space's link before it is live");
     for (const a of h.match(/<aside class="as-partner"[\s\S]*?<\/aside>/g) || []) if (!/data-tv="partner-block"[\s\S]*?<p class="as-partner-d">Partner link\./.test(a)) probs.push(f + ": a partner button without its disclosure under it");
-    if (/<footer class="hs-foot">/.test(h) && !/<footer class="hs-foot">[\s\S]*?href="mentorship.html"[\s\S]*?<\/footer>/.test(h)) probs.push(f + ": the foot does not reach mentorship");
-    if (/<footer class="hs-foot">/.test(h) && !/<footer class="hs-foot">[\s\S]*?href="method.html">Desk Suite<\/a>[\s\S]*?<\/footer>/.test(h)) probs.push(f + ": the foot does not lead with Desk Suite");
+    if (/<footer class="hs-foot">/.test(h) && !/<footer class="hs-foot">[\s\S]*?href="(?:mentorship\.html|\.\/#mentorship)"[\s\S]*?<\/footer>/.test(h)) probs.push(f + ": the foot does not reach mentorship");
+    if (/<footer class="hs-foot">/.test(h) && !/<footer class="hs-foot">[\s\S]*?href="(?:method\.html">Desk Suite|\.\/#how-it-works">How It Works)<\/a>[\s\S]*?<\/footer>/.test(h)) probs.push(f + ": the foot does not lead with How It Works or Desk Suite");
     if (/<header class="hs-band[\s\S]*?href="(?:lab|bin)\.html"[\s\S]*?<\/header>/.test(h)) probs.push(f + ": the top band still links to retired lab.html or bin.html");
     if (/<footer class="hs-foot">[\s\S]*?href="(?:lab|bin)\.html"[\s\S]*?<\/footer>/.test(h)) probs.push(f + ": the foot still links to retired lab.html or bin.html");
     const mark = h.replace(/<script[\s\S]*?<\/script>/g, "");
@@ -733,48 +733,34 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
       }
     } }
   const idx = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
-  /* 18 Nov 2026, the team's report by his word: the front page starts trials. At least five buttons in the page itself,
-     every one the set's Stripe link reading Start 7 days free with its own click name; the hero's button straight under
-     the sub; no mentorship, no record and no levels above the foot but the one line under the desk story; every
-     #anchor on the page is kept by its own redirect script. */
+  /* 30 Dec 2026 (D-098 Owner Ruling Override): simplified 1-page layman storefront at index.html (/) with
+     top nav anchors (#how-it-works, #open-source, #mentorship) + #trial CTA, above-the-fold 16:9 video slot,
+     4 single-job tools + 3 interactive Gold drills, inline #trial 2-field form, free open-source tools +
+     verbatim testimonials, 1:1 mentorship application section, zero invented jargon, and ?ref=-preserving
+     noindex redirect stubs on start.html, playbook.html, tv.html, tools.html, and mentorship.html. */
   { const main = (idx.match(/<main[\s\S]*?<\/main>/) || [""])[0];
-    const btns = [...main.matchAll(/<a class="hs-btn hs-gold" href="([^"]+)" data-tv="([^"]+)">([^<]+)<\/a>/g)];
-    if (btns.length < 5 || btns.some(b => b[1] !== HP.SET_CHECKOUT || b[3] !== HP.BUY)) probs.push(`index.html: ${btns.length} trial buttons in the page, not five or more reading ${HP.BUY}`);
-    if (new Set(btns.map(b => b[2])).size !== btns.length) probs.push("index.html: two trial buttons share a click name");
-    if (!/<p class="hm-say">[^<]*<\/p>\s*<p class="hm-acts"><a class="hs-btn hs-gold" href="[^"]+" data-tv="home-hero">/.test(main)) probs.push("index.html: the hero's button is not straight under the sub");
-    /* 27 Nov 2026, his brief of 02:17: the three-tier funnel. The Remora section, three ways in (the lab, the Desk Suite,
-       mentorship), and a mentorship section that reaches the application. It read:
-       if (/href="mentorship.html"/.test(main)) probs.push("index.html: mentorship is above the foot"); */
-    if (!/id="remora"/.test(main)) probs.push("index.html: no Remora section");
-    { const tiers = (main.match(/<article class="hm-tier[^"]*"/g) || []).length;
-      if (tiers !== 3) probs.push(`index.html: ${tiers} tiers, not three`); }
-    /* 4 Dec 2026, his ruling of 21:41: mentorship lives only in its card in Three ways in, the price anchor; the hero link,
-       the mentorship section and the clients' words left the home page (they stay on mentorship.html). It read:
-       if (!/<section[^>]*id="mentorship"[\s\S]*?href="mentorship.html"[\s\S]*?<\/section>/.test(main)) probs.push("index.html: the mentorship section does not reach the application"); */
-    if (!/<article class="hm-tier[^"]*"[^>]*>\s*<h3>1:1 Desk Mentorship<\/h3>[\s\S]*?href="mentorship.html"[\s\S]*?<\/article>/.test(main)) probs.push("index.html: the mentorship card does not reach the application");
-    if (/id="mentorship"|data-x="home-hero-mentorship"/.test(main)) probs.push("index.html: mentorship is back outside its card");
-    /* 4 Dec 2026: the Remora section's press quote (blockquote class hm-pull) is not a testimonial. */
-    if (/<blockquote(?! class="hm-pull")[\s\S]*?<\/blockquote>/.test(main) && !/one trader's experience, not a promise of your result/i.test(main)) probs.push("index.html: a testimonial runs without its small print");
-    /* 28 Nov 2026: every quote on a voice card is the client's own words, found whole in the full note; a summary that is
-       not his words is labelled as Bradley's. */
+    for (const reqId of ["how-it-works", "gold-drills", "trial", "open-source", "mentorship", "hero-video-slot", "st-form", "st-email", "st-u", "st-submit"]) {
+      if (!main.includes(`id="${reqId}"`)) probs.push(`index.html: missing D-098 section or control #${reqId}`);
+    }
+    if (!main.includes(HP.SET_CHECKOUT)) probs.push("index.html: missing Desk Suite Stripe checkout URL");
+    if (!new RegExp(`<button[^>]*id="st-submit"[^>]*>${HP.BUY}</button>`).test(main)) probs.push(`index.html: trial submit button does not read exact "${HP.BUY}"`);
+    if (!main.includes("https://tally.so/r/EkVxJA") || !main.includes("hello@thesimplifier7.com")) probs.push("index.html: mentorship section missing Tally link or founder email");
+    if (/Knuckle Sandwiches|Yang-Zhang ignition lock|Climax Absorption Stall Glints|P3 Dual-Line Knuckles/i.test(main)) probs.push("index.html: still carries banned compound jargon");
+    if (/<blockquote[\s\S]*?<\/blockquote>/.test(main) && !/one trader's experience, not a promise of your result/i.test(main)) probs.push("index.html: a testimonial runs without its small print");
     for (const v of require("./house_parts.js").VOICES) {
       if (!v.paras) continue;
       const full = v.paras.join(" ").replace(/\s+/g, " ");
       for (const k of ["lead", "also"]) if (v[k] && !full.includes(v[k])) probs.push(`voices: ${v.who}'s ${k} quote is not word for word from the note`);
       if (v.before && !v.summary) probs.push(`voices: ${v.who}'s Before and Now are not his words and carry no summary label`);
     }
-    /* 21 Nov 2026, his word of 19:57 ("i don't use the record anymore") and 20:18 (showcase the lab): the desk story's one line
-       points to the lab, and the record is above the foot nowhere. It read:
-       if ((main.match(/href="record.html"/g) || []).length !== 1 || /href="levels.html"/.test(main)) probs.push("index.html: the record or the levels are above the foot beyond the desk story's one line"); */
-    /* 4 Dec 2026, his ruling of 21:41: the proof strip under Three ways in is built from the public graded record and links
-       to it. The record is above the foot there and nowhere else; the levels are above the foot nowhere. */
-    { const rest = main.replace(/<section class="hm-strip hm-proof"[\s\S]*?<\/section>/, "");
-      if (/href="record.html"/.test(rest) || /href="levels.html"/.test(main)) probs.push("index.html: the record or the levels are above the foot outside the proof strip"); }
-    /* 15 Dec 2026: The lab and The bin are retired from public navigation and content; index.html routes free visitors to Open-Source Tools (tools.html) and Desk Suite (method.html). */
     if (/href="(?:lab|bin)\.html/.test(main)) probs.push("index.html: still links to retired lab.html or bin.html");
     const keep = (idx.match(/var keep=(\{[^}]*\})/) || [])[1]; const ids = [...main.matchAll(/\sid="([^"]+)"/g)].map(m => "#" + m[1]);
     const lost = !keep ? ids : ids.filter(id => !keep.includes(JSON.stringify(id)));
-    if (lost.length) probs.push("index.html: these anchors would bounce to the record: " + lost.join(" ")); }
+    if (lost.length) probs.push("index.html: these anchors would bounce to the record: " + lost.join(" "));
+    for (const [stub, anc] of [["start.html", "trial"], ["playbook.html", "how-it-works"], ["tv.html", "open-source"], ["tools.html", "open-source"], ["mentorship.html", "mentorship"]]) {
+      const sh = fs.existsSync(path.join(__dirname, stub)) ? fs.readFileSync(path.join(__dirname, stub), "utf8") : "";
+      if (!/<meta name="robots" content="noindex">/.test(sh) || !sh.includes(`"#${anc}"`) || !sh.includes("window.location.replace")) probs.push(`${stub}: missing D-098 noindex ?ref=-preserving redirect stub to #${anc}`);
+    } }
   { const meth = fs.readFileSync(path.join(__dirname, "method.html"), "utf8");
     /* 4 Dec 2026, 22:35: one voice. method.html carries each tool's One job, Reads and Wrong when lines from H.SET_TOOLS,
        the same words as the home cards. It read: !meth.includes(HP.esc(x.q)) || !meth.includes(HP.esc(x.not)) */
@@ -820,7 +806,7 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     /* 27 Nov 2026, 10:18, his word: the box for The Monday Level sits on the front page (mid-page), on the lab above the last
        call, and on levels.html. It read: const want = f === "levels.html"; (18 Nov 2026: the front page no longer carried it)
        15 Dec 2026: lab.html streamlined to 3 Pure-Light architectural sections and bin.html converted to a canonical redirect stub to lab.html#rejected. */
-    const want = f === "levels.html" || f === "index.html" || f === "tools.html" || f === "caliper.html" || f === "playbook.html";
+    const want = f === "levels.html" || f === "index.html" || f === "caliper.html";
     if (want !== (forms.length === 1) || posts !== (want ? 1 : 0)) { probs.push(f + (want ? ": does not carry the one email box" : ": carries an email box or the script's address")); continue; }
     if (!want) continue;
     const m = forms[0], base = { "levels.html": "levels", "index.html": "home-mid", "tools.html": "tools", "caliper.html": "caliper", "playbook.html": "playbook" }[f];
