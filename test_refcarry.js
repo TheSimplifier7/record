@@ -157,8 +157,8 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
 }
 {
   const existingTags = ["test-grok", "x-bio", "x-pin", "x-post", "x-reply", "x-0800", "tv-sig", "tv-status", "tv-profile", "caliper", "start", "playbook-audit", "playbook-cta", "playbook-principal", "stripe-retry", "tick", "briefing-2c", "site"];
-  const omniTags = ["yt-bio", "yt-video", "yt-short", "ig-bio", "ig-reel", "substack", "substack-note", "ss-note", "sunday-read", "sub-sun-20270103", "sub-monograph02", "tv-furnace", "tv-idea", "tv-hub", "x-monograph01", "x-monograph02", "email-onboard", "email-d5", "email-d7", "email-ps", "vr-day0", "vr-day4"];
-  check(Object.keys(CAMPAIGNS).length === existingTags.length + omniTags.length, "CAMPAIGNS holds all 18 existing/internal tags and all 22 omnichannel tags");
+  const omniTags = ["yt-bio", "yt-video", "yt-short", "ig-bio", "ig-reel", "substack", "substack-note", "ss-note", "sunday-read", "sub-sun-20270103", "sub-monograph02", "tv-furnace", "tv-idea", "tv-hub", "x-monograph01", "x-monograph02", "email-onboard", "email-d5", "email-d7", "email-ps", "vr-day0", "vr-day2", "vr-day4", "vr-day7", "vr-day7-ps"];
+  check(Object.keys(CAMPAIGNS).length === existingTags.length + omniTags.length, "CAMPAIGNS holds all 18 existing/internal tags and all 25 omnichannel tags");
   for (const t of existingTags) check(CAMPAIGNS[t] === 1, "existing campaign tag stays on allowlist: " + t);
   for (const t of omniTags) {
     check(CAMPAIGNS[t] === 1, "omnichannel tag is on allowlist: " + t);
@@ -307,7 +307,7 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
     );
     check(beaconPath("stripe-annual-click", "x-post") === "ev/stripe-annual-click/x-post", "stripe-annual-click beacon formats cleanly");
   }
-  /* 29 Dec 2026 (D-077B): /briefing.html intake gate, internal briefing-2c tag, and 6 new email/monograph omnichannel tags. */
+  /* 30 Dec 2026 (D-098 / D-099): /briefing.html redirects cleanly to /#mentorship preserving ?ref=, while internal briefing-2c tag stays clean. */
   {
     const { resolveTag, REF_KEY } = require("./refcarry.js");
     const fs = require("fs"), path = require("path");
@@ -316,17 +316,11 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
     check(resolveTag("?ref=briefing-2c", 1798500000000, mkB(lsB), mkB(ssB)) === "briefing-2c" && !lsB[REF_KEY], "internal briefing-2c tag never pollutes sticky external localStorage");
     check(pick("site", "briefing-2c") === "briefing-2c" && pick("email-ps", "briefing-2c") === "email-ps", "briefing-2c promotes untagged visitors without overwriting external email-ps attribution");
     const brSrc = fs.readFileSync(path.join(__dirname, "briefing.html"), "utf8");
+    const lbSrc = fs.readFileSync(path.join(__dirname, "lab.html"), "utf8");
     check(
-      brSrc.includes('"briefing-routed-foundation"') &&
-      brSrc.includes('"briefing-routed-nonpredictive"') &&
-      brSrc.includes('"briefing-qualified-suite"') &&
-      brSrc.includes('"briefing-qualified-principal"') &&
-      brSrc.includes('"ev/" + name + "/"') &&
-      brSrc.includes("start.html?ref=briefing-2c") &&
-      brSrc.includes("tier=desk_suite_cohort") &&
-      brSrc.includes("tier=principal_1on1_6k") &&
-      brSrc.includes("og-auction-2027.png"),
-      "briefing.html wires all 4 deterministic Velvet-Rope routing outcomes, Tally tier links, and GoatCounter beacons"
+      brSrc.includes('"#mentorship"') && brSrc.includes("tsv_ref") && /<meta name="robots" content="noindex">/.test(brSrc) &&
+      lbSrc.includes('"#how-it-works"') && lbSrc.includes("tsv_ref") && /<meta name="robots" content="noindex">/.test(lbSrc),
+      "briefing.html and lab.html carry D-099 noindex ?ref=-preserving redirect stubs to #mentorship and #how-it-works"
     );
   }
   /* 29 Dec 2026 (D-089 Hopkins C-001): prefilled_email handoff, /tv.html parameter manual bridges, /start.html 2-field capture & zero-due disclosure, and /playbook.html two-path footer. */
@@ -370,10 +364,17 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
       homeSrc2.includes("hello@thesimplifier7.com"),
       "index.html mounts the D-098 inline #trial 2-field form with open terms above form, 400ms fail-open beacon, free open-source links, and mentorship CTA"
     );
-    for (const [stub, anc] of [["start.html", "trial"], ["playbook.html", "how-it-works"], ["tv.html", "open-source"], ["tools.html", "open-source"], ["mentorship.html", "mentorship"]]) {
+    for (const [stub, anc] of [["start.html", "trial"], ["playbook.html", "how-it-works"], ["tv.html", "open-source"], ["tools.html", "open-source"], ["mentorship.html", "mentorship"], ["briefing.html", "mentorship"], ["lab.html", "how-it-works"]]) {
       const sh = fs.readFileSync(path.join(__dirname, stub), "utf8");
       check(sh.includes(`"#${anc}"`) && sh.includes("tsv_ref") && /<meta name="robots" content="noindex">/.test(sh), `${stub} preserves ?ref= into storage and redirects cleanly to ./#${anc}`);
     }
+    check(
+      tagFrom("#how-it-works?ref=vr-day2") === "vr-day2" &&
+      tagFrom("#trial?ref=vr-day4") === "vr-day4" &&
+      tagFrom("#trial?ref=vr-day7") === "vr-day7" &&
+      tagFrom("#mentorship?ref=vr-day7-ps") === "vr-day7-ps",
+      "D-099 Velvet Rope Emails 2-4 #anchor?ref= tags resolve cleanly"
+    );
     check(smSrc.includes("https://thesimplifier7.com/"), "sitemap.xml keeps root indexable");
   }
 }

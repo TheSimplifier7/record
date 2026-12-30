@@ -31,8 +31,8 @@
      22 Dec 2026: add internal playbook-audit tag for untagged /playbook.html 3-bar replay audit trial clicks. */
   /* 29 Dec 2026 (D-089 Hopkins C-001): add tv-hub (external TradingView manual hub), vr-day4 (external Velvet-Rope Day 4),
      and internal funnel routing tags playbook-cta, playbook-principal, stripe-retry. */
-  /* 30 Dec 2026 (D-098): add vr-day0, sub-sun-20270103, and sub-monograph02 external acquisition tags and #anchor?ref= hash-query parsing. */
-  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "x-monograph01": 1, "x-monograph02": 1, "tv-sig": 1, "tv-status": 1, "tv-profile": 1, "tv-idea": 1, "tv-hub": 1, "caliper": 1, "start": 1, "playbook-audit": 1, "playbook-cta": 1, "playbook-principal": 1, "stripe-retry": 1, "tick": 1, "briefing-2c": 1, "site": 1, "yt-bio": 1, "yt-video": 1, "yt-short": 1, "ig-bio": 1, "ig-reel": 1, "substack": 1, "substack-note": 1, "ss-note": 1, "sunday-read": 1, "sub-sun-20270103": 1, "sub-monograph02": 1, "email-onboard": 1, "email-d5": 1, "email-d7": 1, "email-ps": 1, "vr-day0": 1, "vr-day4": 1, "tv-furnace": 1 };
+  /* 30 Dec 2026 (D-098 / D-099): add vr-day0, vr-day2, vr-day7, vr-day7-ps, sub-sun-20270103, and sub-monograph02 external acquisition tags and #anchor?ref= hash-query parsing. */
+  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "x-monograph01": 1, "x-monograph02": 1, "tv-sig": 1, "tv-status": 1, "tv-profile": 1, "tv-idea": 1, "tv-hub": 1, "caliper": 1, "start": 1, "playbook-audit": 1, "playbook-cta": 1, "playbook-principal": 1, "stripe-retry": 1, "tick": 1, "briefing-2c": 1, "site": 1, "yt-bio": 1, "yt-video": 1, "yt-short": 1, "ig-bio": 1, "ig-reel": 1, "substack": 1, "substack-note": 1, "ss-note": 1, "sunday-read": 1, "sub-sun-20270103": 1, "sub-monograph02": 1, "email-onboard": 1, "email-d5": 1, "email-d7": 1, "email-ps": 1, "vr-day0": 1, "vr-day2": 1, "vr-day4": 1, "vr-day7": 1, "vr-day7-ps": 1, "tv-furnace": 1 };
   function normTag(r) {
     if (typeof r !== "string") return "";
     return r.trim().replace(/^[`'".,;:!?()[\]{}<>/\\]+|[`'".,;:!?()[\]{}<>/\\]+$/g, "");

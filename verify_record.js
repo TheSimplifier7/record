@@ -757,9 +757,9 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
     const keep = (idx.match(/var keep=(\{[^}]*\})/) || [])[1]; const ids = [...main.matchAll(/\sid="([^"]+)"/g)].map(m => "#" + m[1]);
     const lost = !keep ? ids : ids.filter(id => !keep.includes(JSON.stringify(id)));
     if (lost.length) probs.push("index.html: these anchors would bounce to the record: " + lost.join(" "));
-    for (const [stub, anc] of [["start.html", "trial"], ["playbook.html", "how-it-works"], ["tv.html", "open-source"], ["tools.html", "open-source"], ["mentorship.html", "mentorship"]]) {
+    for (const [stub, anc] of [["start.html", "trial"], ["playbook.html", "how-it-works"], ["tv.html", "open-source"], ["tools.html", "open-source"], ["mentorship.html", "mentorship"], ["briefing.html", "mentorship"], ["lab.html", "how-it-works"]]) {
       const sh = fs.existsSync(path.join(__dirname, stub)) ? fs.readFileSync(path.join(__dirname, stub), "utf8") : "";
-      if (!/<meta name="robots" content="noindex">/.test(sh) || !sh.includes(`"#${anc}"`) || !sh.includes("window.location.replace")) probs.push(`${stub}: missing D-098 noindex ?ref=-preserving redirect stub to #${anc}`);
+      if (!/<meta name="robots" content="noindex">/.test(sh) || !sh.includes(`"#${anc}"`) || !sh.includes("window.location.replace")) probs.push(`${stub}: missing D-098/D-099 noindex ?ref=-preserving redirect stub to #${anc}`);
     } }
   { const meth = fs.readFileSync(path.join(__dirname, "method.html"), "utf8");
     /* 4 Dec 2026, 22:35: one voice. method.html carries each tool's One job, Reads and Wrong when lines from H.SET_TOOLS,
@@ -863,13 +863,15 @@ check(!mOn && !mOld, "the sales page does not mount the inner workings or descen
      active commercial pages, or sitemap.xml; both files are lightweight noindex canonical redirect stubs to method.html
      preserving incoming ?ref= query tags. */
   const probs = [];
-  for (const stub of ["lab.html", "bin.html"]) {
+  for (const [stub, targetRx, noscriptRx] of [
+    ["lab.html", /window\.location\.replace\("\.\/"\+S\+"#how-it-works"\)/, /<noscript><meta http-equiv="refresh" content="0; url=\.\/#how-it-works"><\/noscript>/],
+    ["bin.html", /window\.location\.replace\("method\.html"\+\(window\.location\.search\|\|""\)\)/, /<noscript><meta http-equiv="refresh" content="0; url=method\.html"><\/noscript>/]
+  ]) {
     const s = fs.existsSync(path.join(HERE, stub)) ? rd(stub) : "";
     if (!s) { probs.push(stub + ": missing"); continue; }
     if (!/<meta name="robots" content="noindex">/.test(s)) probs.push(stub + ": missing noindex meta tag");
-    if (!/<link rel="canonical" href="https:\/\/thesimplifier7\.com\/method\.html">/.test(s)) probs.push(stub + ": canonical does not point to method.html");
-    if (!/window\.location\.replace\("method\.html"\+\(window\.location\.search\|\|""\)\)/.test(s)) probs.push(stub + ": missing query-preserving instant JS redirect to method.html");
-    if (!/<noscript><meta http-equiv="refresh" content="0; url=method\.html"><\/noscript>/.test(s)) probs.push(stub + ": missing noscript refresh to method.html");
+    if (!targetRx.test(s)) probs.push(stub + ": missing query-preserving instant JS redirect");
+    if (!noscriptRx.test(s)) probs.push(stub + ": missing noscript refresh");
   }
   for (const f of ["index.html", "method.html", "tools.html", "mentorship.html", "start.html", "welcome.html", "playbook.html", "levels.html"]) {
     const h = fs.existsSync(path.join(HERE, f)) ? rd(f) : "";
