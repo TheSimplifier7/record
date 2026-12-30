@@ -206,7 +206,7 @@ const BILLING = "https://billing.stripe.com/p/login/4gMbJ3gw91552dx4cm5kk00";
 const RISK = "Education and charting tools only. Not investment advice. Trading involves risk and you can lose money. Past charts do not predict future prices.";
 /* 2 Dec 2026, his plan for /caliper and /bin: both join the foot after the lab; the top menu stays at five.
    21 Nov 2026, his word of 19:57: "i don't use the record anymore". The foot's first link is the lab. It read: <a href="record.html">The record</a>. record.html stays where it is, whole. */
-/* 20 Dec 2026: calm institutional footer without redundant duplicate LANE 01/02 card pile-ups. */
+/* 30 Dec 2026 (D-101): focused one-page footer nav keeping only 1-page anchors + Execution Dojo for members, plus required legal links. */
 const fanFoot = () => `<footer class="hs-foot">
   <div class="hs-wrap hs-foot-in">
   <div class="hs-foot-id">
@@ -214,7 +214,7 @@ const fanFoot = () => `<footer class="hs-foot">
     <p>${RISK}</p>
     <p>${PARTNER_LINE}</p>
   </div>
-  <nav aria-label="The site"><p class="hs-foot-h">The site</p><a href="./#how-it-works">How It Works</a><a href="./#trial">7-Day Free Trial</a><a href="./#open-source">Free Tools</a><a href="./#mentorship">1:1 Mentorship</a><a href="dojo.html">Execution Dojo</a><a href="caliper.html">The Caliper</a><a href="record.html">Public Record</a><a href="${SUBSTACK_URL}" rel="noopener">Sunday Desk Note</a><a href="${LESSONS}" rel="noopener">Lessons on X</a></nav>
+  <nav aria-label="The site"><p class="hs-foot-h">The site</p><a href="./#how-it-works">How It Works</a><a href="./#gold-drills">3 Gold Drills</a><a href="./#trial">7-Day Free Trial</a><a href="./#open-source">Free Tools</a><a href="./#mentorship">1:1 Mentorship</a><a href="./#sunday-note">Sunday Desk Note</a><a href="dojo.html">Execution Dojo</a></nav>
   <nav aria-label="The small print"><p class="hs-foot-h">The small print</p><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a><a href="aviso-legal.html">Aviso legal</a><a href="mailto:hello@thesimplifier7.com">hello@thesimplifier7.com</a><a href="${BILLING}">Manage subscription</a></nav>
 </div></footer>`;
 
@@ -292,12 +292,13 @@ const MAIL_ENDPOINT = "https://script.google.com/macros/s/AKfycbzBzhbQC6s4R06NSs
    scripts, lab receipts and desk notes ahead of Monday's open, with no promise of a script every week. It sits on the
    front page mid-page, on the lab above the last call, and on levels.html. It read: The week graded, by email. One
    email on Saturday morning: every level of the week, the close that graded it, the wrong ones first. Free. */
+/* 30 Dec 2026 (D-101): Layman-clear Sunday Desk Note pitch and #sunday-note section anchor (preserving #email inner anchor for legacy bookmarks). */
 function signup(where, { last = true } = {}) {
-  return `<section class="hm-sec${last ? " hm-last" : ""} hm-mail" id="email" aria-labelledby="mail-h">
-  <div class="hm-in"><div>
+  return `<section class="hm-sec${last ? " hm-last" : ""} hm-mail" id="sunday-note" aria-labelledby="mail-h">
+  <div class="hm-in" id="email"><div>
     <div class="hm-side"><h2 id="mail-h">The Sunday Desk Note</h2></div>
     <div class="hm-main">
-      <p>One email on Sunday evening, ahead of Monday's open: open-source TradingView scripts, verified metals plumbing receipts and a note from the desk. No macro fairy tales. No spam. Free.</p>
+      <p>One plain-English email on Sunday evening ahead of Monday's open: where big money sits in Gold, key session traps to avoid, and new free TradingView tools. No macro fairy tales. No spam.</p>
       <form class="as-mail" method="POST" action="${MAIL_ENDPOINT}" accept-charset="UTF-8">
         <input type="hidden" name="action" value="signup">
         <input type="hidden" name="source_ref" value="${where}" data-ref-base="${where}">

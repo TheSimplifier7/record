@@ -351,7 +351,13 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
       homeSrc2.includes('id="st-email"') &&
       homeSrc2.includes('id="st-u"') &&
       homeSrc2.includes('id="st-disc-d8"') &&
-      homeSrc2.indexOf('class="op-disc"') > 0 && homeSrc2.indexOf('class="op-disc"') < homeSrc2.indexOf('id="st-form"') &&
+      homeSrc2.indexOf('class="op-tc-summary"') > 0 && homeSrc2.indexOf('class="op-tc-summary"') < homeSrc2.indexOf('id="st-form"') &&
+      homeSrc2.indexOf('id="testimonials"') > 0 && homeSrc2.indexOf('id="testimonials"') < homeSrc2.indexOf('id="trial"') &&
+      homeSrc2.includes('id="op-drill-bridge"') &&
+      homeSrc2.includes('id="sunday-note"') &&
+      homeSrc2.includes('terrace_2026-12-02-620.webp') &&
+      !homeSrc2.includes('id="op-video-notes"') &&
+      !homeSrc2.includes('data-partner="home"') &&
       homeSrc2.includes("EUR 0.00") &&
       homeSrc2.includes("EUR 99.00/mo VAT included") &&
       homeSrc2.includes("1 Feb 2027 EUR 149/mo step-up") &&
@@ -362,7 +368,7 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
       homeSrc2.includes("2MWmSDgx-The-Assay") &&
       homeSrc2.includes("https://tally.so/r/EkVxJA") &&
       homeSrc2.includes("hello@thesimplifier7.com"),
-      "index.html mounts the D-098 inline #trial 2-field form with open terms above form, 400ms fail-open beacon, free open-source links, and mentorship CTA"
+      "index.html mounts the D-101 polished 1-page storefront with terrace portrait, testimonials above #trial, clean 1-line trial summary, post-drill bridge, zero mid-page partner box, free open-source links, and mentorship CTA"
     );
     for (const [stub, anc] of [["start.html", "trial"], ["playbook.html", "how-it-works"], ["tv.html", "open-source"], ["tools.html", "open-source"], ["mentorship.html", "mentorship"], ["briefing.html", "mentorship"], ["lab.html", "how-it-works"]]) {
       const sh = fs.readFileSync(path.join(__dirname, stub), "utf8");

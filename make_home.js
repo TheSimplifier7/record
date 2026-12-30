@@ -128,6 +128,10 @@ const FOUR_TOOLS_CARDS = [
     name: "The Fan",
     role: "Main trend tide",
     color: "#E8B84F",
+    img: "assets/tv-real/bento-fan-on.webp",
+    alt: "Real TradingView Gold 10-minute chart showing The Fan yellow 4-hour main trend line",
+    cue: "Look for: Gold 4H tide beam",
+    cueStyle: "beam",
     desc: "Shows which side of the 4-hour main trend price is trading on, alongside Daily and Weekly reference lines so you spot overstretched moves early."
   },
   {
@@ -135,6 +139,10 @@ const FOUR_TOOLS_CARDS = [
     name: "The Hinge",
     role: "Real stop-loss floors and ceilings",
     color: "#60A5FA",
+    img: "assets/tv-real/bento-hinge-on.webp",
+    alt: "Real TradingView Gold 10-minute chart showing The Hinge shaded blue support floor and red resistance ceiling boxes",
+    cue: "Look for: Shaded blue/red floor & ceiling zones",
+    cueStyle: "zone",
     desc: "Groups prior swing highs, lows, and daily or weekly levels into clean shaded zones showing the floor behind your stop and any wall ahead."
   },
   {
@@ -142,6 +150,10 @@ const FOUR_TOOLS_CARDS = [
     name: "The Gate",
     role: "Active London and NY flow vs flat grey chop",
     color: "#2DD4BF",
+    img: "assets/tv-real/bento-gate-on.webp",
+    alt: "Real TradingView Gold 10-minute chart showing The Gate lit blue and red session flow line versus muted chop",
+    cue: "Look for: Lit blue/red flow line vs grey wire",
+    cueStyle: "flow",
     desc: "Lights up cleanly when real London or New York participation backs a move, and dims into a quiet grey wire when thin tape is drifting sideways."
   },
   {
@@ -149,6 +161,10 @@ const FOUR_TOOLS_CARDS = [
     name: "The Ratchet",
     role: "Calm trailing line behind confirmed closes",
     color: "#F0604A",
+    img: "assets/tv-real/bento-ratchet-on.webp",
+    alt: "Real TradingView Gold 10-minute chart showing The Ratchet smooth blue and coral trailing ribbon",
+    cue: "Look for: Smooth blue/coral trailing ribbon",
+    cueStyle: "ribbon",
     desc: "Trails smoothly behind confirmed candle closes so normal midday pullbacks do not shake you out while a real multi-session move is running."
   }
 ];
@@ -189,29 +205,37 @@ html .op-btn-ghost:hover{border-color:rgba(243,237,226,.5);background:rgba(255,2
 .op-video-dot i{width:7px;height:7px;border-radius:50%;background:#E8B84F;display:inline-block}
 .op-video-slot{position:relative;width:100%;aspect-ratio:16/9;background:#060E1A;overflow:hidden}
 .op-video-slot video,.op-video-slot img{display:block;width:100%;height:100%;object-fit:cover}
-.op-video-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,31,.14) 0%,rgba(7,17,31,.38) 55%,rgba(7,17,31,.82) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;text-align:center;cursor:pointer;border:0;width:100%;color:#F3EDE2}
+.op-video-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,31,.14) 0%,rgba(7,17,31,.38) 55%,rgba(7,17,31,.82) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;text-align:center;cursor:pointer;border:0;width:100%;box-sizing:border-box;color:#F3EDE2!important;text-decoration:none!important}
 .op-play-ring{width:64px;height:64px;border-radius:50%;background:rgba(7,17,31,.82);border:2px solid #E8B84F;display:inline-flex;align-items:center;justify-content:center;color:#E8B84F;box-shadow:0 12px 28px rgba(0,0,0,.55);transition:transform .16s ease,background-color .16s ease}
 .op-video-scrim:hover .op-play-ring{transform:scale(1.05);background:#E8B84F;color:#07111F}
 .op-play-label{padding:6px 12px;border-radius:6px;background:rgba(7,17,31,.86);border:1px solid rgba(243,237,226,.16);font:600 13px/1.3 "IBM Plex Mono",ui-monospace,monospace;color:#F3EDE2}
 .op-video-cap{padding:11px 14px;background:#0B1A2E;border-top:1px solid rgba(243,237,226,.09);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:400 13.5px/1.45 "Barlow",system-ui,sans-serif;color:#B8C3D4}
 .op-video-cap b{color:#F3EDE2;font-weight:600}
-.op-video-notes{padding:12px 14px;background:#0D1F38;border-top:1px solid rgba(232,184,79,.22);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font:400 13px/1.45 "Barlow",system-ui,sans-serif;color:#CBD5E1}
-.op-video-notes[hidden]{display:none!important}
-.op-video-notes span b{color:#E8B84F;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;margin-right:5px}
+.op-video-cap a{color:#E8B84F!important;font-weight:600;white-space:nowrap}
 
-.op-desk-story{margin-top:26px;padding:22px 24px;border-radius:10px;background:#0B1A2E;border:1px solid rgba(243,237,226,.1);border-left:3px solid #E8B84F;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center}
-.op-desk-story p{margin:0;font:400 16px/1.6 "Barlow",system-ui,sans-serif;color:#CBD5E1}
+.op-desk-story{margin-top:26px;padding:24px 26px;border-radius:12px;background:#0B1A2E;border:1px solid rgba(243,237,226,.12);border-left:3px solid #E8B84F;display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:20px 30px;align-items:center}
+.op-desk-copy{display:grid;gap:10px}
+.op-desk-kicker{margin:0;font:600 11.5px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#E8B84F}
+.op-desk-story p{margin:0;font:400 16px/1.62 "Barlow",system-ui,sans-serif;color:#CBD5E1}
 .op-desk-story b{color:#F3EDE2;font-weight:600}
-.op-desk-stat{display:grid;gap:2px;padding-left:24px;border-left:1px solid rgba(243,237,226,.12);white-space:nowrap}
-.op-desk-stat span{font:600 11px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#E8B84F}
-.op-desk-stat strong{font:700 22px/1.1 "IBM Plex Mono",ui-monospace,monospace;color:#F3EDE2}
-.op-desk-stat small{font:400 13px/1.4 "Barlow",system-ui,sans-serif;color:#94A3B8}
+.op-desk-byline{margin:2px 0 0;font:500 13.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;color:#94A3B8}
+.op-desk-byline strong{color:#F3EDE2;font-weight:600}
+.op-founder-fig{margin:0;border-radius:10px;overflow:hidden;border:1px solid rgba(232,184,79,.34);background:#07111F;box-shadow:0 16px 34px -18px rgba(0,0,0,.78);align-self:center}
+.op-founder-fig img{display:block;width:100%;height:auto!important;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%}
 
-.op-tools-grid{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.op-tool-card{padding:22px 24px;border-radius:10px;background:#0B1A2E;border:1px solid rgba(243,237,226,.1);display:grid;gap:8px;align-content:start}
-.op-tool-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.op-tool-id{display:inline-flex;align-items:center;gap:9px;font:600 12px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#94A3B8}
+.op-tools-grid{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.op-tool-card{padding:20px 22px 22px;border-radius:12px;background:#0B1A2E;border:1px solid rgba(243,237,226,.11);display:grid;gap:10px;align-content:start}
+.op-tool-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.op-tool-id{display:inline-flex;align-items:center;gap:8px;font:600 12px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#94A3B8}
 .op-swatch{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.op-tool-cue{display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:5px 10px;border-radius:6px;background:#07111F;border:1px solid rgba(243,237,226,.12);font:500 12px/1.25 "IBM Plex Mono",ui-monospace,monospace;color:#CBD5E1}
+.op-glyph{display:inline-block;flex:none}
+.op-glyph-beam{width:18px;height:3px;border-radius:2px;background:#E8B84F;box-shadow:0 0 6px rgba(232,184,79,.75)}
+.op-glyph-zone{width:18px;height:10px;border-radius:2px;background:linear-gradient(180deg,rgba(240,96,74,.38) 0 48%,rgba(96,165,250,.38) 52% 100%);border-top:1.5px solid #F0604A;border-bottom:1.5px solid #60A5FA}
+.op-glyph-flow{width:18px;height:3px;border-radius:2px;background:linear-gradient(90deg,#60A5FA 0 42%,#64748B 42% 66%,#F0604A 66% 100%)}
+.op-glyph-ribbon{width:18px;height:8px;border-radius:3px;background:linear-gradient(135deg,rgba(96,165,250,.45),rgba(240,96,74,.45));border-top:1.5px dashed #F0604A;border-bottom:1.5px dashed #60A5FA}
+.op-tool-shot{margin:2px 0 2px;border-radius:8px;overflow:hidden;border:1px solid rgba(243,237,226,.12);background:#060E1A;aspect-ratio:880/520}
+.op-tool-shot img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 .op-tool-card h3{margin:0;font:600 20px/1.2 "Barlow",system-ui,sans-serif!important;color:#F3EDE2!important}
 .op-tool-role{margin:0;font:600 14.5px/1.35 "Barlow",system-ui,sans-serif;color:#E8B84F}
 .op-tool-card p.op-tool-desc{margin:0;font:400 15.5px/1.55 "Barlow",system-ui,sans-serif;color:#CBD5E1}
@@ -250,17 +274,37 @@ html .op-btn-ghost:hover{border-color:rgba(243,237,226,.5);background:rgba(255,2
 .op-drill-result.is-miss .op-drill-res-h{color:#E8B84F}
 .op-drill-res-p{margin:0;font:400 15px/1.55 "Barlow",system-ui,sans-serif;color:#CBD5E1}
 .op-drill-next{margin-top:4px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.op-drill-bridge{padding:18px 20px;border-radius:10px;background:linear-gradient(135deg,rgba(232,184,79,.1),rgba(7,17,31,.92));border:1px solid rgba(232,184,79,.38);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 20px}
+.op-drill-bridge[hidden]{display:none!important}
+.op-bridge-copy{display:grid;gap:3px;max-width:34rem}
+.op-bridge-copy b{font:600 16px/1.3 "Barlow",system-ui,sans-serif;color:#F3EDE2}
+.op-bridge-copy span{font:400 14px/1.45 "Barlow",system-ui,sans-serif;color:#CBD5E1}
+.op-bridge-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.op-bridge-sec{font:500 14.5px/1.4 "Barlow",system-ui,sans-serif;color:#E8B84F!important;text-decoration:underline!important;text-underline-offset:4px}
 
 .op-trial-grid{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:28px 40px;align-items:start}
 .op-tl{list-style:none;margin:0;padding:0;border-top:1px solid rgba(243,237,226,.12)}
-.op-tl li{padding:16px 0;border-bottom:1px solid rgba(243,237,226,.12);display:grid;grid-template-columns:126px minmax(0,1fr);gap:8px 18px}
-.op-tl-k{font:600 11.5px/1.3 "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;color:#E8B84F}
+.op-tl li{padding:16px 0;border-bottom:1px solid rgba(243,237,226,.12);display:grid;grid-template-columns:148px minmax(0,1fr);gap:8px 18px}
+.op-tl-k{font:600 11.5px/1.3 "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;color:#E8B84F;white-space:nowrap}
 .op-tl-d{display:block;margin-top:2px;font:500 13px/1.3 "IBM Plex Mono",ui-monospace,monospace;color:#94A3B8}
 .op-tl-t{margin:0;font:600 16px/1.3 "Barlow",system-ui,sans-serif;color:#F3EDE2}
 .op-tl-p{margin:4px 0 0;font:400 14.5px/1.5 "Barlow",system-ui,sans-serif;color:#CBD5E1}
-.op-inv-fig{margin:20px 0 0;border-radius:10px;overflow:hidden;border:1px solid rgba(243,237,226,.14);background:#0B1A2E}
-.op-inv-fig img{display:block;width:100%;height:auto}
-.op-inv-fig figcaption{padding:10px 14px;display:flex;justify-content:space-between;gap:10px;font:500 11.5px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:#94A3B8;border-top:1px solid rgba(243,237,226,.09)}
+.op-tl-p b{color:#F3EDE2;font-weight:600}
+
+.op-inv-fig{margin:20px 0 0;border-radius:10px;overflow:hidden;border:1px solid rgba(243,237,226,.16);background:#131722;box-shadow:0 16px 34px -20px rgba(0,0,0,.75)}
+.op-tv-head{padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;font:600 13.5px/1.2 "Barlow",system-ui,sans-serif;color:#E2E8F0}
+.op-tv-head span{font:500 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#94A3B8}
+.op-tv-body{display:grid;grid-template-columns:124px minmax(0,1fr)}
+.op-tv-side{padding:12px 10px;border-right:1px solid rgba(255,255,255,.08);display:grid;gap:4px;align-content:start}
+.op-tv-side-k{margin:0 0 4px;padding:0 8px;font:600 10px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.op-tv-nav{padding:7px 9px;border-radius:6px;font:500 12.5px/1.2 "Barlow",system-ui,sans-serif;color:#94A3B8}
+.op-tv-nav.is-on{background:rgba(255,255,255,.09);color:#F8FAFC;font-weight:600}
+.op-tv-list{padding:10px 14px 14px;display:grid;gap:2px}
+.op-tv-cols{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:4px 8px 6px;font:600 10px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.op-tv-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:6px;border-top:1px solid rgba(255,255,255,.05);font:500 13.5px/1.3 "Barlow",system-ui,sans-serif;color:#F1F5F9}
+.op-tv-row-name{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.op-tv-author{font:500 12px/1.2 "IBM Plex Mono",ui-monospace,monospace;color:#60A5FA;white-space:nowrap}
+.op-inv-fig figcaption{padding:10px 14px;display:flex;justify-content:space-between;gap:10px;font:500 11.5px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:#94A3B8;background:#0B1A2E;border-top:1px solid rgba(243,237,226,.09)}
 .op-inv-fig figcaption b{color:#E8B84F}
 
 .op-trial-card{padding:26px 26px 24px;border-radius:12px;background:#0D1E36;border:1px solid rgba(232,184,79,.36);box-shadow:inset 0 2px 0 #E8B84F,0 24px 48px -24px rgba(0,0,0,.75)}
@@ -268,11 +312,8 @@ html .op-btn-ghost:hover{border-color:rgba(243,237,226,.5);background:rgba(255,2
 .op-tc-k{margin:0;font:600 12px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#E8B84F}
 .op-tc-price{margin:0;font:700 28px/1 "IBM Plex Mono",ui-monospace,monospace;color:#F3EDE2}
 .op-tc-price span{font:400 14px/1 "Barlow",system-ui,sans-serif;color:#94A3B8;margin-left:4px}
-.op-disc{margin:16px 0 0;padding:14px 16px;list-style:none;border-radius:8px;background:#07111F;border:1px solid rgba(243,237,226,.12);display:grid;gap:8px;font:400 14px/1.5 "Barlow",system-ui,sans-serif;color:#CBD5E1}
-.op-disc li{padding-left:14px;position:relative}
-.op-disc li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:#E8B84F}
-.op-found-line{margin:12px 0 0;padding-left:12px;border-left:2px solid #E8B84F;font:400 13.5px/1.5 "Barlow",system-ui,sans-serif;color:#CBD5E1}
-.op-found-line b{color:#F3EDE2;font-weight:600}
+.op-tc-summary{margin:14px 0 0;padding:11px 14px;border-radius:8px;background:#07111F;border:1px solid rgba(243,237,226,.12);font:400 14.5px/1.5 "Barlow",system-ui,sans-serif;color:#CBD5E1}
+.op-tc-summary b{color:#F3EDE2;font-weight:600}
 .st-form{margin-top:18px;display:grid;gap:10px}
 .st-label{font:600 14px/1.3 "Barlow",system-ui,sans-serif;color:#F3EDE2;margin-top:4px}
 .st-input{width:100%;min-height:48px;padding:0 14px;border-radius:8px;border:1px solid rgba(243,237,226,.22);background:#07111F;color:#F3EDE2;font:500 16px/1.3 "IBM Plex Mono",ui-monospace,monospace;box-sizing:border-box}
@@ -303,9 +344,7 @@ html .op-btn-ghost:hover{border-color:rgba(243,237,226,.5);background:rgba(255,2
 .op-os-card a.op-os-link{margin-top:auto;padding-top:8px;font:600 14.5px/1.3 "Barlow",system-ui,sans-serif;color:#E8B84F!important;text-decoration:underline!important;text-underline-offset:4px}
 .op-os-more{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 22px;font:500 15px/1.5 "Barlow",system-ui,sans-serif}
 .op-os-more a{color:#F3EDE2!important}
-.op-voices-wrap{margin-top:44px;padding-top:36px;border-top:1px solid rgba(243,237,226,.1)}
-.op-voices-h{margin:0;font:600 22px/1.2 "Barlow",system-ui,sans-serif!important;color:#F3EDE2!important}
-.op-voices-grid{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.op-voices-grid{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .op-voice{margin:0;padding:24px;border-radius:10px;background:#0B1A2E;border:1px solid rgba(243,237,226,.12);display:flex;flex-direction:column;gap:14px}
 .op-voice blockquote{margin:0;display:grid;gap:12px}
 .op-voice-q{margin:0;font:500 18px/1.48 "Barlow",system-ui,sans-serif;color:#F3EDE2}
@@ -331,18 +370,21 @@ html .op-btn-ghost:hover{border-color:rgba(243,237,226,.5);background:rgba(255,2
 .op-ment-mail a{color:#E8B84F!important}
 
 html .hm-mail .hm-in>div{border-top:1px solid rgba(243,237,226,.09);padding:52px 0 44px}
-html .as-partner{max-width:none!important;margin:28px 0 0!important;background:#0B1A2E!important;border:1px solid rgba(243,237,226,.12)!important}
+html .hm-mail{scroll-margin-top:72px}
 
 @media (max-width:940px){
   .op-hero-grid,.op-trial-grid,.op-os-grid,.op-voices-grid,.op-ment-facts{grid-template-columns:minmax(0,1fr)}
-  .op-desk-story{grid-template-columns:minmax(0,1fr)}
-  .op-desk-stat{border-left:0;padding-left:0;border-top:1px solid rgba(243,237,226,.12);padding-top:14px}
+  .op-desk-story{grid-template-columns:minmax(0,1fr);padding:20px}
+  .op-founder-fig{max-width:220px}
   .op-drill-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
-  .op-tools-grid,.op-video-notes,.op-voice-ba{grid-template-columns:minmax(0,1fr)}
+  .op-tools-grid,.op-voice-ba{grid-template-columns:minmax(0,1fr)}
+  .op-tv-body{grid-template-columns:minmax(0,1fr)}
+  .op-tv-side{border-right:0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px}
+  .op-tv-side-k{margin:0;padding:0 4px 0 0}
   .op-tl li{grid-template-columns:minmax(0,1fr);gap:4px}
-  .op-hero-acts .op-btn-gold,.op-hero-acts .op-btn-ghost,.op-ment-acts .op-btn-gold{width:100%}
+  .op-hero-acts .op-btn-gold,.op-hero-acts .op-btn-ghost,.op-ment-acts .op-btn-gold,.op-bridge-acts .op-btn-gold{width:100%}
   .op-drill-head,.op-drills-head,.op-drill-body,.op-trial-card{padding-inline:16px}
   .op-choice{flex:1 1 auto;padding:0 14px}
 }
@@ -352,15 +394,19 @@ const HERO_WALK = MEDIA.hero_walkthrough || {};
 const HERO_VIDEO_INNER = HERO_WALK.src
   ? `<video controls playsinline preload="metadata" poster="${H.esc(HERO_WALK.poster || "assets/tv-real/stack-11110.webp")}"><source src="${H.esc(HERO_WALK.src)}" type="video/mp4"></video>`
   : `<img src="assets/tv-real/stack-11110.webp?v=d050" width="2048" height="1226" decoding="async" fetchpriority="high" alt="Real TradingView Gold 10-minute chart showing The Fan, The Hinge, The Gate, and The Ratchet">
-            <button type="button" class="op-video-scrim" id="op-video-toggle" aria-expanded="false" aria-controls="op-video-notes">
+            <a class="op-video-scrim" href="#gold-drills" aria-label="Try the 3 live Gold bar-close drills">
               <span class="op-play-ring" aria-hidden="true"><svg viewBox="0 0 18 20" width="20" height="22" fill="none"><path d="M3 2l13 8-13 8V2z" fill="currentColor"/></svg></span>
-              <span class="op-play-label">2-Minute Desk Walkthrough · Preview the 4 Chart Layers</span>
-            </button>`;
+              <span class="op-play-label">2-Minute Walkthrough · Try 3 Real Gold Charts</span>
+            </a>`;
 
 const TOOLS_HTML = FOUR_TOOLS_CARDS.map(t => `<article class="op-tool-card">
           <div class="op-tool-top">
             <span class="op-tool-id"><i class="op-swatch" style="background:${t.color}" aria-hidden="true"></i>${t.num} · ${H.esc(t.name)}</span>
           </div>
+          <div class="op-tool-shot">
+            <img src="${t.img}" width="880" height="520" loading="lazy" decoding="async" alt="${H.esc(t.alt)}">
+          </div>
+          <span class="op-tool-cue"><i class="op-glyph op-glyph-${t.cueStyle}" aria-hidden="true"></i>${H.esc(t.cue)}</span>
           <h3>${H.esc(t.name)}</h3>
           <p class="op-tool-role">${H.esc(t.role)}</p>
           <p class="op-tool-desc">${H.esc(t.desc)}</p>
@@ -416,16 +462,6 @@ const INTERACTIVE_JS = `<script>
       if(dd8)dd8.textContent="Day 8 ("+fmtOffset(7)+")";
     }catch(eD){}
 
-    var vBtn=document.getElementById("op-video-toggle");
-    var vNotes=document.getElementById("op-video-notes");
-    if(vBtn&&vNotes){
-      vBtn.addEventListener("click",function(){
-        var open=!vNotes.hidden;
-        vNotes.hidden=open;
-        vBtn.setAttribute("aria-expanded",String(!open));
-      });
-    }
-
     var idx=0,picks={},completedFired=false;
     var tabs=document.querySelectorAll("[data-drill-tab]");
     var img=document.getElementById("op-drill-img");
@@ -439,6 +475,9 @@ const INTERACTIVE_JS = `<script>
     var resH=document.getElementById("op-drill-res-h");
     var resP=document.getElementById("op-drill-res-p");
     var nextBtn=document.getElementById("op-drill-next");
+    var nextRow=document.getElementById("op-drill-next-row");
+    var bridgeEl=document.getElementById("op-drill-bridge");
+    var bridgeH=document.getElementById("op-bridge-h");
 
     function updateScore(){
       var right=0,done=0;
@@ -449,6 +488,10 @@ const INTERACTIVE_JS = `<script>
         }
       }
       if(scoreEl)scoreEl.textContent="Score: "+right+" / "+DRILLS.length;
+      if(bridgeEl&&(picks[DRILLS.length-1]||done===DRILLS.length)){
+        bridgeEl.hidden=false;
+        if(bridgeH)bridgeH.textContent="Score: "+right+" / "+DRILLS.length+" on real Gold bar-close charts. Ready to try the 4 tools on your own screen?";
+      }
       if(done===DRILLS.length&&!completedFired){
         completedFired=true;
         try{if(window.Refcarry&&typeof window.Refcarry.fireEvent==="function")window.Refcarry.fireEvent("playbook-sim-complete","Completed 3 Gold bar-close drills");}catch(eB){}
@@ -497,6 +540,9 @@ const INTERACTIVE_JS = `<script>
           if(resP)resP.textContent=d.explain;
           if(nextBtn){
             nextBtn.hidden=(i>=DRILLS.length-1);
+          }
+          if(nextRow){
+            nextRow.hidden=Boolean(bridgeEl&&!bridgeEl.hidden&&(i>=DRILLS.length-1));
           }
         }else{
           resBox.hidden=true;
@@ -699,12 +745,6 @@ const MAIN_HTML = `<main id="main" class="hm" tabindex="-1">
         <div class="op-video-slot">
           ${HERO_VIDEO_INNER}
         </div>
-        <div class="op-video-notes" id="op-video-notes" hidden>
-          <span><b>01 FAN</b>Yellow 4-hour line marks the main trend tide.</span>
-          <span><b>02 HINGE</b>Shaded bands mark real stop-loss floors and ceilings.</span>
-          <span><b>03 GATE</b>Lit red or blue beam confirms active London and NY flow.</span>
-          <span><b>04 RATCHET</b>Calm trailing ribbon stays outside normal midday pullbacks.</span>
-        </div>
         <div class="op-video-cap">
           <span><b>2-minute screen-share walkthrough:</b> how the four tools read Gold on bar close.</span>
           <a href="#gold-drills">Try 3 Gold drills</a>
@@ -720,12 +760,14 @@ const MAIN_HTML = `<main id="main" class="hm" tabindex="-1">
       <p class="op-lede">Most traders pile overlapping indicators onto a chart until five lines argue inside the same unfinished bar. We split the chart into four quiet tools, each doing one clear job after the candle closes.</p>
 
       <div class="op-desk-story">
-        <p>From <b>2003 to 2013</b>, I worked behind a London metals derivatives desk watching bullion banks and futures desks clear institutional size in Gold and Silver. Big desks do not chase sudden green candles in thin air. They wait at known stop-loss levels, let rushed orders fill their size, and move after the candle closes. The Desk Suite puts that same read on your own TradingView screen across Gold, Silver, US indices, FX, or Bitcoin.</p>
-        <div class="op-desk-stat">
-          <span>DEALING-ROOM PEDIGREE</span>
-          <strong>2003 to 2013</strong>
-          <small>London metals derivatives desk</small>
+        <div class="op-desk-copy">
+          <p class="op-desk-kicker">BUILT BY A FORMER LONDON METALS DEALER (2003 TO 2013)</p>
+          <p>From <b>2003 to 2013</b>, I worked behind a London metals derivatives desk watching bullion banks and futures desks clear institutional size in Gold and Silver. Big desks do not chase sudden green candles in thin air. They wait at known stop-loss levels, let rushed orders fill their size, and move after the candle closes. The Desk Suite puts that same read on your own TradingView screen across Gold, Silver, US indices, FX, or Bitcoin.</p>
+          <p class="op-desk-byline"><strong>Bradley van Eden</strong> · London metals derivatives desk, 2003 to 2013</p>
         </div>
+        <figure class="op-founder-fig">
+          <img src="terrace_2026-12-02-620.webp" srcset="terrace_2026-12-02-400.webp 400w, terrace_2026-12-02-620.webp 620w" sizes="(max-width: 940px) 220px, 196px" width="620" height="775" loading="lazy" decoding="async" alt="Bradley van Eden, former London metals derivatives desk dealer, seated outdoors with a laptop on a coastal terrace in evening light">
+        </figure>
       </div>
 
       <div class="op-tools-grid" aria-label="The four single-job Desk Suite tools">
@@ -762,13 +804,34 @@ const MAIN_HTML = `<main id="main" class="hm" tabindex="-1">
           <div class="op-drill-result" id="op-drill-result" hidden aria-live="polite">
             <p class="op-drill-res-h" id="op-drill-res-h"></p>
             <p class="op-drill-res-p" id="op-drill-res-p"></p>
-            <div class="op-drill-next">
+            <div class="op-drill-next" id="op-drill-next-row">
               <button type="button" class="op-btn-ghost" id="op-drill-next">Next Gold chart</button>
               <a class="op-btn-gold" href="#trial" data-tv="home-drill-trial">${H.BUY}</a>
             </div>
           </div>
+          <div class="op-drill-bridge" id="op-drill-bridge" hidden aria-live="polite">
+            <div class="op-bridge-copy">
+              <b id="op-bridge-h">Finished the Gold bar-close read? Put the 4 tools on your own screen.</b>
+              <span>Start free on TradingView for 7 days, or get Sunday evening Gold levels in plain English first.</span>
+            </div>
+            <div class="op-bridge-acts">
+              <a class="op-btn-gold" href="#trial" data-tv="home-drill-bridge-trial">Load all 4 tools free for 7 days</a>
+              <a class="op-bridge-sec" href="#sunday-note">Not ready yet? Get the free Sunday Gold Game Plan</a>
+            </div>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="op-sec" id="testimonials" aria-labelledby="voices-h">
+    <div class="op-wrap">
+      <p class="op-kicker">CLIENT FEEDBACK</p>
+      <h2 class="op-h2" id="voices-h">In their own words</h2>
+      <div class="op-voices-grid">
+        ${VOICES_HTML}
+      </div>
+      <p class="op-voice-fine">${H.esc(VOICE_DISCLOSURE)}</p>
     </div>
   </section>
 
@@ -787,16 +850,34 @@ const MAIN_HTML = `<main id="main" class="hm" tabindex="-1">
             </li>
             <li>
               <div><span class="op-tl-k">Day 5 · Reminder</span><span class="op-tl-d" id="st-tl-d5">In 5 days</span></div>
-              <div><p class="op-tl-t">Automatic Stripe email reminder</p><p class="op-tl-p">Stripe emails you ahead of Day 8 so nothing ever renews by surprise. Cancel in two clicks any time before Day 8 for zero charge.</p></div>
+              <div><p class="op-tl-t">Automatic Stripe email reminder</p><p class="op-tl-p">Stripe emails you ahead of Day 8 so nothing ever renews by surprise. Cancel in 2 clicks inside Stripe Billing Portal before Day 8 for zero charge.</p></div>
             </li>
             <li>
               <div><span class="op-tl-k">Day 8 · Founding 50</span><span class="op-tl-d" id="st-tl-d8">In 7 days</span></div>
-              <div><p class="op-tl-t">EUR 99.00/mo VAT included</p><p class="op-tl-p">Locks your Founding 50 monthly rate while active ahead of the 1 Feb 2027 EUR 149/mo step-up.</p></div>
+              <div><p class="op-tl-t">EUR 99.00/mo VAT included</p><p class="op-tl-p">${H.foundingHtml()}</p></div>
             </li>
           </ol>
 
-          <figure class="op-inv-fig">
-            <img src="assets/tv-invite-only-4tools.webp" width="1200" height="398" loading="lazy" decoding="async" alt="Real TradingView Invite-Only Scripts menu showing The Fan, The Hinge, The Gate, and The Ratchet unlocked">
+          <figure class="op-inv-fig" aria-label="TradingView Invite-Only Scripts menu showing all four Desk Suite tools unlocked">
+            <div class="op-tv-head">
+              <div>Indicators, metrics, and strategies</div>
+              <span>Invite-only · 4 of 4 unlocked</span>
+            </div>
+            <div class="op-tv-body">
+              <div class="op-tv-side" aria-hidden="true">
+                <p class="op-tv-side-k">Personal</p>
+                <div class="op-tv-nav">Favorites</div>
+                <div class="op-tv-nav">My scripts</div>
+                <div class="op-tv-nav is-on">Invite-only</div>
+              </div>
+              <div class="op-tv-list">
+                <div class="op-tv-cols"><span>Script name</span><span>Author</span></div>
+                <div class="op-tv-row"><span class="op-tv-row-name"><i class="op-swatch" style="background:#E8B84F" aria-hidden="true"></i>The Fan [TheSimplifier7]</span><span class="op-tv-author">TheSimplifier7</span></div>
+                <div class="op-tv-row"><span class="op-tv-row-name"><i class="op-swatch" style="background:#60A5FA" aria-hidden="true"></i>The Hinge [TheSimplifier7]</span><span class="op-tv-author">TheSimplifier7</span></div>
+                <div class="op-tv-row"><span class="op-tv-row-name"><i class="op-swatch" style="background:#2DD4BF" aria-hidden="true"></i>The Gate [TheSimplifier7]</span><span class="op-tv-author">TheSimplifier7</span></div>
+                <div class="op-tv-row"><span class="op-tv-row-name"><i class="op-swatch" style="background:#F0604A" aria-hidden="true"></i>The Ratchet [TheSimplifier7]</span><span class="op-tv-author">TheSimplifier7</span></div>
+              </div>
+            </div>
             <figcaption><span><b>TRADINGVIEW INVITE-ONLY</b> · AUTO-UNLOCKED IN UNDER 60S</span><span>4 TOOLS</span></figcaption>
           </figure>
         </div>
@@ -807,12 +888,7 @@ const MAIN_HTML = `<main id="main" class="hm" tabindex="-1">
             <p class="op-tc-price">EUR 0.00<span>today</span></p>
           </div>
 
-          <ul class="op-disc" aria-label="Trial billing terms">
-            <li>Due today: EUR 0.00 for 7 full days of all 4 Desk Suite tools (The Fan, The Hinge, The Gate, The Ratchet) plus 10 starter Dojo drills.</li>
-            <li>Starting <span id="st-disc-d8">Day 8</span>: EUR 99.00/mo VAT included. Founding 50 rate locked ahead of the 1 Feb 2027 EUR 149/mo step-up.</li>
-            <li>Cancel in 2 clicks inside Stripe Billing Portal before Day 8 for zero charge.</li>
-          </ul>
-          <p class="op-found-line">${H.foundingHtml()}</p>
+          <p class="op-tc-summary"><b>EUR 0.00 today</b> for 7 days, then EUR 99.00/mo VAT included starting <span id="st-disc-d8">Day 8</span>. Cancel in 2 clicks before Day 8.</p>
 
           <p id="st-retry-note" class="st-preview" hidden>Your email and TradingView username are ready below to resume your EUR 0.00 trial.</p>
 
@@ -856,17 +932,6 @@ const MAIN_HTML = `<main id="main" class="hm" tabindex="-1">
       <div class="op-os-more">
         <a href="${H.TV}" target="_blank" rel="sponsored noopener" data-tv="home-all-free">Browse all 11 free scripts on TradingView</a>
         <a href="caliper.html">Open The Caliper position-size calculator</a>
-      </div>
-
-      ${H.partner("home", "h3")}
-
-      <div class="op-voices-wrap" aria-labelledby="voices-h">
-        <p class="op-kicker">CLIENT FEEDBACK</p>
-        <h3 class="op-voices-h" id="voices-h">In their own words</h3>
-        <div class="op-voices-grid">
-          ${VOICES_HTML}
-        </div>
-        <p class="op-voice-fine">${H.esc(VOICE_DISCLOSURE)}</p>
       </div>
     </div>
   </section>
