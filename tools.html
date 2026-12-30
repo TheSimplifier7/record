@@ -1,411 +1,52 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" class="ds-arch">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>11 Open-Source TradingView Scripts · The Simplifier</title>
-<meta name="description" content="Eleven open-source TradingView scripts, The Crucible and The Furnace the latest. Free closed-bar stopping-volume and stop-pool mapping paired with four invite-only Desk Suite tools (The Fan, The Hinge, The Gate, The Ratchet).">
-<link rel="canonical" href="https://thesimplifier7.com/tools.html">
-<meta name="theme-color" content="#0B1A2E">
-<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Free Open-Source TradingView Tools · The Simplifier</title>
+<meta name="description" content="Open-source Pine Script tools on TradingView including The Furnace, The Crucible, and The Assay.">
+<link rel="canonical" href="https://thesimplifier7.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Simplifier">
-<meta property="og:title" content="11 Open-Source TradingView Scripts · The Simplifier">
-<meta property="og:description" content="Eleven open-source Pine v6 scripts, The Crucible and The Furnace the latest. Pair with the 4-tool Desk Suite.">
-<meta property="og:url" content="https://thesimplifier7.com/tools.html">
+<meta property="og:title" content="Free Open-Source TradingView Tools · The Simplifier">
+<meta property="og:description" content="Open-source Pine Script tools on TradingView including The Furnace, The Crucible, and The Assay.">
 <meta property="og:image" content="https://thesimplifier7.com/assets/og-auction-2027.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TheSimplifier7">
-<meta name="twitter:title" content="11 Open-Source TradingView Scripts · The Simplifier">
-<meta name="twitter:description" content="Eleven open-source Pine v6 scripts, The Crucible and The Furnace the latest. Pair with the 4-tool Desk Suite.">
+<meta name="twitter:title" content="Free Open-Source TradingView Tools · The Simplifier">
+<meta name="twitter:description" content="Open-source Pine Script tools on TradingView including The Furnace, The Crucible, and The Assay.">
 <meta name="twitter:image" content="https://thesimplifier7.com/assets/og-auction-2027.png">
-<link rel="preload" href="barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style id="fonts">@font-face{font-family:"Barlow Fallback";font-weight:100 500;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Helvetica"),local("Roboto");size-adjust:96%;ascent-override:103%;descent-override:20.6%;line-gap-override:0%}
-@font-face{font-family:"Barlow Fallback";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold"),local("Roboto Bold");size-adjust:92%;ascent-override:108.8%;descent-override:21.8%;line-gap-override:0%}
-@font-face{font-family:"Barlow Condensed Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold"),local("Roboto Bold");size-adjust:75.3%;ascent-override:132.8%;descent-override:26.6%;line-gap-override:0%}
-@font-face{font-family:"IBM Plex Mono Fallback";src:local("Courier New"),local("CourierNewPSMT"),local("Liberation Mono"),local("Menlo");size-adjust:100%;ascent-override:102.5%;descent-override:27.5%;line-gap-override:0%}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(barlow-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(barlow-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(barlow-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(barlow-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(barlow-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(barlow-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(barlow-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(barlow-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(barlow-condensed-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(barlow-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(barlow-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(ibm-plex-mono-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(ibm-plex-mono-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(ibm-plex-mono-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:400;font-display:swap;src:url(newsreader-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:400;font-display:swap;src:url(newsreader-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(newsreader-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(newsreader-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(newsreader-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02AF,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(newsreader-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<style>
-:root{--bg:#ffffff;--bar:#f2f4f7;--raise:#ffffff;--ink:#0e1116;--ink-2:#2e3644;--ink-3:#4e5869;--ink-4:#646e7f;--rule:#e1e5eb;--rule-2:#c9d0da;
---navy:#0f1e3a;--navy-ink:#ffffff;--navy-ink-2:#c9d3e6;--btn:#e0a93b;--btn-ink:#0f1e3a;--btn-hover:#eab955;
---held:#6b4d00;--held-bg:#f6e7c1;--mk-held:#c8962e;--wrong:#b42323;--wrong-chip:#c62f2f;--wrong-bg:#fbe9e7;--open:#2b5ba8;--open-bg:#e8eef9;--nr:#5f6979;--focus:#2b5ba8;
---f-ui:"Barlow","Helvetica Neue",Helvetica,Arial,sans-serif;--f-cond:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
---f-serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;--f-fig:"IBM Plex Mono","SFMono-Regular",Menlo,Consolas,monospace;
---gutter:clamp(16px,4vw,40px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1A2E;--bar:#131c2c;--raise:#11233C;--ink:#eef2f8;--ink-2:#cdd5e1;--ink-3:#a3aec0;--ink-4:#8d98ab;--rule:#222e42;--rule-2:#33415a;
---navy:#14244a;--held:#f2c45a;--held-bg:#3b2f0f;--mk-held:#d9a63a;--wrong:#ff8a80;--wrong-bg:#3a1714;--open:#8db0f5;--open-bg:#16264a;--nr:#a3aec0;--focus:#8db0f5;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0B1A2E;--bar:#131c2c;--raise:#11233C;--ink:#eef2f8;--ink-2:#cdd5e1;--ink-3:#a3aec0;--ink-4:#8d98ab;--rule:#222e42;--rule-2:#33415a;
---navy:#14244a;--held:#f2c45a;--held-bg:#3b2f0f;--mk-held:#d9a63a;--wrong:#ff8a80;--wrong-bg:#3a1714;--open:#8db0f5;--open-bg:#16264a;--nr:#a3aec0;--focus:#8db0f5;color-scheme:dark}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--f-ui)}
-a{color:inherit;text-decoration-color:var(--rule-2);text-underline-offset:3px}
-a:hover{text-decoration-color:currentColor}
-a:focus-visible,.btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.wrap{max-width:60rem;margin:0 auto;padding-inline:var(--gutter)}
-.band{background:var(--navy);color:var(--navy-ink)}
-.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap;padding-block:8px}
-.mark{font:700 1.15rem/1 var(--f-cond);letter-spacing:.14em;text-decoration:none;color:var(--navy-ink)}
-.band nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font:600 .82rem/1 var(--f-ui);letter-spacing:.06em;text-transform:uppercase}
-.band nav a{color:var(--navy-ink-2);text-decoration:none}
-.band nav a:hover{color:var(--navy-ink)}
-.band nav a.btn,.band nav a.btn:hover{color:var(--btn-ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;background:linear-gradient(180deg,#f2c062,#e0a93b);color:#0b1324;
-font:700 .95rem/1 var(--f-ui);letter-spacing:.02em;text-decoration:none;border:0;box-shadow:0 12px 28px -16px rgba(224,169,59,.7),inset 0 0 0 1px rgba(255,255,255,.2)}
-.btn:hover{background:linear-gradient(180deg,#f5c96f,#e6b048)}
-.btn.quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rule-2)}
-.btn.quiet:hover{box-shadow:inset 0 0 0 1.5px var(--ink-3);background:transparent}
-.band .btn{min-height:36px;padding:0 14px;font-size:.85rem}
-main{padding-block:clamp(26px,4vw,44px) 40px}
-.eyebrow{font:600 .8rem/1.2 var(--f-cond);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px}
-h1{font:700 clamp(2rem,5.4vw,3.1rem)/1.04 var(--f-cond);letter-spacing:.01em;margin:0 0 12px;text-wrap:balance}
-h2{font:700 1.35rem/1.15 var(--f-cond);letter-spacing:.02em;margin:0 0 14px;text-wrap:balance}
-.lede{font:400 1.12rem/1.5 var(--f-serif);color:var(--ink-2);margin:0;max-width:40rem}
-.key{margin:26px 0 30px;padding:14px 18px;background:var(--bar);border-left:3px solid var(--mk-held);border-radius:2px;display:flex;flex-wrap:wrap;gap:4px 18px;font:500 .98rem/1.45 var(--f-ui);color:var(--ink-2)}
-.key b{color:var(--ink);font-weight:700}
-.fine{font-size:.84rem;color:var(--ink-3);margin:8px 0 0;line-height:1.45}
-.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:14px;margin:36px 0 0}
-.door{border:1px solid var(--rule);border-radius:14px;padding:20px;background:var(--raise);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.door p{margin:0}
-.door .t{font:700 1.05rem/1.2 var(--f-cond);letter-spacing:.04em;text-transform:uppercase}
-footer.pg-foot{margin-top:48px;padding-block:24px 0;color:var(--ink-3);font-size:.88rem}
-footer.pg-foot .counsel{font:400 .9375rem/1.55 var(--f-ui);color:var(--ink-3);margin:0 0 8px;max-width:42rem}
-.fig{font-family:var(--f-fig);font-variant-numeric:tabular-nums}
-@media (max-width:560px){.band nav .hide-phone{display:none}}
-
-html.ds-arch,html.ds-arch body{background:#FAF8F4!important;color:#243347!important}
-html.ds-arch body main :is(p,li){max-width:none!important}
-html.ds-arch .hs-hero{background:#07111F!important;border-bottom:2px solid #E8B84F!important}
-html.ds-arch .hs-hero-in{padding:clamp(36px,4.5vw,56px) var(--c-gutter) clamp(34px,4vw,48px)!important;display:grid!important;grid-template-columns:minmax(0,7.2fr) minmax(0,4.8fr)!important;gap:24px 48px!important;align-items:end!important}
-.tl-hero-stats{border-left:1px solid rgba(148,163,184,.2);padding-left:28px;display:grid;gap:16px;align-content:end}
-.tl-hstat{padding-top:12px;border-top:1px solid rgba(148,163,184,.16);display:grid;gap:2px}
-.tl-hstat:first-child{border-top:0;padding-top:0}
-.tl-hstat span{font:600 10.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#E8B84F}
-.tl-hstat b{font:700 24px/1.08 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif;color:#F3EDE2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.tl-hstat small{font:400 13px/1.4 "Barlow",system-ui,sans-serif;color:#CBD5E1}
-html.ds-arch .hs-hero .hs-eyebrow{color:#E8B84F!important;font:600 11.5px/1.3 "IBM Plex Mono",monospace!important;letter-spacing:.08em!important;text-transform:uppercase!important}
-html.ds-arch .hs-hero .hs-h1{color:#F3EDE2!important;font:700 clamp(2.4rem,4.8vw,3.9rem)/.93 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;text-transform:uppercase!important;letter-spacing:-.028em!important}
-html.ds-arch .hs-hero .hs-lede{color:#CBD5E1!important;font-size:16.5px!important;max-width:44rem!important}
-html.ds-arch .hs-hero .hs-under{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;color:#CBD5E1;font-size:14px}
-html.ds-arch .hs-hero .hs-btn.hs-ghost{background:rgba(255,255,255,.06)!important;color:#F3EDE2!important;border-color:rgba(243,237,226,.3)!important}
-html.ds-arch .wrap{max-width:74rem}
-
-/* Open Hairline Comparison Strip (zero nested boxes) */
-.tl-bridge{margin:0 0 clamp(32px,4vw,48px);padding:20px 0 24px;border-top:1px solid #D8D2C5;border-bottom:1px solid #D8D2C5;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}
-.tl-bridge-k{margin:0 0 6px;font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#754E04}
-.tl-bridge p{margin:0;font:400 15.5px/1.55 "Barlow",system-ui,sans-serif;color:#243347;max-width:44rem!important}
-.tl-bridge-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-
-/* Top 2-Card Flagship Showcase: The Furnace + The Caliper */
-.tl-sec-k{margin:0 0 8px;font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#754E04}
-html.ds-arch body .tl-sec-h{margin:0 0 18px;font:700 clamp(1.8rem,3vw,2.5rem)/.98 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;text-transform:uppercase!important;letter-spacing:-.025em!important;color:#0B1A2E!important}
-.tl-flagship{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
-.tl-card{position:relative;overflow:hidden;padding:26px 26px 24px;border-radius:10px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.tl-card::before,.tools-suite::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:#E8B84F;pointer-events:none;z-index:2}
-.tl-card-light{background:#FFFFFF!important;border:1px solid #D8D2C5!important;box-shadow:none!important}
-.tl-flagship-dark{background:#07111F!important;border:1px solid rgba(141,176,245,.2)!important;box-shadow:none!important}
-.tl-idx{margin:0;font:600 11px/1.25 "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:#754E04}
-.tl-flagship-dark .tl-idx{color:#E8B84F}
-html.ds-arch body .tl-card h2{margin:0!important;font:700 26px/1.06 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;text-transform:uppercase!important;color:#0B1A2E!important}
-html.ds-arch body .tl-flagship-dark h2{color:#F3EDE2!important}
-.tl-card p{margin:0;font:400 15px/1.54 "Barlow",system-ui,sans-serif;color:#2D3A4B}
-.tl-flagship-dark p{color:#CBD5E1}
-.tl-card-acts{margin-top:auto;padding-top:10px}
-html.ds-arch .tl-flagship-dark .hs-btn.hs-gold{background:#E8B84F!important;color:#07111F!important;border-color:#E8B84F!important}
-
-/* Clean 2-Column Hairline Instrument Index (01-09, zero beige box repetition) */
-.tl-index-wrap{margin-top:clamp(52px,6vw,76px)}
-.tl-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;border-top:1px solid #D8D2C5}
-.tl-row{padding:22px 0;border-bottom:1px solid #D8D2C5;display:grid;gap:7px;align-content:start;min-width:0}
-.tl-row-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.tl-row-num{font:600 11px/1.2 "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:#754E04}
-html.ds-arch body .tl-row h3{margin:0!important;font:600 18px/1.25 "Barlow",system-ui,sans-serif!important;color:#0B1A2E!important}
-.tl-row p{margin:0;font:400 14.8px/1.54 "Barlow",system-ui,sans-serif;color:#2D3A4B}
-.tl-row a.tl-open{margin-top:4px;justify-self:start;font:600 14px/1.3 "Barlow",system-ui,sans-serif;color:#0B1A2E!important;text-decoration:underline!important;text-decoration-color:#B8B0A0!important;text-underline-offset:4px}
-.tl-row a.tl-open:hover{text-decoration-color:#0B1A2E!important}
-
-/* Partner Block Styled as Calm Hairline Band */
-html.ds-arch .as-partner{margin:clamp(44px,5vw,64px) 0 0!important;padding:22px 0!important;max-width:none!important;background:transparent!important;border:0!important;border-top:1px solid #D8D2C5!important;border-bottom:1px solid #D8D2C5!important;border-radius:0!important;box-shadow:none!important}
-html.ds-arch .as-partner .as-partner-h{color:#0B1A2E!important;font-weight:600!important}
-html.ds-arch .as-partner p{color:#2D3A4B!important;max-width:48rem!important}
-html.ds-arch .as-partner .as-partner-d{color:#3E4D62!important}
-
-/* Single Obsidian Suite Closing Band (zero nested cards) */
-.tools-suite{position:relative;overflow:hidden;margin:clamp(44px,5vw,64px) 0 0;padding:clamp(26px,3.2vw,34px);border-radius:10px;background:#07111F;border:1px solid rgba(141,176,245,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 12px 30px -18px rgba(7,17,31,.35)}
-.tools-suite-k{margin:0 0 8px;font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#E8B84F}
-html.ds-arch body .tools-suite h2{margin:0!important;font:700 clamp(1.7rem,2.8vw,2.3rem)/1.02 "Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif!important;text-transform:uppercase!important;color:#F3EDE2!important}
-.tools-suite-sub{margin:10px 0 0;font:400 15.5px/1.55 "Barlow",system-ui,sans-serif;color:#CBD5E1;max-width:44rem!important}
-.tools-suite-list{margin:18px 0 0;padding:16px 0 0;border-top:1px solid rgba(148,163,184,.18);list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
-.tools-suite-list li{font:400 14px/1.5 "Barlow",system-ui,sans-serif;color:#CBD5E1}
-.tools-suite-list b{color:#E8B84F;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;margin-right:6px}
-.tools-suite-acts{margin:22px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.tools-suite-fine{margin:14px 0 0;font:400 13px/1.5 "Barlow",system-ui,sans-serif;color:#CBD5E1}
-html.ds-arch footer.pg-foot{margin-top:32px;padding-block:20px 0}
-html.ds-arch footer.pg-foot .fine{color:#3E4D62!important;font-size:13.5px}
-html.ds-arch footer.pg-foot a{color:#0B1A2E!important;font-weight:600!important}
-@media (max-width:860px){
-  html.ds-arch .hs-hero-in{grid-template-columns:minmax(0,1fr)!important}
-  .tl-hero-stats{border-left:0;padding-left:0;border-top:1px solid rgba(148,163,184,.18);padding-top:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tl-hstat{border-top:0;padding-top:0}
-  .tl-bridge,.tl-flagship,.tl-index,.tools-suite-list{grid-template-columns:minmax(0,1fr)}
-}
-</style>
+<meta name="theme-color" content="#07111F">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="house.css?v=45af705a4d">
-<link rel="stylesheet" href="assay-site.css?v=51b7b58c85">
-<link rel="stylesheet" href="floor.css?v=a35b2ffe79">
-<link rel="stylesheet" href="sharp.css?v=efd051f998">
-<link rel="stylesheet" href="brand.css?v=54b40d4062">
-<script data-gc-ref>(function(){try{var W=window,G=W.goatcounter=W.goatcounter||{},A={"x-bio":1,"x-pin":1,"x-post":1,"x-reply":1,"x-0800":1,"x-monograph01":1,"x-monograph02":1,"tv-sig":1,"tv-status":1,"tv-profile":1,"tv-idea":1,"tv-hub":1,"yt-bio":1,"yt-video":1,"yt-short":1,"ig-bio":1,"ig-reel":1,"substack":1,"substack-note":1,"ss-note":1,"sunday-read":1,"email-onboard":1,"email-d5":1,"email-d7":1,"email-ps":1,"vr-day4":1,"briefing-2c":1,"tv-furnace":1,"caliper":1,"start":1,"playbook-audit":1,"playbook-cta":1,"playbook-principal":1,"stripe-retry":1,"tick":1,"test-grok":1},I={"start":1,"caliper":1,"playbook-audit":1,"playbook-cta":1,"playbook-principal":1,"stripe-retry":1,"tick":1,"briefing-2c":1,"test-grok":1},cl=function(s){return typeof s==="string"?s.trim().replace(/^[`'".,;:!?()[\]{}<>\/\\]+|[`'".,;:!?()[\]{}<>\/\\]+$/g,""):""},ok=function(s){var k=cl(s);return k&&Object.prototype.hasOwnProperty.call(A,k)?k:""},ext=function(s){return ok(s)&&!Object.prototype.hasOwnProperty.call(I,s)},prev=G.referrer;G.referrer=function(r){var base=typeof prev==="function"?prev(r):(prev||r||"");try{var q=new URLSearchParams(location.search||""),inc=ok(q.get("ref")||q.get("utm_source"));if(inc)return inc;}catch(e){}if(base&&!/^https?:\/\/(?:www\.)?thesimplifier7\.com(?:\/|$|\?|#)/i.test(String(base).trim()))return base;try{var raw=localStorage.getItem("tsv_ref");if(raw){var p=JSON.parse(raw);if(p&&ext(p.tag)&&typeof p.exp==="number"&&p.exp>Date.now())return p.tag;}}catch(e2){}try{var sv=sessionStorage.getItem("tsv_ref");if(ext(sv))return sv;}catch(e3){}return base;};}catch(x){}})();</script>
+<style>
+html,body{margin:0;min-height:100%;background:#07111F;color:#F3EDE2;font:400 16px/1.55 "Barlow",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.stub{max-width:30rem;width:100%;padding:26px 28px;border-radius:12px;background:#0B1A2E;border:1px solid rgba(232,184,79,.3);box-shadow:inset 0 2px 0 #E8B84F}
+.k{margin:0 0 8px;font:600 11.5px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#E8B84F}
+h1{margin:0 0 10px;font:600 22px/1.25 "Barlow",system-ui,sans-serif;color:#F3EDE2}
+p{margin:0;color:#CBD5E1;font-size:15px}
+.acts{margin-top:18px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:8px;background:#E8B84F;color:#07111F;font:600 15px/1 "Barlow",system-ui,sans-serif;text-decoration:none}
+a.btn:hover{background:#F5CC6C}
+</style>
+<script>(function(){try{var S=window.location.search||"",H=window.location.hash||"";if(!S&&H.indexOf("?")>=0)S=H.slice(H.indexOf("?"));var q=new URLSearchParams(S),raw=q.get("ref")||q.get("utm_source")||"";var clean=function(x){return String(x||"").trim().replace(/^[`'".,;:!?()[\]{}<>\/\\]+|[`'".,;:!?()[\]{}<>\/\\]+$/g,"");};var tag=clean(raw);var A={"x-bio":1,"x-pin":1,"x-post":1,"x-reply":1,"x-0800":1,"x-monograph01":1,"x-monograph02":1,"tv-sig":1,"tv-status":1,"tv-profile":1,"tv-idea":1,"tv-hub":1,"yt-bio":1,"yt-video":1,"yt-short":1,"ig-bio":1,"ig-reel":1,"substack":1,"substack-note":1,"ss-note":1,"sunday-read":1,"sub-sun-20270103":1,"sub-monograph02":1,"email-onboard":1,"email-d5":1,"email-d7":1,"email-ps":1,"vr-day0":1,"vr-day4":1,"tv-furnace":1};var I={"start":1,"caliper":1,"playbook-audit":1,"playbook-cta":1,"playbook-principal":1,"stripe-retry":1,"tick":1,"briefing-2c":1,"test-grok":1};if(tag&&Object.prototype.hasOwnProperty.call(A,tag)){try{sessionStorage.setItem("tsv_ref",tag);localStorage.setItem("tsv_ref",JSON.stringify({tag:tag,ts:Date.now(),exp:Date.now()+2592000000}));}catch(eS){}}else if(tag&&Object.prototype.hasOwnProperty.call(I,tag)){try{sessionStorage.setItem("tsv_ref",tag);}catch(eI){}}window.location.replace("./"+S+"#open-source");}catch(e){window.location.replace("./#open-source");}})();</script>
+<script data-gc-ref>(function(){try{var W=window,G=W.goatcounter=W.goatcounter||{},A={"x-bio":1,"x-pin":1,"x-post":1,"x-reply":1,"x-0800":1,"x-monograph01":1,"x-monograph02":1,"tv-sig":1,"tv-status":1,"tv-profile":1,"tv-idea":1,"tv-hub":1,"yt-bio":1,"yt-video":1,"yt-short":1,"ig-bio":1,"ig-reel":1,"substack":1,"substack-note":1,"ss-note":1,"sunday-read":1,"sub-sun-20270103":1,"sub-monograph02":1,"email-onboard":1,"email-d5":1,"email-d7":1,"email-ps":1,"vr-day0":1,"vr-day4":1,"briefing-2c":1,"tv-furnace":1,"caliper":1,"start":1,"playbook-audit":1,"playbook-cta":1,"playbook-principal":1,"stripe-retry":1,"tick":1,"test-grok":1},I={"start":1,"caliper":1,"playbook-audit":1,"playbook-cta":1,"playbook-principal":1,"stripe-retry":1,"tick":1,"briefing-2c":1,"test-grok":1},cl=function(s){return typeof s==="string"?s.trim().replace(/^[`'".,;:!?()[\]{}<>\/\\]+|[`'".,;:!?()[\]{}<>\/\\]+$/g,""):""},ok=function(s){var k=cl(s);return k&&Object.prototype.hasOwnProperty.call(A,k)?k:""},ext=function(s){return ok(s)&&!Object.prototype.hasOwnProperty.call(I,s)},prev=G.referrer;G.referrer=function(r){var base=typeof prev==="function"?prev(r):(prev||r||"");try{var hq=(location.hash||"").indexOf("?")>=0?location.hash.slice(location.hash.indexOf("?")):"";var q=new URLSearchParams(location.search||hq),inc=ok(q.get("ref")||q.get("utm_source"));if(inc)return inc;}catch(e){}if(base&&!/^https?:\/\/(?:www\.)?thesimplifier7\.com(?:\/|$|\?|#)/i.test(String(base).trim()))return base;try{var raw=localStorage.getItem("tsv_ref");if(raw){var p=JSON.parse(raw);if(p&&ext(p.tag)&&typeof p.exp==="number"&&p.exp>Date.now())return p.tag;}}catch(e2){}try{var sv=sessionStorage.getItem("tsv_ref");if(ext(sv))return sv;}catch(e3){}return base;};}catch(x){}})();</script>
 <script data-goatcounter="https://thesimplifier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<noscript><meta http-equiv="refresh" content="0; url=./#open-source"></noscript>
 </head>
-<body class="hs-has-bot ds-arch">
-<header class="hs-band">
-  <div class="hs-wrap hs-band-in">
-    <a class="hs-brand" href="./" aria-label="The Simplifier, home">THE SIMPLIFIER</a>
-    <nav class="hs-nav" aria-label="The site">
-      <span class="hs-clock" hidden title="Gold's sessions on New York hours, as in Gold's Sessions: Asia 18:00 to 03:00, London 03:00 to 08:00, New York 08:00 to 17:00."><i aria-hidden="true"></i><span class="hs-clock-s"></span><span class="hs-clock-t"></span></span>
-      <a href="./#set">Desk Suite</a>
-      <a href="playbook.html">Playbook</a>
-      <a href="dojo.html">Dojo</a>
-      <a href="tools.html" aria-current="page">Free tools</a>
-      <a href="mentorship.html">Mentorship</a>
-    </nav>
-    <details class="hs-menu">
-      <summary>Menu</summary>
-      <nav class="hs-menu-p" aria-label="The site, menu">
-        <a href="./#set">Desk Suite</a>
-        <a href="playbook.html">Playbook</a>
-        <a href="dojo.html">Dojo</a>
-        <a href="tools.html" aria-current="page">Free tools</a>
-        <a href="mentorship.html">Mentorship</a>
-      </nav>
-    </details>
-    <div class="hs-tools">
-      <a class="hs-btn hs-ghost" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="band-tools-page">Start 7-day free trial</a>
-    </div>
-  </div>
-</header>
-<div class="hs-hero"><div class="hs-hero-in">
-  <div>
-    <p class="hs-eyebrow"><span>Free and open source</span></p>
-    <h1 class="hs-h1">Free tools for your TradingView chart</h1>
-    <p class="hs-lede">Eleven free, open-source Pine Script tools. Load them on your own chart, verify the math yourself, and decide. Confirmed on bar close.</p>
-    <div class="hs-under"><a class="hs-btn hs-ghost" href="https://www.tradingview.com/u/TheSimplifier7/?aff_id=1174265#published-scripts" data-tv="tools-page">Join me on TradingView</a><span>Free. Not investment advice.</span></div>
-  </div>
-  <div class="tl-hero-stats" aria-label="Open-source proof">
-    <div class="tl-hstat"><span>Open-Source Catalog</span><b>11 Live Pine v6 Scripts</b><small>Inspect every line on TradingView</small></div>
-    <div class="tl-hstat"><span>Community Proof</span><b>1,440+ Verified Boosts</b><small>The Assay (640) &amp; The Furnace (339)</small></div>
-  </div>
-</div></div>
-<main><div class="wrap">
-  <section class="tl-bridge" aria-labelledby="tools-bridge-h">
-    <div>
-      <p class="tl-bridge-k" id="tools-bridge-h">Free Open-Source Layer vs. The Desk Suite</p>
-      <p>Eleven open-source TradingView scripts, The Crucible and The Furnace the latest. Free stopping-volume and stop-pool mapping paired with the four invite-only Desk Suite tools for directional permission and wave-carry invalidation.</p>
-    </div>
-    <div class="tl-bridge-acts">
-      <a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="tools-top-trial">Start 7-day free trial</a>
-      <a class="hs-btn hs-ghost" href="playbook.html" data-tv="tools-top-playbook">1-Page Playbook</a>
-    </div>
+<body>
+<main id="main">
+  <section class="stub" aria-labelledby="stub-h">
+    <p class="k">The Simplifier</p>
+    <h1 id="stub-h">Free Open-Source TradingView Tools</h1>
+    <p>Redirecting to our free open-source TradingView scripts on the main page.</p>
+    <p class="acts"><a class="btn" href="./#open-source">Continue to Free Tools</a></p>
   </section>
-  <section aria-labelledby="tl-flag-h">
-    <p class="tl-sec-k">Flagship Utilities</p>
-    <h2 class="tl-sec-h" id="tl-flag-h">Start With These Two</h2>
-    <div class="tl-flagship">
-      <article class="tl-card tl-card-light" id="furnace">
-        <p class="tl-idx">Open-Source Pine v6 · TradingView</p>
-        <h2>The Furnace</h2>
-        <p>Maps resting stop pockets, multi-touch walls, and bar-close wick-reclaim flares from native OHLCV data with zero words on your chart.</p>
-        <div class="tl-card-acts">
-          <a class="hs-btn hs-gold" href="https://www.tradingview.com/script/K4788dnV-The-Furnace-Thermodynamic-Stop-Pool-Liquidity-Engine/?aff_id=1174265" data-tv="tools-furnace">Open The Furnace on TradingView</a>
-        </div>
-      </article>
-      <article class="tl-card tl-flagship-dark" id="caliper">
-        <p class="tl-idx">Web Calculator · On This Site</p>
-        <h2>The Caliper</h2>
-        <p>Size spot, CFD, and whole CME metals contracts from your account, risk, and stop. Exact rounding calculated live in your browser.</p>
-        <div class="tl-card-acts">
-          <a class="hs-btn hs-gold" href="caliper.html">Open The Caliper</a>
-        </div>
-      </article>
-    </div>
-  </section>
-  <section class="tl-index-wrap" aria-labelledby="tl-idx-h">
-    <p class="tl-sec-k">Complete Open-Source Catalog</p>
-    <h2 class="tl-sec-h" id="tl-idx-h">Ten More Pine Scripts (11 Total With The Furnace)</h2>
-    <div class="tl-index">
-      <article class="tl-row" id="crucible">
-        <div class="tl-row-top">
-          <span class="tl-row-num">01 · The Crucible</span>
-        </div>
-        <h3>The Crucible - Closed-Bar Stopping Volume and Survivorship Audit</h3>
-        <p>Audits closed-bar stopping-volume shelves with a 48x20 half-hour UTC diurnal matrix and keeps every broken wall visible as a borderless ghost casing inside the denominator.</p>
-        <a class="tl-open" href="https://www.tradingview.com/script/LNuzrrDp-The-Crucible-TheSimplifier7/?aff_id=1174265" data-tv="tools-crucible">Open The Crucible on TradingView</a>
-      </article>
-      <article class="tl-row" id="week">
-        <div class="tl-row-top">
-          <span class="tl-row-num">02 · The Week</span>
-        </div>
-        <h3>The Week: floors and ceilings, counted</h3>
-        <p>Maps last week's high, low, and close with multi-year base rates on how often weekly edges break.</p>
-        <a class="tl-open" href="https://www.tradingview.com/script/ZIOQLsCh-The-Week-floors-and-ceilings-counted/?aff_id=1174265" data-tv="tools-week">Open The Week on TradingView</a>
-      </article>
-      <article class="tl-row" id="clockface">
-        <div class="tl-row-top">
-          <span class="tl-row-num">03 · The Clockface</span>
-        </div>
-        <h3>The Clockface: is the day's high in yet?</h3>
-        <p>Measures by the clock whether the session's high or low is statistically likely to be in.</p>
-        <a class="tl-open" href="https://www.tradingview.com/script/85tayZVd-The-Clockface-is-the-day-s-high-in-yet/?aff_id=1174265" data-tv="tools-clockface">Open The Clockface on TradingView</a>
-      </article>
-      <article class="tl-row" id="atlas">
-        <div class="tl-row-top">
-          <span class="tl-row-num">04 · The Atlas</span>
-        </div>
-        <h3>The Atlas: odds of a touch before the close</h3>
-        <p>Shows historical touch probabilities for key daily levels ahead of the 17:00 New York close.</p>
-        <a class="tl-open" href="https://www.tradingview.com/script/8pf4h4pB-The-Atlas-odds-of-a-touch-before-the-close/?aff_id=1174265" data-tv="tools-atlas">Open The Atlas on TradingView</a>
-      </article>
-      <article class="tl-row" id="ama">
-        <div class="tl-row-top">
-          <span class="tl-row-num">05 · AMA Dashboard</span>
-        </div>
-        <h3>AMA Dashboard: Flow and Structure</h3>
-        <p>One clean readout of adaptive trend direction, slope steepness, and structural position.</p>
-        <a class="tl-open" href="https://www.tradingview.com/script/Egl2nwHS-AMA-Dashboard-Flow-and-Structure/?aff_id=1174265" data-tv="tools-ama">Open AMA Dashboard on TradingView</a>
-      </article>
-      <article class="tl-row" id="sessions">
-        <div class="tl-row-top">
-          <span class="tl-row-num">06 · Gold's Sessions</span>
-        </div>
-        <h3>Gold's Sessions: each session against its usual range</h3>
-        <p>Measures Asia, London, and New York ranges against historical norms so stretched sessions stand out.</p>
-        <a class="tl-open" href="https://www.tradingview.com/script/QN8w7SnM-Gold-s-Sessions-each-session-against-its-usual-range/?aff_id=1174265" data-tv="tools-sessions">Open Gold's Sessions on TradingView</a>
-      </article>
-      <article class="tl-row" id="stopodds">
-        <div class="tl-row-top">
-          <span class="tl-row-num">07 · The Stop Odds</span>
-        </div>
-        <h3>The Stop Odds: how often a stop this far away was hit at this hour</h3>
-        <p>Shows how often a chosen stop distance got tagged at that hour on historical gold.</p>
-        <a class="tl-open" href="https://www.tradingview.com/script/LfSTLfLy-The-Stop-Odds-how-often-a-stop-this-far-away-was-hit/?aff_id=1174265" data-tv="tools-stopodds">Open The Stop Odds on TradingView</a>
-      </article>
-      <article class="tl-row" id="tether">
-        <div class="tl-row-top">
-          <span class="tl-row-num">08 · The Tether</span>
-        </div>
-        <h3>The Tether: where this move is proven wrong</h3>
-        <p>Marks the structural invalidation line where the current move is proven wrong on bar close.</p>
-        <a class="tl-open" href="https://www.tradingview.com/script/quLBDStN-The-Tether-TheSimplifier7/?aff_id=1174265" data-tv="tools-tether">Open The Tether on TradingView</a>
-      </article>
-      <article class="tl-row" id="assay">
-        <div class="tl-row-top">
-          <span class="tl-row-num">09 · The Assay</span>
-        </div>
-        <h3>The Assay: the two prices, and which one went</h3>
-        <p>Grades its own marks automatically on your chart, separating real structural holds from noise.</p>
-        <a class="tl-open" href="https://www.tradingview.com/script/2MWmSDgx-The-Assay-TheSimplifier7/?aff_id=1174265" data-tv="tools-assay">Open The Assay on TradingView</a>
-      </article>
-      <article class="tl-row" id="flow">
-        <div class="tl-row-top">
-          <span class="tl-row-num">10 · The Flow</span>
-        </div>
-        <h3>The Flow</h3>
-        <p>Reads whether gold is pushing cleanly or pulling back, summarized in one calm word at chart edge.</p>
-        <a class="tl-open" href="https://www.tradingview.com/script/gLSvGcL4-The-Flow-TheSimplifier7/?aff_id=1174265" data-tv="tools-flow">Open The Flow on TradingView</a>
-      </article>
-    </div>
-  </section>
-  <aside class="as-partner" data-partner="tools" aria-labelledby="pb-tools">
-  <h2 class="as-partner-h" id="pb-tools">New to TradingView?</h2>
-  <p>The Desk Suite, and every free tool I publish, run on TradingView. If you do not have an account yet, open one through my link. The Basic plan is free.<span> TradingView says that once you buy your first paid plan through a partner link, you get $15 off your next one.</span></p>
-  <a class="hs-btn hs-ghost" href="https://www.tradingview.com/?aff_id=1174265" target="_blank" rel="sponsored noopener" data-tv="partner-block">Open a free TradingView account</a>
-  <p class="as-partner-d">Partner link. If you sign up through it and later buy a TradingView plan, TradingView pays me a commission. It costs you nothing extra.</p>
-</aside>
-  <section class="tools-suite" aria-labelledby="tools-suite-h">
-    <p class="tools-suite-k">The 4-Tool Desk Suite</p>
-    <h2 id="tools-suite-h">Four Bar-Close Instruments. Zero Chart Text.</h2>
-    <p class="tools-suite-sub">Built and tested on gold, confirmed strictly on bar close. Runs together on one chart with a slot left for The Furnace.</p>
-    <ul class="tools-suite-list">
-      <li><b>01 THE FAN</b>Macro Equilibrium Gravity and Elastic Stretch: 4-hour primary spine, causal 4H+ knuckle sandwiches, and daily/weekly calendar spines defining institutional tide and overextension.</li>
-      <li><b>02 THE HINGE</b>3-Job Spatial Auction Map: clusters multi-pivot swings and daily/weekly pools into defended fortress backstops, blocking shelves to clear into open vacuum, and distant 3R+ harvest walls.</li>
-      <li><b>03 THE GATE</b>Live Tape Sponsorship and Ignition: EMA 50 trend, volatility-coil expansion, and 15m/1H/4H/1D/1W alignment lighting a molten beam on real sponsorship and a recessed grey wire in chop.</li>
-      <li><b>04 THE RATCHET</b>Wave Possession and Anti-Choke Carry Rail: double-smoothed Ultra-Long Macro Ribbon and unmitigated Dual-Line Knuckles enforcing strict polarity possession and unclipped multi-session carry.</li>
-    </ul>
-    <div class="tools-suite-acts">
-      <a class="hs-btn hs-gold" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="tools-trial">Start 7-day free trial</a>
-      <a class="hs-btn hs-ghost" href="playbook.html" data-tv="tools-playbook">Read 1-Page Playbook</a>
-      <a class="hs-btn hs-ghost" href="method.html" data-tv="tools-method">Full specifications</a>
-    </div>
-    <p class="tools-suite-fine">7 days free, then €99 a month, VAT included. Free chart notes continue at <a href="https://x.com/TheSimplifier7" rel="noopener" data-x="tools-foot-lessons">Lessons on X</a>.</p>
-  </section>
-</div></main>
-<section class="hm-sec hm-last hm-mail" id="email" aria-labelledby="mail-h">
-  <div class="hm-in"><div>
-    <div class="hm-side"><h2 id="mail-h">The Sunday Desk Note</h2></div>
-    <div class="hm-main">
-      <p>One email on Sunday evening, ahead of Monday's open: open-source TradingView scripts, verified metals plumbing receipts and a note from the desk. No macro fairy tales. No spam. Free.</p>
-      <form class="as-mail" method="POST" action="https://script.google.com/macros/s/AKfycbzBzhbQC6s4R06NSsNWj75AaSExhEO9JtZkk9KUBLyu_cusOmqfNThSORKoNNYjduOr/exec" accept-charset="UTF-8">
-        <input type="hidden" name="action" value="signup">
-        <input type="hidden" name="source_ref" value="tools" data-ref-base="tools">
-        <label class="as-mail-l" for="mail-email">Your email address</label>
-        <input id="mail-email" name="email" type="email" autocomplete="email" maxlength="254" required>
-        <div class="as-mail-trap" aria-hidden="true"><label for="mail-co">Leave this empty</label><input id="mail-co" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-        <label class="as-mail-ok"><input type="checkbox" name="consent" value="yes" required><span>I agree to receive one email a week from The Simplifier and have read the <a href="privacy.html">Privacy policy</a>. I can unsubscribe from any email.</span></label>
-        <button class="hs-btn hs-ghost" type="submit">Send me the Sunday Desk Note</button>
-        <p class="as-mail-fine">A confirmation email comes first, and nothing else is sent until you confirm.</p>
-      </form>
-    </div>
-  </div></div>
-</section>
-<footer class="pg-foot"><div class="wrap">
-  
-  <p class="fine">The record as data: <a href="record.json">record.json</a></p>
-</div></footer>
-<footer class="hs-foot">
-  <div class="hs-wrap hs-foot-in">
-  <div class="hs-foot-id">
-    <a class="hs-brand" href="./" aria-label="The Simplifier, home">THE SIMPLIFIER</a>
-    <p>Education and charting tools only. Not investment advice. Trading involves risk and you can lose money. Past charts do not predict future prices.</p>
-    <p>TradingView links on this site are partner links. If you sign up through one and later buy a TradingView plan, TradingView pays me a commission. It costs you nothing extra.</p>
-  </div>
-  <nav aria-label="The site"><p class="hs-foot-h">The site</p><a href="method.html">Desk Suite</a><a href="playbook.html">1-Page Playbook</a><a href="dojo.html">Execution Dojo (116 Drills)</a><a href="caliper.html">The Caliper</a><a href="tools.html">Free tools</a><a href="https://thesimplifier.substack.com" rel="noopener">Sunday Substack Article</a><a href="https://x.com/TheSimplifier7" rel="noopener">Lessons on X</a><a href="mentorship.html">1:1 Desk Mentorship</a></nav>
-  <nav aria-label="The small print"><p class="hs-foot-h">The small print</p><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a><a href="aviso-legal.html">Aviso legal</a><a href="mailto:hello@thesimplifier7.com">hello@thesimplifier7.com</a><a href="https://billing.stripe.com/p/login/4gMbJ3gw91552dx4cm5kk00">Manage subscription</a></nav>
-</div></footer>
-<nav class="hs-bot" aria-label="The site, on a phone">
-  <p class="hs-buy-t">€99 a month, 7 days free</p><a class="hs-btn hs-gold hs-buy-b" href="https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04" data-tv="bar-tools">Start 7-day free trial</a>
-</nav>
-<script src="house.js?v=1a0638a537" defer></script>
-<script src="svgfloor.js?v=ddba5e2fe2" defer></script>
-<script src="refcarry.js?v=03e7977ba3" defer></script>
+</main>
 </body>
 </html>

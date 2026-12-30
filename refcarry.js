@@ -31,7 +31,8 @@
      22 Dec 2026: add internal playbook-audit tag for untagged /playbook.html 3-bar replay audit trial clicks. */
   /* 29 Dec 2026 (D-089 Hopkins C-001): add tv-hub (external TradingView manual hub), vr-day4 (external Velvet-Rope Day 4),
      and internal funnel routing tags playbook-cta, playbook-principal, stripe-retry. */
-  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "x-monograph01": 1, "x-monograph02": 1, "tv-sig": 1, "tv-status": 1, "tv-profile": 1, "tv-idea": 1, "tv-hub": 1, "caliper": 1, "start": 1, "playbook-audit": 1, "playbook-cta": 1, "playbook-principal": 1, "stripe-retry": 1, "tick": 1, "briefing-2c": 1, "site": 1, "yt-bio": 1, "yt-video": 1, "yt-short": 1, "ig-bio": 1, "ig-reel": 1, "substack": 1, "substack-note": 1, "ss-note": 1, "sunday-read": 1, "email-onboard": 1, "email-d5": 1, "email-d7": 1, "email-ps": 1, "vr-day4": 1, "tv-furnace": 1 };
+  /* 30 Dec 2026 (D-098): add vr-day0, sub-sun-20270103, and sub-monograph02 external acquisition tags and #anchor?ref= hash-query parsing. */
+  var CAMPAIGNS = { "test-grok": 1, "x-bio": 1, "x-pin": 1, "x-post": 1, "x-reply": 1, "x-0800": 1, "x-monograph01": 1, "x-monograph02": 1, "tv-sig": 1, "tv-status": 1, "tv-profile": 1, "tv-idea": 1, "tv-hub": 1, "caliper": 1, "start": 1, "playbook-audit": 1, "playbook-cta": 1, "playbook-principal": 1, "stripe-retry": 1, "tick": 1, "briefing-2c": 1, "site": 1, "yt-bio": 1, "yt-video": 1, "yt-short": 1, "ig-bio": 1, "ig-reel": 1, "substack": 1, "substack-note": 1, "ss-note": 1, "sunday-read": 1, "sub-sun-20270103": 1, "sub-monograph02": 1, "email-onboard": 1, "email-d5": 1, "email-d7": 1, "email-ps": 1, "vr-day0": 1, "vr-day4": 1, "tv-furnace": 1 };
   function normTag(r) {
     if (typeof r !== "string") return "";
     return r.trim().replace(/^[`'".,;:!?()[\]{}<>/\\]+|[`'".,;:!?()[\]{}<>/\\]+$/g, "");
@@ -41,9 +42,17 @@
     return k && Object.prototype.hasOwnProperty.call(CAMPAIGNS, k) ? k : "";
   }
   function pick(landing, own) { return landing === DEFAULT_TAG && own && own !== DEFAULT_TAG && campaign(own) ? campaign(own) : landing; }
+  function extractQuery(raw) {
+    if (typeof raw !== "string" || !raw) return "";
+    var qi = raw.indexOf("?");
+    if (qi >= 0) return raw.slice(qi + 1);
+    if (raw.charAt(0) === "#") return "";
+    return raw;
+  }
   function tagFrom(search) {
-    var q;
-    try { q = new URLSearchParams(search.charAt(0) === "?" ? search.slice(1) : search); }
+    var q, qs = extractQuery(search);
+    if (!qs) return DEFAULT_TAG;
+    try { q = new URLSearchParams(qs); }
     catch (e) { return DEFAULT_TAG; }
     return campaign(q.get("ref") || q.get("utm_source")) || DEFAULT_TAG;
   }
@@ -277,7 +286,8 @@
   var api = { campaign: campaign, pick: pick, tagFrom: tagFrom, resolveTag: resolveTag, readStoredTag: readStoredTag, saveStoredTag: saveStoredTag, isExternalTag: isExternalTag, gcReferrer: gcReferrer, isInternalReferrer: isInternalReferrer, sanitizeRef: sanitizeRef, beaconPath: beaconPath, fireEvent: fireEvent, REF_KEY: REF_KEY, REF_TTL_MS: REF_TTL_MS, rewrite: rewrite, sourceRef: sourceRef, cleanUser: cleanUser, validUser: validUser, cleanEmail: cleanEmail, validEmail: validEmail, normUser: normUser, checkUser: checkUser, MSG: MSG, withUser: withUser, mobileSkipUrl: mobileSkipUrl, PENDING_MOBILE: PENDING_MOBILE, isSet: isSet, isAnnual: isAnnual, isStripeBuy: isStripeBuy, SET: SET, ANNUAL: ANNUAL, SEP: SEP, CAMPAIGNS: CAMPAIGNS, DEFAULT_TAG: DEFAULT_TAG };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
-  var tag = resolveTag(window.location.search);
+  var initSearch = window.location.search || (window.location.hash && window.location.hash.indexOf("?") >= 0 ? window.location.hash.slice(window.location.hash.indexOf("?")) : "");
+  var tag = resolveTag(initSearch);
   function stamp(a) {
     var rawHref = a.getAttribute("href") || "";
     if (a.hasAttribute("data-mobile-skip") && isStripeBuy(rawHref)) {
@@ -388,7 +398,7 @@
     ol.appendChild(step("tb-now", "Today", dayOut(0), "<b>\u20AC0</b> charged. Stripe checks your card and emails you your trial end date."));
     ol.appendChild(step("", "Within 60 seconds", "", "The Desk Suite activates automatically on your username."));
     ol.appendChild(step("", "Until", dayOut(6), "Cancel any time from the billing link at the foot of every page, or with one message to me on X, and pay nothing."));
-    ol.appendChild(step("", "Day 8", dayOut(7), "<b>\u20AC99</b> a month, VAT included, until you cancel." + (FOUNDING_OPEN ? " Locks the \u20AC99/mo Founding rate (\u20AC3.30/day, first 15 desks) before the \u20AC149/mo step." : "") + " The full terms are in the <a href=\"terms.html\">Terms of sale</a>."));
+    ol.appendChild(step("", "Day 8", dayOut(7), "<b>\u20AC99</b> a month, VAT included, until you cancel." + (FOUNDING_OPEN ? " Locks the EUR 99.00/mo Founding 50 rate before the 1 Feb 2027 EUR 149/mo step-up." : "") + " The full terms are in the <a href=\"terms.html\">Terms of sale</a>."));
     var go = el("button", "tb-go", "Continue, \u20AC0 today"); go.type = "submit";
     var trust = el("p", "tb-trust", "Card details go to Stripe, never to this site. Your username goes to Stripe with the order.");
     f.appendChild(lab); f.appendChild(inp); f.appendChild(help); f.appendChild(err); f.appendChild(go);
@@ -482,13 +492,21 @@
     /* 15 Dec 2026: all Desk Suite trial buttons route to start.html carrying the allowlisted campaign tag
        (or page-level data-ref such as caliper when untagged), unless the anchor explicitly carries data-tb-modal;
        on start.html itself, where st-u is mounted, header and phone-bar trial buttons focus the inline activation card. */
+    var inlineEmail = document.getElementById("st-email");
     var inlineIn = document.getElementById("st-u");
-    if (inlineIn) { inlineIn.focus(); inlineIn.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (inlineEmail || inlineIn) {
+      var targetEl = inlineEmail || inlineIn;
+      var trialSec = document.getElementById("trial");
+      if (trialSec) trialSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      else targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(function () { try { targetEl.focus({ preventScroll: true }); } catch (eF) { targetEl.focus(); } }, 240);
+      return;
+    }
     if (!a.hasAttribute("data-tb-modal")) {
       var eff = pick(tag, a.getAttribute("data-ref"));
-      var startHref = rewrite("start.html", window.location.href, eff) || "start.html";
-      if (e.metaKey || e.ctrlKey) { window.open(startHref, "_blank", "noopener"); return; }
-      window.location.href = startHref;
+      var trialHref = rewrite("./#trial", window.location.href, eff) || "./#trial";
+      if (e.metaKey || e.ctrlKey) { window.open(trialHref, "_blank", "noopener"); return; }
+      window.location.href = trialHref;
       return;
     }
     open(a.href, a);

@@ -112,9 +112,9 @@ function recordSeal(R) {
   rows.forEach((r, i) => { r.no = i + 1; });
   return A.sha256(A.rowKey(rows));
 }
-/* 23 Dec 2026: inline pre-count.js GoatCounter referrer bridge forwarding normalized allowlisted ?ref= / ?utm_source=
-   and unexpired 30-day sticky external tsv_ref tags cleanly to GoatCounter without stripping location.search. */
-const GC_REF_HOOK = '<script data-gc-ref>(function(){try{var W=window,G=W.goatcounter=W.goatcounter||{},A={"x-bio":1,"x-pin":1,"x-post":1,"x-reply":1,"x-0800":1,"x-monograph01":1,"x-monograph02":1,"tv-sig":1,"tv-status":1,"tv-profile":1,"tv-idea":1,"tv-hub":1,"yt-bio":1,"yt-video":1,"yt-short":1,"ig-bio":1,"ig-reel":1,"substack":1,"substack-note":1,"ss-note":1,"sunday-read":1,"email-onboard":1,"email-d5":1,"email-d7":1,"email-ps":1,"vr-day4":1,"briefing-2c":1,"tv-furnace":1,"caliper":1,"start":1,"playbook-audit":1,"playbook-cta":1,"playbook-principal":1,"stripe-retry":1,"tick":1,"test-grok":1},I={"start":1,"caliper":1,"playbook-audit":1,"playbook-cta":1,"playbook-principal":1,"stripe-retry":1,"tick":1,"briefing-2c":1,"test-grok":1},cl=function(s){return typeof s==="string"?s.trim().replace(/^[`\'".,;:!?()[\\]{}<>\\/\\\\]+|[`\'".,;:!?()[\\]{}<>\\/\\\\]+$/g,""):""},ok=function(s){var k=cl(s);return k&&Object.prototype.hasOwnProperty.call(A,k)?k:""},ext=function(s){return ok(s)&&!Object.prototype.hasOwnProperty.call(I,s)},prev=G.referrer;G.referrer=function(r){var base=typeof prev==="function"?prev(r):(prev||r||"");try{var q=new URLSearchParams(location.search||""),inc=ok(q.get("ref")||q.get("utm_source"));if(inc)return inc;}catch(e){}if(base&&!/^https?:\\/\\/(?:www\\.)?thesimplifier7\\.com(?:\\/|$|\\?|#)/i.test(String(base).trim()))return base;try{var raw=localStorage.getItem("tsv_ref");if(raw){var p=JSON.parse(raw);if(p&&ext(p.tag)&&typeof p.exp==="number"&&p.exp>Date.now())return p.tag;}}catch(e2){}try{var sv=sessionStorage.getItem("tsv_ref");if(ext(sv))return sv;}catch(e3){}return base;};}catch(x){}})();</script>';
+/* 23 Dec 2026 / 30 Dec 2026 (D-098): inline pre-count.js GoatCounter referrer bridge forwarding normalized allowlisted ?ref= / ?utm_source=
+   (from location.search or #anchor?ref= hash queries) and unexpired 30-day sticky external tsv_ref tags cleanly to GoatCounter. */
+const GC_REF_HOOK = '<script data-gc-ref>(function(){try{var W=window,G=W.goatcounter=W.goatcounter||{},A={"x-bio":1,"x-pin":1,"x-post":1,"x-reply":1,"x-0800":1,"x-monograph01":1,"x-monograph02":1,"tv-sig":1,"tv-status":1,"tv-profile":1,"tv-idea":1,"tv-hub":1,"yt-bio":1,"yt-video":1,"yt-short":1,"ig-bio":1,"ig-reel":1,"substack":1,"substack-note":1,"ss-note":1,"sunday-read":1,"sub-sun-20270103":1,"sub-monograph02":1,"email-onboard":1,"email-d5":1,"email-d7":1,"email-ps":1,"vr-day0":1,"vr-day4":1,"briefing-2c":1,"tv-furnace":1,"caliper":1,"start":1,"playbook-audit":1,"playbook-cta":1,"playbook-principal":1,"stripe-retry":1,"tick":1,"test-grok":1},I={"start":1,"caliper":1,"playbook-audit":1,"playbook-cta":1,"playbook-principal":1,"stripe-retry":1,"tick":1,"briefing-2c":1,"test-grok":1},cl=function(s){return typeof s==="string"?s.trim().replace(/^[`\'".,;:!?()[\\]{}<>\\/\\\\]+|[`\'".,;:!?()[\\]{}<>\\/\\\\]+$/g,""):""},ok=function(s){var k=cl(s);return k&&Object.prototype.hasOwnProperty.call(A,k)?k:""},ext=function(s){return ok(s)&&!Object.prototype.hasOwnProperty.call(I,s)},prev=G.referrer;G.referrer=function(r){var base=typeof prev==="function"?prev(r):(prev||r||"");try{var hq=(location.hash||"").indexOf("?")>=0?location.hash.slice(location.hash.indexOf("?")):"";var q=new URLSearchParams(location.search||hq),inc=ok(q.get("ref")||q.get("utm_source"));if(inc)return inc;}catch(e){}if(base&&!/^https?:\\/\\/(?:www\\.)?thesimplifier7\\.com(?:\\/|$|\\?|#)/i.test(String(base).trim()))return base;try{var raw=localStorage.getItem("tsv_ref");if(raw){var p=JSON.parse(raw);if(p&&ext(p.tag)&&typeof p.exp==="number"&&p.exp>Date.now())return p.tag;}}catch(e2){}try{var sv=sessionStorage.getItem("tsv_ref");if(ext(sv))return sv;}catch(e3){}return base;};}catch(x){}})();</script>';
 const earlyTags = () => '<meta name="color-scheme" content="dark">';
 
 /* The band's places, as on the record. */
@@ -130,19 +130,19 @@ const BUY = "Start 7-day free trial";
 /* 27 Nov 2026, his brief of 02:17: the menu is the three ways in. It read: The set, The lab, Pricing, Lessons.
    27 Nov 2026, 10:18, his word: free tools join the menu, mentorship goes to its own page, and on a phone the menu
    opens from the band (it was hidden under 760 px, so a phone reached the lab and mentorship only from the foot). */
+/* 30 Dec 2026 (D-098 Owner Ruling Override): simplified 1-page storefront top nav anchors + primary trial button. */
 const SUBSTACK_URL = "https://thesimplifier.substack.com";
 const NAV = [
-  ["set", "./#set", "Desk Suite"],
-  ["playbook", "playbook.html", "Playbook"],
-  ["dojo", "dojo.html", "Dojo"],
-  ["tools", "tools.html", "Free tools"],
-  ["mentorship", "mentorship.html", "Mentorship"]
+  ["how-it-works", "./#how-it-works", "How It Works"],
+  ["open-source", "./#open-source", "Free Tools"],
+  ["mentorship", "./#mentorship", "1:1 Mentorship"]
 ];
 /* The phone's menu: the same links, opened from the band. No script needed to open it; house.js closes it after a tap. */
 const menu = current => `<details class="hs-menu">
       <summary>Menu</summary>
       <nav class="hs-menu-p" aria-label="The site, menu">
         ${NAV.map(([k, href, label]) => `<a href="${href}"${cur(k, current)}${href.startsWith("http") ? ' rel="noopener"' : ""}>${label}</a>`).join("\n        ")}
+        <a href="./#trial">${BUY}</a>
       </nav>
     </details>`;
 const cur = (k, current) => k === current ? ' aria-current="page"' : "";
@@ -173,7 +173,7 @@ function band(current, where, { fixed = true } = {}) {
     </nav>
     ${menu(current)}
     <div class="hs-tools">
-      <a class="hs-btn hs-ghost" href="${SET_CHECKOUT}" data-tv="band-${esc(where)}">${BUY}</a>
+      <a class="hs-btn hs-gold" href="${current === "home" ? "#trial" : "./#trial"}" data-tv="band-${esc(where)}">${BUY}</a>
     </div>
   </div>
 </header>`;
@@ -214,7 +214,7 @@ const fanFoot = () => `<footer class="hs-foot">
     <p>${RISK}</p>
     <p>${PARTNER_LINE}</p>
   </div>
-  <nav aria-label="The site"><p class="hs-foot-h">The site</p><a href="method.html">Desk Suite</a><a href="playbook.html">1-Page Playbook</a><a href="dojo.html">Execution Dojo (116 Drills)</a><a href="caliper.html">The Caliper</a><a href="tools.html">Free tools</a><a href="${SUBSTACK_URL}" rel="noopener">Sunday Substack Article</a><a href="${LESSONS}" rel="noopener">Lessons on X</a><a href="mentorship.html">1:1 Desk Mentorship</a></nav>
+  <nav aria-label="The site"><p class="hs-foot-h">The site</p><a href="./#how-it-works">How It Works</a><a href="./#trial">7-Day Free Trial</a><a href="./#open-source">Free Tools</a><a href="./#mentorship">1:1 Mentorship</a><a href="dojo.html">Execution Dojo</a><a href="caliper.html">The Caliper</a><a href="record.html">Public Record</a><a href="${SUBSTACK_URL}" rel="noopener">Sunday Desk Note</a><a href="${LESSONS}" rel="noopener">Lessons on X</a></nav>
   <nav aria-label="The small print"><p class="hs-foot-h">The small print</p><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a><a href="aviso-legal.html">Aviso legal</a><a href="mailto:hello@thesimplifier7.com">hello@thesimplifier7.com</a><a href="${BILLING}">Manage subscription</a></nav>
 </div></footer>`;
 
@@ -269,21 +269,21 @@ function partner(id, tag = "h2") {
    The Hinge: Confirms structural swings and marks Market Structure Shifts (MSS). / The confirmation box counts bars...
    The Gate: Maps intermediate structural levels and prints bar-close test outcomes (THROUGH, HELD, FAILED, REJECTED)...
    The Ratchet: Keeps you inside winning moves and signals the mechanical exit... */
-/* 28 Dec 2026 (D-061): Institutional Auction Doctrine meanings matching live Fan v12.0, Hinge v11.0, Gate v12.0, and Ratchet v11.0 in plain trader English. */
+/* 30 Dec 2026 (D-098): Plain layman dealing-room English across all 4 single-job Desk Suite tools (zero invented compound jargon). */
 const SET_TOOLS = [
-  { name: "The Fan", win: "Macro Equilibrium Gravity & Elastic Stretch: 4-hour primary spine, causal 4H+ knuckle sandwiches, and daily/weekly calendar spines defining institutional tide and overextension.", img: "pure_fan_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Fan's bullion gold spine, unmitigated Knuckles, and right-edge status fin on Bradley's gold chart on TradingView, December 2026",
-    q: "Which side of institutional equilibrium gravity is price on, and how far elastically stretched is it from the 4-hour primary spine and daily/weekly macro spines?",
-    job: ["Maps Macro Equilibrium Gravity and Elastic Stretch across the 4-hour primary spine, causal 4H+ knuckle sandwiches, and daily/weekly calendar macro spines without distorting the price scale.", "Above a rising 4-hour primary spine, institutional tide is bullish; below it, bearish. Causal knuckle shelves and daily or weekly spines measure overextension stretch and frame major macro walls.", "Price closes cleanly through the 4-hour primary spine or breaks the active causal knuckle shelf on a confirmed bar close."] },
-  { name: "The Gate", win: "Live Tape Sponsorship & Ignition: EMA 50 structural trend, volatility-coil expansion, and 15m/1H/4H/1D/1W alignment lighting a molten beam on real sponsorship and a grey wire in chop.", img: "pure_gate_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Gate's Institutional Flow sponsorship beam, muted chop wire, and 5-pip Calendar MTF light spine on Bradley's gold chart on TradingView, December 2026",
-    q: "Is live tape showing active institutional sponsorship via a molten directional beam, or locking out dead chop in a recessed grey wire?",
-    job: ["Measures Live Tape Sponsorship and Ignition by combining EMA 50 structural trend, volatility-coil expansion, and 15m/1H/4H/1D/1W multi-clock alignment.", "A molten coral or sapphire beam confirms active institutional sponsorship and ignition; a thin recessed grey wire locks out dead holiday or overnight chop for mandatory stand-down.", "A confirmed bar close crosses back across the EMA 50 beam, collapses into a recessed grey wire, or prints an opposing climax absorption glint."] },
-  { name: "The Ratchet", win: "Wave Possession & Anti-Choke Carry Rail: double-smoothed Ultra-Long Macro Ribbon and unmitigated Dual-Line Knuckles enforcing strict polarity possession and unclipped wave carry.", img: "pure_ratchet_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Ratchet's Ultra-Long Macro Ribbon and unmitigated Dual-Line Knuckles on Bradley's gold chart on TradingView, December 2026 (archive plate)",
+  { name: "The Fan", win: "Main trend tide: shows which side of the 4-hour main trend price is trading on, alongside Daily and Weekly reference levels, so you never chase a stretched move.", img: "pure_fan_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Fan showing the 4-hour main trend line and Daily and Weekly reference levels on Bradley's gold chart on TradingView",
+    q: "Which side of the main 4-hour trend tide is price on, and has it stretched too far from fair value?",
+    job: ["Maps the main 4-hour trend tide alongside Daily and Weekly reference levels without squashing your price scale.", "Above a rising 4-hour line, the main tide is bullish; below it, bearish. Daily and Weekly reference lines show when a move has stretched too far from fair value.", "A confirmed candle closes cleanly through the 4-hour tide line, ending the current directional lean."] },
+  { name: "The Hinge", win: "Real stop-loss floors and ceilings: clusters prior swing highs, lows, and daily or weekly levels into clear support floors and resistance ceilings with zero zigzag clutter.", img: "pure_hinge_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Hinge mapping stop-loss floors and ceilings on Bradley's gold chart on TradingView",
+    q: "Where are the real stop-loss floors behind risk, the walls blocking price ahead, and the target zones across the room?",
+    job: ["Maps real stop-loss floors and ceilings by grouping stacked swing highs, lows, and prior daily or weekly levels into clean shaded zones.", "Shows three things at a glance: the defended floor behind your stop, any wall directly blocking your entry, and the next major pool across the room.", "Confirmed closes cleanly through a zone retire weak levels and flip heavily tested shelves from floor to ceiling or ceiling to floor."] },
+  { name: "The Gate", win: "Active London and NY flow vs flat grey chop: lights cleanly when active session participation backs a move and dims to a flat grey wire when thin tape is drifting.", img: "pure_gate_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Gate showing active session flow permission versus a muted grey wire in flat chop on Bradley's gold chart on TradingView",
+    q: "Is real London or New York flow backing this move, or is the market sitting in flat grey chop?",
+    job: ["Separates active London and New York session flow from flat grey chop by combining trend slope, session participation, and higher-timeframe agreement.", "A lit blue or red beam confirms active session flow; a thin grey wire tells you to stand aside while thin or holiday tape drifts sideways.", "A confirmed candle closes back across the beam or the line fades to grey, signalling that active sponsorship has stepped back."] },
+  { name: "The Ratchet", win: "Calm trailing line behind confirmed closes: rides real multi-session trends without getting knocked out by routine midday noise or arbitrary break-even stops.", img: "pure_ratchet_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Ratchet calm trailing ribbon behind confirmed closes on Bradley's gold chart on TradingView",
     tv: "https://www.tradingview.com/script/sVPjezsq-The-Ratchet-TheSimplifier7/",
-    q: "Who owns wave possession on the double-smoothed Ultra-Long Macro Ribbon, and has price reclaimed a Ribbon-Kiss or unmitigated Dual-Line Knuckle?",
-    job: ["Governs Wave Possession and Anti-Choke Carry via the double-smoothed Ultra-Long Macro Ribbon and unmitigated Dual-Line Knuckles.", "Enforces strict polarity possession (no shorting rising Sapphire ribbons or buying falling Coral ribbons) while letting winning waves ride multi-session cascades without fixed 3R profit caps.", "A confirmed candle closes back across the outer Wide Macro Ribbon, ending wave possession and triggering a mechanical exit."] },
-  { name: "The Hinge", win: "3-Job Spatial Auction Map: clusters multi-pivot swings and daily/weekly pools into defended fortress backstops, blocking shelves to clear before vacuum, and distant 3R+ harvest walls.", img: "pure_hinge_gold_2026-12-15", h: 800, cap: "Gold, 30-minute and higher multi-clock structure, December 2026", alt: "The Hinge's 3-Job Spatial Auction Map showing defended fortress backstops, blocking shelves, and distant harvest walls on Bradley's gold chart on TradingView, December 2026",
-    q: "Where do defended fortress backstops behind risk, immediate blocking shelves to clear into open vacuum, and distant 3R+ harvest walls sit?",
-    job: ["Builds a 3-Job Spatial Auction Map by clustering multi-pivot swings and calendar PDH/PDL/PWH/PWL pools from body absorption to outer sweep wick with zero diagonal zigzags.", "Separates every level into three concrete roles: [1] Defended Fortress backstops behind risk, [2] immediate blocking shelves that must clear before entering open vacuum, and [3] distant 3R+ harvest walls.", "Two consecutive closes or one strong displacement close through a zone retires minor stacks and flips heavily tested zones into a one-time polarity breaker."] }
+    q: "Is the calm trailing line still holding behind confirmed candle closes so you can stay aboard the move?",
+    job: ["Draws a calm trailing ribbon behind confirmed candle closes so winning moves have room to breathe past routine intraday pullbacks.", "Keeps you aligned with the active wave and stops you from cutting strong multi-session trends short at a nervous break-even stop.", "A confirmed candle closes back across the outer trailing ribbon, ending the wave cleanly."] }
 ];
 const MAIL_ENDPOINT = "https://script.google.com/macros/s/AKfycbzBzhbQC6s4R06NSsNWj75AaSExhEO9JtZkk9KUBLyu_cusOmqfNThSORKoNNYjduOr/exec";
 /* 27 Nov 2026, 10:31, his word: the email is The Sunday Desk Note, sent Sunday evening (his script moves from Saturday).
@@ -394,10 +394,9 @@ const SET_CHECKOUT = "https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04";
    To close it: set open to false (every page and the trial box drop the line, verify_record checks), swap
    SET_CHECKOUT to the €149 payment link, and change the prices the site shows. verify_record fails from
    FOUNDING.until while it is still open, so the date cannot slip by unnoticed. */
-/* 23 Dec 2026, D-032 Option A 15-Seat Founding Rule: €99/mo (€3.30/day, first 15 settled paid desks) with zero
-   countdown while paid seats < 15; once 15 settled paid desks fill, a 7-day closing window precedes the €149/mo step. */
-const FOUNDING = { open: true, rate: 99, next: 149, seats: 15, until: "2027-12-31" };
-const FOUNDING_LINE = "Founding rate: €0 for 7 days · Locks €99/mo Founding rate (€3.30/day, first 15 desks) before the €149/mo step.";
+/* 30 Dec 2026 (D-098): Founding 50 rate synchronized with terms.html (EUR 0.00 today for 7 days, EUR 99.00/mo VAT included before 1 Feb 2027 EUR 149/mo step-up). */
+const FOUNDING = { open: true, rate: 99, next: 149, seats: 50, until: "2027-02-01" };
+const FOUNDING_LINE = "Founding 50 rate: EUR 0.00 today for 7 days, then EUR 99.00/mo VAT included ahead of the 1 Feb 2027 EUR 149/mo step-up.";
 const foundingHtml = () => FOUNDING_LINE.replace(/^([^:]+:)(.*)$/, (m, a, b) => `<b>${esc(a)}</b>${esc(b)}`);
 /* 26 Dec 2026 (D-049): Founding Annual (€990/yr, first 15 annual seats, immediate 2026 invoice, Day-1 66-drill Dojo).
    Stays dormant (live: false, url: "") until Bradley supplies the live Stripe Payment Link URL so zero placeholder links ship. */
