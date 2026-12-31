@@ -872,7 +872,7 @@ const MAIN_HTML = `<main id="main" class="hm" tabindex="-1">
               <div><p class="op-tl-t">Automatic Stripe email reminder</p><p class="op-tl-p">Stripe emails you ahead of Day 8 so nothing ever renews by surprise. Cancel in 2 clicks inside Stripe Billing Portal before Day 8 for zero charge.</p></div>
             </li>
             <li>
-              <div><span class="op-tl-k">Day 8 · Founding 50</span><span class="op-tl-d" id="st-tl-d8">In 7 days</span></div>
+              <div><span class="op-tl-k">Day 8 · Founding 15</span><span class="op-tl-d" id="st-tl-d8">In 7 days</span></div>
               <div><p class="op-tl-t">EUR 99.00/mo VAT included</p><p class="op-tl-p">${H.foundingHtml()}</p></div>
             </li>
           </ol>
@@ -907,7 +907,7 @@ const MAIN_HTML = `<main id="main" class="hm" tabindex="-1">
             <p class="op-tc-price">EUR 0.00<span>today</span></p>
           </div>
 
-          <p class="op-tc-summary"><b>EUR 0.00 today</b> for 7 days, then EUR 99.00/mo VAT included starting <span id="st-disc-d8">Day 8</span>. Cancel in 2 clicks before Day 8.</p>
+          <p class="op-tc-summary"><b>EUR 0.00 today</b> for 7 days, then EUR 99.00/mo VAT included for the first 15 Founding members starting <span id="st-disc-d8">Day 8</span> (then EUR 149.00/mo). Cancel in 2 clicks before Day 8.</p>
 
           <p id="st-retry-note" class="st-preview" hidden>Your email and TradingView username are ready below to resume your EUR 0.00 trial.</p>
 

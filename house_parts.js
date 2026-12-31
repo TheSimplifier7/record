@@ -387,17 +387,13 @@ function voices(where) {
 /* The plans on method.html: the site's route first, the Paid Space beside it once TradingView approves it. */
 /* 15 Nov 2026, his word: the set's Stripe checkout, one address for the plans block and the home hero. */
 const SET_CHECKOUT = "https://buy.stripe.com/fZufZjcfT155bO7gZ85kk04";
-/* 6 Dec 2026, 13:54, his rulings: the Founding 50 rate. The first 50 founding seats pay €99 a month, VAT included,
-   locked for as long as the subscription stays continuously active; a founding seat is a paid subscription that
-   continues past its 7-day trial (trials, running or cancelled, do not count), read from Stripe. Once 50 seats fill,
-   or on 1 February 2027 if sooner, new members pay €149 a month, VAT included. A cancelled founding member who rejoins
-   pays the public price then. Site only: never on a TradingView publication (its vendor requirements). No countdown.
-   To close it: set open to false (every page and the trial box drop the line, verify_record checks), swap
-   SET_CHECKOUT to the €149 payment link, and change the prices the site shows. verify_record fails from
-   FOUNDING.until while it is still open, so the date cannot slip by unnoticed. */
-/* 30 Dec 2026 (D-098): Founding 50 rate synchronized with terms.html (EUR 0.00 today for 7 days, EUR 99.00/mo VAT included before 1 Feb 2027 EUR 149/mo step-up). */
-const FOUNDING = { open: true, rate: 99, next: 149, seats: 50, until: "2027-02-01" };
-const FOUNDING_LINE = "Founding 50 rate: EUR 0.00 today for 7 days, then EUR 99.00/mo VAT included ahead of the 1 Feb 2027 EUR 149/mo step-up.";
+/* 31 Dec 2026 (D-104): Founding 15 rate synchronized with terms.html. The first 15 founding seats pay €99 a month,
+   VAT included, locked for as long as the subscription stays continuously active; a founding seat is a paid
+   subscription that continues past its 7-day trial (trials, running or cancelled, do not count), read from Stripe.
+   Once 15 seats fill, new members pay €149 a month, VAT included (no artificial 1 Feb 2027 public calendar cliff).
+   Site only: never on a TradingView publication (its vendor requirements). No countdown. */
+const FOUNDING = { open: true, rate: 99, next: 149, seats: 15, until: null };
+const FOUNDING_LINE = "Founding 15 rate: EUR 0.00 today for 7 days, then EUR 99.00/mo VAT included for the first 15 Founding members (locked while active), then EUR 149.00/mo.";
 const foundingHtml = () => FOUNDING_LINE.replace(/^([^:]+:)(.*)$/, (m, a, b) => `<b>${esc(a)}</b>${esc(b)}`);
 /* 26 Dec 2026 (D-049): Founding Annual (€990/yr, first 15 annual seats, immediate 2026 invoice, Day-1 66-drill Dojo).
    Stays dormant (live: false, url: "") until Bradley supplies the live Stripe Payment Link URL so zero placeholder links ship. */

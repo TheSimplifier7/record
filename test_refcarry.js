@@ -364,7 +364,10 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
       !homeSrc2.includes('data-partner="home"') &&
       homeSrc2.includes("EUR 0.00") &&
       homeSrc2.includes("EUR 99.00/mo VAT included") &&
-      homeSrc2.includes("1 Feb 2027 EUR 149/mo step-up") &&
+      homeSrc2.includes("Founding 15 rate:") &&
+      homeSrc2.includes("EUR 149.00/mo") &&
+      !homeSrc2.includes("Founding 50") &&
+      !homeSrc2.includes("1 Feb 2027") &&
       homeSrc2.includes("Cancel in 2 clicks inside Stripe Billing Portal before Day 8") &&
       homeSrc2.includes("setTimeout(go,400)") &&
       homeSrc2.includes("LNuzrrDp-The-Crucible-TheSimplifier7") &&
