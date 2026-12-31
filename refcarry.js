@@ -327,7 +327,7 @@
     d.setDate(d.getDate() + n);
     return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   }
-  /* 6 Dec 2026, his rulings: the Founding 50 rate on Day 8 while house_parts.js FOUNDING.open is true (verify_record
+  /* 31 Dec 2026 (D-104): the Founding 15 rate on Day 8 while house_parts.js FOUNDING.open is true (verify_record
      checks the two agree), and Option A for the reminder: Stripe's own trial email, which he turns on in his dashboard. */
   var FOUNDING_OPEN = true;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -398,7 +398,7 @@
     ol.appendChild(step("tb-now", "Today", dayOut(0), "<b>\u20AC0</b> charged. Stripe checks your card and emails you your trial end date."));
     ol.appendChild(step("", "Within 60 seconds", "", "The Desk Suite activates automatically on your username."));
     ol.appendChild(step("", "Until", dayOut(6), "Cancel any time from the billing link at the foot of every page, or with one message to me on X, and pay nothing."));
-    ol.appendChild(step("", "Day 8", dayOut(7), "<b>\u20AC99</b> a month, VAT included, until you cancel." + (FOUNDING_OPEN ? " Locks the EUR 99.00/mo Founding 50 rate before the 1 Feb 2027 EUR 149/mo step-up." : "") + " The full terms are in the <a href=\"terms.html\">Terms of sale</a>."));
+    ol.appendChild(step("", "Day 8", dayOut(7), "<b>\u20AC99</b> a month, VAT included, until you cancel." + (FOUNDING_OPEN ? " Locks the EUR 99.00/mo Founding 15 rate for the first 15 Founding members (locked while active), then EUR 149.00/mo." : "") + " The full terms are in the <a href=\"terms.html\">Terms of sale</a>."));
     var go = el("button", "tb-go", "Continue, \u20AC0 today"); go.type = "submit";
     var trust = el("p", "tb-trust", "Card details go to Stripe, never to this site. Your username goes to Stripe with the order.");
     f.appendChild(lab); f.appendChild(inp); f.appendChild(help); f.appendChild(err); f.appendChild(go);

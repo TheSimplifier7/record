@@ -301,7 +301,7 @@ ${H.band(null, "briefing")}
       </section>
 
       <section id="out-suite" class="br-outcome" tabindex="-1" aria-labelledby="out-s-h" hidden>
-        <p class="br-out-k">Qualified Desk Candidate · Founding 50 Allocation</p>
+        <p class="br-out-k">Qualified Desk Candidate · Founding 15 Allocation</p>
         <h3 id="out-s-h">Desk Suite Founding Cohort Room</h3>
         <p>Your execution posture matches the 4-tool Desk Suite workflow (<b>The Fan</b>, <b>The Hinge</b>, <b>The Gate</b>, and <b>The Ratchet</b> on confirmed 10m to 1H bar closes). You can activate the 7-day trial directly in under a minute, or submit a brief 15-minute Gold Structural Briefing intake request for Bradley to review.</p>
         <div class="br-cta-row">
