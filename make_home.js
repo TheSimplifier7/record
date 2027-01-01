@@ -52,8 +52,10 @@ const DRILLS = [
       { tool: "The Ratchet", state: "Red trailing line intact", tone: "red" }
     ],
     answer: "short",
-    rightHead: "Right read: Short (all four tools lined up lower).",
-    wrongHead: "Look closer: Short was the clean bar-close read here.",
+    trapShort: "the failed mid-candle spike above the 4-hour line",
+    trapLine: "Drill 1 caught you on the failed mid-candle spike above the 4-hour tide instead of waiting for the close below.",
+    rightHead: "Right read: Sell (Short). All four tools lined up lower.",
+    wrongHead: "Look closer: Sell (Short) was the clean bar-close read here.",
     explain: "After the failed spike above the 4-hour line, every tool pointed down with open room underneath. Gold slid from 3,683 to 3,651 while the red trailing line kept the move open."
   },
   {
@@ -72,8 +74,10 @@ const DRILLS = [
       { tool: "The Ratchet", state: "Blue trailing line holding", tone: "blue" }
     ],
     answer: "long",
-    rightHead: "Right read: Long (floor defended with open runway).",
-    wrongHead: "Look closer: Long was the clean bar-close read here.",
+    trapShort: "the defended blue floor bounce",
+    trapLine: "Drill 2 caught you fading a defended blue support floor instead of waiting for the confirmed close higher.",
+    rightHead: "Right read: Buy (Long). Floor defended with open runway.",
+    wrongHead: "Look closer: Buy (Long) was the clean bar-close read here.",
     explain: "Sellers pushed into resting bids at the blue floor and failed to close through it. Once the candle closed higher with blue flow lit, Gold climbed from 3,624 to 3,741 behind the trailing line."
   },
   {
@@ -88,12 +92,14 @@ const DRILLS = [
     chips: [
       { tool: "The Fan", state: "Bearish 4H tide", tone: "red" },
       { tool: "The Hinge", state: "Ceiling directly ahead", tone: "gold" },
-      { tool: "The Gate", state: "Mixed / red flow", tone: "red" },
+      { tool: "The Gate", state: "Mixed / grey chop wire", tone: "red" },
       { tool: "The Ratchet", state: "Blue conflict bounce", tone: "blue" }
     ],
     answer: "flat",
-    rightHead: "Right read: Stay Flat (tools disagree, no clean edge).",
-    wrongHead: "Look closer: Stay Flat was the disciplined desk call.",
+    trapShort: "the flat grey chop wire under a ceiling",
+    trapLine: "Drill 3 caught you on the flat grey chop wire right under overhead supply where sitting flat saved a stop-out.",
+    rightHead: "Right read: Sit Flat. Tools disagree with no clean edge.",
+    wrongHead: "Look closer: Sit Flat was the disciplined desk call.",
     explain: "When the bigger tide leans red and a local bounce lifts straight into overhead supply, forcing a trade turns into chop. Standing aside saved a fast stop-out six candles later."
   }
 ];
@@ -241,13 +247,21 @@ html .op-btn-ghost:hover{border-color:rgba(243,237,226,.5);background:rgba(255,2
 .op-tool-card p.op-tool-desc{margin:0;font:400 15.5px/1.55 "Barlow",system-ui,sans-serif;color:#CBD5E1}
 
 .op-drills{margin-top:42px;border-radius:12px;background:#0B1A2E;border:1px solid rgba(243,237,226,.14);overflow:hidden}
-.op-drills-head{padding:20px 24px;border-bottom:1px solid rgba(243,237,226,.1);display:flex;justify-content:space-between;align-items:center;gap:14px 20px;flex-wrap:wrap}
-.op-drills-head h3{margin:4px 0 0;font:600 21px/1.2 "Barlow",system-ui,sans-serif!important;color:#F3EDE2!important}
+.op-drills-head{padding:20px 24px;border-bottom:1px solid rgba(243,237,226,.1);display:flex;justify-content:space-between;align-items:flex-end;gap:14px 20px;flex-wrap:wrap}
+.op-drills-head h3{margin:4px 0 0;font:600 21px/1.22 "Barlow",system-ui,sans-serif!important;color:#F3EDE2!important;max-width:34rem}
+.op-drill-ctrl{display:grid;gap:8px;justify-items:end}
+.op-drill-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.op-drill-prog{font:600 12.5px/1 "IBM Plex Mono",ui-monospace,monospace;color:#F3EDE2;padding:7px 11px;border-radius:6px;background:#07111F;border:1px solid rgba(243,237,226,.2);letter-spacing:.04em}
+.op-prog-track{display:inline-flex;gap:5px;align-items:center}
+.op-prog-seg{width:22px;height:4px;border-radius:2px;background:rgba(243,237,226,.18);transition:background-color .15s ease}
+.op-prog-seg.is-now{background:#E8B84F}
+.op-prog-seg.is-ok{background:#2DD4BF}
+.op-prog-seg.is-bad{background:#F0604A}
 .op-drill-tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .op-dtab{min-height:38px;padding:0 13px;border-radius:6px;border:1px solid rgba(243,237,226,.16);background:rgba(255,255,255,.03);color:#CBD5E1;font:500 13.5px/1 "IBM Plex Mono",ui-monospace,monospace;cursor:pointer}
 .op-dtab[aria-selected="true"]{background:#E8B84F;border-color:#E8B84F;color:#07111F;font-weight:600}
 .op-dtab.is-done{border-color:rgba(45,212,191,.55)}
-.op-drill-score{font:600 12.5px/1 "IBM Plex Mono",ui-monospace,monospace;color:#E8B84F;padding:8px 12px;border-radius:6px;background:rgba(232,184,79,.1);border:1px solid rgba(232,184,79,.28)}
+.op-drill-score{font:600 12.5px/1 "IBM Plex Mono",ui-monospace,monospace;color:#E8B84F;padding:7px 11px;border-radius:6px;background:rgba(232,184,79,.1);border:1px solid rgba(232,184,79,.28)}
 .op-drill-body{padding:20px 24px 24px;display:grid;gap:16px}
 .op-drill-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:600 11.5px/1.3 "IBM Plex Mono",ui-monospace,monospace;color:#94A3B8}
 .op-drill-stage{position:relative;border-radius:8px;overflow:hidden;border:1px solid rgba(243,237,226,.14);background:#060E1A;aspect-ratio:1600/928}
@@ -274,12 +288,16 @@ html .op-btn-ghost:hover{border-color:rgba(243,237,226,.5);background:rgba(255,2
 .op-drill-result.is-miss .op-drill-res-h{color:#E8B84F}
 .op-drill-res-p{margin:0;font:400 15px/1.55 "Barlow",system-ui,sans-serif;color:#CBD5E1}
 .op-drill-next{margin-top:4px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.op-drill-bridge{padding:18px 20px;border-radius:10px;background:linear-gradient(135deg,rgba(232,184,79,.1),rgba(7,17,31,.92));border:1px solid rgba(232,184,79,.38);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 20px}
+.op-drill-bridge{padding:20px 22px;border-radius:10px;background:linear-gradient(135deg,rgba(232,184,79,.11),rgba(7,17,31,.94));border:1px solid rgba(232,184,79,.42);display:grid;gap:14px}
 .op-drill-bridge[hidden]{display:none!important}
-.op-bridge-copy{display:grid;gap:3px;max-width:34rem}
-.op-bridge-copy b{font:600 16px/1.3 "Barlow",system-ui,sans-serif;color:#F3EDE2}
-.op-bridge-copy span{font:400 14px/1.45 "Barlow",system-ui,sans-serif;color:#CBD5E1}
-.op-bridge-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.op-bridge-copy{display:grid;gap:6px}
+.op-bridge-copy b{font:600 18px/1.28 "Barlow",system-ui,sans-serif;color:#F3EDE2}
+.op-bridge-copy span{font:400 15px/1.52 "Barlow",system-ui,sans-serif;color:#CBD5E1}
+.op-bridge-pills{display:flex;flex-wrap:wrap;gap:8px}
+.op-bpill{padding:5px 10px;border-radius:6px;font:600 11.5px/1.2 "IBM Plex Mono",ui-monospace,monospace;background:#07111F;border:1px solid rgba(243,237,226,.16);color:#94A3B8}
+.op-bpill.is-ok{border-color:rgba(45,212,191,.48);color:#5EEAD4}
+.op-bpill.is-trap{border-color:rgba(240,96,74,.48);color:#FCA5A5}
+.op-bridge-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
 .op-bridge-sec{font:500 14.5px/1.4 "Barlow",system-ui,sans-serif;color:#E8B84F!important;text-decoration:underline!important;text-underline-offset:4px}
 
 .op-trial-grid{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:28px 40px;align-items:start}
@@ -296,11 +314,11 @@ html .op-btn-ghost:hover{border-color:rgba(243,237,226,.5);background:rgba(255,2
 .op-tv-head span{font:500 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#94A3B8}
 .op-tv-body{display:grid;grid-template-columns:124px minmax(0,1fr)}
 .op-tv-side{padding:12px 10px;border-right:1px solid rgba(255,255,255,.08);display:grid;gap:4px;align-content:start}
-.op-tv-side-k{margin:0 0 4px;padding:0 8px;font:600 10px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
-.op-tv-nav{padding:7px 9px;border-radius:6px;font:500 12.5px/1.2 "Barlow",system-ui,sans-serif;color:#94A3B8}
+.op-tv-side-k{margin:0 0 4px;padding:0 8px;font:600 10px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#94A3B8}
+.op-tv-nav{padding:7px 9px;border-radius:6px;font:500 12.5px/1.2 "Barlow",system-ui,sans-serif;color:#CBD5E1}
 .op-tv-nav.is-on{background:rgba(255,255,255,.09);color:#F8FAFC;font-weight:600}
 .op-tv-list{padding:10px 14px 14px;display:grid;gap:2px}
-.op-tv-cols{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:4px 8px 6px;font:600 10px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.op-tv-cols{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:4px 8px 6px;font:600 10px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#94A3B8}
 .op-tv-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:6px;border-top:1px solid rgba(255,255,255,.05);font:500 13.5px/1.3 "Barlow",system-ui,sans-serif;color:#F1F5F9}
 .op-tv-row-name{display:inline-flex;align-items:center;gap:8px;min-width:0}
 .op-tv-author{font:500 12px/1.2 "IBM Plex Mono",ui-monospace,monospace;color:#60A5FA;white-space:nowrap}
@@ -326,8 +344,11 @@ html .op-btn-ghost:hover{border-color:rgba(243,237,226,.5);background:rgba(255,2
 .st-soft-msg{margin:0;font:400 13.5px/1.45 "Barlow",system-ui,sans-serif;color:#F7D88E}
 .st-tick{display:flex;gap:10px;align-items:flex-start;font:400 13.5px/1.45 "Barlow",system-ui,sans-serif;color:#F3EDE2;cursor:pointer}
 .st-tick input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:#E8B84F}
-.st-cta{margin-top:6px;width:100%;min-height:52px;border:0;border-radius:8px;background:#E8B84F;color:#07111F;font:700 16.5px/1 "Barlow",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color .15s ease}
+.st-cta-row{margin-top:8px;display:grid;grid-template-columns:minmax(186px,.86fr) minmax(0,1.14fr);gap:12px;align-items:center}
+.st-cta{width:100%;min-height:56px;padding:12px 16px;border:0;border-radius:8px;background:#E8B84F;color:#07111F;font:700 16px/1.15 "Barlow",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;transition:background-color .15s ease}
 .st-cta:hover{background:#F5CC6C}
+.st-cta-trans{margin:0;padding:10px 12px;border-radius:8px;background:#07111F;border:1px solid rgba(232,184,79,.28);border-left:3px solid #E8B84F;font:400 12.5px/1.48 "Barlow",system-ui,sans-serif;color:#CBD5E1;display:flex;align-items:center}
+.st-cta-trans strong{color:#F3EDE2;font-weight:600}
 .st-reassure{margin:12px 0 0;text-align:center;font:500 12.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;color:#94A3B8}
 .st-annual-note{margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(243,237,226,.1);font:400 13.5px/1.5 "Barlow",system-ui,sans-serif;color:#CBD5E1}
 .st-annual-note b{color:#F3EDE2}
@@ -379,14 +400,18 @@ html .hm-mail{scroll-margin-top:72px}
   .op-drill-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
-  .op-tools-grid,.op-voice-ba{grid-template-columns:minmax(0,1fr)}
+  .op-tools-grid,.op-voice-ba,.st-cta-row{grid-template-columns:minmax(0,1fr)}
   .op-tv-body{grid-template-columns:minmax(0,1fr)}
   .op-tv-side{border-right:0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px}
   .op-tv-side-k{margin:0;padding:0 4px 0 0}
   .op-tl li{grid-template-columns:minmax(0,1fr);gap:4px}
-  .op-hero-acts .op-btn-gold,.op-hero-acts .op-btn-ghost,.op-ment-acts .op-btn-gold,.op-bridge-acts .op-btn-gold{width:100%}
+  .op-hero-acts .op-btn-gold,.op-hero-acts .op-btn-ghost,.op-ment-acts .op-btn-gold,.op-bridge-acts .op-btn-gold{width:100%;height:auto;padding:12px 16px;text-align:center;line-height:1.3}
+  .op-drill-ctrl{width:100%;justify-items:start}
+  .op-drill-status{width:100%;justify-content:space-between}
+  .op-drill-tabs{width:100%}
+  .op-dtab{flex:1 1 auto;padding:0 9px;font-size:12px}
   .op-drill-head,.op-drills-head,.op-drill-body,.op-trial-card{padding-inline:16px}
-  .op-choice{flex:1 1 auto;padding:0 14px}
+  .op-choice{flex:1 1 auto;padding:0 12px;font-size:14.5px}
 }
 `;
 
@@ -447,6 +472,15 @@ const INTERACTIVE_JS = `<script>
     d.setDate(d.getDate()+days);
     return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
   }
+  function fmtLocalFull(days){
+    var d=new Date();
+    d.setDate(d.getDate()+days);
+    try{
+      return d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+    }catch(e){
+      return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+    }
+  }
   document.addEventListener("DOMContentLoaded",function(){
     try{
       var hash=location.hash||"";
@@ -461,10 +495,12 @@ const INTERACTIVE_JS = `<script>
       var d5=document.getElementById("st-tl-d5");
       var d8=document.getElementById("st-tl-d8");
       var dd8=document.getElementById("st-disc-d8");
+      var cd8=document.getElementById("st-cta-d8");
       if(d1)d1.textContent=fmtOffset(0);
       if(d5)d5.textContent=fmtOffset(5);
       if(d8)d8.textContent=fmtOffset(7);
-      if(dd8)dd8.textContent="Day 8 ("+fmtOffset(7)+")";
+      if(dd8)dd8.textContent="Day 8 ("+fmtOffset(7)+") ";
+      if(cd8)cd8.textContent=fmtLocalFull(7);
     }catch(eD){}
 
     var heroVid=document.getElementById("op-hero-video");
@@ -489,6 +525,8 @@ const INTERACTIVE_JS = `<script>
     var promptEl=document.getElementById("op-drill-prompt");
     var chipsEl=document.getElementById("op-drill-chips");
     var scoreEl=document.getElementById("op-drill-score");
+    var progEl=document.getElementById("op-drill-prog");
+    var progSegs=document.querySelectorAll("[data-prog-seg]");
     var choiceBtns=document.querySelectorAll("[data-drill-choice]");
     var resBox=document.getElementById("op-drill-result");
     var resH=document.getElementById("op-drill-res-h");
@@ -497,19 +535,65 @@ const INTERACTIVE_JS = `<script>
     var nextRow=document.getElementById("op-drill-next-row");
     var bridgeEl=document.getElementById("op-drill-bridge");
     var bridgeH=document.getElementById("op-bridge-h");
+    var bridgeSub=document.getElementById("op-bridge-sub");
+    var bridgePills=document.getElementById("op-bridge-pills");
+
+    function syncProgress(){
+      if(progEl)progEl.textContent="Drill "+(idx+1)+" of "+DRILLS.length;
+      for(var s=0;s<progSegs.length;s++){
+        progSegs[s].classList.remove("is-now","is-ok","is-bad");
+        if(picks[s]){
+          progSegs[s].classList.add(picks[s]===DRILLS[s].answer?"is-ok":"is-bad");
+        }else if(s===idx){
+          progSegs[s].classList.add("is-now");
+        }
+      }
+    }
 
     function updateScore(){
-      var right=0,done=0;
-      for(var k in picks){
-        if(Object.prototype.hasOwnProperty.call(picks,k)){
+      var right=0,done=0,missed=[];
+      for(var k=0;k<DRILLS.length;k++){
+        if(picks[k]){
           done++;
-          if(picks[k]===DRILLS[Number(k)].answer)right++;
+          if(picks[k]===DRILLS[k].answer)right++;
+          else missed.push(DRILLS[k]);
         }
       }
       if(scoreEl)scoreEl.textContent="Score: "+right+" / "+DRILLS.length;
+      syncProgress();
       if(bridgeEl&&(picks[DRILLS.length-1]||done===DRILLS.length)){
         bridgeEl.hidden=false;
-        if(bridgeH)bridgeH.textContent="Score: "+right+" / "+DRILLS.length+" on real Gold bar-close charts. Ready to try the 4 tools on your own screen?";
+        var head="",sub="";
+        if(done===DRILLS.length){
+          if(right===3){
+            head="Score: 3 / 3 · Clean London desk read.";
+            sub="You dodged the failed mid-candle spike, respected the defended floor, and sat flat on the chop wire. Put all four overlays on your live TradingView charts free for 7 days.";
+          }else if(right===2){
+            head="Score: 2 / 3 · Sharp eye, and one trap still tagged you.";
+            sub=missed[0].trapLine+" Load the 4 quiet tools so your chart waits for candle close automatically.";
+          }else if(right===1){
+            head="Score: 1 / 3 · Two common traps caught you here.";
+            sub="You got tagged by "+missed[0].trapShort+" and "+missed[1].trapShort+". Put all four tools on your screen to filter mid-candle spikes and dim flat grey chop.";
+          }else{
+            head="Score: 0 / 3 · Mid-candle spikes and flat grey chop caught every call.";
+            sub="Most traders drop their week inside those exact three spots: failed spikes above the tide, fading defended floors, and trading a flat grey chop wire.";
+          }
+        }else{
+          head="Drill 3 done · Score so far: "+right+" / "+done+" ("+(DRILLS.length-done)+" chart left above).";
+          sub=(picks[2]===DRILLS[2].answer?"You nailed Drill 3 by sitting flat on the flat grey chop wire. ":DRILLS[2].trapLine+" ")+"Finish the remaining chart above or load all four tools on TradingView now.";
+        }
+        if(bridgeH)bridgeH.textContent=head;
+        if(bridgeSub)bridgeSub.textContent=sub;
+        if(bridgePills){
+          bridgePills.innerHTML="";
+          for(var p=0;p<DRILLS.length;p++){
+            var tag=document.createElement("span");
+            var st=picks[p]?(picks[p]===DRILLS[p].answer?"Clean read":"Trap caught"):"Not tried";
+            tag.className="op-bpill"+(picks[p]?(picks[p]===DRILLS[p].answer?" is-ok":" is-trap"):"");
+            tag.textContent="Drill "+(p+1)+": "+st;
+            bridgePills.appendChild(tag);
+          }
+        }
       }
       if(done===DRILLS.length&&!completedFired){
         completedFired=true;
@@ -525,6 +609,7 @@ const INTERACTIVE_JS = `<script>
         tabs[t].setAttribute("aria-selected",t===i?"true":"false");
         if(picks[t])tabs[t].classList.add("is-done");
       }
+      syncProgress();
       if(img){
         img.src=picked?d.afterImg:d.beforeImg;
         img.alt=picked?d.afterAlt:d.beforeAlt;
@@ -796,29 +881,35 @@ const MAIN_HTML = `<main id="main" class="hm" tabindex="-1">
       <div class="op-drills" id="gold-drills" aria-labelledby="drills-h">
         <div class="op-drills-head">
           <div>
-            <p class="op-kicker" style="margin-bottom:4px">INTERACTIVE BAR-CLOSE PRACTICE</p>
-            <h3 id="drills-h">Test the read on three real Gold charts</h3>
+            <p class="op-kicker" style="margin-bottom:4px">30-SECOND LONDON DESK EYE TEST</p>
+            <h3 id="drills-h">The 30-Second London Desk Eye Test: Would You Buy, Sell, or Sit Flat?</h3>
           </div>
-          <div class="op-drill-tabs" role="tablist" aria-label="Select Gold bar-close drill">
-            ${DRILL_TABS_HTML}
-            <span class="op-drill-score" id="op-drill-score">Score: 0 / 3</span>
+          <div class="op-drill-ctrl">
+            <div class="op-drill-status">
+              <span class="op-drill-prog" id="op-drill-prog" aria-live="polite">Drill 1 of 3</span>
+              <span class="op-prog-track" aria-hidden="true"><i class="op-prog-seg is-now" data-prog-seg="0"></i><i class="op-prog-seg" data-prog-seg="1"></i><i class="op-prog-seg" data-prog-seg="2"></i></span>
+              <span class="op-drill-score" id="op-drill-score">Score: 0 / 3</span>
+            </div>
+            <div class="op-drill-tabs" role="tablist" aria-label="Select Gold bar-close drill">
+              ${DRILL_TABS_HTML}
+            </div>
           </div>
         </div>
         <div class="op-drill-body">
           <div class="op-drill-bar">
             <span id="op-drill-meta">${H.esc(FIRST_DRILL.meta)}</span>
-            <span>Pick Long, Short, or Stay Flat to reveal the real next candles</span>
+            <span>Pick Buy, Sell, or Sit Flat to reveal the real next candles</span>
           </div>
           <div class="op-drill-stage">
-            <img id="op-drill-img" src="${FIRST_DRILL.beforeImg}" width="1600" height="928" loading="lazy" decoding="async" alt="${H.esc(FIRST_DRILL.beforeAlt)}">
+            <img id="op-drill-img" src="${FIRST_DRILL.beforeImg}" width="1600" height="928" loading="eager" decoding="async" alt="${H.esc(FIRST_DRILL.beforeAlt)}">
             <span class="op-drill-badge" id="op-drill-badge">BEFORE · FROZEN AT CANDLE CLOSE</span>
           </div>
           <p class="op-drill-prompt" id="op-drill-prompt">${H.esc(FIRST_DRILL.prompt)}</p>
           <div class="op-drill-chips" id="op-drill-chips">${FIRST_CHIPS_HTML}</div>
           <div class="op-drill-choices" role="group" aria-label="Your bar-close decision">
-            <button type="button" class="op-choice" data-drill-choice="long">Long</button>
-            <button type="button" class="op-choice" data-drill-choice="short">Short</button>
-            <button type="button" class="op-choice" data-drill-choice="flat">Stay Flat</button>
+            <button type="button" class="op-choice" data-drill-choice="long">Buy (Long)</button>
+            <button type="button" class="op-choice" data-drill-choice="short">Sell (Short)</button>
+            <button type="button" class="op-choice" data-drill-choice="flat">Sit Flat</button>
           </div>
           <div class="op-drill-result" id="op-drill-result" hidden aria-live="polite">
             <p class="op-drill-res-h" id="op-drill-res-h"></p>
@@ -830,11 +921,12 @@ const MAIN_HTML = `<main id="main" class="hm" tabindex="-1">
           </div>
           <div class="op-drill-bridge" id="op-drill-bridge" hidden aria-live="polite">
             <div class="op-bridge-copy">
-              <b id="op-bridge-h">Finished the Gold bar-close read? Put the 4 tools on your own screen.</b>
-              <span>Start free on TradingView for 7 days, or get Sunday evening Gold levels in plain English first.</span>
+              <b id="op-bridge-h">Finished the London Desk Eye Test? Put the 4 tools on your own screen.</b>
+              <span id="op-bridge-sub">Start free on TradingView for 7 days, or get Sunday evening Gold levels in plain English first.</span>
             </div>
+            <div class="op-bridge-pills" id="op-bridge-pills"></div>
             <div class="op-bridge-acts">
-              <a class="op-btn-gold" href="#trial" data-tv="home-drill-bridge-trial">Load all 4 tools free for 7 days</a>
+              <a class="op-btn-gold" href="#trial" data-tv="home-drill-bridge-trial">Load All 4 Tools Free on Your TradingView Chart (EUR 0.00 Today)</a>
               <a class="op-bridge-sec" href="#sunday-note">Not ready yet? Get the free Sunday Gold Game Plan</a>
             </div>
           </div>
@@ -907,7 +999,7 @@ const MAIN_HTML = `<main id="main" class="hm" tabindex="-1">
             <p class="op-tc-price">EUR 0.00<span>today</span></p>
           </div>
 
-          <p class="op-tc-summary"><b>EUR 0.00 today</b> for 7 days, then EUR 99.00/mo VAT included for the first 15 Founding members starting <span id="st-disc-d8">Day 8</span> (then EUR 149.00/mo). Cancel in 2 clicks before Day 8.</p>
+          <p class="op-tc-summary"><b>EUR 0.00 today</b> for 7 days, then EUR 99.00/mo VAT included for the first 15 Founding members starting <span id="st-disc-d8">Day 8</span>&nbsp;(then EUR 149.00/mo). Cancel in 2 clicks before Day 8.</p>
 
           <p id="st-retry-note" class="st-preview" hidden>Your email and TradingView username are ready below to resume your EUR 0.00 trial.</p>
 
@@ -926,7 +1018,10 @@ const MAIN_HTML = `<main id="main" class="hm" tabindex="-1">
               <p id="st-soft-msg" class="st-soft-msg"></p>
               <label class="st-tick" for="st-tick"><input id="st-tick" type="checkbox"><span>I opened my TradingView profile and confirmed this exact username.</span></label>
             </div>
-            <button type="submit" id="st-submit" class="st-cta">${H.BUY}</button>
+            <div class="st-cta-row">
+              <button type="submit" id="st-submit" class="st-cta">${H.BUY}</button>
+              <p class="st-cta-trans" id="st-cta-trans"><span>EUR 0.00 due today · 7 full days free · First EUR 99.00 Founding 15 charge on <strong id="st-cta-d8">Day 8</strong> unless canceled in 2 clicks · Unlocked on TradingView in &lt;60s + personal 60s ticker check from Bradley</span></p>
+            </div>
           </form>
 
           <p class="st-nojs"><a class="hs-btn hs-gold" href="${H.SET_CHECKOUT}" data-ref="start" data-tv="home-trial-nojs">${H.BUY}</a></p>
