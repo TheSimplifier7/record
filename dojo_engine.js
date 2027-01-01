@@ -1,8 +1,8 @@
-/* dojo_engine.js · 31 Dec 2026 (D-103 Layman Unified Execution Dojo: 116 real TradingView drills across Fan v12.0, Hinge v11.0, Gate v13.0, and Ratchet v11.0)
+/* dojo_engine.js · 1 Jan 2027 (D-113 Pure-Layman Execution Dojo + Encrypted 30m/2m Mentee Curriculum: 116 real TradingView drills across Fan v12.0, Hinge v11.0, Gate v13.0, and Ratchet v11.0)
    Client-side WebCrypto PBKDF2-HMAC-SHA256 (210,000 iter) + AES-256-GCM keyring and plate decryptor.
-   Phases 1 to 3: 24 eye-calibration drills (3-choice plain-English read, 1 to 3 active tool pills pre-decision, zero fake trades).
+   Phases 1 to 3: 24 quick chart checks (3-choice plain-English read, 1 to 3 active tool pills pre-decision, zero fake trades).
    Phase 0 and Phases 4 to 6: 42 full-stack drills with all 4 tool pills pre-decision and direct Long / Short / Stay Flat controls.
-   Phases 7 to 10: 50 unhinted Senior 1:1 Mentee drills hiding tool pills pre-decision and revealing all 4 pills alongside Right read on answer. */
+   Phases 7 to 10: 50 blind 1:1 Mentorship drills hiding tool pills pre-decision and revealing all 4 pills alongside Right read on answer. */
 (function () {
   "use strict";
 
@@ -18,19 +18,19 @@
   ];
 
   var PAID_PHASE_STUBS = [
-    { phase: 1, shortTitle: "P1 · The Fan", title: "Phase 1: The Fan (4-Hour Main Trend Tide)", rankTitle: "Phase 1 · Main Trend Tide Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, assets: "Gold 10m/15m, GC1 15m, Platinum 15m" },
-    { phase: 2, shortTitle: "P2 · +The Hinge", title: "Phase 2: The Fan + The Hinge (Floors & Ceilings)", rankTitle: "Phase 2 · Floors & Ceilings Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, assets: "Gold 10m/15m, GC1 15m, Silver 15m, WTI Oil 15m" },
-    { phase: 3, shortTitle: "P3 · +The Gate", title: "Phase 3: Fan + Hinge + The Gate (Active Flow vs Chop)", rankTitle: "Phase 3 · Session Flow Calibrated", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, assets: "Gold 10m/15m, GC1 15m, Nasdaq 15m, EURUSD 15m" },
+    { phase: 1, shortTitle: "P1 · The Fan", title: "Phase 1: The Fan (4-Hour Main Trend Tide)", rankTitle: "Phase 1 · Main Trend Tide Cleared", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, assets: "Gold 10m/15m, GC1 15m, Platinum 15m" },
+    { phase: 2, shortTitle: "P2 · +The Hinge", title: "Phase 2: The Fan + The Hinge (Floors & Ceilings)", rankTitle: "Phase 2 · Floors & Ceilings Cleared", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, assets: "Gold 10m/15m, GC1 15m, Silver 15m, WTI Oil 15m" },
+    { phase: 3, shortTitle: "P3 · +The Gate", title: "Phase 3: Fan + Hinge + The Gate (Active Flow vs Chop)", rankTitle: "Phase 3 · Session Flow Cleared", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, assets: "Gold 10m/15m, GC1 15m, Nasdaq 15m, EURUSD 15m" },
     { phase: 4, shortTitle: "P4 · Full 4-Tool", title: "Phase 4: Full 4-Tool Stack (+The Ratchet Trailing Ribbon)", rankTitle: "Phase 4 · Full 4-Tool Stack Cleared", tier: "full", count: 10, passMin: 7, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, assets: "Gold 10m/15m, Silver 15m, Nasdaq 15m, Bitcoin 15m" },
     { phase: 5, shortTitle: "P5 · Metals Stack", title: "Phase 5: Bullion Desk Stack (Gold, Silver & Platinum)", rankTitle: "Phase 5 · Bullion Desk Stack Cleared", tier: "full", count: 10, passMin: 7, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, assets: "Gold, Gold Futures, Silver, Platinum" },
     { phase: 6, shortTitle: "P6 · Multi-Asset", title: "Phase 6: Multi-Asset Bar-Close Certification", rankTitle: "Phase 6 · Multi-Asset Certified", tier: "full", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, assets: "All Liquid Global Feeds" }
   ];
 
   var MENTEE_PHASE_STUBS = [
-    { phase: 7, shortTitle: "P7 · Tide Discipline", title: "Phase 7: Main Trend Obedience & Trap Avoidance", rankTitle: "Phase 7 · Trend Discipline Verified", tier: "mentee", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, assets: "Gold 10m/15m, Silver 15m, Nasdaq 15m" },
-    { phase: 8, shortTitle: "P8 · Patience & Timing", title: "Phase 8: Avoiding Late Chases & Blocked Shelves", rankTitle: "Phase 8 · Entry Timing Verified", tier: "mentee", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, assets: "Gold, Platinum, WTI Oil, Bitcoin" },
-    { phase: 9, shortTitle: "P9 · Zero Chop", title: "Phase 9: Zero Grey-Wire Chop & Wall Discipline", rankTitle: "Phase 9 · Zero-Chop Verified", tier: "mentee", count: 12, passMin: 9, zeroChopReq: true, passMinNetR: null, isDiagnosticPhase: false, assets: "Gold, Platinum, EURUSD, S&P 500, GBPUSD" },
-    { phase: 10, shortTitle: "P10 · Final Exam", title: "Phase 10: Blind Multi-Asset Final Exam (14 Setups)", rankTitle: "Phase 10 · Senior Desk Certified", tier: "mentee", count: 14, passMin: 11, zeroChopReq: false, passMinNetR: 20, isDiagnosticPhase: false, assets: "All Markets Shuffled" }
+    { phase: 7, shortTitle: "P7 · 30m Entry Proof", title: "Phase 7: 30m Entry Proof & Trap Avoidance", rankTitle: "Phase 7 · 30m Entry Proof Verified", tier: "mentee", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, assets: "Gold, Gold Futures, Silver, Platinum" },
+    { phase: 8, shortTitle: "P8 · 30m Alignment", title: "Phase 8: 30m Three-Clue Alignment vs Counter-Trend", rankTitle: "Phase 8 · 30m Alignment Verified", tier: "mentee", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, assets: "Gold, Gold Futures, Silver, Nasdaq" },
+    { phase: 9, shortTitle: "P9 · 2m Exits & Re-Entry", title: "Phase 9: 2-Minute Gate Exits & Re-Entries", rankTitle: "Phase 9 · 2m Exit & Re-Entry Verified", tier: "mentee", count: 12, passMin: 9, zeroChopReq: true, passMinNetR: null, isDiagnosticPhase: false, assets: "Gold 30m+2m, GC1, Silver, S&P, EURUSD" },
+    { phase: 10, shortTitle: "P10 · 30m+2m Exam", title: "Phase 10: Blind 30m + 2m Mentorship Exam", rankTitle: "Phase 10 · 1:1 Mentorship Exam Cleared", tier: "mentee", count: 14, passMin: 11, zeroChopReq: false, passMinNetR: 20, isDiagnosticPhase: false, assets: "Gold, GC1, Silver, Indices & EURUSD" }
   ];
 
   var state = {
@@ -559,8 +559,8 @@
         var rows = [
           { lbl: "Directional Long / Short Accuracy", val: g.dirTot ? (drP + "% (" + g.dirHit + "/" + g.dirTot + ")") : "0% (0/0)", w: drP, em: drP >= 75 },
           { lbl: "Stay Flat Trap Refusal", val: g.flatTot ? (flP + "% (" + g.flatHit + "/" + g.flatTot + ")") : "0% (0/0)", w: flP, em: flP >= 80 },
-          { lbl: "Flat Grey Chop Immunity", val: g.chopTot ? (chP + "% (" + g.chopHit + "/" + g.chopTot + ")") : "0% (0/0)", w: chP, em: chP >= 80 },
-          { lbl: "Eye Calibration (Phases 1 to 3)", val: g.diagTot ? (dgP + "% (" + g.diagHit + "/" + g.diagTot + ")") : "0% (0/0)", w: dgP, em: dgP >= 75 },
+          { lbl: "Conflict Chop Immunity", val: g.chopTot ? (chP + "% (" + g.chopHit + "/" + g.chopTot + ")") : "0% (0/0)", w: chP, em: chP >= 80 },
+          { lbl: "Quick Chart Checks (Phases 1 to 3)", val: g.diagTot ? (dgP + "% (" + g.diagHit + "/" + g.diagTot + ")") : "0% (0/0)", w: dgP, em: dgP >= 75 },
           { lbl: "Cumulative Practice Net R", val: fmtR(g.totalNetR) + " · Traps Clicked: " + g.faultCnt, w: rBar, em: g.totalNetR > 0 }
         ];
         metersWrap.innerHTML = rows.map(function (r) {
@@ -772,7 +772,7 @@
        ======================================================================= */
     function renderPositionBox(st, side, forceWinReveal) {
       if (!posWrap || !rewardEl || !riskEl || !entryEl) return;
-      if (!side || side === "flat" || st.isDiagnostic) {
+      if (!side || side === "flat" || st.isDiagnostic || st.hidePosOverlay) {
         posWrap.hidden = true;
         if (exitLineEl) exitLineEl.hidden = true;
         if (tick3rEl) tick3rEl.hidden = true;
@@ -876,9 +876,10 @@
         if (isPostWave) {
           var scaledR = Number(st.realizedWaveR || 0) * riskMult;
           var exitBarsTxt = st.exitBars + (st.exitBars === 1 ? " CANDLE" : " CANDLES");
+          var exPrefix = st.exitTagLabel || "WAVE EXIT";
           tagReward.textContent = compact
             ? ("EXIT +" + scaledR.toFixed(2) + "R")
-            : ("RIBBON EXIT · +" + scaledR.toFixed(2) + "R (" + exitBarsTxt + " · " + fmtPx(st.exitPrice, st.dec) + ")");
+            : (exPrefix + " · +" + scaledR.toFixed(2) + "R (" + exitBarsTxt + " · " + fmtPx(st.exitPrice, st.dec) + ")");
         } else {
           tagReward.textContent = compact ? "WAVE RIDE" : "TRAIL BEHIND RIBBON";
         }
@@ -996,9 +997,9 @@
       stageEl.hidden = true;
       kataSec.hidden = true;
       if (pNum >= 7 && state.tier !== "mentee") {
-        lockK.textContent = "1:1 Mentorship Vault · Phases 7 to 10 (50 Unhinted Drills)";
+        lockK.textContent = "1:1 Mentorship Vault · Phases 7 to 10 (50 Blind Drills, No Hints)";
         lockH.textContent = pm.title + " · 1:1 Mentorship Vault";
-        lockP.textContent = "Phases 7 to 10 test unhinted chart reading, trap refusal, and blind multi-asset execution across 50 real TradingView charts. Access unlocks inside 1:1 Private Desk Mentorship.";
+        lockP.textContent = "Phases 7 to 10 train Bradley's complete 30m decision and 2m management workflow across 50 blind real TradingView charts. Access unlocks inside 1:1 Private Desk Mentorship.";
         if (lockCta) { lockCta.href = "./#mentorship"; lockCta.textContent = "Explore 1:1 Mentorship"; lockCta.hidden = false; }
       } else if (state.tier === "trial" && pNum >= 1 && pNum <= 6) {
         lockK.textContent = "Paid Desk Suite · Phases 1 to 6 (56 Tool-by-Tool Drills)";
@@ -1128,7 +1129,7 @@
       studiesEl.textContent = pm.studiesLabel;
       archEl.textContent = state.mode === "morning"
         ? ("Morning Warmup " + (state.qIdx + 1) + " of " + state.queue.length)
-        : ((state.missedOnly ? "Missed Review " : (st.isDiagnostic ? "Eye Check " : "Drill ")) + (state.qIdx + 1) + " of " + state.queue.length);
+        : ((state.missedOnly ? "Missed Review " : (st.isDiagnostic ? "Quick Chart Check " : "Drill ")) + (state.qIdx + 1) + " of " + state.queue.length);
       qEl.textContent = state.mode === "morning"
         ? (st.label + " closed at " + fmtPx(st.entry, st.dec) + " (" + st.ts + "). Read the chart on candle close: Long, Short, or Stay Flat?")
         : st.question;
@@ -1213,7 +1214,7 @@
         stateBadgeEl.textContent = "AFTER · REAL NEXT CANDLES";
       }
       if (archEl && st.archetype) {
-        archEl.textContent = (state.missedOnly ? "Missed Review " : "Eye Check ") + (state.qIdx + 1) + " of " + state.queue.length + " · " + st.archetype;
+        archEl.textContent = (state.missedOnly ? "Missed Review " : "Quick Chart Check ") + (state.qIdx + 1) + " of " + state.queue.length + " · " + st.archetype;
       }
       renderToolPills(st, true);
 
@@ -1226,7 +1227,7 @@
       renderXrayPins(st);
       stepB.classList.toggle("is-miss", !isOk);
       pillEl.setAttribute("data-out", isOk ? "win" : "loss");
-      pillEl.textContent = isOk ? "EYE CALIBRATED" : "MISREAD STRUCTURE";
+      pillEl.textContent = isOk ? "GOOD READ" : "MISREAD CHART";
       var rawDiagTitle = isOk ? st.winTitle : st.lossTitle;
       resTitleEl.textContent = String(rawDiagTitle || "").replace(/^Right read:\s*/i, "");
       if (rightReadEl) rightReadEl.textContent = st.rightRead || "";
@@ -1263,7 +1264,7 @@
       var expectedChoice = trueGrade === "BELOW_A" ? "flat" : st.win;
       var riskUnit = trueGrade === "A" ? 0.75 : 1.0;
       var waveR = Number(st.realizedWaveR || 0);
-      var trapLbl = st.trapFaultLabel || (sub === "C_CHOP" ? "FLAT GREY CHOP" : "TRAP REFUSED");
+      var trapLbl = st.trapFaultLabel || (sub === "C_CHOP" ? "OPPOSITE-COLOR CHOP" : "TRAP REFUSED");
 
       choiceBtns.forEach(function (b) {
         var val = b.getAttribute("data-dj-choice");
@@ -1293,7 +1294,7 @@
             pillTxt = "DISCIPLINE REMINDER · " + trapLbl + " (-1.00R)";
           } else {
             pillOut = "loss";
-            pillTxt = "FLAT GREY CHOP VIOLATION (-1.00R)";
+            pillTxt = "OPPOSITE-COLOR CHOP VIOLATION (-1.00R)";
           }
           titleTxt = st.lossTitle;
         }
@@ -1303,7 +1304,8 @@
           rDelta = scaledWave;
           pillOut = "win";
           var ebTxt = st.exitBars + (st.exitBars === 1 ? " CANDLE" : " CANDLES");
-          pillTxt = fmtR(rDelta) + " RIBBON EXIT (" + ebTxt + ")";
+          var exBadge = st.exitTagLabel || "WAVE EXIT";
+          pillTxt = fmtR(rDelta) + " " + exBadge + " (" + ebTxt + ")";
           titleTxt = st.winTitle;
         } else if (choice === "flat") {
           rDelta = 0.0;
@@ -1427,7 +1429,7 @@
       gcActsEl.innerHTML = "";
 
       gcScoreEl.textContent = calibrated
-        ? ("EYES CALIBRATED · " + hits + "/5 RIGHT · " + fmtR(netR))
+        ? ("WARMUP PASSED · " + hits + "/5 RIGHT · " + fmtR(netR))
         : ("WARMUP REVIEW NEEDED · " + hits + "/5 RIGHT · " + fmtR(netR));
       gcSubEl.textContent = calibrated
         ? "Morning 5-Chart Warmup cleared with zero trap entries and zero flat-chop clicks. You are ready for live bar-close reading."
@@ -1483,7 +1485,7 @@
           gcActsEl.appendChild(bUpgrade);
         } else if (state.tier === "full" && pNum === 6) {
           var gF = computeGlobalMetrics();
-          gcSubEl.textContent = "Phases 0 to 6 cleared (" + fmtR(gF.totalNetR) + " cumulative · Level: " + gF.belt.name + "). Phases 7 to 10 (50 unhinted senior drills) unlock inside 1:1 Private Desk Mentorship.";
+          gcSubEl.textContent = "Phases 0 to 6 cleared (" + fmtR(gF.totalNetR) + " cumulative · Level: " + gF.belt.name + "). Phases 7 to 10 (50 blind 30m + 2m mentorship drills) unlock inside 1:1 Private Desk Mentorship.";
           var bMent = document.createElement("a");
           bMent.className = "dj-btn-gold";
           bMent.href = "./#mentorship";
@@ -1550,7 +1552,7 @@
         "Active Phase: Phase " + state.activePhase + " (" + ps.wins + "/" + ps.total + " Right, " + fmtR(ps.netR) + ")",
         "Cumulative Practice Net R: " + fmtR(g.totalNetR) + " | Trap Mistakes: " + g.faultCnt,
         "Directional Accuracy: " + pct(g.dirHit, g.dirTot) + " | Stay Flat Discipline: " + pct(g.flatHit, g.flatTot),
-        "Flat Grey Chop Immunity: " + pct(g.chopHit, g.chopTot) + " | Eye Calibration: " + pct(g.diagHit, g.diagTot),
+        "Conflict Chop Immunity: " + pct(g.chopHit, g.chopTot) + " | Quick Chart Checks: " + pct(g.diagHit, g.diagTot),
         "Morning 5-Chart Warmups Completed: " + state.dossier.morningCompleted,
         "Top Areas to Review: " + (topMiss.length ? topMiss.join("; ") : "None recorded")
       ];
