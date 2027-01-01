@@ -92,12 +92,12 @@ const DRILLS = [
     chips: [
       { tool: "The Fan", state: "Bearish 4H tide", tone: "red" },
       { tool: "The Hinge", state: "Ceiling directly ahead", tone: "gold" },
-      { tool: "The Gate", state: "Mixed / grey chop wire", tone: "red" },
-      { tool: "The Ratchet", state: "Blue conflict bounce", tone: "blue" }
+      { tool: "The Gate", state: "Red flow fighting blue ribbon", tone: "red" },
+      { tool: "The Ratchet", state: "Blue ribbon fighting red flow", tone: "blue" }
     ],
     answer: "flat",
-    trapShort: "the flat grey chop wire under a ceiling",
-    trapLine: "Drill 3 caught you on the flat grey chop wire right under overhead supply where sitting flat saved a stop-out.",
+    trapShort: "the opposite-color Gate vs Ratchet conflict under a ceiling",
+    trapLine: "Drill 3 caught you where The Gate (Red) and The Ratchet (Blue) fought in opposite colors right under overhead supply, where sitting flat saved a stop-out.",
     rightHead: "Right read: Sit Flat. Tools disagree with no clean edge.",
     wrongHead: "Look closer: Sit Flat was the disciplined desk call.",
     explain: "When the bigger tide leans red and a local bounce lifts straight into overhead supply, forcing a trade turns into chop. Standing aside saved a fast stop-out six candles later."
@@ -154,13 +154,13 @@ const FOUR_TOOLS_CARDS = [
   {
     num: "03",
     name: "The Gate",
-    role: "Active London and NY flow vs flat grey chop",
+    role: "2-color Blue/Red directional session flow",
     color: "#2DD4BF",
     img: "assets/tv-real/bento-gate-on.webp",
-    alt: "Real TradingView Gold 10-minute chart showing The Gate lit blue and red session flow line versus muted chop",
-    cue: "Look for: Lit blue/red flow line vs grey wire",
+    alt: "Real TradingView Gold 10-minute chart showing The Gate 2-color Blue and Red directional flow line",
+    cue: "Look for: Blue (up) or Red (down) flow agreeing with The Ratchet",
     cueStyle: "flow",
-    desc: "Lights up cleanly when real London or New York participation backs a move, and dims into a quiet grey wire when thin tape is drifting sideways."
+    desc: "Plots a clean 2-color directional line (Blue rising, Red falling) so you instantly spot when session flow agrees with The Ratchet or fights it in opposite-color chop."
   },
   {
     num: "04",
@@ -567,20 +567,20 @@ const INTERACTIVE_JS = `<script>
         if(done===DRILLS.length){
           if(right===3){
             head="Score: 3 / 3 · Clean London desk read.";
-            sub="You dodged the failed mid-candle spike, respected the defended floor, and sat flat on the chop wire. Put all four overlays on your live TradingView charts free for 7 days.";
+            sub="You dodged the failed mid-candle spike, respected the defended floor, and sat flat when The Gate and The Ratchet fought in opposite colors. Put all four overlays on your live TradingView charts free for 7 days.";
           }else if(right===2){
             head="Score: 2 / 3 · Sharp eye, and one trap still tagged you.";
             sub=missed[0].trapLine+" Load the 4 quiet tools so your chart waits for candle close automatically.";
           }else if(right===1){
             head="Score: 1 / 3 · Two common traps caught you here.";
-            sub="You got tagged by "+missed[0].trapShort+" and "+missed[1].trapShort+". Put all four tools on your screen to filter mid-candle spikes and dim flat grey chop.";
+            sub="You got tagged by "+missed[0].trapShort+" and "+missed[1].trapShort+". Put all four tools on your screen to filter mid-candle spikes and opposite-color chop.";
           }else{
-            head="Score: 0 / 3 · Mid-candle spikes and flat grey chop caught every call.";
-            sub="Most traders drop their week inside those exact three spots: failed spikes above the tide, fading defended floors, and trading a flat grey chop wire.";
+            head="Score: 0 / 3 · Mid-candle spikes and opposite-color chop caught every call.";
+            sub="Most traders drop their week inside those exact three spots: failed spikes above the tide, fading defended floors, and trading when The Gate and The Ratchet fight in opposite colors.";
           }
         }else{
           head="Drill 3 done · Score so far: "+right+" / "+done+" ("+(DRILLS.length-done)+" chart left above).";
-          sub=(picks[2]===DRILLS[2].answer?"You nailed Drill 3 by sitting flat on the flat grey chop wire. ":DRILLS[2].trapLine+" ")+"Finish the remaining chart above or load all four tools on TradingView now.";
+          sub=(picks[2]===DRILLS[2].answer?"You nailed Drill 3 by sitting flat when The Gate and The Ratchet fought in opposite colors. ":DRILLS[2].trapLine+" ")+"Finish the remaining chart above or load all four tools on TradingView now.";
         }
         if(bridgeH)bridgeH.textContent=head;
         if(bridgeSub)bridgeSub.textContent=sub;

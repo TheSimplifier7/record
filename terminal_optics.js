@@ -598,7 +598,7 @@
       { mask: 1,  k: "00:15 TO 00:30 · FREE: THE FURNACE", t: "Real copper-amber stop pools at 3,719.2, 3,690.5, 3,662.5, and the 3,567.6 lower floor hit live." },
       { mask: 3,  k: "00:30 TO 00:45 · + THE HINGE", t: "Clustered liquidity zones frame the 3,719 to 3,726 supply barrier and the 3,567 to 3,574 defended fortress floor." },
       { mask: 7,  k: "00:45 TO 01:00 · + THE FAN", t: "Dead-flat golden 4-hour primary spine caps the Dec 18 and Dec 21 rallies cleanly at 3,691.5." },
-      { mask: 15, k: "01:00 TO 01:15 · + THE GATE", t: "Institutional flow beam lights coral off 3,663 into 3,568 and mutes low-volume chop into a quiet grey wire." },
+      { mask: 15, k: "01:00 TO 01:15 · + THE GATE", t: "2-color directional flow beam flips coral off 3,663 into 3,568 in full Red + Red alignment with The Ratchet." },
       { mask: 31, k: "01:15 TO 01:30 · + THE RATCHET", t: "Ultra-Long Smooth Macro Ribbon and unmitigated horizontal knuckles trail cleanly down from 3,683 to 3,612." }
     ];
 

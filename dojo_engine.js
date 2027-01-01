@@ -559,7 +559,7 @@
         var rows = [
           { lbl: "Directional Long / Short Accuracy", val: g.dirTot ? (drP + "% (" + g.dirHit + "/" + g.dirTot + ")") : "0% (0/0)", w: drP, em: drP >= 75 },
           { lbl: "Stay Flat Trap Refusal", val: g.flatTot ? (flP + "% (" + g.flatHit + "/" + g.flatTot + ")") : "0% (0/0)", w: flP, em: flP >= 80 },
-          { lbl: "Flat Grey Chop Immunity", val: g.chopTot ? (chP + "% (" + g.chopHit + "/" + g.chopTot + ")") : "0% (0/0)", w: chP, em: chP >= 80 },
+          { lbl: "Conflict Chop Immunity", val: g.chopTot ? (chP + "% (" + g.chopHit + "/" + g.chopTot + ")") : "0% (0/0)", w: chP, em: chP >= 80 },
           { lbl: "Quick Chart Checks (Phases 1 to 3)", val: g.diagTot ? (dgP + "% (" + g.diagHit + "/" + g.diagTot + ")") : "0% (0/0)", w: dgP, em: dgP >= 75 },
           { lbl: "Cumulative Practice Net R", val: fmtR(g.totalNetR) + " · Traps Clicked: " + g.faultCnt, w: rBar, em: g.totalNetR > 0 }
         ];
@@ -1264,7 +1264,7 @@
       var expectedChoice = trueGrade === "BELOW_A" ? "flat" : st.win;
       var riskUnit = trueGrade === "A" ? 0.75 : 1.0;
       var waveR = Number(st.realizedWaveR || 0);
-      var trapLbl = st.trapFaultLabel || (sub === "C_CHOP" ? "FLAT GREY CHOP" : "TRAP REFUSED");
+      var trapLbl = st.trapFaultLabel || (sub === "C_CHOP" ? "OPPOSITE-COLOR CHOP" : "TRAP REFUSED");
 
       choiceBtns.forEach(function (b) {
         var val = b.getAttribute("data-dj-choice");
@@ -1294,7 +1294,7 @@
             pillTxt = "DISCIPLINE REMINDER · " + trapLbl + " (-1.00R)";
           } else {
             pillOut = "loss";
-            pillTxt = "FLAT GREY CHOP VIOLATION (-1.00R)";
+            pillTxt = "OPPOSITE-COLOR CHOP VIOLATION (-1.00R)";
           }
           titleTxt = st.lossTitle;
         }
@@ -1552,7 +1552,7 @@
         "Active Phase: Phase " + state.activePhase + " (" + ps.wins + "/" + ps.total + " Right, " + fmtR(ps.netR) + ")",
         "Cumulative Practice Net R: " + fmtR(g.totalNetR) + " | Trap Mistakes: " + g.faultCnt,
         "Directional Accuracy: " + pct(g.dirHit, g.dirTot) + " | Stay Flat Discipline: " + pct(g.flatHit, g.flatTot),
-        "Flat Grey Chop Immunity: " + pct(g.chopHit, g.chopTot) + " | Quick Chart Checks: " + pct(g.diagHit, g.diagTot),
+        "Conflict Chop Immunity: " + pct(g.chopHit, g.chopTot) + " | Quick Chart Checks: " + pct(g.diagHit, g.diagTot),
         "Morning 5-Chart Warmups Completed: " + state.dossier.morningCompleted,
         "Top Areas to Review: " + (topMiss.length ? topMiss.join("; ") : "None recorded")
       ];
