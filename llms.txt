@@ -4,25 +4,26 @@
 
 ## Core Public Pages
 
-- [Home](https://thesimplifier7.com/): Ten open-source TradingView scripts (The Furnace the latest) mapping resting stop pools, paired with four invite-only Desk Suite tools (The Fan, The Hinge, The Gate, The Ratchet) for directional permission and trailing bar-close invalidation, plus 1:1 desk mentorship.
-- [1-Page Mechanical Playbook](https://thesimplifier7.com/playbook.html): Ungated operational rules explaining how The Fan, The Hinge, The Gate, and The Ratchet work together on confirmed bar closes.
+- [Home](https://thesimplifier7.com/): Ten open-source TradingView scripts (The Furnace the latest) mapping resting stop pools, paired with four invite-only Desk Suite tools (The Sovereign, The Hinge, The Gate, The Ratchet) for directional permission and trailing bar-close invalidation, plus 1:1 desk mentorship.
+- [1-Page Mechanical Playbook](https://thesimplifier7.com/playbook.html): Ungated operational rules explaining how The Sovereign, The Hinge, The Gate, and The Ratchet work together on confirmed bar closes.
 - [Start 7-Day Free Trial](https://thesimplifier7.com/start.html): Activate the 4-tool Pure-Light Desk Suite on TradingView with automated ~45s invite-only access (EUR 0 for 7 days, locks EUR 99/mo Founding rate at EUR 3.30/day for the first 15 desks before the EUR 149/mo step).
 - [From TradingView Bridge](https://thesimplifier7.com/tv.html): How the 10 free open-source TradingView scripts connect to the 4-tool Desk Suite, Mechanical Playbook, and 1:1 mentorship.
 - [1:1 Desk Mentorship](https://thesimplifier7.com/mentorship.html): Twelve weeks of private desk instruction (24 private 60-minute sessions, EUR 6,000 plus VAT where applicable, strictly capped at 4 seats per year by application).
 - [Free Open-Source Tools](https://thesimplifier7.com/tools.html): Full index of live open-source Pine Script v6 indicators on TradingView.
-- [Desk Suite Specifications](https://thesimplifier7.com/method.html): Instrument architecture for The Fan, The Gate, The Ratchet, and The Hinge (fits TradingView Essential).
+- [Desk Suite Specifications](https://thesimplifier7.com/method.html): Instrument architecture for The Sovereign, The Gate, The Ratchet, and The Hinge (fits TradingView Essential).
 - [The Caliper](https://thesimplifier7.com/caliper.html): Free CME futures, CFD, and spot metals position-sizing calculator.
 - [The Graded Record](https://thesimplifier7.com/record.html): Static historical archive of publicly graded weekly gold, silver, and platinum levels with every wrong call kept online.
 
 ## The 4-Tool Pure-Light Desk Suite (Invite-Only on TradingView)
 
-- **The Fan**: Maps Macro Equilibrium Gravity and Elastic Stretch across the 4-hour primary spine, causal 4H+ knuckle sandwiches, and daily/weekly calendar macro spines without distorting the price scale.
-- **The Gate**: Measures Live Tape Sponsorship and Ignition by combining EMA 50 structural trend, volatility-coil expansion, and 15m/1H/4H/1D/1W multi-clock alignment.
-- **The Ratchet**: Governs Wave Possession and Anti-Choke Carry via the double-smoothed Ultra-Long Macro Ribbon and unmitigated Dual-Line Knuckles.
-- **The Hinge**: Builds a 3-Job Spatial Auction Map by clustering multi-pivot swings and calendar PDH/PDL/PWH/PWL pools from body absorption to outer sweep wick with zero diagonal zigzags.
+- **The Sovereign**: Glowing gold macro trend spine showing whether big money sits in a bull floor or bear ceiling without squashing your candles.
+- **The Hinge**: Maps real stop-loss floors and ceilings by grouping stacked swing highs, lows, and prior daily or weekly levels into clean shaded zones.
+- **The Gate**: Plots a clean 2-color directional line (Blue rising, Red falling) reflecting active London and New York session flow.
+- **The Ratchet**: Draws a calm trailing ribbon behind confirmed candle closes so winning moves have room to breathe past routine intraday pullbacks.
 
-## Live Open-Source Pine Script v6 Tools on TradingView (10 Shipped Scripts)
+## Live Open-Source Pine Script v6 Tools on TradingView (11 Shipped Scripts)
 
+- [The Crucible - Closed-Bar Stopping Volume and Survivorship Audit](https://www.tradingview.com/script/LNuzrrDp-The-Crucible-TheSimplifier7/): Audits institutional stopping-volume shelves strictly on confirmed candle closes using a 48x20 half-hour UTC diurnal matrix and leaves every broken wall permanently visible as a borderless ghost casing inside the on-chart denominator.
 - [The Furnace - Thermodynamic Stop-Pool & Liquidity Engine](https://www.tradingview.com/script/K4788dnV-The-Furnace-Thermodynamic-Stop-Pool-Liquidity-Engine/): Maps asymmetric resting stop pockets, multi-touch liquidity walls, bar-close wick-reclaim flares, and post-sweep fuel plumes directly from native OHLCV data. Zero tables, zero text labels, full compatibility with TradingView Free and Essential, and optional Copper-Ember Thermal Palette stacking beneath the 4-tool Desk Suite.
 - [The Week: floors and ceilings, counted](https://www.tradingview.com/script/ZIOQLsCh-The-Week-floors-and-ceilings-counted/): Last week's high is this week's ceiling. Last week's low is this week's floor. The Week draws both, with last week's close, and counts how often each one has held on the chart you load it on.
 - [The Clockface: is the day's high in yet](https://www.tradingview.com/script/85tayZVd-The-Clockface-is-the-day-s-high-in-yet/): Is today's high already in? The low? The Clockface puts odds on both three times a day, grades every one at the day's close on the chart you load it on, and prints beside each how often odds like it came true on that chart.

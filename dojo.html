@@ -355,7 +355,7 @@
         </div>
         <button type="button" class="dj-head-btn" id="dj-screener-head-btn" data-dj-screener-toggle aria-expanded="false" aria-controls="dj-screener-drawer">Pine Screener &amp; Alerts</button>
       </div>
-      <p class="dj-lede">Eleven progressive phases built on 232 real TradingView charts using the live 4-tool Desk Suite: The Fan (4-hour main trend tide), The Hinge (shaded blue support floors and red resistance ceilings), The Gate (2-color Blue/Red directional flow line), and The Ratchet (smooth trailing ribbon behind confirmed candle closes). Phases 1 to 3 build your chart-reading eye across 24 quick chart checks; Phase 0 and Phases 4 to 10 train 92 full bar-close decisions.</p>
+      <p class="dj-lede">Eleven progressive phases built on 232 real TradingView charts using the live 4-tool Desk Suite: The Sovereign (glowing gold macro trend spine showing whether big money sits in a bull floor or bear ceiling without squashing your candles), The Hinge (shaded blue support floors and red resistance ceilings), The Gate (2-color Blue/Red directional flow line), and The Ratchet (smooth trailing ribbon behind confirmed candle closes). Phases 1 to 3 build your chart-reading eye across 24 quick chart checks; Phase 0 and Phases 4 to 10 train 92 full bar-close decisions.</p>
     </div>
   </div>
 
@@ -380,25 +380,25 @@
           </thead>
           <tbody>
             <tr>
-              <td><b>The Fan v12.0</b></td>
-              <td>4-hour gold main trend tide plus Daily and Weekly stretch</td>
-              <td><code>Screener State &gt;= +1</code> (above 4H tide)</td>
-              <td><code>Screener State &lt;= -1</code> (below 4H tide)</td>
+              <td><b>The Sovereign</b></td>
+              <td>Glowing gold macro trend spine (bull floor below price or bear ceiling overhead)</td>
+              <td><code>Sovereign Regime == +1</code> (bull floor)</td>
+              <td><code>Sovereign Regime == -1</code> (bear ceiling)</td>
             </tr>
             <tr>
-              <td><b>The Hinge v11.0</b></td>
+              <td><b>The Hinge</b></td>
               <td>Shaded blue support floors and red resistance ceilings</td>
               <td><code>+2</code> Defended floor sweep or <code>+1</code> Flipped floor</td>
               <td><code>-2</code> Defended ceiling sweep or <code>-1</code> Flipped ceiling</td>
             </tr>
             <tr>
-              <td><b>The Gate v13.0</b></td>
+              <td><b>The Gate</b></td>
               <td>2-color Blue/Red directional flow line (align same color with The Ratchet)</td>
               <td><code>+2</code> Strong blue flow or <code>+1</code> Active blue flow</td>
               <td><code>-2</code> Strong red flow or <code>-1</code> Active red flow</td>
             </tr>
             <tr>
-              <td><b>The Ratchet v11.0</b></td>
+              <td><b>The Ratchet</b></td>
               <td>Smooth blue/coral trailing ribbon behind confirmed closes</td>
               <td><code>+2</code> Fresh bullish ribbon turn or <code>+1</code> Blue ribbon</td>
               <td><code>-2</code> Fresh bearish ribbon turn or <code>-1</code> Coral ribbon</td>
@@ -408,8 +408,8 @@
       </div>
       <ol class="dj-scr-steps">
         <li><b>Import 40-Symbol Watchlist:</b> Download the `.txt` file below, import it into your TradingView Watchlist, and load it inside TradingView Pine Screener on 10m, 15m, 30m, or 1H across Gold, Silver, US indices, FX, and Bitcoin.</li>
-        <li><b>Set Once Per Bar Close Alerts:</b> Open <b>The Ratchet v11.0</b> (or <b>The Gate v13.0</b>), click Create Alert, pick your bullish turn, bearish turn, or ribbon exit condition, and lock Trigger to <b>Once Per Bar Close</b> so unfinished intrabar wicks never fire early alerts.</li>
-        <li><b>Run the 4-Tool Check Before Clicking:</b> Confirm the 4-hour tide on The Fan v12.0, check open room past shaded floors and ceilings on The Hinge v11.0, confirm The Gate v13.0 and The Ratchet v11.0 agree in the same color (Blue + Blue or Red + Red; stay flat when they fight in opposite colors).</li>
+        <li><b>Set Once Per Bar Close Alerts:</b> Open <b>The Ratchet</b> (or <b>The Gate</b>), click Create Alert, pick your bullish turn, bearish turn, or ribbon exit condition, and lock Trigger to <b>Once Per Bar Close</b> so unfinished intrabar wicks never fire early alerts.</li>
+        <li><b>Run the 4-Tool Check Before Clicking:</b> Confirm whether big money holds a bull floor or bear ceiling on The Sovereign, check open room past shaded floors and ceilings on The Hinge, and confirm The Gate and The Ratchet agree in the same color (Blue + Blue or Red + Red; stay flat when they fight in opposite colors).</li>
       </ol>
       <div class="dj-scr-acts">
         <a class="dj-btn-gold" href="assets/Simplifier_40_Symbol_Watchlist.txt" download="Simplifier_40_Symbol_Watchlist.txt">Download 40-Symbol Watchlist (.txt)</a>
@@ -451,9 +451,9 @@
           </ol>
           <p class="dj-syl-subh">Paid Member Mastery · Phases 1 to 6 · 56 Drills</p>
           <ol class="dj-syl-list" start="1">
-            <li><span class="dj-syl-p">Phase 1 · 8</span><span class="dj-syl-t"><b>The Fan (4-Hour Main Trend Tide)</b>Read the 4-hour main trend line and Daily/Weekly stretch walls on 8 real charts with zero fake trades (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
-            <li><span class="dj-syl-p">Phase 2 · 8</span><span class="dj-syl-t"><b>The Fan + The Hinge (Floors &amp; Ceilings)</b>Spot defended shaded blue floors behind stops, red ceilings blocking entries, and open room ahead (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
-            <li><span class="dj-syl-p">Phase 3 · 8</span><span class="dj-syl-t"><b>Fan + Hinge + The Gate (2-Color Flow Alignment)</b>Separate clean Blue/Red session flow from choppy conflict against the tide in one glance (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
+            <li><span class="dj-syl-p">Phase 1 · 8</span><span class="dj-syl-t"><b>The Sovereign (Glowing Gold Macro Trend Spine)</b>Read whether big money sits in a bull floor or bear ceiling across 8 real charts with zero fake trades (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
+            <li><span class="dj-syl-p">Phase 2 · 8</span><span class="dj-syl-t"><b>The Sovereign + The Hinge (Floors &amp; Ceilings)</b>Spot defended shaded blue floors behind stops, red ceilings blocking entries, and open room ahead (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
+            <li><span class="dj-syl-p">Phase 3 · 8</span><span class="dj-syl-t"><b>Sovereign + Hinge + The Gate (2-Color Flow Alignment)</b>Separate clean Blue/Red session flow from choppy conflict against the spine in one glance (Pass 6/8)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
             <li><span class="dj-syl-p">Phase 4 · 10</span><span class="dj-syl-t"><b>Full 4-Tool Stack (+The Ratchet)</b>Enter on confirmed closes with the smooth blue/coral trailing ribbon and let winning waves breathe (Pass 7/10)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
             <li><span class="dj-syl-p">Phase 5 · 10</span><span class="dj-syl-t"><b>Bullion Desk Stack (Metals)</b>Gold, Gold Futures, Silver, and Platinum around resting stop-loss pockets on 10m to 1H closes (Pass 7/10)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
             <li><span class="dj-syl-p">Phase 6 · 12</span><span class="dj-syl-t"><b>Multi-Asset Bar-Close Certification</b>Same four quiet rules across Gold, indices, FX, Oil, and Bitcoin on default settings (Pass 9/12)</span><span class="dj-syl-tag" data-tier="full">Paid Desk Suite</span></li>
@@ -678,6 +678,6 @@
 
 <script src="house.js?v=1a0638a537" defer></script>
 <script src="refcarry.js?v=3809b5d0e9" defer></script>
-<script src="dojo_engine.js?v=40f641d86e" defer></script>
+<script src="dojo_engine.js?v=e12dec091d" defer></script>
 </body>
 </html>

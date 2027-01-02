@@ -274,7 +274,7 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
     const homeSrc = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
     check(
       wlSrc.includes("First 5 Minutes Desk Activation Checklist") &&
-      wlSrc.includes("JqSyo9Tg-The-Simplifier-The-Fan") &&
+      wlSrc.includes("F35NzqEV-The-Sovereign-TheSimplifier7") &&
       wlSrc.includes("mlmldiu3-The-Gate-TheSimplifier7") &&
       wlSrc.includes("KuPS5Ajp-The-Hinge-TheSimplifier7") &&
       wlSrc.includes("sVPjezsq-The-Ratchet-TheSimplifier7") &&

@@ -12,7 +12,7 @@
   var TOOLS = [
     { key: "ratchet", bit: 16, name: "The Ratchet", color: "#F0604A", desc: "Smooth Macro Ribbon, Knuckles & Wave Exit" },
     { key: "gate",    bit: 8,  name: "The Gate",    color: "#E2574C", desc: "Flow Conviction, Volatility Coil & 15m-1W Stack" },
-    { key: "fan",     bit: 4,  name: "The Fan",     color: "#FFCE54", desc: "4H primary spine, knuckle clusters & 1D/1W macro" },
+    { key: "fan",     bit: 4,  name: "The Sovereign", color: "#FFCE54", desc: "Glowing gold macro trend spine (bull floor or bear ceiling)" },
     { key: "hinge",   bit: 2,  name: "The Hinge",   color: "#8DB0F5", desc: "Defended Liquidity Fortresses & Polarity Breakers" },
     { key: "furnace", bit: 1,  name: "The Furnace", color: "#D97724", desc: "Free open-source stop pools" }
   ];
@@ -91,7 +91,7 @@
     if (mask === 30) {
       return {
         tag: "Full 4-Tool Desk Suite",
-        text: "All four invite-only tools active: 3,691.5 Fan spine, Hinge fortresses, coral Gate flow beam, and Smooth Macro Ribbon."
+        text: "All four invite-only tools active: 3,691.5 Sovereign spine, Hinge fortresses, coral Gate flow beam, and Smooth Macro Ribbon."
       };
     }
     if (mask === 31) {
@@ -247,7 +247,7 @@
     if (!stage || plateEls.length < 5) return;
 
     var LABELS = [
-      "01 · THE FAN LOCKED · REAL 3,691.5 4H BULLION SPINE",
+      "01 · THE SOVEREIGN LOCKED · REAL 3,691.5 4H BULLION SPINE",
       "02 · + THE HINGE LOCKED · REAL 3,726 & 3,568 FORTRESS ZONES",
       "03 · + THE GATE LOCKED · REAL CORAL FLOW BEAM & CHOP MUTE",
       "04 · + THE RATCHET LOCKED · REAL SMOOTH MACRO RIBBON & KNUCKLES",
@@ -259,7 +259,7 @@
     var lastProgress = -1;
 
     function applyProgress(prog) {
-      /* Floor at 0.22 so Layer 01 (The Fan) is always painted at full clarity on initial load and full-page scroll */
+      /* Floor at 0.22 so Layer 01 (The Sovereign) is always painted at full clarity on initial load and full-page scroll */
       var pClamped = Math.max(0.22, Math.min(1, prog));
       if (Math.abs(pClamped - lastProgress) < 0.002) return;
       lastProgress = pClamped;
@@ -597,7 +597,7 @@
       { mask: 0,  k: "00:00 TO 00:15 · BARE TVC:GOLD 10M", t: "Raw Dec 16 to Dec 24 Gold candles with zero indicators. Retail dip-buyers guess blind through the multi-day sell-off." },
       { mask: 1,  k: "00:15 TO 00:30 · FREE: THE FURNACE", t: "Real copper-amber stop pools at 3,719.2, 3,690.5, 3,662.5, and the 3,567.6 lower floor hit live." },
       { mask: 3,  k: "00:30 TO 00:45 · + THE HINGE", t: "Clustered liquidity zones frame the 3,719 to 3,726 supply barrier and the 3,567 to 3,574 defended fortress floor." },
-      { mask: 7,  k: "00:45 TO 01:00 · + THE FAN", t: "Dead-flat golden 4-hour primary spine caps the Dec 18 and Dec 21 rallies cleanly at 3,691.5." },
+      { mask: 7,  k: "00:45 TO 01:00 · + THE SOVEREIGN", t: "Dead-flat golden 4-hour primary spine caps the Dec 18 and Dec 21 rallies cleanly at 3,691.5." },
       { mask: 15, k: "01:00 TO 01:15 · + THE GATE", t: "2-color directional flow beam flips coral off 3,663 into 3,568 in full Red + Red alignment with The Ratchet." },
       { mask: 31, k: "01:15 TO 01:30 · + THE RATCHET", t: "Ultra-Long Smooth Macro Ribbon and unmitigated horizontal knuckles trail cleanly down from 3,683 to 3,612." }
     ];

@@ -18,9 +18,9 @@
   ];
 
   var PAID_PHASE_STUBS = [
-    { phase: 1, shortTitle: "P1 · The Fan", title: "Phase 1: The Fan (4-Hour Main Trend Tide)", rankTitle: "Phase 1 · Main Trend Tide Cleared", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, assets: "Gold 10m/15m, GC1 15m, Platinum 15m" },
-    { phase: 2, shortTitle: "P2 · +The Hinge", title: "Phase 2: The Fan + The Hinge (Floors & Ceilings)", rankTitle: "Phase 2 · Floors & Ceilings Cleared", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, assets: "Gold 10m/15m, GC1 15m, Silver 15m, WTI Oil 15m" },
-    { phase: 3, shortTitle: "P3 · +The Gate", title: "Phase 3: Fan + Hinge + The Gate (Active Flow vs Chop)", rankTitle: "Phase 3 · Session Flow Cleared", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, assets: "Gold 10m/15m, GC1 15m, Nasdaq 15m, EURUSD 15m" },
+    { phase: 1, shortTitle: "P1 · The Sovereign", title: "Phase 1: The Sovereign (Glowing Gold Macro Trend Spine)", rankTitle: "Phase 1 · Macro Spine Cleared", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, assets: "Gold 10m/15m, GC1 15m, Platinum 15m" },
+    { phase: 2, shortTitle: "P2 · +The Hinge", title: "Phase 2: The Sovereign + The Hinge (Floors & Ceilings)", rankTitle: "Phase 2 · Floors & Ceilings Cleared", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, assets: "Gold 10m/15m, GC1 15m, Silver 15m, WTI Oil 15m" },
+    { phase: 3, shortTitle: "P3 · +The Gate", title: "Phase 3: Sovereign + Hinge + The Gate (Active Flow vs Chop)", rankTitle: "Phase 3 · Session Flow Cleared", tier: "full", count: 8, passMin: 6, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: true, assets: "Gold 10m/15m, GC1 15m, Nasdaq 15m, EURUSD 15m" },
     { phase: 4, shortTitle: "P4 · Full 4-Tool", title: "Phase 4: Full 4-Tool Stack (+The Ratchet Trailing Ribbon)", rankTitle: "Phase 4 · Full 4-Tool Stack Cleared", tier: "full", count: 10, passMin: 7, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, assets: "Gold 10m/15m, Silver 15m, Nasdaq 15m, Bitcoin 15m" },
     { phase: 5, shortTitle: "P5 · Metals Stack", title: "Phase 5: Bullion Desk Stack (Gold, Silver & Platinum)", rankTitle: "Phase 5 · Bullion Desk Stack Cleared", tier: "full", count: 10, passMin: 7, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, assets: "Gold, Gold Futures, Silver, Platinum" },
     { phase: 6, shortTitle: "P6 · Multi-Asset", title: "Phase 6: Multi-Asset Bar-Close Certification", rankTitle: "Phase 6 · Multi-Asset Certified", tier: "full", count: 12, passMin: 9, zeroChopReq: false, passMinNetR: null, isDiagnosticPhase: false, assets: "All Liquid Global Feeds" }
@@ -1004,7 +1004,7 @@
       } else if (state.tier === "trial" && pNum >= 1 && pNum <= 6) {
         lockK.textContent = "Paid Desk Suite · Phases 1 to 6 (56 Tool-by-Tool Drills)";
         lockH.textContent = pm.title + " · Paid Desk Suite Members";
-        lockP.textContent = "Phases 1 to 6 train each tool step by step (The Fan, +The Hinge, +The Gate, +The Ratchet, Metals Stack, and Multi-Asset Certification) across 56 real charts. They unlock automatically with your same login once paid membership starts.";
+        lockP.textContent = "Phases 1 to 6 train each tool step by step (The Sovereign, +The Hinge, +The Gate, +The Ratchet, Metals Stack, and Multi-Asset Certification) across 56 real charts. They unlock automatically with your same login once paid membership starts.";
         if (lockCta) { lockCta.href = "./#trial"; lockCta.textContent = "Start 7-day free trial"; lockCta.hidden = false; }
       } else {
         var prev = phaseMeta(pNum - 1);

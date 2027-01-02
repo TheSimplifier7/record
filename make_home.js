@@ -46,7 +46,7 @@ const DRILLS = [
     afterAlt: "Real TradingView Gold 15-minute chart showing the move lower after bar close on 18 December",
     prompt: "Gold pushed briefly above the yellow 4-hour tide line, then closed back below it.",
     chips: [
-      { tool: "The Fan", state: "Bearish below 4H line", tone: "red" },
+      { tool: "The Sovereign", state: "Bearish ceiling overhead", tone: "red" },
       { tool: "The Hinge", state: "Overhead ceiling held", tone: "red" },
       { tool: "The Gate", state: "Active red flow lit", tone: "red" },
       { tool: "The Ratchet", state: "Red trailing line intact", tone: "red" }
@@ -68,7 +68,7 @@ const DRILLS = [
     afterAlt: "Real TradingView Gold 15-minute chart showing the rally higher after bar close on 2 December",
     prompt: "Gold dipped into a defended blue support floor and closed cleanly back above the trailing line.",
     chips: [
-      { tool: "The Fan", state: "Bullish above 4H line", tone: "blue" },
+      { tool: "The Sovereign", state: "Bullish floor holding", tone: "blue" },
       { tool: "The Hinge", state: "Blue floor defended", tone: "blue" },
       { tool: "The Gate", state: "Active blue flow lit", tone: "blue" },
       { tool: "The Ratchet", state: "Blue trailing line holding", tone: "blue" }
@@ -90,7 +90,7 @@ const DRILLS = [
     afterAlt: "Real TradingView Gold futures 10-minute chart showing choppy reversal after bar close on 18 December",
     prompt: "The 4-hour tide and session flow still lean down, while the short-term trailing line just turned blue right under a ceiling.",
     chips: [
-      { tool: "The Fan", state: "Bearish 4H tide", tone: "red" },
+      { tool: "The Sovereign", state: "Bearish ceiling overhead", tone: "red" },
       { tool: "The Hinge", state: "Ceiling directly ahead", tone: "gold" },
       { tool: "The Gate", state: "Red flow fighting blue ribbon", tone: "red" },
       { tool: "The Ratchet", state: "Blue ribbon fighting red flow", tone: "blue" }
@@ -131,14 +131,14 @@ const FREE_SCRIPTS = [
 const FOUR_TOOLS_CARDS = [
   {
     num: "01",
-    name: "The Fan",
-    role: "Main trend tide",
+    name: "The Sovereign",
+    role: "Glowing gold macro trend spine",
     color: "#E8B84F",
     img: "assets/tv-real/bento-fan-on.webp",
-    alt: "Real TradingView Gold 10-minute chart showing The Fan yellow 4-hour main trend line",
-    cue: "Look for: Gold 4H tide beam",
+    alt: "Real TradingView Gold chart showing The Sovereign glowing gold macro trend spine",
+    cue: "Look for: Glowing gold macro spine",
     cueStyle: "beam",
-    desc: "Shows which side of the 4-hour main trend price is trading on, alongside Daily and Weekly reference lines so you spot overstretched moves early."
+    desc: "Glowing gold macro trend spine showing whether big money sits in a bull floor or bear ceiling without squashing your candles."
   },
   {
     num: "02",
@@ -423,7 +423,7 @@ const HERO_VIDEO_INNER = HERO_WALK.src
               <span class="op-play-ring" aria-hidden="true"><svg viewBox="0 0 18 20" width="20" height="22" fill="none"><path d="M3 2l13 8-13 8V2z" fill="currentColor"/></svg></span>
               <span class="op-play-label">Play 3-Minute Walkthrough · Gold 15m (${H.esc(HERO_WALK_LEN)})</span>
             </button>`
-  : `<img src="assets/tv-real/stack-11110.webp?v=d050" width="2048" height="1226" decoding="async" fetchpriority="high" alt="Real TradingView Gold 10-minute chart showing The Fan, The Hinge, The Gate, and The Ratchet">
+  : `<img src="assets/tv-real/stack-11110.webp?v=d050" width="2048" height="1226" decoding="async" fetchpriority="high" alt="Real TradingView Gold 10-minute chart showing The Sovereign, The Hinge, The Gate, and The Ratchet">
             <a class="op-video-scrim" href="#gold-drills" aria-label="Try the 3 live Gold bar-close drills">
               <span class="op-play-ring" aria-hidden="true"><svg viewBox="0 0 18 20" width="20" height="22" fill="none"><path d="M3 2l13 8-13 8V2z" fill="currentColor"/></svg></span>
               <span class="op-play-label">3-Minute Walkthrough · Try 3 Real Gold Charts</span>
@@ -983,7 +983,7 @@ const MAIN_HTML = `<main id="main" class="hm" tabindex="-1">
               </div>
               <div class="op-tv-list">
                 <div class="op-tv-cols"><span>Script name</span><span>Author</span></div>
-                <div class="op-tv-row"><span class="op-tv-row-name"><i class="op-swatch" style="background:#E8B84F" aria-hidden="true"></i>The Fan [TheSimplifier7]</span><span class="op-tv-author">TheSimplifier7</span></div>
+                <div class="op-tv-row"><span class="op-tv-row-name"><i class="op-swatch" style="background:#E8B84F" aria-hidden="true"></i>The Sovereign [TheSimplifier7]</span><span class="op-tv-author">TheSimplifier7</span></div>
                 <div class="op-tv-row"><span class="op-tv-row-name"><i class="op-swatch" style="background:#60A5FA" aria-hidden="true"></i>The Hinge [TheSimplifier7]</span><span class="op-tv-author">TheSimplifier7</span></div>
                 <div class="op-tv-row"><span class="op-tv-row-name"><i class="op-swatch" style="background:#2DD4BF" aria-hidden="true"></i>The Gate [TheSimplifier7]</span><span class="op-tv-author">TheSimplifier7</span></div>
                 <div class="op-tv-row"><span class="op-tv-row-name"><i class="op-swatch" style="background:#F0604A" aria-hidden="true"></i>The Ratchet [TheSimplifier7]</span><span class="op-tv-author">TheSimplifier7</span></div>
