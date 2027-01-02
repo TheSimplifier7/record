@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://thesimplifier7.com/assets/og-auction-2027.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Simplifier 4-Tool Auction Suite (Fan v12.0, Hinge v11.0, Gate v12.0, Ratchet v11.0) and 116-Drill Execution Dojo on TradingView.">
+<meta property="og:image:alt" content="The Simplifier 4-Tool Auction Suite (The Sovereign v1.0, The Hinge v13.0, The Gate v17.0, The Ratchet v13.0) and 116-Drill Execution Dojo on TradingView.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TheSimplifier7">
 <meta name="twitter:image" content="https://thesimplifier7.com/assets/og-auction-2027.png">
@@ -75,6 +75,12 @@ html body .wl-read h2{margin:0 0 12px;font:600 1.35rem/1.2 "Barlow","Barlow Fall
 .wl-qsteps li::before{content:"0" counter(qs);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:8px;background:rgba(141,176,245,.14);border:1px solid rgba(141,176,245,.32);color:#8DB0F5;font:600 13px/30px "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;text-align:center}
 .wl-qsteps li b{color:#F3EDE2;font-weight:600}
 .wl-qsteps li code{font:500 13.5px/1.3 "IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,monospace;color:#F2C45A}
+.wl-mapkey{margin:16px 0 18px;padding:20px 22px;border-radius:14px;background:linear-gradient(180deg,rgba(22,42,74,.92),rgba(13,27,48,.96));border:1px solid rgba(242,196,90,.36);border-left:3px solid #F2C45A;box-shadow:0 12px 28px -18px rgba(0,0,0,.65)}
+html body .wl-mapkey h3{margin:0 0 8px;font:600 1.08rem/1.25 "Barlow","Barlow Fallback",system-ui,sans-serif!important;color:#F2C45A!important;letter-spacing:.01em}
+.wl-mapkey-lead{margin:0 0 12px;color:#E2E8F0!important;font-size:.98rem;line-height:1.58}
+.wl-mapkey-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.wl-mapkey-list li{margin:0;padding:10px 12px;border-radius:9px;background:rgba(11,26,47,.68);border:1px solid rgba(141,176,245,.16);color:#CBD5E1;font-size:.95rem;line-height:1.56}
+.wl-mapkey-list li b{color:#F3EDE2;font-weight:600}
 .wl-go-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px}
 html body a.wl-tv-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;background:#F2C45A!important;color:#0B1A2F!important;font:600 15px/1 "Barlow","Barlow Fallback",system-ui,sans-serif!important;text-decoration:none!important;border:0!important}
 html body a.wl-tv-btn:hover{background:#F7D57A!important}
@@ -150,6 +156,16 @@ html body .wl-steps h2{margin:2px 0 8px!important;font:600 1.15rem/1.25 "Barlow"
 
   <section class="wl-read wl-find" aria-labelledby="wl-qs-h">
     <h2 id="wl-qs-h">First 5 Minutes Desk Activation Checklist</h2>
+    <div class="wl-mapkey" aria-labelledby="wl-mapkey-h">
+      <h3 id="wl-mapkey-h">The 4-Line Map Key (Read 1 to 4 Before You Click)</h3>
+      <p class="wl-mapkey-lead">Treat your chart like a paper road map. Read these four symbols in order on closed candles so you know where you stand before risking a cent:</p>
+      <ol class="wl-mapkey-list">
+        <li><b>1. The Sovereign (flat gold beam):</b> Big-money territory. A flat gold roof above price means big books are selling rallies. A flat gold floor beneath price means buyers own the tape.</li>
+        <li><b>2. The Hinge (shaded red and blue bands):</b> Resting stop-loss pockets. Avoid buying right under a red ceiling or selling into a blue floor. Watch how price closes right after a band gets swept.</li>
+        <li><b>3. The Gate vs The Ratchet (thin flow line vs curved ribbon):</b> Your green light or hands-off filter. When their colors fight, The Gate thins out and your hands stay off the mouse. When both match on a closed candle, flow and trend agree.</li>
+        <li><b>4. The Ratchet (curved glass corridor):</b> Your calm mechanical trailing stop once a trade is working. Unfinished candles are rumors, so judge every break strictly on the candle close.</li>
+      </ol>
+    </div>
     <ol class="wl-qsteps">
       <li><b>Load the 4 Desk Suite Invite-Only Scripts.</b> Open TradingView -&gt; Indicators -&gt; <b>Invite-only scripts</b> (refresh your browser tab once after your seat grant email arrives) and add all four tools on default settings (fits TradingView Essential with 1 slot to spare; optionally stack free <a href="https://www.tradingview.com/script/K4788dnV-The-Furnace-Thermodynamic-Stop-Pool-Liquidity-Engine/?aff_id=1174265" target="_blank" rel="noopener">The Furnace</a> on <code>Copper-Ember Thermal Palette</code> underneath):
         <div class="wl-script-links" aria-label="Direct TradingView links for the four invite-only Desk Suite scripts">
@@ -159,7 +175,7 @@ html body .wl-steps h2{margin:2px 0 8px!important;font:600 1.15rem/1.25 "Barlow"
           <a href="https://www.tradingview.com/script/sVPjezsq-The-Ratchet-TheSimplifier7/?aff_id=1174265" target="_blank" rel="noopener">The Ratchet</a>
         </div>
       </li>
-      <li><b>Arm Your First Bar-Close Alerts &amp; 40-Symbol Pine Screener.</b> On <b>The Ratchet</b> (Ultra-Long Smooth Macro Ribbon default, optional higher calendar clock available), create <code>Once Per Bar Close</code> alerts for <code>Bullish Ribbon-Kiss / Knuckle Entry (+2)</code>, <code>Bearish Ribbon-Kiss / Knuckle Entry (-2)</code>, or <code>Macro Ribbon Outer-Wide Exit / Break</code>. Import the <a href="assets/Simplifier_40_Symbol_Watchlist.txt" download="Simplifier_40_Symbol_Watchlist.txt">40-Symbol Watchlist (.txt)</a> into TradingView Pine Screener and filter by <code>Ratchet Signal State</code> alongside <b>The Sovereign</b> <code>Sovereign Regime</code> and <b>The Gate</b> <code>Screener State</code> plots.</li>
+      <li><b>Arm Your First Bar-Close Alerts &amp; 40-Symbol Pine Screener.</b> On <b>The Ratchet</b> (Ultra-Long Smooth Macro Ribbon default, optional higher calendar clock available), create <code>Once Per Bar Close</code> alerts for <code>Bullish Ribbon-Kiss / Knuckle Entry (+2)</code>, <code>Bearish Ribbon-Kiss / Knuckle Entry (-2)</code>, or <code>Macro Ribbon Outer-Wide Exit / Break</code>. Import the <a href="assets/Simplifier_40_Symbol_Watchlist.txt" download="Simplifier_40_Symbol_Watchlist.txt">40-Symbol Watchlist (.txt)</a> into TradingView Pine Screener and filter by <code>Ratchet Signal State</code> alongside <b>The Sovereign</b> <code>Sovereign Regime</code> and <b>The Gate</b> <code>Screener Confluence</code> and <code>Screener State</code> plots.</li>
       <li><b>Run Your Execution Dojo Drills.</b> Trial members receive Tier-1 login credentials for the <b>Phase 0 Trial Flight Deck</b> (10 multi-asset drills across Gold, Silver, NQ1, BTCUSD, CL1, EURUSD). <b>Founding Annual (€990/yr, first 15 seats)</b> members receive immediate Day-1 access to all <b>66 Execution Dojo drills (Phases 0 to 6)</b>.</li>
     </ol>
     <div id="wl-rules90" class="wl-rules90" hidden>
