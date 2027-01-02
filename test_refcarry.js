@@ -274,6 +274,8 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
     const homeSrc = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
     check(
       wlSrc.includes("First 5 Minutes Desk Activation Checklist") &&
+      wlSrc.includes("The 4-Line Map Key (Read 1 to 4 Before You Click)") &&
+      wlSrc.includes("assets/walkthrough-sovereign-v1.mp4") &&
       wlSrc.includes("F35NzqEV-The-Sovereign-TheSimplifier7") &&
       wlSrc.includes("mlmldiu3-The-Gate-TheSimplifier7") &&
       wlSrc.includes("KuPS5Ajp-The-Hinge-TheSimplifier7") &&
@@ -356,8 +358,8 @@ check(tagFrom("?ref=tv-profile") === "tv-profile" && pick("site", "tv-profile") 
       homeSrc2.includes('id="op-drill-bridge"') &&
       homeSrc2.includes('id="sunday-note"') &&
       homeSrc2.includes('terrace_2026-12-30-620.webp') &&
-      homeSrc2.includes('assets/walkthrough-desk-v1.mp4') &&
-      homeSrc2.includes('assets/walkthrough-poster.webp') &&
+      homeSrc2.includes('assets/walkthrough-sovereign-v1.mp4') &&
+      homeSrc2.includes('assets/walkthrough-sovereign-v1-poster.webp') &&
       homeSrc2.includes('controls playsinline preload="metadata"') &&
       !/<video[^>]*\bautoplay\b/i.test(homeSrc2) &&
       !homeSrc2.includes('id="op-video-notes"') &&

@@ -36,8 +36,8 @@ if (BA.timeframe && !/^(30m|[1-9]\d*h|[1-9]\d*[DWM]|[3-9]\d+m|[1-9]\d{2,}m)$/.te
 const W = M.welcome_quickstart;
 const block = W.src ? `<section class="wl-read wl-video" aria-labelledby="wl-video-h">
     <h2 id="wl-video-h">${esc(W.label)}</h2>
-    <video controls preload="none" playsinline${W.poster ? ` poster="${esc(W.poster)}"` : ""} width="1280" height="720"><source src="${esc(W.src)}" type="video/mp4">${W.captions ? `<track kind="captions" src="${esc(W.captions)}" srclang="en" label="English" default>` : ""}</video>
-    <p class="wl-video-cap">${W.length ? esc(W.length) + ". " : ""}Recorded on my own chart.</p>
+    <video controls preload="metadata" playsinline${W.poster ? ` poster="${esc(W.poster)}"` : ""} width="1280" height="720"><source src="${esc(W.src)}" type="video/mp4">${W.captions ? `<track kind="captions" src="${esc(W.captions)}" srclang="en" label="English" default>` : ""}</video>
+    <p class="wl-video-cap">${W.length ? esc(W.length) + " · Gold 30m. " : ""}Recorded on my own chart.</p>
   </section>`
   : PLATE ? `<section class="wl-read wl-video plate-stand" aria-label="Stand-in"><h2>${esc(W.label)}</h2><div class="wl-standin">Stand-in: your 3-minute quick-start video</div></section>` : "";
 /* 4 Dec 2026, his ruling of 21:41: the full walkthrough lives on YouTube, unlisted, for the welcome page. Nothing loads
@@ -71,7 +71,7 @@ const chip = i => i.hex
 const lblock = !LOOKON ? "" : `<section class="wl-read wl-look" aria-labelledby="wl-look-h">
     <h2 id="wl-look-h">Match my chart look (60 seconds)</h2>
     <p>The Desk Suite is drawn on my dark navy chart. Set yours the same and every line reads the way it does on mine.</p>${L.layout_url ? `
-    <p class="wl-look-go"><a class="wl-look-btn" href="${esc(L.layout_url)}" target="_blank" rel="noopener" data-x="welcome-layout">Copy my chart layout</a></p>
+    <p class="wl-look-go"><a class="wl-look-btn" href="${esc(L.layout_url + (L.layout_url.includes("?") ? "&" : "?") + "aff_id=1174265")}" target="_blank" rel="noopener" data-x="welcome-layout">Copy my chart layout</a></p>
     <p class="wl-look-fine">Opens my layout on TradingView. Choose Copy to save it as your own.</p>` : ""}${LG.length ? `
     <p>${L.layout_url ? "Or set it by hand" : "Set it by hand"}: right-click your chart and open Settings.</p>
     ${LG.map(g => `<h3>${esc(g.tab)} tab</h3><ul class="wl-chips">${g.items.map(chip).join("")}</ul>`).join("\n    ")}
@@ -86,7 +86,7 @@ const file = path.join(HERE, "welcome.html");
 let html = fs.readFileSync(file, "utf8");
 const re = /<div data-slot="welcome-quickstart">[\s\S]*?<\/div>(?=\s*<h2>Set up your trial<\/h2>)/;
 if (!re.test(html)) throw new Error("welcome.html: the quick-start slot is missing. Nothing written.");
-const both = yblock + lblock + block;
+const both = yblock + block + lblock;
 const next = html.replace(re, `<div data-slot="welcome-quickstart">${both}</div>`)
   .replace(/<style id="wl-video-css">[\s\S]*?<\/style>/, "")
   .replace("</head>", (both ? STYLE.replace("</style>", (yblock ? YSTYLE : "") + (lblock ? LSTYLE : "") + "</style>") : "") + "</head>");

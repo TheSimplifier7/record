@@ -1,24 +1,24 @@
 {
  "about": "Media slots for the home page and the welcome page, 2 December 2026. A slot with an empty src stays off the page; nothing is shown in its place. Fill it, then run node make_media.js && node make_home.js && node verify_record.js. Video files are his own, his face and his voice; charts are his TradingView exports on the 30 minute floor, with TradingView's attribution visible.",
  "hero_walkthrough": {
-  "src": "assets/walkthrough-desk-v1.mp4",
-  "poster": "assets/walkthrough-poster.webp",
+  "src": "assets/walkthrough-sovereign-v1.mp4",
+  "poster": "assets/walkthrough-sovereign-v1-poster.webp",
   "captions": "",
-  "length": "3:12",
-  "label": "3-minute screen-share walkthrough: how the four tools read Gold on bar close."
+  "length": "4:03",
+  "label": "4-minute screen-share walkthrough: how the four tools read Gold on bar close."
  },
  "welcome_quickstart": {
-  "src": "",
-  "poster": "",
+  "src": "assets/walkthrough-sovereign-v1.mp4",
+  "poster": "assets/walkthrough-sovereign-v1-poster.webp",
   "captions": "",
-  "length": "",
-  "label": "Quick start: the Desk Suite on your chart"
+  "length": "4:03",
+  "label": "Day 1: the 4-minute Sovereign walkthrough"
  },
  "welcome_walkthrough": {
-  "youtube": "h7r319J8W50",
-  "poster": "pure_light_hero_2026-12-15-poster.webp",
-  "length": "4:06",
-  "label": "Day 1: the 4-minute walkthrough"
+  "youtube": "",
+  "poster": "",
+  "length": "",
+  "label": "Day 1: the 4-minute Sovereign walkthrough"
  },
  "markets": {
   "about": "The canvas switcher under the Desk Suite cards on the home page. All four tools on default settings, watchlist collapsed, his own TradingView exports on the 30 minute floor. It stays off the page until every 30m+ capture has its image, height, timeframe and time.",
