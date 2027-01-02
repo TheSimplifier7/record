@@ -1097,7 +1097,7 @@ const html = H.leanHead({
   socialDescription: "Read where big money just moved on confirmed candle closes. 7-day free TradingView trial, free open-source tools, and 1:1 desk mentorship.",
   canonical: SITE,
   image: OG_IMG,
-  alt: "The Simplifier 4-tool Desk Suite on a real TradingView Gold 10-minute chart",
+  alt: "The Simplifier 4-Tool Desk Suite (The Sovereign, The Hinge, The Gate, The Ratchet) on a live TradingView 30-minute Gold chart.",
   css: CSS,
   pre: PRE_SCRIPT
 }) + `

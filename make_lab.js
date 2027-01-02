@@ -33,17 +33,18 @@ const html = `<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Simplifier">
 <meta property="og:url" content="https://thesimplifier7.com/lab.html">
-<meta property="og:title" content="4-Tool Auction Suite + 116-Drill Dojo · The Simplifier">
-<meta property="og:description" content="Confirmed bar-close equilibrium, liquidity shelves, live flow sponsorship, and wave carry across 10m, 15m, 30m, and 1H charts on TradingView.">
-<meta property="og:image" content="https://thesimplifier7.com/assets/og-auction-2027.png">
+<meta property="og:title" content="Open-Source TradingView Lab · The Simplifier">
+<meta property="og:description" content="Built on 30-minute Gold. Audited openly on closed candles. Every broken setup stays on the chart.">
+<meta property="og:image" content="https://thesimplifier7.com/assets/og-lab-v3.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Simplifier 4-Tool Auction Suite (Fan v12.0, Hinge v11.0, Gate v12.0, Ratchet v11.0) and 116-Drill Execution Dojo on TradingView.">
+<meta property="og:image:alt" content="The Simplifier Open-Source Pine Script v6 Lab and 4-Tool Desk Suite (The Sovereign, The Hinge, The Gate, The Ratchet) on TradingView.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TheSimplifier7">
-<meta name="twitter:title" content="4-Tool Auction Suite + 116-Drill Dojo · The Simplifier">
-<meta name="twitter:description" content="Confirmed bar-close equilibrium, liquidity shelves, live flow sponsorship, and wave carry across 10m, 15m, 30m, and 1H charts on TradingView.">
-<meta name="twitter:image" content="https://thesimplifier7.com/assets/og-auction-2027.png">
+<meta name="twitter:title" content="Open-Source TradingView Lab · The Simplifier">
+<meta name="twitter:description" content="Built on 30-minute Gold. Audited openly on closed candles. Every broken setup stays on the chart.">
+<meta name="twitter:image" content="https://thesimplifier7.com/assets/og-lab-v3.png">
+<meta name="twitter:image:alt" content="The Simplifier Open-Source Pine Script v6 Lab and 4-Tool Desk Suite (The Sovereign, The Hinge, The Gate, The Ratchet) on TradingView.">
 <meta name="theme-color" content="#0B1A2F">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">

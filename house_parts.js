@@ -46,10 +46,10 @@ const PARTNER_LINE = "TradingView links on this site are partner links. If you s
 const BOTH = "Same Desk Suite either way. Pick one route. If you already pay on this site, do not also subscribe on TradingView, and the other way round.";
 const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const vOf = file => crypto.createHash("sha256").update(fs.readFileSync(path.join(__dirname, file))).digest("hex").slice(0, 10);
-/* 28 Dec 2026 (D-066A): cache-busted 1200x630 zero-C2PA Institutional Auction Suite + 116-Drill Dojo card using real D-050 10m Gold glass. */
-const OG_DESK = () => "https://thesimplifier7.com/assets/og-auction-2027.png";
-const OG_LAB = () => "https://thesimplifier7.com/og-lab-v2.png?v=" + vOf("og-lab-v2.png");
-const OG_X_CARD = () => "https://thesimplifier7.com/assets/og-auction-2027.png";
+/* 2 Jan 2027 (D-125): cache-busted 1200x630 zero-C2PA Sovereign 4-tool Desk Suite + 116-Drill Dojo social cards. */
+const OG_DESK = () => "https://thesimplifier7.com/assets/og-desk-v3.png";
+const OG_LAB = () => "https://thesimplifier7.com/assets/og-lab-v3.png";
+const OG_X_CARD = () => "https://thesimplifier7.com/assets/og-desk-v3.png";
 
 const FONTS = '<link rel="preload" href="barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n' +
   '<link rel="preload" href="barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>\n' +  /* 12 Nov 2026, note 70: titles are Barlow at 500. It read: barlow-condensed-latin-700-normal.woff2 */
@@ -94,6 +94,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta name="descript
 <meta name="twitter:title" content="${esc(sTitle)}">
 <meta name="twitter:description" content="${esc(sDesc)}">
 <meta name="twitter:image" content="${esc(image)}">
+<meta name="twitter:image:alt" content="${esc(alt)}">
 <meta name="theme-color" content="${obsidian ? "#060E1A" : "#0B1A2E"}">
 ${isLight ? '<meta name="color-scheme" content="light">' : earlyTags()}
 ${pre ? pre + "\n" : ""}${headTags({ lean: true })}
