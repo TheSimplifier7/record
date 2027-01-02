@@ -743,16 +743,31 @@ html .hm-mail{scroll-margin-top:72px}
 
     var heroVid=document.getElementById("op-hero-video");
     var heroPlay=document.getElementById("op-video-play");
+    var heroPlayFired=false;
+    function fireHeroPlay(){
+      if(heroPlayFired)return;
+      heroPlayFired=true;
+      try{
+        if(window.Refcarry&&typeof window.Refcarry.fireEvent==="function"){
+          window.Refcarry.fireEvent("hero-video-play","Played 4-minute Sovereign Gold walkthrough");
+        }else if(window.goatcounter&&typeof window.goatcounter.count==="function"){
+          window.goatcounter.count({path:"ev/hero-video-play/site",title:"Played 4-minute Sovereign Gold walkthrough",event:true});
+        }
+      }catch(eVP){}
+    }
     if(heroVid&&heroPlay){
       heroPlay.hidden=false;
       heroPlay.addEventListener("click",function(){
         heroPlay.hidden=true;
+        fireHeroPlay();
         try{
           var p=heroVid.play();
           if(p&&typeof p.catch==="function")p.catch(function(){});
         }catch(eV){}
       });
-      heroVid.addEventListener("play",function(){heroPlay.hidden=true;});
+      heroVid.addEventListener("play",function(){heroPlay.hidden=true;fireHeroPlay();});
+    }else if(heroVid){
+      heroVid.addEventListener("play",fireHeroPlay);
     }
 
     var idx=0,picks={},completedFired=false;

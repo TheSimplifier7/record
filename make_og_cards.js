@@ -29,7 +29,7 @@ const CHROME_BIN = process.env.CHROME_PATH || "/Applications/Google Chrome.app/C
 const FFMPEG_BIN = fs.existsSync(path.join(os.homedir(), ".local/bin/ffmpeg"))
   ? path.join(os.homedir(), ".local/bin/ffmpeg")
   : "ffmpeg";
-const DESKTOP_REVIEW = path.join(os.homedir(), "Desktop/00_REVIEW_NOW/47_D125_X_Sovereign_Cards");
+const DESKTOP_REVIEW = path.join(os.homedir(), "Desktop/00_REVIEW_NOW/47_D125_D126_X_Cards_and_Visual_Atlas");
 
 const CHART_URI = "file://" + path.join(HERE, "pure_light_hero_2026-12-15-poster.webp");
 const AVATAR_URI = "file://" + path.join(HERE, fs.existsSync(path.join(HERE, "assets/founder-avatar-96.webp")) ? "assets/founder-avatar-96.webp" : "mark.jpg");
@@ -329,7 +329,7 @@ const OG_SPECS = [
     h1b: "TradingView Lab",
     sub: "Built on 30-minute Gold. Audited openly on closed candles. Every broken setup stays on the glass.",
     r1k: "01 Free Code",
-    r1v: "The Furnace, The Crucible, The Assay, The Flow & The Mirage",
+    r1v: "The Furnace, The Crucible, The Assay & The Flow",
     r2k: "02 Full Suite",
     r2v: "The Sovereign, The Hinge, The Gate and The Ratchet",
     footL: "MPL 2.0 Open Code",
